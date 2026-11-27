@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import type { CSSProperties } from "react";
+import { signOut } from "@/app/actions";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { OwnerTabs } from "@/components/OwnerTabs";
+import { OWNER_TABS } from "@/components/owner-tabs";
+import { getOutletContext } from "@/modules/tenancy/outlet";
+import { can } from "@/modules/tenancy/roles";
+
+export default async function OutletLayout({ children, params }: LayoutProps<"/app/o/[outletId]">) {
+  const { outletId } = await params;
+  const ctx = await getOutletContext(outletId);
+  const t = await getTranslations("owner");
+  const tc = await getTranslations("common");
+  const tabs = OWNER_TABS.filter((k) =>
+    k === "kitchen"
+      ? can(ctx.role, "kitchen.view")
+      : k === "cashier"
+        ? can(ctx.role, "orders.take")
+        : k === "reports"
+          ? can(ctx.role, "reports.view")
+          : k === "settings"
+            ? can(ctx.role, "outlet.settings")
+            : can(ctx.role, "menu.edit") || k === "menu",
+  );
+  return (
+    <div
+      data-theme={ctx.outlet.theme}
+      style={{ "--brand": ctx.outlet.brandColor } as CSSProperties}
+      className="flex min-h-full grow flex-col bg-bg text-ink"
+    >
+      <header className="sticky top-0 z-50 border-b border-line bg-bg">
+        <div className="mx-auto flex max-w-[1320px] items-center gap-3 px-[max(3vw,14px)] py-2.5">
+          <Link href="/app" className="flex min-w-0 items-center gap-2 text-[19px] font-extrabold tracking-tight" title={t("allBusinesses")}>
+            <i className="grid size-[30px] flex-none place-items-center rounded-[9px] bg-brand text-base not-italic text-white">A</i>
+            <span className="truncate">{ctx.business.name}</span>
+          </Link>
+          <span className="hidden truncate text-sm text-muted sm:inline">· {ctx.outlet.name}</span>
+          <div className="grow" />
+          <LanguageSwitcher />
+          <form action={signOut}>
+            <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">{tc("signOut")}</button>
+          </form>
+        </div>
+        <OwnerTabs outletId={outletId} tabs={tabs} />
+      </header>
+      <main className="mx-auto w-full max-w-[1320px] px-[max(3vw,14px)] pt-5 pb-16">{children}</main>
+    </div>
+  );
+}

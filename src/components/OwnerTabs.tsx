@@ -1,0 +1,31 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import type { OwnerTab } from "./owner-tabs";
+
+
+export function OwnerTabs({ outletId, tabs }: { outletId: string; tabs: readonly OwnerTab[] }) {
+  const t = useTranslations("owner.tabs");
+  const path = usePathname();
+  return (
+    <nav aria-label="Sections" className="mx-auto flex max-w-[1320px] gap-1 overflow-x-auto px-[max(3vw,14px)] pb-2">
+      {tabs.map((k) => {
+        const href = `/app/o/${outletId}/${k}`;
+        const on = path === href || path.startsWith(href + "/");
+        return (
+          <Link
+            key={k}
+            href={href}
+            aria-current={on ? "page" : undefined}
+            className={`min-h-10 flex-none rounded-[10px] px-3.5 py-2 text-[15px] font-bold ${
+              on ? "bg-ink text-bg" : "text-muted"
+            }`}
+          >
+            {t(k)}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

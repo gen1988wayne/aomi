@@ -16,7 +16,8 @@
   --warn: #b7791f;
   --bad: #c2362b;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
   --bg: #141211;
   --card: #1e1b19;

@@ -42,9 +42,13 @@ export default async function OwnerHome() {
               <p className="m-0 text-sm text-muted">{t("outlets", { count: b.outlets.length })}</p>
               <ul className="m-0 list-none p-0">
                 {b.outlets.map((o) => (
-                  <li key={o.id} className="flex justify-between border-t border-line py-2">
-                    <span className="font-semibold">{o.name}</span>
-                    <span className="text-sm text-muted">{o.currency === "MYR" ? "RM" : o.currency}</span>
+                  <li key={o.id} className="border-t border-line">
+                    <Link href={`/app/o/${o.id}`} className="flex items-center justify-between gap-2 py-2.5">
+                      <span className="font-semibold">{o.name}</span>
+                      <span className="text-sm text-muted">
+                        {o.currency === "MYR" ? "RM" : o.currency} <span aria-hidden>→</span>
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>

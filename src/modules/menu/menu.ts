@@ -106,15 +106,18 @@ export function toggleChoice(groups: readonly OptionGroup[], selection: Selectio
  *   `Size*:Regular=0|Large=2;Add-on(2):Fried egg=1.50|Sambal=1`
  * `*` = required, `(n)` = max picks (default 1), groups separated by `;`.
  */
-export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors: string[] } {
+/** A problem found in imported data; `code` is a translation key under menu.bulk.rowErrors. */
+export type RowIssue = { code: string; values?: Record<string, string | number> };
+
+export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors: RowIssue[] } {
   const groups: OptionGroup[] = [];
-  const errors: string[] = [];
+  const errors: RowIssue[] = [];
   for (const raw of spec.split(";")) {
     const part = raw.trim();
     if (!part) continue;
     const m = /^([^:*()]+?)\s*(\*)?\s*(?:\((\d+)\))?\s*:\s*(.+)$/.exec(part);
     if (!m) {
-      errors.push(`Option "${part}" is not in Group:Choice=price form`);
+      errors.push({ code: "optionFormat", values: { part } });
       continue;
     }
     const choices: OptionChoice[] = [];
@@ -126,10 +129,10 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
         try {
           price = toMinor(p.trim());
         } catch {
-          errors.push(`Price "${p.trim()}" in group "${m[1].trim()}" is not a number`);
+          errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
           continue;
         }
-        if (price < 0) errors.push(`Price in group "${m[1].trim()}" cannot be negative`);
+        if (price < 0) errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
       }
       choices.push({ name: n.trim(), name_ms: "", name_zh: "", price });
     }
@@ -137,18 +140,13 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
     const check = optionGroupSchema.safeParse(group);
     if (!check.success) {
       const msg = check.error.issues[0];
-      errors.push(
-        msg.message === "duplicateChoice"
-          ? `Group "${group.name}" has the same choice twice`
-          : choices.length === 0
-            ? `Group "${group.name}" has no choices`
-            : `Group "${group.name}": ${msg.path.join(".")} is not valid`,
-      );
+      const code = msg.message === "duplicateChoice" ? "optionDuplicate" : choices.length === 0 ? "optionNoChoices" : "optionInvalid";
+      errors.push({ code, values: { group: group.name } });
       continue;
     }
     groups.push(check.data);
   }
-  if (groups.length > MAX_GROUPS) errors.push(`At most ${MAX_GROUPS} option groups per item`);
+  if (groups.length > MAX_GROUPS) errors.push({ code: "tooManyGroups", values: { max: MAX_GROUPS } });
   return { groups, errors };
 }
 

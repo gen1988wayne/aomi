@@ -3,7 +3,7 @@
  * per-row error list, so the owner sees a preview before anything is saved.
  */
 import { toMinor } from "@/modules/money";
-import { parseOptionsSpec, type OptionGroup } from "./menu";
+import { parseOptionsSpec, type OptionGroup, type RowIssue } from "./menu";
 
 export const BULK_COLUMNS = ["category", "name", "name_ms", "name_zh", "price", "description", "options", "sold_out"] as const;
 export const MAX_BULK_ROWS = 1000;
@@ -19,9 +19,21 @@ export type BulkItem = {
   optionGroups: OptionGroup[];
 };
 
-export type BulkRow = { line: number; item: BulkItem; errors: string[] };
+export type BulkRow = { line: number; item: BulkItem; errors: RowIssue[] };
 
 export type BulkResult = { headerError: string | null; rows: BulkRow[] };
+
+/**
+ * Spreadsheet apps sometimes store 12.9 as "12.899999999999999". Snap values
+ * within a millionth of a sen to 2 decimals; leave genuine 3-decimal prices
+ * (e.g. "1.234") alone so they are reported as errors.
+ */
+export function normalizeSpreadsheetAmount(raw: string): string {
+  if (!/^-?\d+\.\d{3,}$/.test(raw)) return raw;
+  const n = Number(raw);
+  const sen = Math.round(n * 100);
+  return Math.abs(n * 100 - sen) < 1e-6 ? (sen / 100).toFixed(2) : raw;
+}
 
 const TRUE_WORDS = new Set(["yes", "y", "true", "1", "ya", "habis", "sold out", "售罄"]);
 
@@ -36,26 +48,26 @@ export function validateBulkRows(table: readonly (readonly unknown[])[]): BulkRe
   const seen = new Map<string, number>();
   const rows = nonEmpty.slice(1).map((r, i): BulkRow => {
     const get = (k: string) => (col(k) >= 0 ? String(r[col(k)] ?? "").trim() : "");
-    const errors: string[] = [];
+    const errors: RowIssue[] = [];
     const name = get("name");
-    if (!name) errors.push("Missing name");
-    if (name.length > 80) errors.push("Name is longer than 80 characters");
+    if (!name) errors.push({ code: "missingName" });
+    if (name.length > 80) errors.push({ code: "nameTooLong" });
     let price = 0;
-    const rawPrice = get("price").replace(/^(rm|usd|\$)\s*/i, "");
+    const rawPrice = normalizeSpreadsheetAmount(get("price").replace(/^(rm|usd|\$)\s*/i, ""));
     try {
       price = toMinor(rawPrice);
-      if (price < 0) errors.push("Price cannot be negative");
+      if (price < 0) errors.push({ code: "priceNegative" });
     } catch {
-      errors.push(rawPrice ? `Price "${rawPrice}" is not a number` : "Missing price");
+      errors.push(rawPrice ? { code: "priceNotNumber", values: { value: rawPrice } } : { code: "missingPrice" });
     }
     const category = get("category") || "Main";
-    if (category.length > 60) errors.push("Category is longer than 60 characters");
+    if (category.length > 60) errors.push({ code: "categoryTooLong" });
     const description = get("description");
-    if (description.length > 300) errors.push("Description is longer than 300 characters");
+    if (description.length > 300) errors.push({ code: "descriptionTooLong" });
     const { groups, errors: optErrors } = parseOptionsSpec(get("options"));
     errors.push(...optErrors);
     const key = `${category.toLowerCase()}|${name.toLowerCase()}`;
-    if (name && seen.has(key)) errors.push(`Same item as row ${seen.get(key)}`);
+    if (name && seen.has(key)) errors.push({ code: "duplicateRow", values: { line: seen.get(key)! } });
     else if (name) seen.set(key, i + 2);
     return {
       line: i + 2,

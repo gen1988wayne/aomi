@@ -5,6 +5,7 @@ import {
   parseCSV,
   parseOptionsSpec,
   priceSelection,
+  normalizeSpreadsheetAmount,
   sampleMenu,
   TEMPLATE_ROWS,
   toCSV,
@@ -89,11 +90,11 @@ describe("options text format", () => {
     expect(parseOptionsSpec("  ")).toEqual({ groups: [], errors: [] });
   });
   it("reports errors", () => {
-    expect(parseOptionsSpec("Size Regular").errors[0]).toMatch(/Group:Choice/);
-    expect(parseOptionsSpec("Size:Large=abc").errors[0]).toMatch(/not a number/);
-    expect(parseOptionsSpec("Size:=1").errors[0]).toMatch(/no choices/);
-    expect(parseOptionsSpec("Size:Large|large").errors[0]).toMatch(/same choice/);
-    expect(parseOptionsSpec("Size:A=1.234").errors[0]).toMatch(/not a number/);
+    expect(parseOptionsSpec("Size Regular").errors[0]).toEqual({ code: "optionFormat", values: { part: "Size Regular" } });
+    expect(parseOptionsSpec("Size:Large=abc").errors[0]).toEqual({ code: "optionPrice", values: { group: "Size", value: "abc" } });
+    expect(parseOptionsSpec("Size:=1").errors[0]).toEqual({ code: "optionNoChoices", values: { group: "Size" } });
+    expect(parseOptionsSpec("Size:Large|large").errors[0]).toEqual({ code: "optionDuplicate", values: { group: "Size" } });
+    expect(parseOptionsSpec("Size:A=1.234").errors[0].code).toBe("optionPrice");
   });
   it("round-trips", () => {
     const spec = "Size*:Regular=0|Large=2;Add-on(2):Fried egg=1.50|Extra sambal=1";
@@ -119,9 +120,9 @@ describe("bulk rows", () => {
     ]);
     expect(r.rows.map((x) => [x.line, x.errors])).toEqual([
       [2, []],
-      [3, ["Missing name"]],
-      [4, ['Price "abc" is not a number']],
-      [5, ["Same item as row 2"]],
+      [3, [{ code: "missingName" }]],
+      [4, [{ code: "priceNotNumber", values: { value: "abc" } }]],
+      [5, [{ code: "duplicateRow", values: { line: 2 } }]],
     ]);
     expect(r.rows[0].item).toMatchObject({ category: "Main", price: 990, soldOut: true });
   });
@@ -133,6 +134,16 @@ describe("bulk rows", () => {
     const items = sampleMenu();
     expect(items).toHaveLength(7);
     for (const it of items) expect(menuItemInputSchema.safeParse({ ...it, categoryId: null }).success).toBe(true);
+  });
+});
+
+describe("spreadsheet numbers", () => {
+  it("snaps float noise but keeps real 3-decimal values", () => {
+    expect(normalizeSpreadsheetAmount("12.899999999999999")).toBe("12.90");
+    expect(normalizeSpreadsheetAmount("9.9000000000000004")).toBe("9.90");
+    expect(normalizeSpreadsheetAmount("1.234")).toBe("1.234");
+    expect(normalizeSpreadsheetAmount("9.9")).toBe("9.9");
+    expect(validateBulkRows([["name", "price"], ["Latte", "12.899999999999999"]]).rows[0].item.price).toBe(1290);
   });
 });
 

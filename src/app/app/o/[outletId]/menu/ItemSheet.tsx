@@ -5,6 +5,9 @@ import { Sheet, Switch } from "@/components/Sheet";
 import { CURRENCIES, toDecimalString, toMinor, type CurrencyCode } from "@/modules/money";
 import { MAX_CHOICES, MAX_GROUPS, MAX_PICKS, menuItemInputSchema } from "@/modules/menu";
 import type { Category, MenuItem } from "@/modules/menu/data";
+import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
+import { resizeImage } from "@/modules/media/resize";
+import { createClient } from "@/lib/supabase/client";
 import { deleteItem, saveItem } from "./actions";
 
 type ChoiceDraft = { name: string; name_ms: string; name_zh: string; price: string };
@@ -14,6 +17,7 @@ const emptyChoice = (): ChoiceDraft => ({ name: "", name_ms: "", name_zh: "", pr
 
 export function ItemSheet({
   outletId,
+  businessId,
   currency,
   categories,
   item,
@@ -21,6 +25,7 @@ export function ItemSheet({
   onSaved,
 }: {
   outletId: string;
+  businessId: string;
   currency: CurrencyCode;
   categories: Category[];
   item: MenuItem | null;
@@ -42,7 +47,26 @@ export function ItemSheet({
     price: item ? toDecimalString(item.price) : "",
     categoryId: item ? item.categoryId : (categories[0]?.id ?? null),
     soldOut: item?.soldOut ?? false,
+    photoPath: item?.photoPath ?? null,
   });
+  const [uploading, setUploading] = useState(false);
+
+  async function onPhoto(file: File | undefined) {
+    if (!file) return;
+    setError(null);
+    setUploading(true);
+    try {
+      const img = await resizeImage(file, 900);
+      const path = newMediaPath(businessId, outletId, "item", img.ext);
+      const { error: upErr } = await createClient().storage.from(MEDIA_BUCKET).upload(path, img.blob, { contentType: img.type, upsert: false });
+      if (upErr) throw new Error("upload");
+      setF((x) => ({ ...x, photoPath: path }));
+    } catch (e) {
+      setError(t((e as Error).message === "upload" ? "errors.photoUpload" : "errors.photoRead"));
+    } finally {
+      setUploading(false);
+    }
+  }
   const [groups, setGroups] = useState<GroupDraft[]>(
     (item?.optionGroups ?? []).map((g) => ({
       ...g,
@@ -138,16 +162,33 @@ export function ItemSheet({
           <button className="btn btn-sec" onClick={onClose}>
             {tc("cancel")}
           </button>
-          <button className="btn" onClick={save} disabled={pending}>
+          <button className="btn" onClick={save} disabled={pending || uploading}>
             {tc("save")}
           </button>
         </>
       }
     >
-      <label className="field">
-        {t("nameEn")}
-        <input className="inp" value={f.name} maxLength={80} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus />
-      </label>
+      <div className="flex items-start gap-3.5">
+        <div className="flex flex-col items-center gap-1">
+          <label
+            className="grid size-24 cursor-pointer place-items-center rounded-xl bg-soft bg-cover bg-center text-center text-[13px] text-muted"
+            style={f.photoPath ? { backgroundImage: `url("${mediaUrl(f.photoPath)}")` } : undefined}
+            title={t("photo")}
+          >
+            {uploading ? t("uploading") : f.photoPath ? "" : `+ ${t("photo")}`}
+            <input type="file" accept="image/*" hidden disabled={uploading} onChange={(e) => onPhoto(e.target.files?.[0])} />
+          </label>
+          {f.photoPath ? (
+            <button type="button" className="text-xs font-bold text-muted" onClick={() => setF({ ...f, photoPath: null })}>
+              {t("removePhoto")}
+            </button>
+          ) : null}
+        </div>
+        <label className="field grow">
+          {t("nameEn")}
+          <input className="inp" value={f.name} maxLength={80} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus />
+        </label>
+      </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
         <label className="field">
           {t("nameMs")}

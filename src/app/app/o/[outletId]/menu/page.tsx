@@ -15,6 +15,7 @@ export default async function MenuPage({ params }: PageProps<"/app/o/[outletId]/
       <ScreenHead title={t("title")} topic="menu" />
       <MenuEditor
         outletId={outletId}
+        businessId={ctx.business.id}
         currency={ctx.outlet.currency}
         categories={menu.categories}
         items={menu.items}

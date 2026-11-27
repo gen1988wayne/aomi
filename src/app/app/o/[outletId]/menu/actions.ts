@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
+import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
 import { menuItemInputSchema, sampleMenu, type BulkItem, type MenuItemInput } from "@/modules/menu";
 
 export type ActionResult = { ok: true; count?: number } | { ok: false; error: string };
@@ -25,6 +26,12 @@ export async function saveItem(outletId: string, itemId: string | null, input: M
   const parsed = menuItemInputSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
   const d = parsed.data;
+  if (d.photoPath && !isMediaPathFor(d.photoPath, g.ctx.business.id, outletId)) return { ok: false, error: "invalid" };
+  let oldPhoto: string | null = null;
+  if (itemId) {
+    const { data: cur } = await g.supabase.from("menu_items").select("photo_path").eq("id", itemId).maybeSingle();
+    oldPhoto = cur?.photo_path ?? null;
+  }
   const row = {
     business_id: g.ctx.business.id,
     outlet_id: outletId,
@@ -36,6 +43,7 @@ export async function saveItem(outletId: string, itemId: string | null, input: M
     price: d.price,
     sold_out: d.soldOut,
     option_groups: d.optionGroups,
+    photo_path: d.photoPath,
   };
   if (itemId) {
     const { error } = await g.supabase.from("menu_items").update(row).eq("id", itemId).eq("outlet_id", outletId);
@@ -51,14 +59,18 @@ export async function saveItem(outletId: string, itemId: string | null, input: M
     const { error } = await g.supabase.from("menu_items").insert({ ...row, sort: (last?.sort ?? 0) + 1 });
     if (error) return { ok: false, error: "saveFailed" };
   }
+  if (oldPhoto && oldPhoto !== d.photoPath) await g.supabase.storage.from(MEDIA_BUCKET).remove([oldPhoto]); // best effort
   return done(outletId);
 }
 
 export async function deleteItem(outletId: string, itemId: string): Promise<ActionResult> {
   const g = await guard(outletId, "menu.edit");
   if (!g) return { ok: false, error: "notAllowed" };
+  const { data: cur } = await g.supabase.from("menu_items").select("photo_path").eq("id", itemId).maybeSingle();
   const { error } = await g.supabase.from("menu_items").delete().eq("id", itemId).eq("outlet_id", outletId);
-  return error ? { ok: false, error: "saveFailed" } : done(outletId);
+  if (error) return { ok: false, error: "saveFailed" };
+  if (cur?.photo_path) await g.supabase.storage.from(MEDIA_BUCKET).remove([cur.photo_path]); // best effort
+  return done(outletId);
 }
 
 export async function setSoldOut(outletId: string, itemId: string, soldOut: boolean): Promise<ActionResult> {
@@ -116,7 +128,7 @@ export async function saveCategories(
 }
 
 const bulkItemSchema = menuItemInputSchema
-  .omit({ categoryId: true })
+  .omit({ categoryId: true, photoPath: true })
   .extend({ category: z.string().trim().min(1).max(60) });
 
 /** Import validated rows (bulk upload or sample menu) in one transaction. */

@@ -158,7 +158,9 @@
       "nameRequired": "Sila masukkan nama.",
       "priceInvalid": "Sila masukkan harga seperti 9.90.",
       "groupIncomplete": "Setiap kumpulan pilihan perlu nama dan sekurang-kurangnya satu pilihan.",
-      "duplicateChoice": "Satu kumpulan pilihan mempunyai pilihan yang sama dua kali."
+      "duplicateChoice": "Satu kumpulan pilihan mempunyai pilihan yang sama dua kali.",
+      "photoUpload": "Tidak dapat memuat naik gambar. Sila cuba lagi.",
+      "photoRead": "Tidak dapat membaca gambar itu. Sila pilih gambar JPG atau PNG."
     },
     "bulk": {
       "title": "Muat naik menu secara pukal",
@@ -207,6 +209,9 @@
         "optionInvalid": "Kumpulan \"{group}\" tidak sah",
         "tooManyGroups": "Maksimum {max} kumpulan pilihan bagi setiap item"
       }
-    }
+    },
+    "photo": "Gambar",
+    "removePhoto": "Buang gambar",
+    "uploading": "Memuat naik…"
   }
 }

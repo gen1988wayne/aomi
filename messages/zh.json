@@ -158,7 +158,9 @@
       "nameRequired": "请输入名称。",
       "priceInvalid": "请输入价格，例如 9.90。",
       "groupIncomplete": "每个选项组都需要名称和至少一个选项。",
-      "duplicateChoice": "有选项组包含重复的选项。"
+      "duplicateChoice": "有选项组包含重复的选项。",
+      "photoUpload": "照片上传失败，请重试。",
+      "photoRead": "无法读取该图片，请选择 JPG 或 PNG 照片。"
     },
     "bulk": {
       "title": "批量上传菜单",
@@ -207,6 +209,9 @@
         "optionInvalid": "选项组“{group}”无效",
         "tooManyGroups": "每个菜品最多 {max} 个选项组"
       }
-    }
+    },
+    "photo": "照片",
+    "removePhoto": "移除照片",
+    "uploading": "上传中…"
   }
 }

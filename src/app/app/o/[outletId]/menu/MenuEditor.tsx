@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { Sheet, Switch } from "@/components/Sheet";
 import { pickLocalized, type Locale } from "@/modules/i18n/config";
+import { mediaUrl } from "@/modules/media/media";
 import { formatMoney, type CurrencyCode } from "@/modules/money";
 import type { Category, MenuItem } from "@/modules/menu/data";
 import { loadSampleMenu, saveCategories, setSoldOut, type ActionResult } from "./actions";
@@ -11,6 +12,7 @@ import { BulkUploadSheet } from "./BulkUploadSheet";
 
 type Props = {
   outletId: string;
+  businessId: string;
   currency: CurrencyCode;
   categories: Category[];
   items: MenuItem[];
@@ -20,7 +22,7 @@ type Props = {
 
 type Open = { kind: "item"; item: MenuItem | null } | { kind: "categories" } | { kind: "bulk" } | null;
 
-export function MenuEditor({ outletId, currency, categories, items, canEdit, canSoldOut }: Props) {
+export function MenuEditor({ outletId, businessId, currency, categories, items, canEdit, canSoldOut }: Props) {
   const t = useTranslations("menu");
   const locale = useLocale() as Locale;
   const [open, setOpen] = useState<Open>(null);
@@ -97,7 +99,12 @@ export function MenuEditor({ outletId, currency, categories, items, canEdit, can
                   <span className="text-sm text-muted">{t("itemCount", { count: s.items.length })}</span>
                 </div>
                 {s.items.map((i) => (
-                  <div key={i.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+                  <div key={i.id} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 border-t border-line py-2.5 sm:grid-cols-[56px_minmax(0,1fr)_auto_auto]">
+                    <div
+                      aria-hidden
+                      className="size-12 rounded-[10px] bg-soft bg-cover bg-center sm:size-14"
+                      style={i.photoPath ? { backgroundImage: `url("${mediaUrl(i.photoPath)}")` } : undefined}
+                    />
                     <div>
                       <b>{pickLocalized(i, "name", locale)}</b>
                       {locale !== "zh" && i.name_zh ? <span className="text-muted"> {i.name_zh}</span> : null}
@@ -108,7 +115,7 @@ export function MenuEditor({ outletId, currency, categories, items, canEdit, can
                       </div>
                     </div>
                     <div className="font-bold whitespace-nowrap tabular-nums">{formatMoney(i.price, currency)}</div>
-                    <div className="col-span-2 flex items-center gap-2.5 sm:col-span-1">
+                    <div className="col-span-2 col-start-2 flex items-center gap-2.5 sm:col-span-1 sm:col-start-auto">
                       <Switch
                         on={!i.soldOut}
                         label={t("available", { name: i.name })}
@@ -134,6 +141,7 @@ export function MenuEditor({ outletId, currency, categories, items, canEdit, can
       {open?.kind === "item" ? (
         <ItemSheet
           outletId={outletId}
+          businessId={businessId}
           currency={currency}
           categories={categories}
           item={open.item}

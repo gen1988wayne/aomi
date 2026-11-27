@@ -158,7 +158,9 @@
       "nameRequired": "Please enter a name.",
       "priceInvalid": "Please enter a price like 9.90.",
       "groupIncomplete": "Each option group needs a name and at least one choice.",
-      "duplicateChoice": "An option group has the same choice twice."
+      "duplicateChoice": "An option group has the same choice twice.",
+      "photoUpload": "Could not upload the photo. Please try again.",
+      "photoRead": "Could not read that image. Please choose a JPG or PNG photo."
     },
     "bulk": {
       "title": "Bulk upload menu",
@@ -207,6 +209,9 @@
         "optionInvalid": "Group \"{group}\" is not valid",
         "tooManyGroups": "At most {max} option groups per item"
       }
-    }
+    },
+    "photo": "Photo",
+    "removePhoto": "Remove photo",
+    "uploading": "Uploading…"
   }
 }

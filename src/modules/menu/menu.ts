@@ -45,6 +45,7 @@ export const menuItemInputSchema = z.object({
   categoryId: z.uuid().nullable(),
   soldOut: z.boolean().default(false),
   optionGroups: optionGroupsSchema.default([]),
+  photoPath: z.string().max(300).nullable().default(null),
 });
 export type MenuItemInput = z.infer<typeof menuItemInputSchema>;
 

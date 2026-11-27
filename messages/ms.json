@@ -249,5 +249,45 @@
       "invalid": "Sila masukkan nama sehingga 20 aksara.",
       "saveFailed": "Tidak dapat simpan. Sila cuba lagi."
     }
+  },
+  "customer": {
+    "all": "Semua",
+    "other": "Lain-lain",
+    "yourOrders": "Pesanan anda",
+    "orderNo": "Pesanan",
+    "items": "{count, plural, other {# item}}",
+    "menuEmpty": "Menu sedang disediakan.",
+    "poweredBy": "Dikuasakan oleh AOMI",
+    "viewOrder": "Lihat pesanan",
+    "yourCart": "Pesanan anda",
+    "placeOrder": "Hantar pesanan",
+    "sending": "Menghantar…",
+    "cartEmpty": "Pesanan anda kosong.",
+    "total": "Jumlah",
+    "taxNote": "Caj perkhidmatan dan SST, jika ada, ditambah pada bil anda.",
+    "placed": "Pesanan {no} dihantar ke dapur.",
+    "less": "Kurang",
+    "more": "Tambah",
+    "addToOrder": "Tambah ke pesanan",
+    "required": "Wajib",
+    "optional": "Pilihan",
+    "upTo": "pilih sehingga {n}",
+    "pleaseChoose": "Sila pilih satu.",
+    "note": "Nota untuk dapur",
+    "notePh": "cth. tanpa daun bawang",
+    "status": {
+      "new": "Diterima",
+      "preparing": "Sedang disediakan",
+      "ready": "Siap",
+      "served": "Dihidang"
+    },
+    "errors": {
+      "soldOut": "Maaf, {name} baru sahaja habis. Ia telah dibuang daripada pesanan anda.",
+      "changed": "Menu baru sahaja berubah. Sila semak pesanan anda dan cuba lagi.",
+      "tooMany": "Terlalu banyak pesanan dari meja ini. Sila tanya kakitangan kami.",
+      "invalid": "Ada masalah dengan pesanan ini. Sila cuba lagi.",
+      "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
+      "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi."
+    }
   }
 }

@@ -249,5 +249,45 @@
       "invalid": "Please enter a name of up to 20 characters.",
       "saveFailed": "Could not save. Please try again."
     }
+  },
+  "customer": {
+    "all": "All",
+    "other": "Other",
+    "yourOrders": "Your orders",
+    "orderNo": "Order",
+    "items": "{count, plural, =1 {1 item} other {# items}}",
+    "menuEmpty": "The menu is being prepared.",
+    "poweredBy": "Powered by AOMI",
+    "viewOrder": "View order",
+    "yourCart": "Your order",
+    "placeOrder": "Place order",
+    "sending": "Sending…",
+    "cartEmpty": "Your order is empty.",
+    "total": "Total",
+    "taxNote": "Service charge and SST, if any, are added to your bill.",
+    "placed": "Order {no} sent to the kitchen.",
+    "less": "Less",
+    "more": "More",
+    "addToOrder": "Add to order",
+    "required": "Required",
+    "optional": "Optional",
+    "upTo": "choose up to {n}",
+    "pleaseChoose": "Please choose one.",
+    "note": "Note for the kitchen",
+    "notePh": "e.g. no spring onion",
+    "status": {
+      "new": "Received",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "served": "Served"
+    },
+    "errors": {
+      "soldOut": "Sorry, {name} just sold out. It was removed from your order.",
+      "changed": "The menu just changed. Please check your order and try again.",
+      "tooMany": "Too many orders from this table. Please ask our staff.",
+      "invalid": "Something is wrong with this order. Please try again.",
+      "notFound": "This table's QR code is no longer valid. Please ask our staff.",
+      "failed": "Order not sent. Please check your connection and try again."
+    }
   }
 }

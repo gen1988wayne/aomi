@@ -249,5 +249,45 @@
       "invalid": "请输入最多 20 个字符的名称。",
       "saveFailed": "无法保存，请重试。"
     }
+  },
+  "customer": {
+    "all": "全部",
+    "other": "其他",
+    "yourOrders": "我的订单",
+    "orderNo": "单号",
+    "items": "{count, plural, other {# 件}}",
+    "menuEmpty": "菜单正在准备中。",
+    "poweredBy": "由 AOMI 提供",
+    "viewOrder": "查看订单",
+    "yourCart": "我的订单",
+    "placeOrder": "下单",
+    "sending": "发送中…",
+    "cartEmpty": "订单是空的。",
+    "total": "合计",
+    "taxNote": "服务费和 SST（如有）会加在账单上。",
+    "placed": "订单 {no} 已送到厨房。",
+    "less": "减少",
+    "more": "增加",
+    "addToOrder": "加入订单",
+    "required": "必选",
+    "optional": "可选",
+    "upTo": "最多选 {n} 项",
+    "pleaseChoose": "请选择一项。",
+    "note": "给厨房的备注",
+    "notePh": "例如：不要葱",
+    "status": {
+      "new": "已接单",
+      "preparing": "制作中",
+      "ready": "已完成",
+      "served": "已上桌"
+    },
+    "errors": {
+      "soldOut": "抱歉，{name} 刚刚售罄，已从您的订单中移除。",
+      "changed": "菜单刚刚有更新，请检查订单后重试。",
+      "tooMany": "此桌下单次数过多，请联系店员。",
+      "invalid": "订单有问题，请重试。",
+      "notFound": "此桌的二维码已失效，请联系店员。",
+      "failed": "订单未发送，请检查网络后重试。"
+    }
   }
 }

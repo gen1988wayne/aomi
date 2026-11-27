@@ -178,3 +178,19 @@ export function quickCashAmounts(total: Minor): Minor[] {
   for (const c of candidates) if (c >= total && c > 0 && !out.includes(c)) out.push(c);
   return out.slice(0, 4);
 }
+
+/** "6" / "6.5" / "10%" → basis points (600 / 650 / 1000). Up to 2 decimals, 0–100%. */
+export function percentToBp(input: string): number {
+  const m = /^\s*(\d{1,3})(?:\.(\d{1,2}))?\s*%?\s*$/.exec(input);
+  if (!m) throw new RangeError(`Not a percentage: "${input}"`);
+  const bp = Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0") || "0");
+  if (bp > 10000) throw new RangeError("Percentage above 100");
+  return bp;
+}
+
+/** 650 → "6.5", 600 → "6", 0 → "0". */
+export function bpToPercent(bp: number): string {
+  const whole = Math.floor(bp / 100);
+  const frac = bp % 100;
+  return frac ? `${whole}.${String(frac).padStart(2, "0").replace(/0$/, "")}` : String(whole);
+}

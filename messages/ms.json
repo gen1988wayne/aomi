@@ -288,7 +288,8 @@
       "invalid": "Ada masalah dengan pesanan ini. Sila cuba lagi.",
       "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
       "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi."
-    }
+    },
+    "promotion": "Promosi {n}"
   },
   "kitchen": {
     "title": "Dapur",
@@ -493,6 +494,121 @@
       "empty": "Tiada apa untuk dibayar di meja ini.",
       "line": "Bil telah berubah pada peranti lain. Sila semak dan cuba lagi.",
       "qty": "Sila semak kuantiti."
+    }
+  },
+  "settings": {
+    "title": "Tetapan",
+    "sections": "Bahagian tetapan",
+    "saved": "Disimpan",
+    "nav": {
+      "business": "Perniagaan",
+      "taxes": "Cukai",
+      "payments": "Bayaran",
+      "branding": "Jenama",
+      "display": "Paparan",
+      "plan": "Pelan & tambahan",
+      "printer": "Pencetak"
+    },
+    "errors": {
+      "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
+      "invalid": "Ada butiran yang tidak sah. Sila semak.",
+      "percent": "Masukkan peratus seperti 6 atau 6.5 (sehingga 30).",
+      "failed": "Tidak dapat simpan. Sila cuba lagi.",
+      "duplicate": "Dua cara bayaran mempunyai nama yang sama.",
+      "needCash": "Tunai mesti kekal dalam senarai."
+    },
+    "business": {
+      "title": "Butiran perniagaan dan resit",
+      "hint": "Butiran ini dicetak pada setiap resit.",
+      "businessName": "Nama perniagaan",
+      "outletName": "Nama cawangan",
+      "companyRegNo": "No. pendaftaran syarikat",
+      "companyRegNoHint": "cth. 202601012345 (1234567-A)",
+      "sstRegNo": "No. pendaftaran SST (jika berdaftar)",
+      "address": "Alamat",
+      "phone": "Telefon",
+      "receiptFooter": "Nota kaki resit",
+      "receiptFooterHint": "cth. Terima kasih! Ikuti kami @leafylane"
+    },
+    "taxes": {
+      "title": "Cukai dan pembundaran",
+      "hint": "Caj perkhidmatan ditambah pada jumlah kecil. SST dikenakan pada jumlah kecil serta caj perkhidmatan.",
+      "sst": "SST (%)",
+      "service": "Caj perkhidmatan (%)",
+      "rounding": "Pembundaran tunai",
+      "roundingHint": "Membundarkan bil tunai kepada 5 sen terdekat (peraturan Bank Negara). Bil kad dan e-dompet tidak dibundarkan.",
+      "example": "Contoh: bil {amount}",
+      "exampleLine": "Caj perkhidmatan {service}, SST {sst} → kad {card}, tunai {cash}",
+      "percentHint": "Masukkan peratus seperti 6 atau 6.5."
+    },
+    "payments": {
+      "title": "Cara bayaran",
+      "hint": "Cara yang dihidupkan dipaparkan di juruwang, mengikut susunan ini.",
+      "added": "Ditambah",
+      "delete": "Padam",
+      "moveUp": "Naik",
+      "moveDown": "Turun",
+      "newPh": "Cara baru, cth. ShopeePay, Boost, Pindahan bank",
+      "newLabel": "Nama cara bayaran baru",
+      "add": "Tambah cara",
+      "exists": "Cara itu sudah ada dalam senarai."
+    },
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "Dipaparkan pada resit dan halaman pesanan pelanggan. PNG segi empat sama paling sesuai.",
+      "uploadLogo": "Muat naik logo",
+      "remove": "Buang",
+      "cover": "Gambar muka depan",
+      "coverHint": "Gambar landskap di bahagian atas halaman pesanan pelanggan.",
+      "uploadCover": "Muat naik gambar landskap",
+      "color": "Warna jenama",
+      "colorNamed": "Warna {color}",
+      "custom": "Sendiri",
+      "vouchers": "Gambar baucar",
+      "vouchersHint": "Promosi yang meluncur di bahagian atas menu pelanggan. Sehingga 5 gambar.",
+      "voucherN": "Baucar {n}",
+      "removeVoucher": "Buang baucar {n}",
+      "addVoucher": "Tambah baucar",
+      "uploading": "Memuat naik…",
+      "uploadFailed": "Tidak dapat memuat naik gambar. Sila cuba lagi.",
+      "readFailed": "Tidak dapat membaca gambar itu. Sila pilih JPG atau PNG."
+    },
+    "display": {
+      "title": "Paparan",
+      "hint": "Pilih latar untuk skrin pemilik dan halaman pesanan pelanggan. Skrin dapur sentiasa gelap supaya tiket jelas kelihatan.",
+      "light": "Mod siang",
+      "lightHint": "Latar putih",
+      "dark": "Mod gelap",
+      "darkHint": "Latar gelap"
+    },
+    "plan": {
+      "free": "Pelan percuma",
+      "allIn": "Pelan All-in Pro",
+      "current": "Semasa",
+      "freeIncludes": "Percuma selamanya: POS, menu, skrin dapur, {tables} meja QR, mata ganjaran asas, laporan {days} hari dan penjenamaan. 0% komisen.",
+      "perMonth": "{price} / bulan setiap cawangan",
+      "on": "Hidup",
+      "off": "Mati",
+      "allInPrice": "Pelan All-in Pro: semua di bawah dengan {month}/bulan atau {year}/tahun ({usd}/bulan).",
+      "trial": "Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
+      "soon": "Langganan dalam talian akan datang. Semasa perintis, hubungi AOMI untuk menghidupkan tambahan.",
+      "addons": {
+        "unlimited_tables": "Meja QR tanpa had",
+        "takeaway": "Pesanan bungkus / ambil sendiri",
+        "crm_vouchers": "CRM & baucar",
+        "unlimited_history": "Sejarah jualan tanpa had & eksport",
+        "staff_management": "Pengurusan kakitangan",
+        "remove_branding": "Buang \"Dikuasakan oleh AOMI\"",
+        "custom_domain": "Domain sendiri"
+      }
+    },
+    "printer": {
+      "title": "Pencetak dan laci wang",
+      "step1": "Sambungkan pencetak resit ke kuasa dan ke Wi-Fi yang sama dengan peranti ini (atau pasangkan melalui Bluetooth).",
+      "step2": "Masukkan kabel laci wang ke port RJ11 pencetak. Laci terbuka apabila resit tunai dicetak.",
+      "step3": "Tekan Cetak ujian. Anda sepatutnya nampak resit contoh dicetak.",
+      "note": "Buat masa ini resit dicetak melalui dialog cetak peranti ini (pilih pencetak resit, kertas 80 mm). Cetakan terma terus dan membuka laci wang akan datang dalam langkah seterusnya.",
+      "testPrint": "Cetak ujian"
     }
   }
 }

@@ -288,7 +288,8 @@
       "invalid": "订单有问题，请重试。",
       "notFound": "此桌的二维码已失效，请联系店员。",
       "failed": "订单未发送，请检查网络后重试。"
-    }
+    },
+    "promotion": "促销 {n}"
   },
   "kitchen": {
     "title": "厨房",
@@ -493,6 +494,121 @@
       "empty": "此桌没有需要付款的项目。",
       "line": "账单已在其他设备上更改，请检查后重试。",
       "qty": "请检查数量。"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "sections": "设置分类",
+    "saved": "已保存",
+    "nav": {
+      "business": "商家",
+      "taxes": "税费",
+      "payments": "付款",
+      "branding": "品牌",
+      "display": "显示",
+      "plan": "方案与附加功能",
+      "printer": "打印机"
+    },
+    "errors": {
+      "notAllowed": "您没有权限修改此项。",
+      "invalid": "部分资料无效，请检查。",
+      "percent": "请输入百分比，例如 6 或 6.5（最多 30）。",
+      "failed": "无法保存，请重试。",
+      "duplicate": "有两个付款方式名称相同。",
+      "needCash": "现金必须保留在列表中。"
+    },
+    "business": {
+      "title": "商家与收据资料",
+      "hint": "这些资料会打印在每张收据上。",
+      "businessName": "商家名称",
+      "outletName": "分店名称",
+      "companyRegNo": "公司注册号",
+      "companyRegNoHint": "例如：202601012345 (1234567-A)",
+      "sstRegNo": "SST 注册号（如已注册）",
+      "address": "地址",
+      "phone": "电话",
+      "receiptFooter": "收据底部文字",
+      "receiptFooterHint": "例如：谢谢光临！关注我们 @leafylane"
+    },
+    "taxes": {
+      "title": "税费与四舍五入",
+      "hint": "服务费加在小计上。SST 按小计加服务费计算。",
+      "sst": "SST（%）",
+      "service": "服务费（%）",
+      "rounding": "现金四舍五入",
+      "roundingHint": "现金账单四舍五入到最接近的 5 仙（国家银行规定）。刷卡和电子钱包账单不四舍五入。",
+      "example": "例子：{amount} 的账单",
+      "exampleLine": "服务费 {service}，SST {sst} → 刷卡 {card}，现金 {cash}",
+      "percentHint": "请输入百分比，例如 6 或 6.5。"
+    },
+    "payments": {
+      "title": "付款方式",
+      "hint": "开启的付款方式会按此顺序显示在收银页面。",
+      "added": "自定义",
+      "delete": "删除",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "newPh": "新付款方式，例如 ShopeePay、Boost、银行转账",
+      "newLabel": "新付款方式名称",
+      "add": "添加方式",
+      "exists": "列表中已有这个付款方式。"
+    },
+    "branding": {
+      "logo": "标志",
+      "logoHint": "显示在收据和顾客点餐页面上。正方形 PNG 效果最好。",
+      "uploadLogo": "上传标志",
+      "remove": "移除",
+      "cover": "封面照片",
+      "coverHint": "顾客点餐页面顶部的横向照片。",
+      "uploadCover": "上传横向照片",
+      "color": "品牌颜色",
+      "colorNamed": "颜色 {color}",
+      "custom": "自定义",
+      "vouchers": "优惠券图片",
+      "vouchersHint": "在顾客菜单顶部滑动显示的促销图片，最多 5 张。",
+      "voucherN": "优惠券 {n}",
+      "removeVoucher": "移除优惠券 {n}",
+      "addVoucher": "添加优惠券",
+      "uploading": "上传中…",
+      "uploadFailed": "图片上传失败，请重试。",
+      "readFailed": "无法读取该图片，请选择 JPG 或 PNG。"
+    },
+    "display": {
+      "title": "显示",
+      "hint": "选择老板页面和顾客点餐页面的背景。厨房屏幕始终保持深色，让订单更醒目。",
+      "light": "日间模式",
+      "lightHint": "白色背景",
+      "dark": "深色模式",
+      "darkHint": "深色背景"
+    },
+    "plan": {
+      "free": "免费方案",
+      "allIn": "All-in Pro 方案",
+      "current": "当前",
+      "freeIncludes": "永久免费：收银系统、菜单、厨房屏幕、{tables} 张二维码桌号、基础积分、{days} 天报表和品牌设置。0% 佣金。",
+      "perMonth": "每家分店 {price} / 月",
+      "on": "已开启",
+      "off": "未开启",
+      "allInPrice": "All-in Pro 方案：以下全部功能，每月 {month} 或每年 {year}（每月 {usd}）。",
+      "trial": "每个附加功能都有 {days} 天免费试用，可随时取消。",
+      "soon": "在线订阅即将推出。试用期间，请联系 AOMI 开启附加功能。",
+      "addons": {
+        "unlimited_tables": "无限桌号二维码",
+        "takeaway": "外带 / 自取订单",
+        "crm_vouchers": "顾客管理与优惠券",
+        "unlimited_history": "无限销售记录与导出",
+        "staff_management": "员工管理",
+        "remove_branding": "移除“由 AOMI 提供”",
+        "custom_domain": "自定义域名"
+      }
+    },
+    "printer": {
+      "title": "打印机与钱箱",
+      "step1": "打印机接上电源，并连接到与此设备相同的 Wi-Fi（或通过蓝牙配对）。",
+      "step2": "把钱箱的线插入打印机的 RJ11 接口。打印现金收据时钱箱会打开。",
+      "step3": "点击“测试打印”，应该会打印出示例收据。",
+      "note": "目前收据通过此设备的打印窗口打印（选择收据打印机，80 毫米纸张）。直接热敏打印和打开钱箱将在下一步推出。",
+      "testPrint": "测试打印"
     }
   }
 }

@@ -288,7 +288,8 @@
       "invalid": "Something is wrong with this order. Please try again.",
       "notFound": "This table's QR code is no longer valid. Please ask our staff.",
       "failed": "Order not sent. Please check your connection and try again."
-    }
+    },
+    "promotion": "Promotion {n}"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -493,6 +494,121 @@
       "empty": "Nothing to pay on this table.",
       "line": "The bill changed on another device. Please check and try again.",
       "qty": "Please check the quantities."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": "Settings sections",
+    "saved": "Saved",
+    "nav": {
+      "business": "Business",
+      "taxes": "Taxes",
+      "payments": "Payments",
+      "branding": "Branding",
+      "display": "Display",
+      "plan": "Plan & add-ons",
+      "printer": "Printer"
+    },
+    "errors": {
+      "notAllowed": "You don't have permission to change this.",
+      "invalid": "Some details are not valid. Please check.",
+      "percent": "Enter a percentage like 6 or 6.5 (up to 30).",
+      "failed": "Could not save. Please try again.",
+      "duplicate": "Two payment methods have the same name.",
+      "needCash": "Cash must stay in the list."
+    },
+    "business": {
+      "title": "Business and receipt details",
+      "hint": "These details print on every receipt.",
+      "businessName": "Business name",
+      "outletName": "Outlet name",
+      "companyRegNo": "Company reg. no.",
+      "companyRegNoHint": "e.g. 202601012345 (1234567-A)",
+      "sstRegNo": "SST reg. no. (if registered)",
+      "address": "Address",
+      "phone": "Phone",
+      "receiptFooter": "Receipt footer",
+      "receiptFooterHint": "e.g. Thank you! Follow us @leafylane"
+    },
+    "taxes": {
+      "title": "Taxes and rounding",
+      "hint": "Service charge is added to the subtotal. SST is charged on the subtotal plus service charge.",
+      "sst": "SST (%)",
+      "service": "Service charge (%)",
+      "rounding": "Cash rounding",
+      "roundingHint": "Rounds cash bills to the nearest 5 sen (Bank Negara rule). Card and e-wallet bills are not rounded.",
+      "example": "Example: a {amount} bill",
+      "exampleLine": "Service charge {service}, SST {sst} → card {card}, cash {cash}",
+      "percentHint": "Enter a percentage like 6 or 6.5."
+    },
+    "payments": {
+      "title": "Payment methods",
+      "hint": "Methods switched on appear at the cashier, in this order.",
+      "added": "Added",
+      "delete": "Delete",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "newPh": "New method, e.g. ShopeePay, Boost, Bank transfer",
+      "newLabel": "New payment method name",
+      "add": "Add method",
+      "exists": "That method is already in the list."
+    },
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "Shown on receipts and the customer order page. A square PNG works best.",
+      "uploadLogo": "Upload logo",
+      "remove": "Remove",
+      "cover": "Cover photo",
+      "coverHint": "A landscape photo at the top of the customer order page.",
+      "uploadCover": "Upload landscape photo",
+      "color": "Brand colour",
+      "colorNamed": "Colour {color}",
+      "custom": "Custom",
+      "vouchers": "Voucher images",
+      "vouchersHint": "Promotions that slide across the top of the customer menu. Up to 5 images.",
+      "voucherN": "Voucher {n}",
+      "removeVoucher": "Remove voucher {n}",
+      "addVoucher": "Add voucher",
+      "uploading": "Uploading…",
+      "uploadFailed": "Could not upload the image. Please try again.",
+      "readFailed": "Could not read that image. Please choose a JPG or PNG."
+    },
+    "display": {
+      "title": "Display",
+      "hint": "Choose the background for owner screens and the customer order page. The kitchen screen always stays dark so tickets stand out.",
+      "light": "Day mode",
+      "lightHint": "White background",
+      "dark": "Dark mode",
+      "darkHint": "Dark background"
+    },
+    "plan": {
+      "free": "Free plan",
+      "allIn": "All-in Pro Plan",
+      "current": "Current",
+      "freeIncludes": "Free forever: POS, menu, kitchen screen, {tables} QR tables, basic points, {days}-day reports and branding. 0% commission.",
+      "perMonth": "{price} / month per outlet",
+      "on": "On",
+      "off": "Off",
+      "allInPrice": "All-in Pro Plan: everything below for {month}/month or {year}/year ({usd}/month).",
+      "trial": "Each add-on has a {days}-day free trial. Cancel anytime.",
+      "soon": "Online subscription is coming soon. During the pilot, contact AOMI to turn on an add-on.",
+      "addons": {
+        "unlimited_tables": "Unlimited QR tables",
+        "takeaway": "Takeaway / self-pickup ordering",
+        "crm_vouchers": "CRM & vouchers",
+        "unlimited_history": "Unlimited sales history & export",
+        "staff_management": "Staff management",
+        "remove_branding": "Remove \"Powered by AOMI\"",
+        "custom_domain": "Custom domain"
+      }
+    },
+    "printer": {
+      "title": "Printer and cash drawer",
+      "step1": "Plug the receipt printer into power and connect it to the same Wi-Fi as this device (or pair it by Bluetooth).",
+      "step2": "Plug the cash drawer cable into the printer's RJ11 port. The drawer opens when a cash receipt prints.",
+      "step3": "Tap Test print. You should see the sample receipt print.",
+      "note": "For now receipts print through this device's print dialog (choose your receipt printer, 80 mm paper). Direct thermal printing and opening the cash drawer come in the next step.",
+      "testPrint": "Test print"
     }
   }
 }

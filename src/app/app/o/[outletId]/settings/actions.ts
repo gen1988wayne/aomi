@@ -1,0 +1,127 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import type { PaymentMethod } from "@/modules/cashier/data";
+import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
+import { percentToBp } from "@/modules/money";
+import { getOutletContext } from "@/modules/tenancy/outlet";
+import { can, type Permission } from "@/modules/tenancy/roles";
+
+export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" };
+
+async function guard(outletId: string, permission: Permission = "outlet.settings") {
+  const ctx = await getOutletContext(outletId);
+  if (!can(ctx.role, permission)) return null;
+  return { ctx, db: (await createClient())! };
+}
+
+function done(outletId: string): SettingsResult {
+  revalidatePath(`/app/o/${outletId}`, "layout");
+  return { ok: true };
+}
+
+const opt = (max: number) => z.string().trim().max(max).transform((v) => v || null);
+
+const businessSchema = z.object({
+  businessName: z.string().trim().min(1).max(80),
+  outletName: z.string().trim().min(1).max(80),
+  companyRegNo: opt(40),
+  sstRegNo: opt(40),
+  address: opt(300),
+  phone: opt(30),
+  receiptFooter: opt(200),
+});
+
+export async function saveBusiness(outletId: string, input: z.input<typeof businessSchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = businessSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const d = p.data;
+  if (d.businessName !== g.ctx.business.name) {
+    if (!can(g.ctx.role, "business.edit")) return { ok: false, error: "notAllowed" };
+    const { error } = await g.db.from("businesses").update({ name: d.businessName }).eq("id", g.ctx.business.id);
+    if (error) return { ok: false, error: "failed" };
+  }
+  const { error } = await g.db
+    .from("outlets")
+    .update({ name: d.outletName, company_reg_no: d.companyRegNo, sst_reg_no: d.sstRegNo, address: d.address, phone: d.phone, receipt_footer: d.receiptFooter })
+    .eq("id", outletId);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+export async function saveTaxes(outletId: string, input: { sst: string; service: string; cashRounding: boolean }): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  let sst: number, service: number;
+  try {
+    sst = percentToBp(input.sst || "0");
+    service = percentToBp(input.service || "0");
+  } catch {
+    return { ok: false, error: "percent" };
+  }
+  if (sst > 3000 || service > 3000) return { ok: false, error: "percent" };
+  const { error } = await g.db
+    .from("outlets")
+    .update({ sst_bp: sst, service_charge_bp: service, cash_rounding: !!input.cashRounding })
+    .eq("id", outletId);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+const methodSchema = z.object({
+  id: z.string().regex(/^[a-z0-9_-]{1,40}$/),
+  on: z.boolean(),
+  cash: z.boolean().optional(),
+  custom: z.boolean().optional(),
+  name: z.string().trim().min(1).max(30).optional(),
+});
+
+export async function savePaymentMethods(outletId: string, methods: PaymentMethod[]): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = z.array(methodSchema).max(30).safeParse(methods);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const names = p.data.filter((m) => m.custom).map((m) => m.name!.toLowerCase());
+  if (new Set(names).size !== names.length || new Set(p.data.map((m) => m.id)).size !== p.data.length) return { ok: false, error: "duplicate" };
+  if (!p.data.some((m) => m.id === "cash")) return { ok: false, error: "needCash" };
+  // Built-in methods keep their fixed id and flags; only custom ones carry a name.
+  const clean = p.data.map((m) => (m.custom ? { id: m.id, on: m.on, custom: true, name: m.name } : { id: m.id, on: m.on, ...(m.id === "cash" ? { cash: true } : {}) }));
+  const { error } = await g.db.rpc("set_payment_methods", { p_outlet: outletId, p_methods: clean });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+const brandingSchema = z.object({
+  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  logoPath: z.string().nullable(),
+  coverPath: z.string().nullable(),
+  voucherPaths: z.array(z.string()).max(5),
+});
+
+export async function saveBranding(outletId: string, input: z.input<typeof brandingSchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = brandingSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const d = p.data;
+  const paths = [d.logoPath, d.coverPath, ...d.voucherPaths].filter((x): x is string => !!x);
+  if (!paths.every((x) => isMediaPathFor(x, g.ctx.business.id, outletId))) return { ok: false, error: "invalid" };
+  const { data: cur } = await g.db.from("outlets").select("logo_path, cover_path, voucher_paths").eq("id", outletId).single();
+  const { error } = await g.db
+    .from("outlets")
+    .update({ brand_color: d.brandColor.toLowerCase(), logo_path: d.logoPath, cover_path: d.coverPath, voucher_paths: d.voucherPaths })
+    .eq("id", outletId);
+  if (error) return { ok: false, error: "failed" };
+  // Best effort: delete images no longer used.
+  const old = [cur?.logo_path, cur?.cover_path, ...((cur?.voucher_paths as string[]) ?? [])].filter((x): x is string => !!x && !paths.includes(x));
+  if (old.length) await g.db.storage.from(MEDIA_BUCKET).remove(old);
+  return done(outletId);
+}
+
+export async function saveTheme(outletId: string, theme: "light" | "dark"): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (theme !== "light" && theme !== "dark") return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("outlets").update({ theme }).eq("id", outletId);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}

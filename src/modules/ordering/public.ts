@@ -25,6 +25,7 @@ export type PublicTable = {
     theme: "light" | "dark";
     logoPath: string | null;
     coverPath: string | null;
+    voucherPaths: string[];
   };
   businessName: string;
   showPoweredBy: boolean;
@@ -42,13 +43,13 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
   if (!db) return null;
   const { data: t } = await db
     .from("dining_tables")
-    .select("id, label, outlet_id, outlets ( id, name, currency, brand_color, theme, logo_path, cover_path, businesses ( name ) )")
+    .select("id, label, outlet_id, outlets ( id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, businesses ( name ) )")
     .eq("qr_token", token)
     .maybeSingle();
   if (!t) return null;
   const o = t.outlets as unknown as {
     id: string; name: string; currency: string; brand_color: string; theme: string;
-    logo_path: string | null; cover_path: string | null; businesses: { name: string };
+    logo_path: string | null; cover_path: string | null; voucher_paths: string[]; businesses: { name: string };
   };
   const [cats, items, addon] = await Promise.all([
     db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
@@ -70,6 +71,7 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
       theme: o.theme === "dark" ? "dark" : "light",
       logoPath: o.logo_path,
       coverPath: o.cover_path,
+      voucherPaths: o.voucher_paths ?? [],
     },
     businessName: o.businesses.name,
     showPoweredBy: addon.data !== true,

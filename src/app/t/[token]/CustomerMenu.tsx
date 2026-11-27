@@ -135,6 +135,15 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </div>
         </div>
 
+        {data.outlet.voucherPaths.length ? (
+          <div className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-[18px] pt-3">
+            {data.outlet.voucherPaths.map((v, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={v} src={mediaUrl(v) ?? ""} alt={t("promotion", { n: i + 1 })} className="h-[110px] max-w-[85%] flex-none snap-start rounded-[14px] object-cover" />
+            ))}
+          </div>
+        ) : null}
+
         {notice ? (
           <p role="status" className={`mx-[18px] mt-3.5 mb-0 rounded-xl bg-soft p-3 text-sm font-semibold ${notice.bad ? "text-bad" : ""}`}>
             {noticeText}

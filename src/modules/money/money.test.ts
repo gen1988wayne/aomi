@@ -234,3 +234,24 @@ describe("receipt numbers", () => {
     expect(parseReceiptNo("26112-001")).toBeNull();
   });
 });
+
+import { bpToPercent, percentToBp } from "./money";
+describe("percent inputs", () => {
+  it("parses to basis points", () => {
+    expect(percentToBp("6")).toBe(600);
+    expect(percentToBp("6.5")).toBe(650);
+    expect(percentToBp(" 10% ")).toBe(1000);
+    expect(percentToBp("8.25")).toBe(825);
+    expect(percentToBp("0")).toBe(0);
+  });
+  it("rejects bad input", () => {
+    for (const bad of ["", "abc", "-1", "6.555", "101", "1e2"]) expect(() => percentToBp(bad)).toThrow();
+  });
+  it("formats back", () => {
+    expect(bpToPercent(600)).toBe("6");
+    expect(bpToPercent(650)).toBe("6.5");
+    expect(bpToPercent(825)).toBe("8.25");
+    expect(bpToPercent(5)).toBe("0.05");
+    expect(bpToPercent(0)).toBe("0");
+  });
+});

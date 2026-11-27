@@ -150,3 +150,22 @@ do $$ begin
   exception when check_violation then null;
   end;
 end $$;
+
+-- Column-level update rights (settings)
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'owner2@test');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000f1');
+select public.create_business('Nuan Nuan', 'KL') as nuan \gset
+update public.outlets set sst_bp = 800, receipt_footer = 'Xie xie', voucher_paths = '{}' where business_id = :'nuan';
+\set ON_ERROR_STOP 0
+update public.outlets set currency = 'USD' where business_id = :'nuan';
+update public.outlets set business_id = :'heiya' where business_id = :'nuan';
+update public.businesses set created_by = '00000000-0000-0000-0000-00000000000b' where id = :'nuan';
+\set ON_ERROR_STOP 1
+update public.businesses set name = 'NUAN NUAN' where id = :'nuan';
+reset role;
+do $$ begin
+  assert (select sst_bp || '|' || receipt_footer || '|' || currency from public.outlets o join public.businesses b on b.id = o.business_id where b.name = 'NUAN NUAN') = '800|Xie xie|MYR',
+    'settings columns update; currency and business_id cannot';
+  assert (select created_by from public.businesses where name = 'NUAN NUAN') = '00000000-0000-0000-0000-0000000000f1', 'created_by locked';
+end $$;

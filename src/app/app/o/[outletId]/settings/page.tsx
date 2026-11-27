@@ -1,5 +1,115 @@
-import { ComingSoon } from "@/components/ComingSoon";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { ScreenHead } from "@/components/HelpButton";
+import { createClient } from "@/lib/supabase/server";
+import { ADDONS, ALL_IN_PRO, FREE_PLAN, TRIAL_DAYS, type AddonId } from "@/config/pricing";
+import type { PaymentMethod } from "@/modules/cashier/data";
+import { bpToPercent } from "@/modules/money";
+import { getOutletContext } from "@/modules/tenancy/outlet";
+import { BrandingForm, BusinessForm, DisplayForm, PaymentsForm, PrinterView, TaxesForm } from "./SettingsForms";
 
-export default function Page() {
-  return <ComingSoon tab="settings" />;
+const SECTIONS = ["business", "taxes", "payments", "branding", "display", "plan", "printer"] as const;
+type Section = (typeof SECTIONS)[number];
+
+export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
+  const { outletId } = await params;
+  const sp = await searchParams;
+  const section: Section = (SECTIONS as readonly string[]).includes(String(sp.s)) ? (sp.s as Section) : "business";
+  const ctx = await getOutletContext(outletId);
+  const db = (await createClient())!;
+  const [{ data: o, error }, { data: addons }] = await Promise.all([
+    db
+      .from("outlets")
+      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths")
+      .eq("id", outletId)
+      .single(),
+    db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
+  ]);
+  if (error) throw error;
+  const t = await getTranslations("settings");
+  const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
+  const receiptInfo = {
+    businessName: ctx.business.name,
+    outletName: o.name,
+    logoPath: o.logo_path,
+    companyRegNo: o.company_reg_no,
+    sstRegNo: o.sst_reg_no,
+    address: o.address,
+    phone: o.phone,
+    footer: o.receipt_footer,
+    showPoweredBy: !active.has("remove_branding") && !active.has("all_in_pro"),
+  };
+
+  return (
+    <>
+      <ScreenHead title={t("title")} topic="settings" />
+      <nav aria-label={t("sections")} className="mb-5 flex max-w-full gap-1 overflow-x-auto rounded-xl bg-soft p-1 [scrollbar-width:none]">
+        {SECTIONS.map((s) => (
+          <Link
+            key={s}
+            href={`?s=${s}`}
+            aria-current={s === section ? "page" : undefined}
+            className={`min-h-10 flex-none rounded-[9px] px-3.5 py-2 text-[15px] font-bold ${s === section ? "bg-card text-ink shadow" : "text-muted"}`}
+          >
+            {t(`nav.${s}`)}
+          </Link>
+        ))}
+      </nav>
+      <div className="max-w-[760px]">
+        {section === "business" ? (
+          <BusinessForm
+            outletId={outletId}
+            initial={{
+              businessName: ctx.business.name,
+              outletName: o.name,
+              companyRegNo: o.company_reg_no ?? "",
+              sstRegNo: o.sst_reg_no ?? "",
+              address: o.address ?? "",
+              phone: o.phone ?? "",
+              receiptFooter: o.receipt_footer ?? "",
+            }}
+          />
+        ) : null}
+        {section === "taxes" ? (
+          <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
+        ) : null}
+        {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
+        {section === "branding" ? (
+          <BrandingForm
+            outletId={outletId}
+            businessId={ctx.business.id}
+            businessName={ctx.business.name}
+            initial={{ brandColor: o.brand_color, logoPath: o.logo_path, coverPath: o.cover_path, voucherPaths: o.voucher_paths }}
+          />
+        ) : null}
+        {section === "display" ? <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} /> : null}
+        {section === "plan" ? (
+          <section className="card flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">{active.has("all_in_pro") ? t("plan.allIn") : t("plan.free")}</h2>
+              <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold text-muted">{t("plan.current")}</span>
+            </div>
+            <p className="m-0 text-sm text-muted">{t("plan.freeIncludes", { tables: FREE_PLAN.maxTables, days: FREE_PLAN.reportHistoryDays })}</p>
+            {(Object.keys(ADDONS) as AddonId[]).map((k) => (
+              <div key={k} className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
+                <div>
+                  <b>{t(`plan.addons.${k}`)}</b>
+                  <div className="text-sm text-muted">{t("plan.perMonth", { price: `RM${(ADDONS[k].monthly.MYR ?? 0) / 100}` })}</div>
+                </div>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${active.has(k) || active.has("all_in_pro") ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}>
+                  {active.has(k) || active.has("all_in_pro") ? t("plan.on") : t("plan.off")}
+                </span>
+              </div>
+            ))}
+            <div className="rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
+              {t("plan.allInPrice", { month: `RM${ALL_IN_PRO.monthly.MYR / 100}`, year: `RM${ALL_IN_PRO.yearly.MYR / 100}`, usd: `USD ${(ALL_IN_PRO.monthly.USD / 100).toFixed(2)}` })}{" "}
+              {t("plan.trial", { days: TRIAL_DAYS })}
+            </div>
+            <p className="m-0 text-sm text-muted">{t("plan.soon")}</p>
+          </section>
+        ) : null}
+        {section === "printer" ? <PrinterView currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
+      </div>
+    </>
+  );
 }

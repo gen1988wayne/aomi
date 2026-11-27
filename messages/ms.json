@@ -1,0 +1,83 @@
+{
+  "common": {
+    "language": "Bahasa",
+    "signOut": "Log keluar",
+    "loading": "Memuatkan…",
+    "help": "Video cara guna untuk skrin ini",
+    "back": "Kembali"
+  },
+  "home": {
+    "title": "Pesanan QR dan POS untuk perniagaan F&B anda",
+    "lead": "Percuma sehingga {tables} meja. Sediakan menu, cetak kod QR meja dan terima pesanan hari ini. 0% komisen daripada AOMI.",
+    "chooseLabel": "Apakah jenis perniagaan anda?",
+    "fnb": "Saya menjalankan perniagaan F&B",
+    "fnbSub": "Kafe, restoran, kedai kopi",
+    "shop": "Saya menjual produk",
+    "shopSub": "AOMI Shop, akan datang",
+    "getStarted": "Mula secara percuma",
+    "haveAccount": "Sudah menggunakan AOMI?",
+    "signIn": "Log masuk"
+  },
+  "auth": {
+    "signInTitle": "Log masuk ke AOMI",
+    "signUpTitle": "Cipta akaun AOMI anda",
+    "email": "E-mel",
+    "password": "Kata laluan",
+    "passwordHint": "Sekurang-kurangnya 8 aksara",
+    "signIn": "Log masuk",
+    "signUp": "Cipta akaun",
+    "noAccount": "Baru dengan AOMI?",
+    "haveAccount": "Sudah ada akaun?",
+    "checkEmail": "Semak e-mel anda dan tekan pautan untuk mengesahkan akaun anda.",
+    "errors": {
+      "invalid": "E-mel atau kata laluan salah.",
+      "emailInvalid": "Sila masukkan e-mel yang sah.",
+      "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
+      "generic": "Ada masalah. Sila cuba lagi.",
+      "notConfigured": "Log masuk belum disediakan pada pelayan ini."
+    }
+  },
+  "onboarding": {
+    "title": "Sediakan perniagaan anda",
+    "lead": "Ambil masa kira-kira seminit. Anda boleh ubah semuanya kemudian dalam Tetapan.",
+    "businessName": "Nama perniagaan",
+    "businessNamePh": "cth. Leafy Lane Cafe",
+    "outletName": "Nama cawangan pertama",
+    "outletNamePh": "cth. Leafy Lane – Bangsar",
+    "outletHint": "Biarkan kosong untuk guna nama perniagaan. Anda boleh tambah cawangan lain kemudian.",
+    "currency": "Mata wang untuk menu dan resit",
+    "language": "Bahasa utama",
+    "submit": "Cipta perniagaan saya",
+    "errors": {
+      "nameRequired": "Sila masukkan nama perniagaan anda (sehingga 80 aksara).",
+      "outletTooLong": "Nama cawangan boleh sehingga 80 aksara."
+    }
+  },
+  "dashboard": {
+    "title": "Perniagaan anda",
+    "empty": "Anda belum ada perniagaan.",
+    "createBusiness": "Cipta perniagaan",
+    "outlets": "{count, plural, =1 {1 cawangan} other {# cawangan}}",
+    "yourRole": "Peranan anda: {role}",
+    "checklistTitle": "Mula beroperasi dalam 10 minit",
+    "checklist": {
+      "business": "Cipta perniagaan anda",
+      "menu": "Tambah menu anda",
+      "tables": "Cetak kod QR meja",
+      "printer": "Sambung pencetak dan laci wang",
+      "kitchen": "Pasangkan skrin dapur"
+    },
+    "comingSoon": "Akan datang"
+  },
+  "roles": {
+    "owner": "Pemilik",
+    "manager": "Pengurus",
+    "cashier": "Juruwang",
+    "kitchen": "Dapur",
+    "waiter": "Pelayan"
+  },
+  "currency": {
+    "MYR": "Ringgit Malaysia (RM)",
+    "USD": "Dolar AS (USD)"
+  }
+}

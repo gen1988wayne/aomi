@@ -1,0 +1,83 @@
+{
+  "common": {
+    "language": "语言",
+    "signOut": "退出登录",
+    "loading": "加载中…",
+    "help": "本页面的教学视频",
+    "back": "返回"
+  },
+  "home": {
+    "title": "为您的餐饮生意打造的扫码点餐和收银系统",
+    "lead": "最多 {tables} 张桌免费。设置菜单、打印桌号二维码，今天就能接单。AOMI 不收任何佣金。",
+    "chooseLabel": "您经营哪种生意？",
+    "fnb": "我经营餐饮生意",
+    "fnbSub": "咖啡馆、餐厅、咖啡店",
+    "shop": "我销售产品",
+    "shopSub": "AOMI Shop，即将推出",
+    "getStarted": "免费开始",
+    "haveAccount": "已经在使用 AOMI？",
+    "signIn": "登录"
+  },
+  "auth": {
+    "signInTitle": "登录 AOMI",
+    "signUpTitle": "创建您的 AOMI 账户",
+    "email": "电子邮箱",
+    "password": "密码",
+    "passwordHint": "至少 8 个字符",
+    "signIn": "登录",
+    "signUp": "创建账户",
+    "noAccount": "第一次使用 AOMI？",
+    "haveAccount": "已有账户？",
+    "checkEmail": "请查看您的邮箱，点击链接确认账户。",
+    "errors": {
+      "invalid": "邮箱或密码错误。",
+      "emailInvalid": "请输入有效的邮箱。",
+      "weakPassword": "密码至少需要 8 个字符。",
+      "generic": "出了点问题，请重试。",
+      "notConfigured": "此服务器尚未设置登录功能。"
+    }
+  },
+  "onboarding": {
+    "title": "设置您的生意",
+    "lead": "大约一分钟即可完成。之后可以在设置中修改所有内容。",
+    "businessName": "商家名称",
+    "businessNamePh": "例如：Leafy Lane Cafe",
+    "outletName": "第一家分店名称",
+    "outletNamePh": "例如：Leafy Lane – Bangsar",
+    "outletHint": "留空则使用商家名称。之后可以添加更多分店。",
+    "currency": "菜单和收据使用的货币",
+    "language": "主要语言",
+    "submit": "创建我的商家",
+    "errors": {
+      "nameRequired": "请输入商家名称（最多 80 个字符）。",
+      "outletTooLong": "分店名称最多 80 个字符。"
+    }
+  },
+  "dashboard": {
+    "title": "您的商家",
+    "empty": "您还没有商家。",
+    "createBusiness": "创建商家",
+    "outlets": "{count, plural, other {# 家分店}}",
+    "yourRole": "您的角色：{role}",
+    "checklistTitle": "10 分钟上线",
+    "checklist": {
+      "business": "创建您的商家",
+      "menu": "添加菜单",
+      "tables": "打印桌号二维码",
+      "printer": "连接打印机和钱箱",
+      "kitchen": "配对厨房屏幕"
+    },
+    "comingSoon": "即将推出"
+  },
+  "roles": {
+    "owner": "老板",
+    "manager": "经理",
+    "cashier": "收银员",
+    "kitchen": "厨房",
+    "waiter": "服务员"
+  },
+  "currency": {
+    "MYR": "马来西亚令吉 (RM)",
+    "USD": "美元 (USD)"
+  }
+}

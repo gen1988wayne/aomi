@@ -1,0 +1,153 @@
+# AOMI Eats — Project Brief for Claude Code
+
+This file describes the product to build. Read it fully before writing code.
+The working prototype from Claude chat is the reference for screens and flows:
+https://claude.ai/artifact/2NPJd6CVQ39eTmX3FVFhG3 (download its `index.html` into `/reference` if available).
+
+## 1. Product
+
+AOMI is one brand with two products on one website:
+
+- **AOMI Eats** (build first): a free POS in the style of Loyverse, with **QR table ordering** as the main selling point. For cafes, restaurants, coffee shops and all F&B.
+- **AOMI Shop** (later, month 6–9): suppliers and sellers list products, buyers order, sellers issue invoices. Reuses the AOMI Eats core.
+
+Homepage offers two choices: "I run an F&B business" / "I sell products".
+
+- Launch in **Malaysia first**, then Southeast Asia, then worldwide.
+- Promise: **0% commission from AOMI**. Cafes pay only their payment gateway's fee.
+- Pilot in the owner's own cafes (Leafy Lane Cafe, Heiya Coffee House, NUAN NUAN) before public launch.
+- Long-term: more products for membership businesses (AOMI Salon, AOMI Tuition, AOMI Gym). **Build every feature as a shared module** (accounts, payments, members/points, vouchers, bookings, reports, languages) so new products only need their own screens.
+
+## 2. Suggested tech stack (confirm before starting)
+
+- Multi-tenant SaaS: each business has its own account and isolated data; one business can have many outlets.
+- Web app usable on phone, tablet and desktop; installable as a PWA.
+- Real-time updates between customer page, kitchen screen and cashier.
+- Offline mode for cashier and kitchen (queue locally, sync when back online).
+- Suggested: Next.js + TypeScript, PostgreSQL (e.g. Supabase for auth, database, realtime and storage), a Malaysian payment gateway (HitPay / Billplz / iPay88) for pay-at-table and subscriptions.
+
+## 3. Languages and currency
+
+- Malay, Chinese, English on owner screens, customer order page and receipts. Menu item names in all 3.
+- RM or USD per outlet (menu, receipts, reports). Subscription billed in RM or USD.
+
+## 4. AOMI Eats — Version 1 (free core)
+
+### Owner setup
+- Sign up, create business and outlet, load sample menu or add own menu. Goal: "live in 10 minutes" with a setup checklist.
+- Printer and cash drawer setup step by step, with test print and drawer-open test (thermal printers via Wi-Fi/Bluetooth; drawer plugs into printer).
+- Kitchen screen pairing: scan a code on any tablet, choose alert sound and which items it shows.
+
+### Menu
+- Items: photo, name (EN/MS/ZH), price, category, sold-out switch (hides instantly on QR menu).
+- **Option groups** (size, sugar level, add-ons) with extra prices; each group required or optional; max picks per group.
+- **Bulk upload** from Excel / Google Sheets template (.xlsx/.csv) with preview and error check before import.
+
+### Tables & QR
+- QR code + copyable link per table. **Free plan: 5 tables**; Unlimited Tables add-on removes the limit.
+
+### Customer QR order page (phone)
+- Cover photo, logo, voucher images, brand colour, language switch.
+- Browse menu, choose options, cart, place order, live order status.
+
+### Kitchen screen
+- Always dark. New orders play a **loud alert**.
+- Tickets move New → Preparing → Ready → Served.
+
+### Cashier (match the prototype exactly)
+- Table grid: free tables and tables with open bills (total, number of orders, time, status).
+- **Tap any table** (free or with unpaid bill): left = menu with search + category tabs (one tap adds items without options; option picker for others); right = new items with +/−, **Send to kitchen** (adds a new order to the open bill), full bill with every order, time, status.
+- Remove single item (✕) or **Cancel order** — both require a reason + optional note. Cancelled orders listed with reasons.
+- Totals: subtotal → service charge → SST on (subtotal + service) → cash rounding to nearest 5 sen.
+- **Print bill** (unpaid bill for customer to check).
+- Payment methods: Cash, TNG, GrabPay, Card, DuitNow etc. Owner can **add custom methods** (e.g. ShopeePay, Boost, Bank transfer), switch each on/off, delete custom ones.
+- Cash: cash received box, quick buttons (RM 12/20/50/100), change or amount short.
+- **Paid · print receipt** / **Paid without printing**, with confirmation. Receipt number format `YYMMDD-NNN` (e.g. 261126-001).
+- Receipt: logo, company registration no., address, phone, order numbers, cash received, change, custom footer.
+- **Paid today** list with Reprint and **Void** (void reopens the bill).
+- **Split bill** by item and quantity: customer's total with tax, own payment method and receipt (marked "Split"); remainder stays on table; voiding a split returns items to the bill. (Later: split equally between N people.)
+- **Move table**: shows free/busy tables; moving onto a busy table merges the bills.
+- **+ Counter / takeaway order** with customer name, opens the same order screen.
+- Warn before leaving a table with unsent items.
+
+### Reports
+- Today / 7 days / 30 days (free plan keeps 31 days): total sales, orders, best sellers, payment methods, busy hours. Export to Excel/PDF.
+- Accounting export in **SQL Accounting** and **Bukku** import formats (columns must be matched to each system's official import template).
+
+### Settings
+Sections: Business, Payments, Tables & QR, Branding (logo, landscape cover photo, voucher images, brand colour), Display (Day mode white / Dark mode — applies to owner screens and customer page; kitchen stays dark), Plan & add-ons, Printer, Taxes (SST, service charge, rounding), receipt details.
+
+### Help
+- A **?** button on every screen opens that function's how-to video/topic.
+- Searchable Help Centre on the AOMI website (videos filmed during pilot).
+
+### Points & membership
+- Basic points and membership are free (Loyverse gives these free).
+
+## 5. Must-have before public launch
+- Offline mode
+- Merge tables; "Call waiter" / "Request bill" buttons on QR page
+- **Pay at table**: DuitNow QR / Touch 'n Go / card via the cafe's own payment gateway account; order marked paid automatically
+- **Kitchen routing**: drinks to bar printer/screen, food to kitchen
+- Shift close: opening cash, cash in/out, end-of-day cash count report
+- **Manager PIN** for voids, refunds, discounts
+
+## 6. Soon after launch
+- Owner phone view: live sales across outlets + daily WhatsApp sales summary
+- Menus by time of day; happy-hour pricing
+- Feedback after payment, with Google review link for happy customers
+- Queue number display for counter-service shops
+- LHDN e-Invoice: QR on receipt for customer e-invoice request + monthly consolidated e-invoice (or push to SQL/Bukku to submit to MyInvois)
+
+## 7. Later
+- Self-order kiosk mode
+- Ingredient stock deducted per sale
+- GrabFood / foodpanda orders into the same kitchen screen
+- Automatic accounting sync to SQL Accounting (REST API) and Bukku (API) — paid add-on
+
+## 8. Pricing (per outlet, each add-on has 14-day free trial, cancel anytime)
+
+| Plan / add-on | Price |
+|---|---|
+| Free forever | POS, menu, kitchen screen, 5 QR tables, basic points, 31-day reports, branding |
+| Unlimited QR tables | RM15/month |
+| Takeaway / self-pickup ordering | RM15/month |
+| CRM & vouchers (customer list, birthday promos, WhatsApp campaigns) | RM20/month |
+| Unlimited sales history & export | RM10/month |
+| Staff management (logins, permissions, sales per staff) | RM10/month |
+| Remove "Powered by AOMI" | RM10/month |
+| Custom domain (e.g. order.mycafe.com) | RM15/month |
+| **All-in Pro Plan** (everything) | **RM59/month, RM590/year** (USD 14.90/month) |
+
+Prices are draft and can be changed — store them in config, not hard-coded.
+Founding offer idea: first 50 cafes 30% off for life.
+
+## 9. AOMI Shop (phase 2, plan only — do not build yet)
+- Products instead of menu, invoices instead of receipts.
+- Per-buyer price lists, quantity/wholesale pricing, stock, minimum order quantity, delivery dates.
+- Invoices, delivery orders, credit terms (e.g. 30 days), unpaid invoice tracking.
+- Export/sync to SQL Accounting and Bukku; LHDN e-Invoice via those systems.
+- Draft pricing: free up to 50 products and 20 invoices/month; All-in RM79/month (USD 19.90).
+
+## 10. Build order
+1. Multi-tenant foundation: auth, businesses, outlets, staff roles, i18n (EN/MS/ZH), currency.
+2. Free core: menu + options + bulk upload, tables & QR, customer page, kitchen screen, cashier (full flow above), reports, settings, branding.
+3. Printer and cash drawer support; offline mode.
+4. Pilot in own cafes; fix issues; Help Centre + videos.
+5. Subscription billing (Malaysian gateway) and add-on gating.
+6. Pay at table, kitchen routing, shift close, manager PIN.
+7. Remaining add-ons, then post-launch features.
+
+## Working rules for Claude Code
+- Ask before choosing between options that are expensive to change (stack, database, payment gateway).
+- Write tests for money logic (SST, service charge, rounding, split bill, void).
+- Keep all user-facing text in translation files.
+- Commit after each working feature.
+
+## Decisions so far (confirmed with the owner)
+
+- Stack: Next.js + TypeScript + Supabase (Postgres/RLS, Auth, Realtime, Storage). See README.md.
+- Payment gateway: decided later; keep payments behind the shared payments module.
+- Money: integer sen/cents everywhere, rates in basis points; logic lives in `src/modules/money` with tests.
+- Shared modules live in `src/modules/*`; product screens in `src/app`.
+- Every tenant table gets RLS policies plus tests in `supabase/tests/rls_test.sql` (`npm run test:db`).

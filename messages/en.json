@@ -1,0 +1,83 @@
+{
+  "common": {
+    "language": "Language",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "help": "How-to video for this screen",
+    "back": "Back"
+  },
+  "home": {
+    "title": "QR ordering and POS for your F&B business",
+    "lead": "Free for up to {tables} tables. Set up your menu, print table QR codes and take orders today. 0% commission from AOMI.",
+    "chooseLabel": "What kind of business do you run?",
+    "fnb": "I run an F&B business",
+    "fnbSub": "Cafe, restaurant, coffee shop",
+    "shop": "I sell products",
+    "shopSub": "AOMI Shop, coming later",
+    "getStarted": "Get started free",
+    "haveAccount": "Already using AOMI?",
+    "signIn": "Sign in"
+  },
+  "auth": {
+    "signInTitle": "Sign in to AOMI",
+    "signUpTitle": "Create your AOMI account",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "noAccount": "New to AOMI?",
+    "haveAccount": "Already have an account?",
+    "checkEmail": "Check your email and tap the link to confirm your account.",
+    "errors": {
+      "invalid": "Wrong email or password.",
+      "emailInvalid": "Please enter a valid email.",
+      "weakPassword": "Password must be at least 8 characters.",
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "Sign-in is not set up on this server yet."
+    }
+  },
+  "onboarding": {
+    "title": "Set up your business",
+    "lead": "Takes about a minute. You can change everything later in Settings.",
+    "businessName": "Business name",
+    "businessNamePh": "e.g. Leafy Lane Cafe",
+    "outletName": "First outlet name",
+    "outletNamePh": "e.g. Leafy Lane – Bangsar",
+    "outletHint": "Leave empty to use the business name. You can add more outlets later.",
+    "currency": "Currency for menu and receipts",
+    "language": "Main language",
+    "submit": "Create my business",
+    "errors": {
+      "nameRequired": "Please enter your business name (up to 80 characters).",
+      "outletTooLong": "Outlet name can be up to 80 characters."
+    }
+  },
+  "dashboard": {
+    "title": "Your businesses",
+    "empty": "You don't have a business yet.",
+    "createBusiness": "Create a business",
+    "outlets": "{count, plural, =1 {1 outlet} other {# outlets}}",
+    "yourRole": "Your role: {role}",
+    "checklistTitle": "Go live in 10 minutes",
+    "checklist": {
+      "business": "Create your business",
+      "menu": "Add your menu",
+      "tables": "Print table QR codes",
+      "printer": "Connect printer and cash drawer",
+      "kitchen": "Pair the kitchen screen"
+    },
+    "comingSoon": "Coming soon"
+  },
+  "roles": {
+    "owner": "Owner",
+    "manager": "Manager",
+    "cashier": "Cashier",
+    "kitchen": "Kitchen",
+    "waiter": "Waiter"
+  },
+  "currency": {
+    "MYR": "Malaysian ringgit (RM)",
+    "USD": "US dollar (USD)"
+  }
+}

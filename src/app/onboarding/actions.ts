@@ -1,0 +1,26 @@
+"use server";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { createBusinessSchema } from "@/modules/tenancy/schemas";
+
+export type OnboardingState = { error?: string };
+
+export async function createBusiness(_prev: OnboardingState, formData: FormData): Promise<OnboardingState> {
+  const parsed = createBusinessSchema.safeParse({
+    name: formData.get("name"),
+    outletName: formData.get("outletName") ?? "",
+    currency: formData.get("currency") ?? undefined,
+    locale: formData.get("locale") ?? undefined,
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const supabase = await createClient();
+  if (!supabase) return { error: "generic" };
+  const { error } = await supabase.rpc("create_business", {
+    p_name: parsed.data.name,
+    p_outlet_name: parsed.data.outletName,
+    p_currency: parsed.data.currency,
+    p_locale: parsed.data.locale,
+  });
+  if (error) return { error: "generic" };
+  redirect("/app");
+}

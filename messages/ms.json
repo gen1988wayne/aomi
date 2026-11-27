@@ -289,5 +289,59 @@
       "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
       "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi."
     }
+  },
+  "kitchen": {
+    "title": "Dapur",
+    "addScreen": "Tambah skrin dapur",
+    "editScreen": "Ubah skrin dapur",
+    "defaultName": "Dapur",
+    "defaultBarName": "Bar",
+    "edit": "Ubah",
+    "delete": "Padam",
+    "deleteConfirm": "Tekan lagi untuk padam",
+    "emptyTitle": "Belum ada skrin dapur",
+    "emptyBody": "Tambah skrin, kemudian imbas kodnya pada mana-mana tablet di dapur. Pesanan baru akan muncul di sana dengan amaran yang kuat.",
+    "lastSeen": "Kali terakhir dilihat {time}",
+    "notPaired": "Belum dibuka",
+    "shows": "Papar: {list}",
+    "showsAll": "Papar semua item",
+    "onlySome": "Kategori ini sahaja",
+    "showItems": "Item yang dipaparkan",
+    "step1": "Pada tablet dapur, buka kamera dan imbas kod ini.",
+    "step2": "Tekan Mula pada skrin untuk hidupkan amaran yang kuat.",
+    "step3": "Pastikan tablet dicas dan skrin sentiasa hidup.",
+    "qrFor": "Kod QR untuk {name}",
+    "openHere": "Buka di sini",
+    "name": "Nama skrin",
+    "alertSound": "Bunyi amaran (tekan untuk dengar)",
+    "sound": {
+      "bell": "Loceng",
+      "beep": "Bip",
+      "chime": "Dentingan",
+      "siren": "Siren"
+    },
+    "howTitle": "Bagaimana tiket bergerak",
+    "howBody": "Pesanan baru muncul dengan warna merah dan amaran. Tekan Mula apabila mula memasak, Siap apabila selesai, dan Dihidang apabila sampai ke meja. Pelanggan nampak setiap langkah secara langsung di telefon mereka. Guna ↩ untuk batalkan tekanan.",
+    "tapToStart": "Tekan untuk mula",
+    "tapToStartHint": "Ini menghidupkan amaran pesanan yang kuat.",
+    "offline": "Luar talian, mencuba semula…",
+    "none": "Tiada pesanan",
+    "minutes": "{n} min",
+    "back": "Undur",
+    "col": {
+      "new": "Baru",
+      "preparing": "Disediakan",
+      "ready": "Siap"
+    },
+    "action": {
+      "new": "Mula",
+      "preparing": "Siap",
+      "ready": "Dihidang"
+    },
+    "errors": {
+      "notAllowed": "Anda tiada kebenaran untuk mengubah skrin dapur.",
+      "invalid": "Sila semak butiran.",
+      "saveFailed": "Tidak dapat simpan. Sila cuba lagi."
+    }
   }
 }

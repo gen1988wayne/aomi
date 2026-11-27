@@ -289,5 +289,59 @@
       "notFound": "此桌的二维码已失效，请联系店员。",
       "failed": "订单未发送，请检查网络后重试。"
     }
+  },
+  "kitchen": {
+    "title": "厨房",
+    "addScreen": "添加厨房屏幕",
+    "editScreen": "编辑厨房屏幕",
+    "defaultName": "厨房",
+    "defaultBarName": "吧台",
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteConfirm": "再点一次删除",
+    "emptyTitle": "还没有厨房屏幕",
+    "emptyBody": "添加一个屏幕，然后在厨房的任何平板上扫描它的二维码。新订单会在那里出现，并发出响亮的提示音。",
+    "lastSeen": "上次在线 {time}",
+    "notPaired": "尚未打开",
+    "shows": "显示：{list}",
+    "showsAll": "显示所有菜品",
+    "onlySome": "只显示这些分类",
+    "showItems": "显示哪些菜品",
+    "step1": "在厨房平板上打开相机，扫描这个二维码。",
+    "step2": "在屏幕上点击“开始”，开启响亮的提示音。",
+    "step3": "保持平板充电并且屏幕常亮。",
+    "qrFor": "{name}的二维码",
+    "openHere": "在此打开",
+    "name": "屏幕名称",
+    "alertSound": "提示音（点击试听）",
+    "sound": {
+      "bell": "铃声",
+      "beep": "哔声",
+      "chime": "钟声",
+      "siren": "警报"
+    },
+    "howTitle": "订单如何流转",
+    "howBody": "新订单以红色显示并发出提示音。开始制作时点“开始”，做好时点“完成”，送到桌上时点“已上桌”。顾客会在手机上实时看到每一步。点 ↩ 可以撤销。",
+    "tapToStart": "点击开始",
+    "tapToStartHint": "这会开启响亮的新单提示音。",
+    "offline": "离线，正在重试…",
+    "none": "暂无订单",
+    "minutes": "{n} 分钟",
+    "back": "退回",
+    "col": {
+      "new": "新订单",
+      "preparing": "制作中",
+      "ready": "已完成"
+    },
+    "action": {
+      "new": "开始",
+      "preparing": "完成",
+      "ready": "已上桌"
+    },
+    "errors": {
+      "notAllowed": "您没有修改厨房屏幕的权限。",
+      "invalid": "请检查资料。",
+      "saveFailed": "无法保存，请重试。"
+    }
   }
 }

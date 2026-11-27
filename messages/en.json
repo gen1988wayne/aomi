@@ -289,5 +289,59 @@
       "notFound": "This table's QR code is no longer valid. Please ask our staff.",
       "failed": "Order not sent. Please check your connection and try again."
     }
+  },
+  "kitchen": {
+    "title": "Kitchen",
+    "addScreen": "Add kitchen screen",
+    "editScreen": "Edit kitchen screen",
+    "defaultName": "Kitchen",
+    "defaultBarName": "Bar",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Tap again to delete",
+    "emptyTitle": "No kitchen screen yet",
+    "emptyBody": "Add a screen, then scan its code on any tablet in the kitchen. New orders appear there with a loud alert.",
+    "lastSeen": "Last seen {time}",
+    "notPaired": "Not opened yet",
+    "shows": "Shows: {list}",
+    "showsAll": "Shows all items",
+    "onlySome": "Only these categories",
+    "showItems": "Which items it shows",
+    "step1": "On the kitchen tablet, open the camera and scan this code.",
+    "step2": "Tap Start on the screen to turn on the loud alert.",
+    "step3": "Keep the tablet plugged in with the screen on.",
+    "qrFor": "QR code for {name}",
+    "openHere": "Open here",
+    "name": "Screen name",
+    "alertSound": "Alert sound (tap to hear)",
+    "sound": {
+      "bell": "Bell",
+      "beep": "Beep",
+      "chime": "Chime",
+      "siren": "Siren"
+    },
+    "howTitle": "How tickets move",
+    "howBody": "New orders appear in red with an alert. Tap Start when cooking begins, Ready when it is done, and Served when it reaches the table. Customers see each step live on their phone. Use ↩ to undo a tap.",
+    "tapToStart": "Tap to start",
+    "tapToStartHint": "This turns on the loud order alert.",
+    "offline": "Offline, retrying…",
+    "none": "No orders",
+    "minutes": "{n} min",
+    "back": "Move back",
+    "col": {
+      "new": "New",
+      "preparing": "Preparing",
+      "ready": "Ready"
+    },
+    "action": {
+      "new": "Start",
+      "preparing": "Ready",
+      "ready": "Served"
+    },
+    "errors": {
+      "notAllowed": "You don't have permission to change kitchen screens.",
+      "invalid": "Please check the details.",
+      "saveFailed": "Could not save. Please try again."
+    }
   }
 }

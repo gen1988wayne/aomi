@@ -1,0 +1,160 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
+import type { OpenOrder } from "./view";
+
+export type PaymentMethod = { id: string; on: boolean; cash?: boolean; custom?: boolean; name?: string };
+
+export type ReceiptInfo = {
+  businessName: string;
+  outletName: string;
+  logoPath: string | null;
+  companyRegNo: string | null;
+  sstRegNo: string | null;
+  address: string | null;
+  phone: string | null;
+  footer: string | null;
+  showPoweredBy: boolean;
+};
+
+export type BillRow = {
+  id: string;
+  receiptNo: string;
+  tableLabel: string;
+  split: boolean;
+  methodId: string;
+  methodName: string;
+  isCash: boolean;
+  serviceBp: number;
+  sstBp: number;
+  subtotal: number;
+  serviceCharge: number;
+  sst: number;
+  rounding: number;
+  total: number;
+  cashReceived: number | null;
+  orderNos: string[];
+  items: { name: string; name_zh: string; options: { choice: string }[]; unitPrice: number; qty: number }[];
+  paidAt: string;
+  voidedAt: string | null;
+};
+
+export type CancelledOrder = { id: string; orderNo: string; tableLabel: string; createdAt: string; reason: string; note: string; subtotal: number };
+export type Removal = { id: string; name: string; qty: number; unitPrice: number; reason: string; note: string; removedAt: string };
+
+export type CashierData = {
+  currency: CurrencyCode;
+  timezone: string;
+  tax: TaxSettings;
+  methods: PaymentMethod[];
+  tables: { id: string; label: string }[];
+  open: OpenOrder[];
+  paidToday: BillRow[];
+  cancelledToday: CancelledOrder[];
+  removedToday: Removal[];
+  receipt: ReceiptInfo;
+};
+
+export const BILL_COLUMNS =
+  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at";
+
+export function toBillRow(b: Record<string, unknown>): BillRow {
+  return {
+    id: b.id as string,
+    receiptNo: b.receipt_no as string,
+    tableLabel: b.table_label as string,
+    split: b.split as boolean,
+    methodId: b.method_id as string,
+    methodName: b.method_name as string,
+    isCash: b.is_cash as boolean,
+    serviceBp: b.service_bp as number,
+    sstBp: b.sst_bp as number,
+    subtotal: b.subtotal as number,
+    serviceCharge: b.service_charge as number,
+    sst: b.sst as number,
+    rounding: b.rounding as number,
+    total: b.total as number,
+    cashReceived: b.cash_received as number | null,
+    orderNos: b.order_nos as string[],
+    items: b.items as BillRow["items"],
+    paidAt: b.paid_at as string,
+    voidedAt: b.voided_at as string | null,
+  };
+}
+
+/** Start of "today" in the outlet's time zone, as an ISO timestamp. */
+export function startOfToday(timeZone: string, now = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .formatToParts(now)
+    .reduce<Record<string, string>>((a, p) => ((a[p.type] = p.value), a), {});
+  const localAsUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offset = localAsUtc - Math.floor(now.getTime() / 1000) * 1000;
+  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset).toISOString();
+}
+
+export async function loadCashier(outletId: string, businessName: string): Promise<CashierData> {
+  const db = (await createClient())!;
+  const { data: o, error } = await db
+    .from("outlets")
+    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path")
+    .eq("id", outletId)
+    .single();
+  if (error) throw error;
+  const today = startOfToday(o.timezone);
+  const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+  const [tables, orders, bills, cancelled, removed, brand] = await Promise.all([
+    db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
+    db
+      .from("orders")
+      .select("id, order_no, table_label, table_id, customer_name, status, created_at, source, order_lines ( id, name, name_zh, options, note, unit_price, qty, bill_id, position )")
+      .eq("outlet_id", outletId)
+      .is("cancelled_at", null)
+      .gte("created_at", since)
+      .order("created_at"),
+    db.from("bills").select(BILL_COLUMNS).eq("outlet_id", outletId).gte("paid_at", today).order("paid_at", { ascending: false }),
+    db.from("orders").select("id, order_no, table_label, created_at, cancel_reason, cancel_note, subtotal").eq("outlet_id", outletId).gte("cancelled_at", today).order("cancelled_at", { ascending: false }),
+    db.from("order_line_removals").select("id, name, qty, unit_price, reason, note, removed_at").eq("outlet_id", outletId).gte("removed_at", today).order("removed_at", { ascending: false }),
+    db.rpc("has_addon", { p_outlet: outletId, p_addon: "remove_branding" }),
+  ]);
+  type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
+  const open: OpenOrder[] = (orders.data ?? [])
+    .map((r) => ({
+      id: r.id,
+      orderNo: r.order_no,
+      tableLabel: r.table_label,
+      tableId: r.table_id,
+      customerName: r.customer_name,
+      status: r.status,
+      createdAt: r.created_at,
+      source: r.source,
+      lines: (r.order_lines as L[])
+        .filter((l) => !l.bill_id)
+        .sort((a, b) => a.position - b.position)
+        .map((l) => ({ id: l.id, name: l.name, name_zh: l.name_zh, options: l.options ?? [], note: l.note, unitPrice: l.unit_price, qty: l.qty })),
+    }))
+    .filter((r) => r.lines.length > 0);
+  return {
+    currency: isCurrencyCode(o.currency) ? o.currency : "MYR",
+    timezone: o.timezone,
+    tax: { serviceChargeBp: o.service_charge_bp, sstBp: o.sst_bp, cashRounding: o.cash_rounding },
+    methods: o.payment_methods as PaymentMethod[],
+    tables: tables.data ?? [],
+    open,
+    paidToday: (bills.data ?? []).map(toBillRow),
+    cancelledToday: (cancelled.data ?? []).map((c) => ({
+      id: c.id, orderNo: c.order_no, tableLabel: c.table_label, createdAt: c.created_at, reason: c.cancel_reason ?? "", note: c.cancel_note ?? "", subtotal: c.subtotal,
+    })),
+    removedToday: (removed.data ?? []).map((r) => ({ id: r.id, name: r.name, qty: r.qty, unitPrice: r.unit_price, reason: r.reason, note: r.note, removedAt: r.removed_at })),
+    receipt: {
+      businessName,
+      outletName: o.name,
+      logoPath: o.logo_path,
+      companyRegNo: o.company_reg_no,
+      sstRegNo: o.sst_reg_no,
+      address: o.address,
+      phone: o.phone,
+      footer: o.receipt_footer,
+      showPoweredBy: brand.data !== true,
+    },
+  };
+}

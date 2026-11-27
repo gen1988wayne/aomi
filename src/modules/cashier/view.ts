@@ -1,0 +1,77 @@
+/**
+ * Cashier view model (pure): which tables are busy, what is on each bill.
+ * A table's bill = the unpaid lines of its open (not cancelled) orders.
+ */
+import type { OrderStatus } from "@/modules/kitchen/tickets";
+
+export type OpenLine = {
+  id: string;
+  name: string;
+  name_zh: string;
+  options: { group: string; choice: string; price: number }[];
+  note: string;
+  unitPrice: number;
+  qty: number;
+};
+
+export type OpenOrder = {
+  id: string;
+  orderNo: string;
+  tableLabel: string;
+  tableId: string | null;
+  customerName: string | null;
+  status: OrderStatus;
+  createdAt: string;
+  source: "qr" | "pos";
+  /** Unpaid lines only. */
+  lines: OpenLine[];
+};
+
+export type TableBill = {
+  label: string;
+  tableId: string | null;
+  orders: OpenOrder[];
+  subtotal: number;
+  itemCount: number;
+  firstAt: string;
+  /** Least advanced status of its orders (what still needs doing). */
+  status: OrderStatus;
+};
+
+const STATUS_ORDER: OrderStatus[] = ["new", "preparing", "ready", "served"];
+
+export function billsByTable(orders: readonly OpenOrder[]): Map<string, TableBill> {
+  const map = new Map<string, TableBill>();
+  for (const o of [...orders].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+    if (o.lines.length === 0) continue;
+    const sub = o.lines.reduce((s, l) => s + l.unitPrice * l.qty, 0);
+    const qty = o.lines.reduce((s, l) => s + l.qty, 0);
+    const cur = map.get(o.tableLabel);
+    if (!cur) {
+      map.set(o.tableLabel, { label: o.tableLabel, tableId: o.tableId, orders: [o], subtotal: sub, itemCount: qty, firstAt: o.createdAt, status: o.status });
+    } else {
+      cur.orders.push(o);
+      cur.subtotal += sub;
+      cur.itemCount += qty;
+      cur.tableId ??= o.tableId;
+      if (STATUS_ORDER.indexOf(o.status) < STATUS_ORDER.indexOf(cur.status)) cur.status = o.status;
+    }
+  }
+  return map;
+}
+
+export type GridEntry = { label: string; tableId: string | null; bill: TableBill | null };
+
+/** Dining tables in their order, then counter/takeaway bills (oldest first). */
+export function tableGrid(tables: readonly { id: string; label: string }[], bills: Map<string, TableBill>): GridEntry[] {
+  const out: GridEntry[] = tables.map((t) => ({ label: t.label, tableId: t.id, bill: bills.get(t.label) ?? null }));
+  const known = new Set(tables.map((t) => t.label));
+  const extra = [...bills.values()].filter((b) => !known.has(b.label)).sort((a, b) => a.firstAt.localeCompare(b.firstAt));
+  return [...out, ...extra.map((b) => ({ label: b.label, tableId: b.tableId, bill: b }))];
+}
+
+/** Counter/takeaway bill names: letters, numbers and spaces, up to 30 characters. */
+export function cleanCounterName(raw: string): string | null {
+  const v = raw.replace(/[^\p{L}\p{N} '&-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  return v || null;
+}

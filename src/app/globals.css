@@ -71,3 +71,25 @@ body {
     outline-offset: 2px;
   }
 }
+
+/* Receipt printing: while html.print-receipt is set, only the receipt prints (80 mm roll). */
+@media print {
+  html.print-receipt body * {
+    visibility: hidden;
+  }
+  html.print-receipt .receipt-print,
+  html.print-receipt .receipt-print * {
+    visibility: visible;
+  }
+  html.print-receipt .receipt-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72mm;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  @page {
+    margin: 4mm;
+  }
+}

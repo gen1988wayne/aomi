@@ -1,0 +1,253 @@
+"use client";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
+import { Sheet as Dialog } from "@/components/Sheet";
+import type { BillRow, CashierData } from "@/modules/cashier/data";
+import type { TableBill } from "@/modules/cashier/view";
+import { calcTotals, cashChange, CURRENCIES, formatMoney, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
+import { pay } from "./actions";
+import { StatusPill, useCashierText, type Sheet } from "./Cashier";
+
+export function BillPanel({
+  outletId,
+  data,
+  bill,
+  onSheet,
+  onPaid,
+}: {
+  outletId: string;
+  data: CashierData;
+  bill: TableBill;
+  onSheet: (s: Sheet) => void;
+  onPaid: (b: BillRow, print: boolean) => void;
+}) {
+  const t = useTranslations("cashier");
+  const tk = useTranslations("customer.status");
+  const tc = useTranslations("common");
+  const f = useFormatter();
+  const text = useCashierText(data.methods);
+  const cur = data.currency;
+  const methods = data.methods.filter((m) => m.on);
+  const [methodId, setMethodId] = useState(methods[0]?.id ?? "");
+  const [cashIn, setCashIn] = useState("");
+  const [confirm, setConfirm] = useState<null | { print: boolean }>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const method = methods.find((m) => m.id === methodId);
+  const isCash = !!method?.cash;
+  const tot = calcTotals(bill.subtotal, data.tax, cur, isCash);
+  const notServed = bill.orders.filter((o) => o.status !== "served").length;
+
+  let cashMinor: number | null = null;
+  try {
+    cashMinor = isCash && cashIn.trim() ? toMinor(cashIn) : null;
+  } catch {
+    cashMinor = null;
+  }
+  const change = cashMinor !== null ? cashChange(tot.total, cashMinor) : null;
+
+  function preBill() {
+    onSheet({
+      kind: "receipt",
+      autoPrint: true,
+      doc: {
+        kind: "prebill",
+        tableName: text.tableName(bill.label),
+        at: new Date().toISOString(),
+        orderNos: bill.orders.map((o) => o.orderNo),
+        lines: mergeForPrint(bill),
+        subtotal: tot.subtotal,
+        serviceCharge: tot.serviceCharge,
+        serviceBp: data.tax.serviceChargeBp,
+        sst: tot.sst,
+        sstBp: data.tax.sstBp,
+        rounding: tot.rounding,
+        total: tot.total,
+      },
+    });
+  }
+
+  function askPay(print: boolean) {
+    setError(null);
+    if (change && !change.ok) return setError(t("errors.short"));
+    if (isCash && cashIn.trim() && cashMinor === null) return setError(t("errors.cashInvalid"));
+    setConfirm({ print });
+  }
+
+  function doPay() {
+    if (!confirm) return;
+    start(async () => {
+      const r = await pay(outletId, bill.label, null, methodId, cashMinor);
+      setConfirm(null);
+      if (r.ok) onPaid(r.data!, confirm.print);
+      else setError(t(`errors.${r.error}` as "errors.failed"));
+    });
+  }
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <h3 className="text-[17px] font-bold">{t("bill")}</h3>
+        <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={preBill}>
+          {t("printBill")}
+        </button>
+      </div>
+      {bill.orders.map((o) => (
+        <div key={o.id} className="border-b border-line pb-2">
+          <div className="flex items-center justify-between gap-2 text-[13px]">
+            <span>
+              <b>{o.orderNo}</b> · {f.dateTime(new Date(o.createdAt), { timeStyle: "short" })}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <StatusPill status={o.status} label={tk(o.status)} />
+              <button className="px-1.5 text-[13px] font-bold text-bad" onClick={() => onSheet({ kind: "reason", target: { kind: "cancel", order: o } })}>
+                {t("cancelOrder")}
+              </button>
+            </span>
+          </div>
+          {o.lines.map((l) => (
+            <div key={l.id} className="flex items-start justify-between gap-2.5 py-1 text-[13px]">
+              <span className="flex-1">
+                <b>{l.qty}×</b> {l.name}
+                {l.options.length ? <span className="block text-muted">{l.options.map((x) => x.choice).join(", ")}</span> : null}
+                {l.note ? <span className="block text-warn">“{l.note}”</span> : null}
+              </span>
+              <span className="tabular-nums">{toDecimalString(l.unitPrice * l.qty)}</span>
+              <button
+                className="min-h-7 px-1.5 font-bold text-bad"
+                title={t("removeItem")}
+                aria-label={t("removeNamed", { name: l.name })}
+                onClick={() => onSheet({ kind: "reason", target: { kind: "remove", order: o, line: l } })}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      ))}
+      <div>
+        <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
+        {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
+        {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
+        {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
+        <div className="flex justify-between py-1.5 text-[22px]">
+          <b>{t("total")}</b>
+          <b className="tabular-nums">{formatMoney(tot.total, cur)}</b>
+        </div>
+      </div>
+      {notServed ? <div className="text-sm font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
+
+      {methods.length ? (
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("paymentMethod")}>
+          {methods.map((m) => (
+            <button
+              key={m.id}
+              role="radio"
+              aria-checked={m.id === methodId}
+              onClick={() => {
+                setMethodId(m.id);
+                setError(null);
+              }}
+              className={`min-h-[46px] rounded-[10px] border-2 px-2 py-3 text-sm font-bold ${m.id === methodId ? "border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand" : "border-line bg-card"}`}
+            >
+              {text.methodName(m.id, m.name)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p className="m-0 text-sm font-semibold text-bad">{t("noMethods")}</p>
+      )}
+
+      {isCash ? (
+        <>
+          <div className="flex items-center gap-2.5">
+            <input
+              className="inp"
+              inputMode="decimal"
+              placeholder={t("cashReceived")}
+              aria-label={t("cashReceived")}
+              value={cashIn}
+              onChange={(e) => {
+                setCashIn(e.target.value);
+                setError(null);
+              }}
+            />
+            <div className="min-w-[130px] text-right text-sm" aria-live="polite">
+              {change ? (
+                change.ok ? (
+                  <>
+                    {t("change")} <b className="text-lg">{formatMoney(change.change, cur)}</b>
+                  </>
+                ) : (
+                  <span className="font-semibold text-bad">{t("short", { amount: formatMoney(change.short, cur) })}</span>
+                )
+              ) : null}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {quickCashAmounts(tot.total).map((v) => (
+              <button key={v} className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={() => setCashIn(toDecimalString(v))}>
+                {CURRENCIES[cur].symbol} {v % 100 === 0 ? v / 100 : toDecimalString(v)}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
+      {error ? (
+        <p role="alert" className="m-0 font-semibold text-bad">
+          {error}
+        </p>
+      ) : null}
+      <button className="btn min-h-14 w-full text-lg" disabled={!method || pending} onClick={() => askPay(true)}>
+        {t("paidPrint")}
+      </button>
+      <button className="btn btn-sec w-full border-0 bg-transparent text-brand" disabled={!method || pending} onClick={() => askPay(false)}>
+        {t("paidNoPrint")}
+      </button>
+
+      {confirm ? (
+        <Dialog
+          title={t("confirmTitle")}
+          onClose={() => setConfirm(null)}
+          footer={
+            <>
+              <button className="btn btn-sec grow" onClick={() => setConfirm(null)}>
+                {tc("cancel")}
+              </button>
+              <button className="btn grow" disabled={pending} onClick={doPay}>
+                {t("confirmPaid")}
+              </button>
+            </>
+          }
+        >
+          <p className="m-0 text-[17px]">
+            {t("confirmBody", { table: text.tableName(bill.label), amount: formatMoney(tot.total, cur), method: text.methodName(methodId, method?.name) })}
+          </p>
+          {change?.ok && cashMinor !== null ? <p className="m-0 text-muted">{t("confirmChange", { amount: formatMoney(change.change, cur) })}</p> : null}
+        </Dialog>
+      ) : null}
+    </>
+  );
+}
+
+function Line({ a, b }: { a: string; b: string }) {
+  return (
+    <div className="flex justify-between gap-2.5 py-1">
+      <span>{a}</span>
+      <span className="tabular-nums">{b}</span>
+    </div>
+  );
+}
+
+/** Same item + options + price across orders → one line on the printed bill. */
+export function mergeForPrint(bill: TableBill) {
+  const out: { key: string; name: string; options: { choice: string }[]; unitPrice: number; qty: number }[] = [];
+  for (const o of bill.orders)
+    for (const l of o.lines) {
+      const key = `${l.name}|${JSON.stringify(l.options)}|${l.unitPrice}`;
+      const ex = out.find((x) => x.key === key);
+      if (ex) ex.qty += l.qty;
+      else out.push({ key, name: l.name, options: l.options, unitPrice: l.unitPrice, qty: l.qty });
+    }
+  return out;
+}

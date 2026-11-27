@@ -30,7 +30,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
       style={{ "--brand": ctx.outlet.brandColor } as CSSProperties}
       className="flex min-h-full grow flex-col bg-bg text-ink"
     >
-      <header className="sticky top-0 z-50 border-b border-line bg-bg">
+      <header className="sticky top-0 z-50 border-b border-line bg-bg print:hidden">
         <div className="mx-auto flex max-w-[1320px] items-center gap-3 px-[max(3vw,14px)] py-2.5">
           <Link href="/app" className="flex min-w-0 items-center gap-2 text-[19px] font-extrabold tracking-tight" title={t("allBusinesses")}>
             <i className="grid size-[30px] flex-none place-items-center rounded-[9px] bg-brand text-base not-italic text-white">A</i>

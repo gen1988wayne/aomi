@@ -19,7 +19,7 @@ export async function HelpButton({ topic }: { topic: string }) {
 
 export async function ScreenHead({ title, topic, children }: { title: string; topic: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-3 print:hidden">
       <div className="flex items-center gap-2.5">
         <h1 className="text-2xl font-extrabold">{title}</h1>
         <HelpButton topic={topic} />

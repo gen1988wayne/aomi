@@ -213,5 +213,41 @@
     "photo": "照片",
     "removePhoto": "移除照片",
     "uploading": "上传中…"
+  },
+  "tables": {
+    "title": "桌号与二维码",
+    "addTable": "添加桌号",
+    "printAll": "打印二维码",
+    "count": "{count, plural, other {# 张桌}}",
+    "freeBanner": "免费方案：最多 {limit} 张桌。需要更多？开启<b>无限桌号二维码</b>附加功能（{price}/月）。",
+    "tableN": "{n} 号桌",
+    "qrFor": "{table}的二维码",
+    "scanToOrder": "扫码查看菜单并点餐",
+    "copyLink": "复制链接",
+    "open": "打开",
+    "copied": "链接已复制",
+    "rename": "改名",
+    "newQr": "新二维码",
+    "delete": "删除",
+    "saved": "已保存",
+    "deleted": "已删除桌号",
+    "qrReset": "已生成新二维码，请打印并替换旧的。",
+    "deleteTitle": "删除{table}？",
+    "deleteBody": "它的二维码将失效。",
+    "newQrTitle": "为{table}生成新二维码？",
+    "newQrBody": "旧的二维码和链接会立即失效。如果二维码被复制或滥用，请使用此功能，然后打印新的二维码。",
+    "printHint": "打印此页面（只会打印二维码），把每个二维码放在对应的桌上。每个二维码会打开该桌的菜单。",
+    "labelField": "桌号名称",
+    "labelHint": "数字如 12，或名称如 Patio 2。最多 20 个字符。",
+    "upgradeTitle": "解锁更多桌号",
+    "upgradeBody": "免费方案包含 {limit} 张二维码桌号。<b>无限桌号二维码</b>附加功能每月 {price} 即可取消限制，或以每月 {allIn} 获取 All-in Pro 方案的所有附加功能。",
+    "upgradeSoon": "在线订阅即将推出。试用期间，请联系 AOMI 为您开启。",
+    "errors": {
+      "notAllowed": "您没有修改桌号的权限。",
+      "limit": "已达到桌号上限。",
+      "duplicate": "已有其他桌使用这个名称。",
+      "invalid": "请输入最多 20 个字符的名称。",
+      "saveFailed": "无法保存，请重试。"
+    }
   }
 }

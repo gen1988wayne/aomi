@@ -213,5 +213,41 @@
     "photo": "Photo",
     "removePhoto": "Remove photo",
     "uploading": "Uploading…"
+  },
+  "tables": {
+    "title": "Tables & QR",
+    "addTable": "Add table",
+    "printAll": "Print QR codes",
+    "count": "{count, plural, =1 {1 table} other {# tables}}",
+    "freeBanner": "Free plan: up to {limit} tables. Need more? Turn on the <b>Unlimited QR tables</b> add-on ({price}/month).",
+    "tableN": "Table {n}",
+    "qrFor": "QR code for {table}",
+    "scanToOrder": "Scan to see the menu and order",
+    "copyLink": "Copy link",
+    "open": "Open",
+    "copied": "Link copied",
+    "rename": "Rename",
+    "newQr": "New QR code",
+    "delete": "Delete",
+    "saved": "Saved",
+    "deleted": "Table deleted",
+    "qrReset": "New QR code made. Print it and replace the old one.",
+    "deleteTitle": "Delete {table}?",
+    "deleteBody": "Its QR code will stop working.",
+    "newQrTitle": "New QR code for {table}?",
+    "newQrBody": "The old QR code and link stop working right away. Use this if a code was copied or misused, then print the new one.",
+    "printHint": "Print this page (only the QR codes print) and place each code on its table. Each code opens that table's menu.",
+    "labelField": "Table name",
+    "labelHint": "A number like 12, or a name like Patio 2. Up to 20 characters.",
+    "upgradeTitle": "Unlock more tables",
+    "upgradeBody": "The free plan includes {limit} QR tables. The <b>Unlimited QR tables</b> add-on removes the limit for {price}/month, or get every add-on with the All-in Pro Plan at {allIn}/month.",
+    "upgradeSoon": "Online subscription is coming soon. During the pilot, contact AOMI to turn it on.",
+    "errors": {
+      "notAllowed": "You don't have permission to change tables.",
+      "limit": "Table limit reached.",
+      "duplicate": "Another table already has that name.",
+      "invalid": "Please enter a name of up to 20 characters.",
+      "saveFailed": "Could not save. Please try again."
+    }
   }
 }

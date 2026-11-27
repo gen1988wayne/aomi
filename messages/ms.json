@@ -213,5 +213,41 @@
     "photo": "Gambar",
     "removePhoto": "Buang gambar",
     "uploading": "Memuat naik…"
+  },
+  "tables": {
+    "title": "Meja & QR",
+    "addTable": "Tambah meja",
+    "printAll": "Cetak kod QR",
+    "count": "{count, plural, other {# meja}}",
+    "freeBanner": "Pelan percuma: sehingga {limit} meja. Perlu lebih? Hidupkan tambahan <b>Meja QR tanpa had</b> ({price}/bulan).",
+    "tableN": "Meja {n}",
+    "qrFor": "Kod QR untuk {table}",
+    "scanToOrder": "Imbas untuk lihat menu dan memesan",
+    "copyLink": "Salin pautan",
+    "open": "Buka",
+    "copied": "Pautan disalin",
+    "rename": "Tukar nama",
+    "newQr": "Kod QR baru",
+    "delete": "Padam",
+    "saved": "Disimpan",
+    "deleted": "Meja dipadam",
+    "qrReset": "Kod QR baru dibuat. Cetak dan gantikan yang lama.",
+    "deleteTitle": "Padam {table}?",
+    "deleteBody": "Kod QR meja ini akan berhenti berfungsi.",
+    "newQrTitle": "Kod QR baru untuk {table}?",
+    "newQrBody": "Kod QR dan pautan lama akan terus berhenti berfungsi. Gunakan ini jika kod disalin atau disalah guna, kemudian cetak yang baru.",
+    "printHint": "Cetak halaman ini (hanya kod QR dicetak) dan letakkan setiap kod di mejanya. Setiap kod membuka menu meja itu.",
+    "labelField": "Nama meja",
+    "labelHint": "Nombor seperti 12, atau nama seperti Patio 2. Sehingga 20 aksara.",
+    "upgradeTitle": "Buka lebih banyak meja",
+    "upgradeBody": "Pelan percuma termasuk {limit} meja QR. Tambahan <b>Meja QR tanpa had</b> membuang had ini dengan {price}/bulan, atau dapatkan semua tambahan dengan Pelan All-in Pro pada {allIn}/bulan.",
+    "upgradeSoon": "Langganan dalam talian akan datang. Semasa perintis, hubungi AOMI untuk menghidupkannya.",
+    "errors": {
+      "notAllowed": "Anda tiada kebenaran untuk mengubah meja.",
+      "limit": "Had meja dicapai.",
+      "duplicate": "Meja lain sudah menggunakan nama itu.",
+      "invalid": "Sila masukkan nama sehingga 20 aksara.",
+      "saveFailed": "Tidak dapat simpan. Sila cuba lagi."
+    }
   }
 }

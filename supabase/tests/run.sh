@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-# Applies all migrations to a fresh database and runs the RLS tests.
-# Usage: npm run test:db   (needs a local Postgres; PGUSER/PGHOST env as usual)
+# Applies all migrations to a fresh database per test file and runs it.
+# Tests deliberately trigger rejected writes, so psql output is shown only
+# when a file fails (a failed assertion stops psql with a non-zero exit).
+# Usage: npm run test:db   (needs a local Postgres; PGHOST/PGUSER env as usual)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DB="aomi_test_$$"
 PSQL=(psql -v ON_ERROR_STOP=1 -q -X)
-createdb "$DB"
-trap 'dropdb --if-exists "$DB"' EXIT
-"${PSQL[@]}" -d "$DB" -f tests/auth_stub.sql
-for f in migrations/*.sql; do "${PSQL[@]}" -d "$DB" -f "$f"; done
-# Expected rejections are printed by psql; hide them so real failures stand out.
-"${PSQL[@]}" -d "$DB" -o /dev/null -f tests/rls_test.sql 2>&1 \
-  | { grep -vE "violates row-level security|Outlet does not belong|^CONTEXT" || true; }
+LOG="$(mktemp)"
+DB=""
+trap 'rm -f "$LOG"; [ -n "$DB" ] && dropdb --if-exists "$DB" 2>/dev/null; true' EXIT
+for t in tests/*_test.sql; do
+  DB="aomi_test_$$_$(basename "$t" .sql)"
+  createdb "$DB"
+  "${PSQL[@]}" -d "$DB" -f tests/auth_stub.sql
+  for f in migrations/*.sql; do "${PSQL[@]}" -d "$DB" -f "$f"; done
+  if ! "${PSQL[@]}" -d "$DB" -o /dev/null -f "$t" >"$LOG" 2>&1; then
+    echo "FAIL $t"; tail -n 25 "$LOG"; exit 1
+  fi
+  dropdb "$DB"; DB=""
+  echo "ok   $t"
+done
 echo "DB tests passed"

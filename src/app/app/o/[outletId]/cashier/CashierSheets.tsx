@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Qty } from "@/components/ItemPicker";
 import { Sheet } from "@/components/Sheet";
 import type { BillRow, CashierData, ReceiptInfo } from "@/modules/cashier/data";
@@ -8,7 +8,8 @@ import { cleanCounterName, type GridEntry, type OpenLine, type OpenOrder, type T
 import { calcTotals, formatMoney, toDecimalString, type CurrencyCode } from "@/modules/money";
 import { cancelOrder, moveTable, pay, removeLine, voidBill } from "./actions";
 import { useCashierText, type Selected } from "./Cashier";
-import { printReceipt, Receipt, type ReceiptDoc } from "./Receipt";
+import { usePrinter } from "@/modules/printing/usePrinter";
+import { printWithDialog, Receipt, useReceiptDate, useReceiptLabels, type ReceiptDoc } from "./Receipt";
 
 const REASONS = ["changedMind", "outOfStock", "wrongOrder", "duplicate", "other"] as const;
 const VOID_REASONS = ["wrongMethod", "wrongOrder", "changedMind", "other"] as const;
@@ -142,10 +143,12 @@ export function SplitSheet({
   const isCash = !!methods.find((m) => m.id === methodId)?.cash;
   const tot = calcTotals(sub, data.tax, data.currency, isCash);
   const picked = Object.entries(picks).filter(([, q]) => q > 0).map(([lineId, qty]) => ({ lineId, qty }));
+  const printer = usePrinter();
 
   function doPay() {
     start(async () => {
       const r = await pay(outletId, bill.label, picked, methodId, null);
+      if (r.ok && r.data!.isCash) void printer.openDrawer();
       if (r.ok) onPaid(r.data!);
       else {
         setConfirming(false);
@@ -378,16 +381,29 @@ export function ReceiptSheet({
   onClose: () => void;
 }) {
   const t = useTranslations("cashier");
+  const printer = usePrinter();
+  const labels = useReceiptLabels();
+  const date = useReceiptDate();
+  const [status, setStatus] = useState<string | null>(null);
+  const print = useCallback(async () => {
+    setStatus(null);
+    const r = await printer.printReceipt(doc, info, currency, labels, date(doc.at), printWithDialog);
+    setStatus(r === "usb" ? t("printedUsb") : r === "usbFailed" ? t("printerUnreachable") : null);
+  }, [printer, doc, info, currency, labels, date, t]);
+  const started = useRef(false);
   useEffect(() => {
-    if (autoPrint) printReceipt();
-  }, [autoPrint]);
+    if (autoPrint && !started.current) {
+      started.current = true;
+      void print();
+    }
+  }, [autoPrint, print]);
   return (
     <Sheet
       title={doc.kind === "prebill" ? t("receipt.prebill") : t("receipt.receipt")}
       onClose={onClose}
       footer={
         <>
-          <button className="btn btn-sec" onClick={printReceipt}>
+          <button className="btn btn-sec" onClick={print}>
             {t("print")}
           </button>
           <div className="grow" />
@@ -397,10 +413,15 @@ export function ReceiptSheet({
         </>
       }
     >
+      {status ? (
+        <p role="status" className="m-0 rounded-xl bg-soft p-2.5 text-center text-sm font-semibold">
+          {status}
+        </p>
+      ) : null}
       <div className="bg-soft p-3">
         <Receipt doc={doc} info={info} currency={currency} />
       </div>
-      <p className="m-0 text-center text-[13px] text-muted">{t("printNote")}</p>
+      <p className="m-0 text-center text-[13px] text-muted">{printer.settings.mode === "usb" ? t("printNoteUsb", { name: printer.settings.device?.name ?? "USB" }) : t("printNote")}</p>
     </Sheet>
   );
 }

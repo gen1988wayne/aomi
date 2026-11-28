@@ -24,7 +24,11 @@ product brief and [reference/](reference/README.md) for the prototype.
 - Reports: today / 7 / 30 days, best sellers, payment methods, busy hours, daily sales,
   CSV and PDF export, SQL Accounting and Bukku exports (drafts, see docs/accounting-exports.md)
 
-Not yet: direct thermal printer / cash drawer, offline mode, subscriptions, equal split,
+- Printing: USB thermal printers (e.g. XPrinter XP-N160II) straight from Chrome on Android via WebUSB:
+  receipts as 576-dot raster (any language, logo), auto-cut, cash drawer on cash payments;
+  print-dialog fallback. LAN printing needs the future Android app.
+
+Not yet: LAN/network printers, kitchen ticket printing, offline mode, subscriptions, equal split,
 manager PIN, push realtime (screens poll every 3–5 s).
 
 ## Layout
@@ -41,6 +45,7 @@ src/modules/      shared modules every AOMI product reuses
   kitchen/        tickets, routing by category, alert sounds
   cashier/        open bills by table, cashier data
   reports/        summaries, CSV / accounting exports
+  printing/       ESC/POS encoder, receipt layout, raster renderer, WebUSB transport
 src/config/       pricing (draft prices live here, not in UI code)
 src/app/          screens (home, sign-in/up, onboarding, owner dashboard)
 src/proxy.ts      refreshes the Supabase session, guards owner pages

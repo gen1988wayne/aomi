@@ -1,0 +1,106 @@
+/**
+ * Receipt layout as a list of lines: one source for the on-screen receipt and
+ * the thermal printout (rendered to an image by render.ts).
+ */
+import { CURRENCIES, toDecimalString, type CurrencyCode } from "@/modules/money";
+
+export type ReceiptDocLike = {
+  kind: "receipt" | "prebill";
+  receiptNo?: string;
+  tableName: string;
+  at: string;
+  orderNos: string[];
+  lines: { name: string; options: { choice: string }[]; unitPrice: number; qty: number }[];
+  subtotal: number;
+  serviceCharge: number;
+  serviceBp: number;
+  sst: number;
+  sstBp: number;
+  rounding: number;
+  total: number;
+  methodName?: string;
+  cashReceived?: number | null;
+  split?: boolean;
+  voided?: boolean;
+};
+
+export type ReceiptInfoLike = {
+  businessName: string;
+  logoPath: string | null;
+  companyRegNo: string | null;
+  sstRegNo: string | null;
+  address: string | null;
+  phone: string | null;
+  footer: string | null;
+  showPoweredBy: boolean;
+};
+
+export type ReceiptLabels = {
+  receipt: string;
+  receiptSplit: string;
+  prebill: string;
+  voided: string;
+  receiptNo: string;
+  table: string;
+  date: string;
+  orders: string;
+  subtotal: string;
+  service: (pct: string) => string;
+  sst: (pct: string) => string;
+  rounding: string;
+  total: (symbol: string) => string;
+  paidBy: string;
+  cashReceived: string;
+  change: string;
+  thanks: string;
+  poweredBy: string;
+  sstNo: (no: string) => string;
+  tel: (phone: string) => string;
+};
+
+export type Line =
+  | { kind: "logo" }
+  | { kind: "center"; text: string; bold?: boolean; big?: boolean; muted?: boolean }
+  | { kind: "pair"; left: string; right: string; bold?: boolean; big?: boolean }
+  | { kind: "note"; text: string }
+  | { kind: "rule" };
+
+const pct = (bp: number) => `${bp / 100}%`;
+
+export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currency: CurrencyCode, L: ReceiptLabels, formattedDate: string): Line[] {
+  const m = toDecimalString;
+  const out: Line[] = [];
+  if (info.logoPath) out.push({ kind: "logo" });
+  out.push({ kind: "center", text: info.businessName, bold: true, big: true });
+  if (info.companyRegNo) out.push({ kind: "center", text: info.companyRegNo });
+  if (info.sstRegNo) out.push({ kind: "center", text: L.sstNo(info.sstRegNo) });
+  for (const a of (info.address ?? "").split("\n").filter((x) => x.trim())) out.push({ kind: "center", text: a.trim() });
+  if (info.phone) out.push({ kind: "center", text: L.tel(info.phone) });
+  out.push({ kind: "rule" });
+  const title = doc.kind === "prebill" ? L.prebill : doc.split ? L.receiptSplit : L.receipt;
+  out.push({ kind: "center", text: doc.voided ? `${title} · ${L.voided}` : title, bold: true });
+  if (doc.receiptNo) out.push({ kind: "pair", left: L.receiptNo, right: doc.receiptNo });
+  out.push({ kind: "pair", left: L.table, right: doc.tableName });
+  out.push({ kind: "pair", left: L.date, right: formattedDate });
+  if (doc.orderNos.length) out.push({ kind: "pair", left: L.orders, right: doc.orderNos.join(", ") });
+  out.push({ kind: "rule" });
+  for (const l of doc.lines) {
+    out.push({ kind: "pair", left: `${l.qty} x ${l.name}`, right: m(l.unitPrice * l.qty) });
+    if (l.options.length) out.push({ kind: "note", text: l.options.map((o) => o.choice).join(", ") });
+  }
+  out.push({ kind: "rule" });
+  out.push({ kind: "pair", left: L.subtotal, right: m(doc.subtotal) });
+  if (doc.serviceCharge) out.push({ kind: "pair", left: L.service(pct(doc.serviceBp)), right: m(doc.serviceCharge) });
+  if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp)), right: m(doc.sst) });
+  if (doc.rounding) out.push({ kind: "pair", left: L.rounding, right: m(doc.rounding) });
+  out.push({ kind: "pair", left: L.total(CURRENCIES[currency].symbol), right: m(doc.total), bold: true, big: true });
+  if (doc.kind === "receipt" && doc.methodName) out.push({ kind: "pair", left: L.paidBy, right: doc.methodName });
+  if (doc.kind === "receipt" && doc.cashReceived) {
+    out.push({ kind: "pair", left: L.cashReceived, right: m(doc.cashReceived) });
+    out.push({ kind: "pair", left: L.change, right: m(doc.cashReceived - doc.total) });
+  }
+  out.push({ kind: "rule" });
+  out.push({ kind: "center", text: info.footer || L.thanks });
+  if (info.showPoweredBy) out.push({ kind: "center", text: L.poweredBy, muted: true });
+  return out;
+}

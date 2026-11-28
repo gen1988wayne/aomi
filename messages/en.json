@@ -494,7 +494,10 @@
       "empty": "Nothing to pay on this table.",
       "line": "The bill changed on another device. Please check and try again.",
       "qty": "Please check the quantities."
-    }
+    },
+    "printedUsb": "Sent to the receipt printer.",
+    "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
+    "printNoteUsb": "Prints on {name}."
   },
   "settings": {
     "title": "Settings",
@@ -603,12 +606,29 @@
       }
     },
     "printer": {
-      "title": "Printer and cash drawer",
-      "step1": "Plug the receipt printer into power and connect it to the same Wi-Fi as this device (or pair it by Bluetooth).",
-      "step2": "Plug the cash drawer cable into the printer's RJ11 port. The drawer opens when a cash receipt prints.",
-      "step3": "Tap Test print. You should see the sample receipt print.",
-      "note": "For now receipts print through this device's print dialog (choose your receipt printer, 80 mm paper). Direct thermal printing and opening the cash drawer come in the next step.",
-      "testPrint": "Test print"
+      "title": "Printer on this device",
+      "deviceHint": "Each tablet remembers its own printer. Set this up on the cashier tablet.",
+      "usbConnected": "USB printer",
+      "forget": "Forget printer",
+      "usingDialog": "No USB printer set up. Receipts open the print dialog.",
+      "connectUsb": "Connect USB printer",
+      "changeUsb": "Choose another printer",
+      "showAll": "Not listed? Show all USB devices",
+      "noUsb": "Direct USB printing needs Chrome on an Android tablet (or a computer with Chrome). On this browser, receipts use the print dialog.",
+      "connected": "Printer connected. Tap Test print.",
+      "connectFailed": "Could not connect. Unplug and plug the cable back in, then try again.",
+      "paper": "Paper width",
+      "drawerOnCash": "Open cash drawer on cash payments",
+      "testPrint": "Test print",
+      "testDrawer": "Open drawer",
+      "drawerOpened": "Drawer opened.",
+      "printerUnreachable": "The printer didn't answer. Check the USB cable and power.",
+      "setupTitle": "Set up an XPrinter XP-N160II (or similar 80 mm printer)",
+      "step1": "Plug the printer into power and switch it on. Load 80 mm paper.",
+      "step2": "Connect the printer's USB port to the tablet with a USB-C (OTG) cable or hub. A hub with charging keeps the tablet powered.",
+      "step3": "Plug the cash drawer's cable into the printer's RJ11 (drawer) port.",
+      "step4": "Open this page in Chrome on the tablet, tap Connect USB printer and choose the printer. Then tap Test print and Open drawer.",
+      "lanNote": "The printer's network (LAN) port can't be used from a web page. Use the USB cable for now; network printing for kitchen or bar printers comes with the AOMI Android app."
     }
   },
   "reports": {

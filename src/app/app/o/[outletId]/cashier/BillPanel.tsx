@@ -5,6 +5,7 @@ import { Sheet as Dialog } from "@/components/Sheet";
 import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
 import { calcTotals, cashChange, CURRENCIES, formatMoney, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
+import { usePrinter } from "@/modules/printing/usePrinter";
 import { pay } from "./actions";
 import { StatusPill, useCashierText, type Sheet } from "./Cashier";
 
@@ -33,6 +34,7 @@ export function BillPanel({
   const [confirm, setConfirm] = useState<null | { print: boolean }>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const printer = usePrinter();
   const method = methods.find((m) => m.id === methodId);
   const isCash = !!method?.cash;
   const tot = calcTotals(bill.subtotal, data.tax, cur, isCash);
@@ -79,6 +81,8 @@ export function BillPanel({
     start(async () => {
       const r = await pay(outletId, bill.label, null, methodId, cashMinor);
       setConfirm(null);
+      // Cash: open the drawer straight away (it is plugged into the receipt printer).
+      if (r.ok && r.data!.isCash) void printer.openDrawer();
       if (r.ok) onPaid(r.data!, confirm.print);
       else setError(t(`errors.${r.error}` as "errors.failed"));
     });

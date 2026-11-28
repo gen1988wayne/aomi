@@ -494,7 +494,10 @@
       "empty": "Tiada apa untuk dibayar di meja ini.",
       "line": "Bil telah berubah pada peranti lain. Sila semak dan cuba lagi.",
       "qty": "Sila semak kuantiti."
-    }
+    },
+    "printedUsb": "Dihantar ke pencetak resit.",
+    "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
+    "printNoteUsb": "Dicetak pada {name}."
   },
   "settings": {
     "title": "Tetapan",
@@ -603,12 +606,29 @@
       }
     },
     "printer": {
-      "title": "Pencetak dan laci wang",
-      "step1": "Sambungkan pencetak resit ke kuasa dan ke Wi-Fi yang sama dengan peranti ini (atau pasangkan melalui Bluetooth).",
-      "step2": "Masukkan kabel laci wang ke port RJ11 pencetak. Laci terbuka apabila resit tunai dicetak.",
-      "step3": "Tekan Cetak ujian. Anda sepatutnya nampak resit contoh dicetak.",
-      "note": "Buat masa ini resit dicetak melalui dialog cetak peranti ini (pilih pencetak resit, kertas 80 mm). Cetakan terma terus dan membuka laci wang akan datang dalam langkah seterusnya.",
-      "testPrint": "Cetak ujian"
+      "title": "Pencetak pada peranti ini",
+      "deviceHint": "Setiap tablet mengingati pencetaknya sendiri. Sediakan ini pada tablet juruwang.",
+      "usbConnected": "Pencetak USB",
+      "forget": "Lupakan pencetak",
+      "usingDialog": "Tiada pencetak USB disediakan. Resit membuka dialog cetak.",
+      "connectUsb": "Sambung pencetak USB",
+      "changeUsb": "Pilih pencetak lain",
+      "showAll": "Tiada dalam senarai? Papar semua peranti USB",
+      "noUsb": "Cetakan USB terus memerlukan Chrome pada tablet Android (atau komputer dengan Chrome). Pada pelayar ini, resit menggunakan dialog cetak.",
+      "connected": "Pencetak disambung. Tekan Cetak ujian.",
+      "connectFailed": "Tidak dapat menyambung. Cabut dan pasang semula kabel, kemudian cuba lagi.",
+      "paper": "Lebar kertas",
+      "drawerOnCash": "Buka laci wang untuk bayaran tunai",
+      "testPrint": "Cetak ujian",
+      "testDrawer": "Buka laci",
+      "drawerOpened": "Laci dibuka.",
+      "printerUnreachable": "Pencetak tidak menjawab. Semak kabel USB dan kuasa.",
+      "setupTitle": "Sediakan XPrinter XP-N160II (atau pencetak 80 mm yang serupa)",
+      "step1": "Sambungkan pencetak ke kuasa dan hidupkan. Masukkan kertas 80 mm.",
+      "step2": "Sambungkan port USB pencetak ke tablet dengan kabel atau hab USB-C (OTG). Hab dengan pengecasan memastikan tablet terus dicas.",
+      "step3": "Masukkan kabel laci wang ke port RJ11 (laci) pencetak.",
+      "step4": "Buka halaman ini dalam Chrome pada tablet, tekan Sambung pencetak USB dan pilih pencetak. Kemudian tekan Cetak ujian dan Buka laci.",
+      "lanNote": "Port rangkaian (LAN) pencetak tidak boleh digunakan dari halaman web. Gunakan kabel USB buat masa ini; cetakan rangkaian untuk pencetak dapur atau bar akan datang dengan aplikasi Android AOMI."
     }
   },
   "reports": {

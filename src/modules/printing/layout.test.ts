@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { receiptLines, type ReceiptLabels } from "./layout";
+
+const L: ReceiptLabels = {
+  receipt: "RECEIPT", receiptSplit: "RECEIPT (SPLIT)", prebill: "BILL (NOT PAID)", voided: "VOIDED", receiptNo: "Receipt no.", table: "Table", date: "Date",
+  orders: "Orders", subtotal: "Subtotal", service: (p) => `Service ${p}`, sst: (p) => `SST ${p}`, rounding: "Rounding", total: (s) => `TOTAL (${s})`,
+  paidBy: "Paid by", cashReceived: "Cash", change: "Change", thanks: "Thank you!", poweredBy: "Powered by AOMI", sstNo: (n) => `SST ${n}`, tel: (p) => `Tel ${p}`,
+};
+const info = { businessName: "Leafy", logoPath: "x/y/z.png", companyRegNo: "2026 (1-A)", sstRegNo: null, address: "12 Jalan Telawi\n\nBangsar", phone: "03-1", footer: null, showPoweredBy: true };
+const doc = {
+  kind: "receipt" as const, receiptNo: "261128-003", tableName: "Ali", at: "", orderNos: ["C005"],
+  lines: [{ name: "Kaya toast", options: [{ choice: "White" }], unitPrice: 650, qty: 1 }],
+  subtotal: 650, serviceCharge: 65, serviceBp: 1000, sst: 43, sstBp: 600, rounding: 2, total: 760, methodName: "Cash", cashReceived: 1000,
+};
+
+describe("receiptLines", () => {
+  it("has every receipt detail the brief requires, in order", () => {
+    const lines = receiptLines(doc, info, "MYR", L, "28 Nov 2026, 1:34");
+    const txt = lines.map((l) => (l.kind === "pair" ? `${l.left}=${l.right}` : l.kind === "rule" ? "---" : l.kind === "logo" ? "[logo]" : l.text));
+    expect(txt).toEqual([
+      "[logo]", "Leafy", "2026 (1-A)", "12 Jalan Telawi", "Bangsar", "Tel 03-1", "---", "RECEIPT",
+      "Receipt no.=261128-003", "Table=Ali", "Date=28 Nov 2026, 1:34", "Orders=C005", "---",
+      "1 x Kaya toast=6.50", "White", "---",
+      "Subtotal=6.50", "Service 10%=0.65", "SST 6%=0.43", "Rounding=0.02", "TOTAL (RM)=7.60", "Paid by=Cash", "Cash=10.00", "Change=2.40", "---",
+      "Thank you!", "Powered by AOMI",
+    ]);
+  });
+  it("pre-bill has no payment lines; split and voided are marked", () => {
+    const pre = receiptLines({ ...doc, kind: "prebill", receiptNo: undefined }, { ...info, logoPath: null }, "MYR", L, "d");
+    expect(pre.some((l) => l.kind === "pair" && (l.left === "Paid by" || l.left === "Change"))).toBe(false);
+    expect(pre.find((l) => l.kind === "center" && l.bold && !l.big)).toMatchObject({ text: "BILL (NOT PAID)" });
+    const split = receiptLines({ ...doc, split: true, voided: true }, info, "MYR", L, "d");
+    expect(split.find((l) => l.kind === "center" && l.text.startsWith("RECEIPT"))).toMatchObject({ text: "RECEIPT (SPLIT) · VOIDED" });
+  });
+});

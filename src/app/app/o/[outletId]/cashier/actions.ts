@@ -178,3 +178,12 @@ export async function closeShift(outletId: string, shiftId: string, counted: num
   if (error) return fail(error);
   return done(outletId, data as ShiftSummary);
 }
+
+/** Staff handled a customer's "Call waiter" / "Request bill". */
+export async function finishCall(outletId: string, callId: string): Promise<CashierResult> {
+  const g = await guard(outletId, "orders.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(callId).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.rpc("finish_table_call", { p_call: callId });
+  return error ? fail(error) : done(outletId);
+}

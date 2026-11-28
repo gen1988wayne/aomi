@@ -288,9 +288,17 @@
       "tooMany": "Too many orders from this table. Please ask our staff.",
       "invalid": "Something is wrong with this order. Please try again.",
       "notFound": "This table's QR code is no longer valid. Please ask our staff.",
-      "failed": "Order not sent. Please check your connection and try again."
+      "failed": "Order not sent. Please check your connection and try again.",
+      "tooManyCalls": "You've called many times. Please wave to the staff.",
+      "callFailed": "Couldn't reach the staff. Please check your internet and try again."
     },
-    "promotion": "Promotion {n}"
+    "promotion": "Promotion {n}",
+    "callWaiter": "🔔 Call waiter",
+    "requestBill": "🧾 Request bill",
+    "waiterOnTheWay": "✓ Waiter called",
+    "billOnTheWay": "✓ Bill requested",
+    "waiterCalled": "We've told the staff. Someone will come to your table soon.",
+    "billRequested": "We've told the staff. Your bill is on the way."
   },
   "kitchen": {
     "title": "Kitchen",
@@ -526,7 +534,12 @@
     "shiftOpened": "Shift opened.",
     "shiftSince": "Shift · since {time}",
     "openShift": "Open shift",
-    "noShift": "No shift open. Open one to start the day with your opening cash."
+    "noShift": "No shift open. Open one to start the day with your opening cash.",
+    "calls": {
+      "waiter": "Calling waiter",
+      "bill": "Wants the bill",
+      "done": "Done"
+    }
   },
   "settings": {
     "title": "Settings",

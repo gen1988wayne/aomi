@@ -288,9 +288,17 @@
       "tooMany": "Terlalu banyak pesanan dari meja ini. Sila tanya kakitangan kami.",
       "invalid": "Ada masalah dengan pesanan ini. Sila cuba lagi.",
       "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
-      "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi."
+      "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi.",
+      "tooManyCalls": "Anda sudah memanggil banyak kali. Sila lambai kepada staf.",
+      "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi."
     },
-    "promotion": "Promosi {n}"
+    "promotion": "Promosi {n}",
+    "callWaiter": "🔔 Panggil pelayan",
+    "requestBill": "🧾 Minta bil",
+    "waiterOnTheWay": "✓ Pelayan dipanggil",
+    "billOnTheWay": "✓ Bil diminta",
+    "waiterCalled": "Kami sudah beritahu staf. Seseorang akan datang ke meja anda sebentar lagi.",
+    "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa."
   },
   "kitchen": {
     "title": "Dapur",
@@ -526,7 +534,12 @@
     "shiftOpened": "Syif dibuka.",
     "shiftSince": "Syif · sejak {time}",
     "openShift": "Buka syif",
-    "noShift": "Tiada syif dibuka. Buka satu untuk memulakan hari dengan tunai pembukaan anda."
+    "noShift": "Tiada syif dibuka. Buka satu untuk memulakan hari dengan tunai pembukaan anda.",
+    "calls": {
+      "waiter": "Panggil pelayan",
+      "bill": "Minta bil",
+      "done": "Selesai"
+    }
   },
   "settings": {
     "title": "Tetapan",

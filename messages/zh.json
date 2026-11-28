@@ -288,9 +288,17 @@
       "tooMany": "此桌下单次数过多，请联系店员。",
       "invalid": "订单有问题，请重试。",
       "notFound": "此桌的二维码已失效，请联系店员。",
-      "failed": "订单未发送，请检查网络后重试。"
+      "failed": "订单未发送，请检查网络后重试。",
+      "tooManyCalls": "您已呼叫多次，请向店员招手。",
+      "callFailed": "无法通知店员，请检查网络后再试。"
     },
-    "promotion": "促销 {n}"
+    "promotion": "促销 {n}",
+    "callWaiter": "🔔 呼叫服务员",
+    "requestBill": "🧾 请求结账",
+    "waiterOnTheWay": "✓ 已呼叫服务员",
+    "billOnTheWay": "✓ 已请求结账",
+    "waiterCalled": "已通知店员，很快会有人到您的桌前。",
+    "billRequested": "已通知店员，账单马上送到。"
   },
   "kitchen": {
     "title": "厨房",
@@ -526,7 +534,12 @@
     "shiftOpened": "已开班。",
     "shiftSince": "本班 · {time} 开始",
     "openShift": "开班",
-    "noShift": "还没有开班。请开班并输入开班现金，开始今天的营业。"
+    "noShift": "还没有开班。请开班并输入开班现金，开始今天的营业。",
+    "calls": {
+      "waiter": "呼叫服务员",
+      "bill": "要结账",
+      "done": "已处理"
+    }
   },
   "settings": {
     "title": "设置",

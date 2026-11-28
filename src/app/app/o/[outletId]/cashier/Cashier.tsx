@@ -1,9 +1,10 @@
 "use client";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { ItemPicker, Qty } from "@/components/ItemPicker";
-import type { BillRow, CashierData, PaymentMethod } from "@/modules/cashier/data";
+import type { BillRow, CashierData, PaymentMethod, TableCall } from "@/modules/cashier/data";
+import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
 import { billsByTable, tableGrid, type TableBill } from "@/modules/cashier/view";
 import { pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
@@ -17,7 +18,7 @@ import { useOnline, useOutbox, type Outcome, type Runner } from "@/modules/offli
 import { priceCart } from "@/modules/ordering/ordering";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import type { Line } from "@/modules/printing/layout";
-import { pay, sendToKitchen } from "./actions";
+import { finishCall, pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
@@ -138,6 +139,55 @@ export function Cashier({
     }, 5000);
     return () => clearInterval(id);
   }, [router, sheet, picking]);
+
+  // Customer calls ("Call waiter" / "Request bill"): ring once for each new one.
+  const calls = useMemo(() => data.calls ?? [], [data.calls]);
+  const [doneCalls, setDoneCalls] = useState<string[]>([]);
+  const waitingCalls = calls.filter((c) => !doneCalls.includes(c.id));
+  const heardCalls = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const unlock = () => unlockAudio();
+    window.addEventListener("pointerdown", unlock, { once: true });
+    return () => window.removeEventListener("pointerdown", unlock);
+  }, []);
+  useEffect(() => {
+    if (heardCalls.current === null) {
+      heardCalls.current = new Set(calls.map((c) => c.id));
+      return;
+    }
+    const fresh = calls.filter((c) => !heardCalls.current!.has(c.id));
+    fresh.forEach((c) => heardCalls.current!.add(c.id));
+    if (fresh.length) {
+      try {
+        playSound("chime");
+      } catch {}
+    }
+  }, [calls]);
+  function markCallDone(c: TableCall) {
+    setDoneCalls((d) => [...d, c.id]);
+    void finishCall(outletId, c.id).then((r) => {
+      if (!r.ok) {
+        setDoneCalls((d) => d.filter((x) => x !== c.id));
+        setMsg({ text: t(`errors.${r.error}` as "errors.failed"), bad: true });
+      }
+    });
+  }
+  const callList = (list: TableCall[]) =>
+    list.length ? (
+      <div role="alert" className="flex flex-col gap-1.5 rounded-xl border-2 border-warn bg-[color-mix(in_srgb,var(--warn)_14%,transparent)] p-3">
+        {list.map((c) => (
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold">
+              {c.kind === "waiter" ? "🔔" : "🧾"} {text.tableName(c.tableLabel)} · {t(c.kind === "waiter" ? "calls.waiter" : "calls.bill")}
+              <span className="ml-1.5 text-[13px] font-normal text-muted">{f.relativeTime(new Date(c.createdAt), new Date(data.loadedAt))}</span>
+            </span>
+            <button className="btn min-h-9 px-3 py-1.5 text-sm" disabled={!online} onClick={() => markCallDone(c)}>
+              {t("calls.done")}
+            </button>
+          </div>
+        ))}
+      </div>
+    ) : null;
 
   const openOrders = useMemo(() => applyOutbox(data.open, outbox.ops), [data.open, outbox.ops]);
   const bills = useMemo(() => billsByTable(openOrders), [openOrders]);
@@ -354,6 +404,7 @@ export function Cashier({
           </div>
         </div>
         {banner}
+        {callList(waitingCalls)}
         {!data.shift && online ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
             <span>{t("noShift")}</span>
@@ -370,7 +421,14 @@ export function Cashier({
               onClick={() => open({ label: g.label, tableId: g.tableId })}
               className={`flex min-h-24 flex-col gap-1 rounded-[14px] border bg-card p-3.5 text-left ${g.bill ? "border-brand shadow-[inset_0_0_0_1px_var(--brand)]" : "border-line"}`}
             >
-              <b>{text.tableName(g.label)}</b>
+              <span className="flex items-start justify-between gap-1">
+                <b>{text.tableName(g.label)}</b>
+                {waitingCalls.some((c) => c.tableLabel === g.label) ? (
+                  <span className="rounded-full bg-warn px-2 py-0.5 text-xs font-bold whitespace-nowrap text-[#1f1a17]">
+                    {waitingCalls.filter((c) => c.tableLabel === g.label).map((c) => (c.kind === "waiter" ? "🔔" : "🧾")).join(" ")}
+                  </span>
+                ) : null}
+              </span>
               {g.bill ? (
                 <>
                   <span className="font-bold tabular-nums">{formatMoney(g.bill.subtotal, cur)}</span>
@@ -514,6 +572,7 @@ export function Cashier({
         </div>
       </div>
       {banner ? <div className="mb-3">{banner}</div> : null}
+      {waitingCalls.some((c) => c.tableLabel === sel.label) ? <div className="mb-3">{callList(waitingCalls.filter((c) => c.tableLabel === sel.label))}</div> : null}
       {message ? <div className="mb-3">{message}</div> : null}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
         <section className="flex flex-col gap-3">

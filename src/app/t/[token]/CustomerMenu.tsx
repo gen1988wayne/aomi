@@ -10,8 +10,8 @@ import { mediaUrl } from "@/modules/media/media";
 import { priceSelection } from "@/modules/menu/menu";
 import { formatMoney } from "@/modules/money";
 import { mergeCartLine, type CartLine } from "@/modules/ordering/ordering";
-import type { CustomerOrder, PublicItem, PublicTable } from "@/modules/ordering/public";
-import { placeQrOrder } from "./actions";
+import type { CallKind, CustomerOrder, PublicItem, PublicTable } from "@/modules/ordering/public";
+import { callStaff, placeQrOrder } from "./actions";
 import { ItemPicker, Qty } from "@/components/ItemPicker";
 
 const EMPTY_CART: CartLine[] = [];
@@ -29,6 +29,8 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const [picking, setPicking] = useState<PublicItem | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [calls, setCalls] = useState<CallKind[]>([]);
+  const [calling, setCalling] = useState<CallKind | null>(null);
   const [notice, setNotice] = useState<{ key: string; values?: Record<string, string>; bad?: boolean } | null>(null);
   const noticeText = notice ? t(notice.key as "placed", notice.values as { no: string }) : "";
   const [pending, start] = useTransition();
@@ -40,7 +42,11 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const poll = useCallback(async () => {
     try {
       const r = await fetch(`/t/${encodeURIComponent(token)}/status?s=${browserSessionId()}`, { cache: "no-store" });
-      if (r.ok) setOrders((await r.json()).orders);
+      if (r.ok) {
+        const s = await r.json();
+        setOrders(s.orders);
+        setCalls(s.calls);
+      }
     } catch {}
   }, [token]);
   useEffect(() => {
@@ -67,6 +73,24 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const tableName = /^\d+$/.test(data.table.label) ? tt("tableN", { n: data.table.label }) : data.table.label;
   const cover = mediaUrl(data.outlet.coverPath);
   const logo = mediaUrl(data.outlet.logoPath);
+
+  async function call(kind: CallKind) {
+    if (calling || calls.includes(kind)) return;
+    setCalling(kind);
+    try {
+      const r = await callStaff(token, kind);
+      if (r.ok) {
+        setCalls((c) => [...c, kind]);
+        setNotice({ key: kind === "waiter" ? "waiterCalled" : "billRequested" });
+      } else {
+        setNotice({ key: r.error === "tooMany" ? "errors.tooManyCalls" : "errors.callFailed", bad: true });
+      }
+    } catch {
+      setNotice({ key: "errors.callFailed", bad: true });
+    } finally {
+      setCalling(null);
+    }
+  }
 
   function placeOrder() {
     if (!cart.length) return;
@@ -133,6 +157,23 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
             <h1 className="text-[17px] font-bold">{data.businessName}</h1>
             <div className="text-[13px] text-muted">{tableName}</div>
           </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 px-[18px] pt-3.5">
+          {(["waiter", "bill"] as const).map((k) => {
+            const waiting = calls.includes(k);
+            return (
+              <button
+                key={k}
+                className={`btn btn-sec min-h-12 whitespace-normal ${waiting ? "border-ok text-ok" : "border-brand text-brand"}`}
+                aria-pressed={waiting}
+                disabled={calling !== null && !waiting}
+                onClick={() => void call(k)}
+              >
+                {waiting ? t(k === "waiter" ? "waiterOnTheWay" : "billOnTheWay") : t(k === "waiter" ? "callWaiter" : "requestBill")}
+              </button>
+            );
+          })}
         </div>
 
         {data.outlet.voucherPaths.length ? (

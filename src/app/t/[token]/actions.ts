@@ -48,3 +48,16 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
   const row = (data as { order_id: string; order_no: string }[])[0];
   return { ok: true, orderNo: row.order_no };
 }
+
+export type CallStaffResult = { ok: true } | { ok: false; error: "invalid" | "notFound" | "tooMany" | "failed" };
+
+/** Customer taps "Call waiter" or "Request bill". Repeated taps reuse the waiting call. */
+export async function callStaff(token: string, kind: "waiter" | "bill"): Promise<CallStaffResult> {
+  if (kind !== "waiter" && kind !== "bill") return { ok: false, error: "invalid" };
+  const pub = await loadPublicTable(token);
+  const db = createAdminClient();
+  if (!pub || !db) return { ok: false, error: "notFound" };
+  const { error } = await db.rpc("call_table", { p_table: pub.table.id, p_kind: kind });
+  if (error) return { ok: false, error: error.hint === "rate" ? "tooMany" : "failed" };
+  return { ok: true };
+}

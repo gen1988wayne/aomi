@@ -92,14 +92,21 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
 
 export type CustomerOrder = { id: string; orderNo: string; status: "new" | "preparing" | "ready" | "served"; itemCount: number; createdAt: string };
 
-/** This browser's orders at this table today (not cancelled). */
-export async function loadCustomerOrders(token: string, session: string): Promise<CustomerOrder[]> {
-  if (!TOKEN_RE.test(token) || !/^[0-9a-f-]{36}$/i.test(session)) return [];
+export type CallKind = "waiter" | "bill";
+export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[] };
+
+/** This browser's orders at this table today (not cancelled), and the table's waiting staff calls. */
+export async function loadCustomerStatus(token: string, session: string): Promise<CustomerStatus> {
+  const none: CustomerStatus = { orders: [], calls: [] };
+  if (!TOKEN_RE.test(token)) return none;
   const db = createAdminClient();
-  if (!db) return [];
+  if (!db) return none;
   const { data: t } = await db.from("dining_tables").select("id").eq("qr_token", token).maybeSingle();
-  if (!t) return [];
+  if (!t) return none;
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  const { data: callRows } = await db.from("table_calls").select("kind").eq("table_id", t.id).is("done_at", null).gte("created_at", since);
+  const calls = (callRows ?? []).map((c) => c.kind as CallKind);
+  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls };
   const { data } = await db
     .from("orders")
     .select("id, order_no, status, created_at, order_lines ( qty )")
@@ -108,11 +115,12 @@ export async function loadCustomerOrders(token: string, session: string): Promis
     .is("cancelled_at", null)
     .gte("created_at", since)
     .order("created_at");
-  return (data ?? []).map((o) => ({
+  const orders = (data ?? []).map((o) => ({
     id: o.id,
     orderNo: o.order_no,
     status: o.status,
     createdAt: o.created_at,
     itemCount: (o.order_lines as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
   }));
+  return { orders, calls };
 }

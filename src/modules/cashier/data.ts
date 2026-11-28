@@ -43,6 +43,9 @@ export type BillRow = {
 export type CancelledOrder = { id: string; orderNo: string; tableLabel: string; createdAt: string; reason: string; note: string; subtotal: number };
 export type Removal = { id: string; name: string; qty: number; unitPrice: number; reason: string; note: string; removedAt: string };
 
+/** A customer's "Call waiter" / "Request bill" waiting for staff. */
+export type TableCall = { id: string; tableLabel: string; kind: "waiter" | "bill"; createdAt: string };
+
 export type CashierData = {
   /** When the server built this (to compare with the copy saved on the tablet). */
   loadedAt: string;
@@ -58,6 +61,8 @@ export type CashierData = {
   receipt: ReceiptInfo;
   /** The open shift with live figures, or null. */
   shift: ShiftSummary | null;
+  /** Waiting customer calls, oldest first. */
+  calls: TableCall[];
 };
 
 export const BILL_COLUMNS =
@@ -107,7 +112,8 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   if (error) throw error;
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand, openShift] = await Promise.all([
+  const callsSince = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  const [tables, orders, bills, cancelled, removed, brand, openShift, calls] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -121,6 +127,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("order_line_removals").select("id, name, qty, unit_price, reason, note, removed_at").eq("outlet_id", outletId).gte("removed_at", today).order("removed_at", { ascending: false }),
     db.rpc("has_addon", { p_outlet: outletId, p_addon: "remove_branding" }),
     db.from("shifts").select("id").eq("outlet_id", outletId).is("closed_at", null).maybeSingle(),
+    db.from("table_calls").select("id, table_label, kind, created_at").eq("outlet_id", outletId).is("done_at", null).gte("created_at", callsSince).order("created_at"),
   ]);
   const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
@@ -165,5 +172,6 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       showPoweredBy: brand.data !== true,
     },
     shift,
+    calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
   };
 }

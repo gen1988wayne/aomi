@@ -23,12 +23,15 @@ export function ReasonSheet({
   outletId,
   target,
   currency,
+  needsPin,
   onClose,
   onDone,
 }: {
   outletId: string;
   target: ReasonTarget;
   currency: CurrencyCode;
+  /** Cashiers and waiters need a manager's PIN. */
+  needsPin: boolean;
   onClose: () => void;
   onDone: (message: string) => void;
 }) {
@@ -37,6 +40,7 @@ export function ReasonSheet({
   const [reason, setReason] = useState<string>(reasons[0]);
   const [note, setNote] = useState("");
   const [qty, setQty] = useState(1);
+  const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const text = useCashierText([]);
@@ -63,10 +67,11 @@ export function ReasonSheet({
     start(async () => {
       const r =
         target.kind === "remove"
-          ? await removeLine(outletId, target.line.id, qty, reason, note)
+          ? await removeLine(outletId, target.line.id, qty, reason, note, needsPin ? pin : null)
           : target.kind === "cancel"
-            ? await cancelOrder(outletId, target.order.id, reason, note)
-            : await voidBill(outletId, target.bill.id, reason, note);
+            ? await cancelOrder(outletId, target.order.id, reason, note, needsPin ? pin : null)
+            : await voidBill(outletId, target.bill.id, reason, note, needsPin ? pin : null);
+      if (!r.ok && r.error === "pinWrong") setPin("");
       if (r.ok) onDone(target.kind === "remove" ? t("removedMsg") : target.kind === "cancel" ? t("cancelledMsg", { no: target.order.orderNo }) : t("voidedMsg"));
       else setError(t(`errors.${r.error}` as "errors.failed"));
     });
@@ -81,7 +86,7 @@ export function ReasonSheet({
           <button className="btn btn-sec grow" onClick={onClose}>
             {t("back")}
           </button>
-          <button className="btn grow bg-bad text-white" disabled={pending} onClick={confirm}>
+          <button className="btn grow bg-bad text-white" disabled={pending || (needsPin && !/^[0-9]{4,6}$/.test(pin))} onClick={confirm}>
             {target.kind === "remove" ? t("removeItem") : target.kind === "cancel" ? t("confirmCancel") : t("void")}
           </button>
         </>
@@ -111,6 +116,22 @@ export function ReasonSheet({
         {t("noteOptional")}
         <input className="inp" value={note} maxLength={200} placeholder={t("notePh")} onChange={(e) => setNote(e.target.value)} />
       </label>
+      {needsPin ? (
+        <label className="field">
+          {t("managerPin")}
+          <input
+            className="inp max-w-48 text-center text-2xl tracking-[0.5em]"
+            type="password"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            value={pin}
+            onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, ""))}
+            aria-describedby="pin-hint"
+          />
+          <span id="pin-hint" className="text-xs font-normal">{t("managerPinHint")}</span>
+        </label>
+      ) : null}
       {error ? <p role="alert" className="m-0 font-semibold text-bad">{error}</p> : null}
     </Sheet>
   );

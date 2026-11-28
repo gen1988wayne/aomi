@@ -40,6 +40,7 @@ select id as outlet from public.outlets where business_id = :'biz' \gset
 insert into public.business_members (business_id, user_id, role) values
   (:'biz', '00000000-0000-0000-0000-00000000000c', 'cashier'), (:'biz', '00000000-0000-0000-0000-00000000000e', 'kitchen');
 update public.outlets set sst_bp = 600, service_charge_bp = 1000 where id = :'outlet';
+select public.set_my_pin(:'biz', '2468');
 select public.import_menu_items(:'outlet', '[{"name":"Latte","price":990},{"name":"Toast","price":650},{"name":"Nasi","price":1290}]'::jsonb);
 select id as latte from public.menu_items where name = 'Latte' \gset
 select id as toast from public.menu_items where name = 'Toast' \gset
@@ -98,12 +99,12 @@ set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 select id as toast_line from public.order_lines where order_id = :'oa' and name = 'Toast' \gset
 \set ON_ERROR_STOP 0
-select public.remove_order_line(:'toast_line', 1, '  ');
-select public.remove_order_line(:'latte_line', 5, 'wrong');
+select public.remove_order_line(:'toast_line', 1, '  ', '', '2468');
+select public.remove_order_line(:'latte_line', 5, 'wrong', '', '2468');
 -- order B is partly paid → cannot cancel
-select public.cancel_order(:'ob', 'changedMind');
+select public.cancel_order(:'ob', 'changedMind', '', '2468');
 \set ON_ERROR_STOP 1
-select public.remove_order_line(:'toast_line', 1, 'outOfStock', 'ran out');
+select public.remove_order_line(:'toast_line', 1, 'outOfStock', 'ran out', '2468');
 reset role;
 do $$ begin
   assert (select count(*) from public.order_line_removals where reason = 'outOfStock' and note = 'ran out' and qty = 1) = 1, 'removal logged';
@@ -147,11 +148,11 @@ end $$;
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 \set ON_ERROR_STOP 0
-select public.void_bill(:'split_bill', '');
+select public.void_bill(:'split_bill', '', '', '2468');
 \set ON_ERROR_STOP 1
-select public.void_bill(:'split_bill', 'wrongMethod', 'customer paid cash');
+select public.void_bill(:'split_bill', 'wrongMethod', 'customer paid cash', '2468');
 \set ON_ERROR_STOP 0
-select public.void_bill(:'split_bill', 'again');
+select public.void_bill(:'split_bill', 'again', '', '2468');
 \set ON_ERROR_STOP 1
 reset role;
 do $$ begin
@@ -162,7 +163,7 @@ end $$;
 -- Void the full bill too → all lines unpaid, twins re-joined into single lines
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
-select public.void_bill(:'full_bill', 'mistake');
+select public.void_bill(:'full_bill', 'mistake', '', '2468');
 reset role;
 do $$ begin
   assert (select count(*) from public.order_lines where bill_id is not null) = 0, 'all unpaid';
@@ -193,7 +194,7 @@ select public.set_payment_methods(:'outlet', '[{"id":"cash","on":true},{"id":"x"
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 select public.set_payment_methods(:'outlet', '[{"id":"cash","on":true}]'::jsonb);
 \set ON_ERROR_STOP 1
-select public.void_bill(id, 'test') from public.bills where voided_at is null;
+select public.void_bill(id, 'test', '', '2468') from public.bills where voided_at is null;
 \set ON_ERROR_STOP 0
 select public.pay_bill(:'outlet', '1', null, 'card');
 \set ON_ERROR_STOP 1

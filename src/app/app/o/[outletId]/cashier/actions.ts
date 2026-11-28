@@ -15,6 +15,12 @@ export type CashierResult<T = undefined> = { ok: true; data?: T } | { ok: false;
 const uuid = z.uuid();
 const reasonSchema = z.string().trim().min(1).max(80);
 const noteSchema = z.string().trim().max(200).default("");
+const pinSchema = z.string().regex(/^[0-9]{4,6}$/).nullable();
+
+/** Approval-gated actions return "pinWrong" (as data, so the attempt is recorded) or nothing. */
+function approved(data: unknown): CashierResult | null {
+  return data === "pinWrong" ? { ok: false, error: "pinWrong" } : null;
+}
 
 async function guard(outletId: string, permission: Permission) {
   const ctx = await getOutletContext(outletId);
@@ -25,7 +31,7 @@ async function guard(outletId: string, permission: Permission) {
 function fail(error: { code?: string; hint?: string | null } | null): CashierResult<never> {
   if (error?.code === "42501") return { ok: false, error: "notAllowed" };
   const hint = error?.hint ?? "";
-  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty"].includes(hint)) return { ok: false, error: hint };
+  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin"].includes(hint)) return { ok: false, error: hint };
   return { ok: false, error: "failed" };
 }
 
@@ -72,20 +78,20 @@ export async function sendToKitchen(
   return done(outletId, { orderNo: (data as { order_no: string }[])[0].order_no });
 }
 
-export async function removeLine(outletId: string, lineId: string, qty: number, reason: string, note: string): Promise<CashierResult> {
+export async function removeLine(outletId: string, lineId: string, qty: number, reason: string, note: string, pin: string | null): Promise<CashierResult> {
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(lineId).success || !reasonSchema.safeParse(reason).success || !Number.isInteger(qty)) return { ok: false, error: "invalid" };
-  const { error } = await g.db.rpc("remove_order_line", { p_line: lineId, p_qty: qty, p_reason: reason, p_note: noteSchema.parse(note) });
-  return error ? fail(error) : done(outletId);
+  if (!uuid.safeParse(lineId).success || !reasonSchema.safeParse(reason).success || !Number.isInteger(qty) || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  const { data, error } = await g.db.rpc("remove_order_line", { p_line: lineId, p_qty: qty, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
+  return error ? fail(error) : (approved(data) ?? done(outletId));
 }
 
-export async function cancelOrder(outletId: string, orderId: string, reason: string, note: string): Promise<CashierResult> {
+export async function cancelOrder(outletId: string, orderId: string, reason: string, note: string, pin: string | null): Promise<CashierResult> {
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(orderId).success || !reasonSchema.safeParse(reason).success) return { ok: false, error: "invalid" };
-  const { error } = await g.db.rpc("cancel_order", { p_order: orderId, p_reason: reason, p_note: noteSchema.parse(note) });
-  return error ? fail(error) : done(outletId);
+  if (!uuid.safeParse(orderId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  const { data, error } = await g.db.rpc("cancel_order", { p_order: orderId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
+  return error ? fail(error) : (approved(data) ?? done(outletId));
 }
 
 export async function moveTable(outletId: string, fromLabel: string, to: { tableId: string | null; label: string }): Promise<CashierResult> {
@@ -134,10 +140,10 @@ export async function pay(
   return done(outletId, toBillRow(bill as Record<string, unknown>));
 }
 
-export async function voidBill(outletId: string, billId: string, reason: string, note: string): Promise<CashierResult> {
+export async function voidBill(outletId: string, billId: string, reason: string, note: string, pin: string | null): Promise<CashierResult> {
   const g = await guard(outletId, "payments.void");
   if (!g) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(billId).success || !reasonSchema.safeParse(reason).success) return { ok: false, error: "invalid" };
-  const { error } = await g.db.rpc("void_bill", { p_bill: billId, p_reason: reason, p_note: noteSchema.parse(note) });
-  return error ? fail(error) : done(outletId);
+  if (!uuid.safeParse(billId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  const { data, error } = await g.db.rpc("void_bill", { p_bill: billId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
+  return error ? fail(error) : (approved(data) ?? done(outletId));
 }

@@ -495,7 +495,11 @@
       "method": "Cara bayaran itu telah dimatikan.",
       "empty": "Tiada apa untuk dibayar di meja ini.",
       "line": "Bil telah berubah pada peranti lain. Sila semak dan cuba lagi.",
-      "qty": "Sila semak kuantiti."
+      "qty": "Sila semak kuantiti.",
+      "pinWrong": "PIN salah. Sila cuba lagi.",
+      "pinRequired": "PIN pengurus diperlukan untuk ini.",
+      "pinLocked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit.",
+      "noManagerPin": "Belum ada PIN pengurus. Minta pemilik tetapkan dalam Tetapan → PIN pengurus."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -512,7 +516,9 @@
     "waitingSync": "Menunggu penyelarasan",
     "needsInternet": "Perlu internet",
     "notSynced": "belum dihantar",
-    "paidOffline": "Dibayar semasa luar talian. Nombor resit diberi apabila internet pulih."
+    "paidOffline": "Dibayar semasa luar talian. Nombor resit diberi apabila internet pulih.",
+    "managerPin": "PIN pengurus",
+    "managerPinHint": "Pengurus atau pemilik masukkan PIN mereka untuk meluluskan ini."
   },
   "settings": {
     "title": "Tetapan",
@@ -525,7 +531,8 @@
       "branding": "Jenama",
       "display": "Paparan",
       "plan": "Pelan & tambahan",
-      "printer": "Pencetak"
+      "printer": "Pencetak",
+      "pin": "PIN pengurus"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -644,6 +651,23 @@
       "step3": "Masukkan kabel laci wang ke port RJ11 (laci) pencetak.",
       "step4": "Buka halaman ini dalam Chrome pada tablet, tekan Sambung pencetak USB dan pilih pencetak. Kemudian tekan Cetak ujian dan Buka laci.",
       "lanNote": "Port rangkaian (LAN) pencetak tidak boleh digunakan dari halaman web. Gunakan kabel USB buat masa ini; cetakan rangkaian untuk pencetak dapur atau bar akan datang dengan aplikasi Android AOMI."
+    },
+    "pin": {
+      "title": "PIN pengurus",
+      "hint": "Juruwang dan pelayan memerlukan PIN pemilik atau pengurus untuk membuang item, membatalkan pesanan dan membatalkan resit. Setiap pemilik dan pengurus menetapkan PIN sendiri. Pemilik dan pengurus tidak perlu memasukkannya sendiri.",
+      "isSet": "PIN anda sudah ditetapkan.",
+      "notSet": "Anda belum menetapkan PIN. Selagi tiada pemilik atau pengurus menetapkannya, juruwang tidak boleh membuang item, membatalkan pesanan atau resit.",
+      "newPin": "PIN baru (4–6 digit)",
+      "again": "Taip sekali lagi",
+      "format": "Gunakan 4 hingga 6 digit.",
+      "mismatch": "Kedua-dua PIN berbeza.",
+      "saved": "PIN disimpan. Jangan kongsi dengan juruwang.",
+      "failed": "Tidak dapat simpan. Sila cuba lagi.",
+      "set": "Tetapkan PIN",
+      "change": "Tukar PIN",
+      "always": "Sentiasa minta PIN di cawangan ini",
+      "alwaysHint": "Hidupkan jika kakitangan menggunakan log masuk pemilik di juruwang. Membuang item, membatal dan membatalkan resit akan sentiasa memerlukan PIN pengurus, walaupun dengan log masuk pemilik. Tetapkan PIN anda dahulu.",
+      "saved2": "Disimpan."
     }
   },
   "reports": {

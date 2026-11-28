@@ -13,7 +13,7 @@ import { usePrinter } from "@/modules/printing/usePrinter";
 import { useCashierText } from "../cashier/Cashier";
 import { ReceiptSheet } from "../cashier/CashierSheets";
 import type { ReceiptDoc } from "../cashier/Receipt";
-import { saveBranding, saveBusiness, savePaymentMethods, saveTaxes, saveTheme, type SettingsResult } from "./actions";
+import { saveBranding, saveBusiness, savePaymentMethods, savePinAlways, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
 
 function useSaver() {
   const t = useTranslations("settings");
@@ -208,6 +208,72 @@ export function PaymentsForm({ outletId, initial }: { outletId: string; initial:
       <button className="btn self-start" disabled={s.pending} onClick={() => s.run(() => savePaymentMethods(outletId, list))}>
         {tc("save")}
       </button>
+    </Card>
+  );
+}
+
+// ----------------------------------------------------------------- manager PIN
+export function PinForm({ outletId, hasPin, pinAlways }: { outletId: string; hasPin: boolean; pinAlways: boolean }) {
+  const t = useTranslations("settings.pin");
+  const [pin, setPin] = useState("");
+  const [again, setAgain] = useState("");
+  const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [pending, start] = useTransition();
+  const [always, setAlways] = useState(pinAlways);
+  const valid = /^[0-9]{4,6}$/.test(pin);
+  const digits = (v: string) => v.replace(/[^0-9]/g, "").slice(0, 6);
+  return (
+    <Card title={t("title")} hint={t("hint")}>
+      <p className="m-0 rounded-xl bg-soft p-3 text-sm">{hasPin ? t("isSet") : t("notSet")}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="field">
+          {t("newPin")}
+          <input className="inp text-center text-xl tracking-[0.4em]" type="password" inputMode="numeric" autoComplete="new-password" value={pin} onChange={(e) => setPin(digits(e.target.value))} />
+        </label>
+        <label className="field">
+          {t("again")}
+          <input className="inp text-center text-xl tracking-[0.4em]" type="password" inputMode="numeric" autoComplete="new-password" value={again} onChange={(e) => setAgain(digits(e.target.value))} />
+        </label>
+      </div>
+      {pin && !valid ? <p className="m-0 text-sm text-muted">{t("format")}</p> : null}
+      {again && pin !== again ? <p className="m-0 text-sm font-semibold text-bad">{t("mismatch")}</p> : null}
+      {msg ? (
+        <p role={msg.bad ? "alert" : "status"} className={`m-0 rounded-xl bg-soft p-3 text-sm font-semibold ${msg.bad ? "text-bad" : ""}`}>
+          {msg.text}
+        </p>
+      ) : null}
+      <button
+        className="btn self-start"
+        disabled={pending || !valid || pin !== again}
+        onClick={() =>
+          start(async () => {
+            const r = await setMyPin(outletId, pin);
+            setPin("");
+            setAgain("");
+            setMsg(r.ok ? { text: t("saved") } : { text: t(r.error === "pinFormat" ? "format" : "failed"), bad: true });
+          })
+        }
+      >
+        {hasPin ? t("change") : t("set")}
+      </button>
+      <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+        <div>
+          <b>{t("always")}</b>
+          <div className="text-sm text-muted">{t("alwaysHint")}</div>
+        </div>
+        <Switch
+          on={always}
+          label={t("always")}
+          disabled={pending || (!hasPin && !always)}
+          onChange={(v) =>
+            start(async () => {
+              const r = await savePinAlways(outletId, v);
+              if (r.ok) setAlways(v);
+              setMsg(r.ok ? { text: t("saved2") } : { text: t("failed"), bad: true });
+            })
+          }
+        />
+      </div>
     </Card>
   );
 }

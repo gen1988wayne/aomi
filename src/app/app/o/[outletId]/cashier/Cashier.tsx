@@ -77,8 +77,10 @@ export function Cashier({
   outletId,
   data: freshData,
   menu: freshMenu,
+  needsPin,
 }: {
   outletId: string;
+  needsPin: boolean;
   data: CashierData;
   menu: { categories: Category[]; items: MenuItem[] };
 }) {
@@ -255,7 +257,7 @@ export function Cashier({
         />
       ) : null}
       {sheet?.kind === "reason" ? (
-        <ReasonSheet outletId={outletId} target={sheet.target} currency={cur} onClose={() => setSheet(null)} onDone={(m) => { setSheet(null); setMsg({ text: m }); }} />
+        <ReasonSheet outletId={outletId} target={sheet.target} currency={cur} needsPin={needsPin} onClose={() => setSheet(null)} onDone={(m) => { setSheet(null); setMsg({ text: m }); }} />
       ) : null}
       {sheet?.kind === "split" && sel && bill ? (
         <SplitSheet

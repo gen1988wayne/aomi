@@ -13,7 +13,7 @@ export default async function CashierPage({ params }: PageProps<"/app/o/[outletI
   return (
     <>
       <ScreenHead title={t("title")} topic="cashier" />
-      <Cashier outletId={outletId} data={data} menu={menu} />
+      <Cashier outletId={outletId} data={data} menu={menu} needsPin={data.pinAlways || ctx.role === "cashier" || ctx.role === "waiter"} />
     </>
   );
 }

@@ -495,7 +495,11 @@
       "method": "That payment method is switched off.",
       "empty": "Nothing to pay on this table.",
       "line": "The bill changed on another device. Please check and try again.",
-      "qty": "Please check the quantities."
+      "qty": "Please check the quantities.",
+      "pinWrong": "Wrong PIN. Please try again.",
+      "pinRequired": "A manager's PIN is needed for this.",
+      "pinLocked": "Too many wrong PINs. Try again in 10 minutes.",
+      "noManagerPin": "No manager PIN is set yet. Ask the owner to set one in Settings → Manager PIN."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -512,7 +516,9 @@
     "waitingSync": "Waiting to sync",
     "needsInternet": "Needs internet",
     "notSynced": "not sent yet",
-    "paidOffline": "Paid offline. The receipt number is given when the internet is back."
+    "paidOffline": "Paid offline. The receipt number is given when the internet is back.",
+    "managerPin": "Manager PIN",
+    "managerPinHint": "A manager or the owner types their PIN to approve this."
   },
   "settings": {
     "title": "Settings",
@@ -525,7 +531,8 @@
       "branding": "Branding",
       "display": "Display",
       "plan": "Plan & add-ons",
-      "printer": "Printer"
+      "printer": "Printer",
+      "pin": "Manager PIN"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -644,6 +651,23 @@
       "step3": "Plug the cash drawer's cable into the printer's RJ11 (drawer) port.",
       "step4": "Open this page in Chrome on the tablet, tap Connect USB printer and choose the printer. Then tap Test print and Open drawer.",
       "lanNote": "The printer's network (LAN) port can't be used from a web page. Use the USB cable for now; network printing for kitchen or bar printers comes with the AOMI Android app."
+    },
+    "pin": {
+      "title": "Manager PIN",
+      "hint": "Cashiers and waiters need an owner's or manager's PIN to remove items, cancel orders and void receipts. Each owner and manager sets their own PIN. Owners and managers don't need to enter it themselves.",
+      "isSet": "Your PIN is set.",
+      "notSet": "You haven't set a PIN yet. Until an owner or manager sets one, cashiers can't remove items, cancel or void.",
+      "newPin": "New PIN (4–6 digits)",
+      "again": "Type it again",
+      "format": "Use 4 to 6 digits.",
+      "mismatch": "The two PINs are different.",
+      "saved": "PIN saved. Don't share it with cashiers.",
+      "failed": "Could not save. Please try again.",
+      "set": "Set PIN",
+      "change": "Change PIN",
+      "always": "Always ask for the PIN on this outlet",
+      "alwaysHint": "Turn on if staff use the owner's login on the till. Then removing items, cancelling and voiding always need a manager's PIN, even on the owner's login. Set your PIN first.",
+      "saved2": "Saved."
     }
   },
   "reports": {

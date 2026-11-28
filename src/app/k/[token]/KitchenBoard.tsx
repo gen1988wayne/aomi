@@ -5,6 +5,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import type { KitchenScreen } from "@/modules/kitchen/server";
 import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
 import { COLUMNS, minutesSince, newTicketIds, NEXT_STATUS, type OrderStatus, type Ticket } from "@/modules/kitchen/tickets";
+import { isNetworkError } from "@/modules/offline/outbox";
 import { moveTicket } from "./actions";
 
 const POLL_MS = 3000;
@@ -19,19 +20,49 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
   const [offline, setOffline] = useState(false);
   const [flash, setFlash] = useState<Set<string>>(new Set());
   const known = useRef<Set<string> | null>(new Set(initial.map((x) => x.id)));
-  const pendingMoves = useRef(new Map<string, OrderStatus>());
+  // Status taps not yet saved (offline). Kept on the tablet so a reload doesn't lose them.
+  const queueKey = `aomi:kitchen-moves:${token}`;
+  const pendingMoves = useRef<Map<string, OrderStatus> | null>(null);
+  const moves = () => {
+    if (!pendingMoves.current) {
+      let saved: [string, OrderStatus][] = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(queueKey) ?? "[]");
+      } catch {}
+      pendingMoves.current = new Map(saved);
+    }
+    return pendingMoves.current;
+  };
+  const persist = () => localStorage.setItem(queueKey, JSON.stringify([...moves()]));
+
+  /** Replay saved taps in order; stop at the first network failure. */
+  const replay = useCallback(async () => {
+    for (const [id, status] of [...moves()]) {
+      try {
+        await moveTicket(token, id, status);
+      } catch (e) {
+        if (isNetworkError(e)) return false;
+      }
+    }
+    return true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
 
   const refresh = useCallback(async () => {
     try {
+      if (moves().size) await replay();
       const r = await fetch(`/k/${encodeURIComponent(token)}/feed`, { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
       const body = (await r.json()) as { tickets: Ticket[]; serverTime: number };
       // Keep optimistic moves until the server agrees.
       const merged = body.tickets
         .map((x) => {
-          const want = pendingMoves.current.get(x.id);
+          const want = moves().get(x.id);
           if (!want) return x;
-          if (want === x.status) pendingMoves.current.delete(x.id);
+          if (want === x.status) {
+            moves().delete(x.id);
+            persist();
+          }
           return { ...x, status: want };
         })
         .filter((x) => x.status !== "served");
@@ -47,7 +78,8 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
     } catch {
       setOffline(true);
     }
-  }, [token, screen.sound]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token, screen.sound, replay]);
 
   useEffect(() => {
     if (!started) return;
@@ -65,14 +97,22 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
   }, [started, refresh]);
 
   function move(id: string, status: OrderStatus) {
-    pendingMoves.current.set(id, status);
+    moves().set(id, status);
+    persist();
     setTickets((ts) => ts.map((x) => (x.id === id ? { ...x, status } : x)).filter((x) => x.status !== "served"));
-    void moveTicket(token, id, status).then((ok) => {
-      if (!ok) {
-        pendingMoves.current.delete(id);
-        void refresh();
-      }
-    });
+    moveTicket(token, id, status)
+      .then((ok) => {
+        if (!ok) {
+          // Rejected (e.g. order cancelled at the till): drop the tap and show the real state.
+          moves().delete(id);
+          persist();
+          void refresh();
+        }
+      })
+      .catch((e) => {
+        // Offline: keep the tap; it is replayed with the next successful refresh.
+        if (isNetworkError(e)) setOffline(true);
+      });
   }
 
   const tableName = (label: string) => (/^\d+$/.test(label) ? tt("tableN", { n: label }) : label);

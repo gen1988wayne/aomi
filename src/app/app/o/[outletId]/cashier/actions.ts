@@ -39,12 +39,13 @@ export async function sendToKitchen(
   outletId: string,
   target: { tableId: string | null; label: string },
   cart: CartLine[],
+  clientRef: string,
 ): Promise<CashierResult<{ orderNo: string }>> {
   const g = await guard(outletId, "orders.take");
   if (!g) return { ok: false, error: "notAllowed" };
   const parsed = cartSchema.safeParse(cart);
   const label = target.tableId ? null : cleanCounterName(target.label);
-  if (!parsed.success || (target.tableId && !uuid.safeParse(target.tableId).success) || (!target.tableId && !label)) {
+  if (!parsed.success || !uuid.safeParse(clientRef).success || (target.tableId && !uuid.safeParse(target.tableId).success) || (!target.tableId && !label)) {
     return { ok: false, error: "invalid" };
   }
   const ids = [...new Set(parsed.data.map((l) => l.itemId))];
@@ -56,7 +57,8 @@ export async function sendToKitchen(
   if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed" };
   const admin = createAdminClient();
   if (!admin) return { ok: false, error: "failed" };
-  const { data, error } = await admin.rpc("create_order", {
+  const { data, error } = await admin.rpc("create_order_ref", {
+    p_client_ref: clientRef,
     p_outlet: outletId,
     p_table: target.tableId,
     p_table_label: label,
@@ -95,26 +97,35 @@ export async function moveTable(outletId: string, fromLabel: string, to: { table
   return error ? fail(error) : done(outletId);
 }
 
-const picksSchema = z.array(z.object({ lineId: z.uuid(), qty: z.number().int().min(1).max(1000) })).min(1).max(200).nullable();
+const qtySchema = z.number().int().min(1).max(1000);
+const picksSchema = z
+  .array(z.union([z.object({ lineId: z.uuid(), qty: qtySchema }), z.object({ orderRef: z.uuid(), position: z.number().int().min(1).max(1000), qty: qtySchema })]))
+  .min(1)
+  .max(200)
+  .nullable();
 
 /** Take payment for the whole bill (picks = null) or a split. Totals are computed by the database. */
 export async function pay(
   outletId: string,
   tableLabel: string,
-  picks: { lineId: string; qty: number }[] | null,
+  picks: ({ lineId: string; qty: number } | { orderRef: string; position: number; qty: number })[] | null,
   methodId: string,
   cashReceived: number | null,
+  clientRef: string,
+  split: boolean,
 ): Promise<CashierResult<BillRow>> {
   const g = await guard(outletId, "payments.take");
   if (!g) return { ok: false, error: "notAllowed" };
   const p = picksSchema.safeParse(picks);
-  if (!p.success || !/^[a-z0-9_-]{1,40}$/.test(methodId) || (cashReceived !== null && (!Number.isSafeInteger(cashReceived) || cashReceived < 0))) {
+  if (!p.success || !uuid.safeParse(clientRef).success || !/^[a-z0-9_-]{1,40}$/.test(methodId) || (cashReceived !== null && (!Number.isSafeInteger(cashReceived) || cashReceived < 0))) {
     return { ok: false, error: "invalid" };
   }
-  const { data: billId, error } = await g.db.rpc("pay_bill", {
+  const { data: billId, error } = await g.db.rpc("pay_bill_ref", {
+    p_client_ref: clientRef,
     p_outlet: outletId,
     p_table_label: tableLabel,
     p_picks: p.data,
+    p_split: split,
     p_method: methodId,
     p_cash_received: cashReceived,
   });

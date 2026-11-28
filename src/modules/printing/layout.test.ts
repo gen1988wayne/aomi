@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { receiptLines, type ReceiptLabels } from "./layout";
 
 const L: ReceiptLabels = {
-  receipt: "RECEIPT", receiptSplit: "RECEIPT (SPLIT)", prebill: "BILL (NOT PAID)", voided: "VOIDED", receiptNo: "Receipt no.", table: "Table", date: "Date",
+  receipt: "RECEIPT", receiptSplit: "RECEIPT (SPLIT)", prebill: "BILL (NOT PAID)", voided: "VOIDED", offline: "OFFLINE", offlineNote: "Number given when online", receiptNo: "Receipt no.", table: "Table", date: "Date",
   orders: "Orders", subtotal: "Subtotal", service: (p) => `Service ${p}`, sst: (p) => `SST ${p}`, rounding: "Rounding", total: (s) => `TOTAL (${s})`,
   paidBy: "Paid by", cashReceived: "Cash", change: "Change", thanks: "Thank you!", poweredBy: "Powered by AOMI", sstNo: (n) => `SST ${n}`, tel: (p) => `Tel ${p}`,
 };
@@ -12,6 +12,14 @@ const doc = {
   lines: [{ name: "Kaya toast", options: [{ choice: "White" }], unitPrice: 650, qty: 1 }],
   subtotal: 650, serviceCharge: 65, serviceBp: 1000, sst: 43, sstBp: 600, rounding: 2, total: 760, methodName: "Cash", cashReceived: 1000,
 };
+
+describe("offline receipts", () => {
+  it("are marked and explain the temporary number", () => {
+    const lines = receiptLines({ ...doc, receiptNo: "OFF-1A2B3C", offline: true }, info, "MYR", L, "d");
+    expect(lines.find((l) => l.kind === "center" && l.text.startsWith("RECEIPT"))).toMatchObject({ text: "RECEIPT · OFFLINE" });
+    expect(lines.some((l) => l.kind === "note" && l.text === "Number given when online")).toBe(true);
+  });
+});
 
 describe("receiptLines", () => {
   it("has every receipt detail the brief requires, in order", () => {

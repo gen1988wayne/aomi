@@ -6,21 +6,27 @@ import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
 import { calcTotals, cashChange, CURRENCIES, formatMoney, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
-import { pay } from "./actions";
+import { offlineRef, picksFor, type PayOp } from "@/modules/offline/outbox";
+import type { Outcome } from "@/modules/offline/useOutbox";
+import type { ReceiptDoc } from "./Receipt";
 import { StatusPill, useCashierText, type Sheet } from "./Cashier";
 
 export function BillPanel({
-  outletId,
   data,
   bill,
   onSheet,
   onPaid,
+  onPaidOffline,
+  online,
+  submitPay,
 }: {
-  outletId: string;
   data: CashierData;
   bill: TableBill;
   onSheet: (s: Sheet) => void;
   onPaid: (b: BillRow, print: boolean) => void;
+  onPaidOffline: (doc: ReceiptDoc, print: boolean) => void;
+  online: boolean;
+  submitPay: (op: PayOp) => Promise<Outcome<BillRow>>;
 }) {
   const t = useTranslations("cashier");
   const tk = useTranslations("customer.status");
@@ -78,13 +84,50 @@ export function BillPanel({
 
   function doPay() {
     if (!confirm) return;
+    const lines = bill.orders.flatMap((o) => o.lines);
+    const op: PayOp = {
+      kind: "pay",
+      ref: crypto.randomUUID(),
+      at: new Date().toISOString(),
+      tableLabel: bill.label,
+      // Exactly the lines on screen, so an order arriving meanwhile isn't paid by mistake.
+      picks: picksFor(lines),
+      split: false,
+      methodId,
+      isCash,
+      cashReceived: cashMinor,
+      totals: tot,
+      receiptLines: mergeForPrint(bill),
+      orderNos: bill.orders.map((o) => o.orderNo),
+    };
     start(async () => {
-      const r = await pay(outletId, bill.label, null, methodId, cashMinor);
+      const r = await submitPay(op);
       setConfirm(null);
+      if (r.status === "failed") return setError(t(`errors.${r.error}` as "errors.failed"));
       // Cash: open the drawer straight away (it is plugged into the receipt printer).
-      if (r.ok && r.data!.isCash) void printer.openDrawer();
-      if (r.ok) onPaid(r.data!, confirm.print);
-      else setError(t(`errors.${r.error}` as "errors.failed"));
+      if (isCash) void printer.openDrawer();
+      if (r.status === "done") return onPaid(r.data!, confirm.print);
+      onPaidOffline(
+        {
+          kind: "receipt",
+          offline: true,
+          receiptNo: offlineRef(op.ref),
+          tableName: text.tableName(bill.label),
+          at: op.at,
+          orderNos: op.orderNos,
+          lines: op.receiptLines,
+          subtotal: tot.subtotal,
+          serviceCharge: tot.serviceCharge,
+          serviceBp: data.tax.serviceChargeBp,
+          sst: tot.sst,
+          sstBp: data.tax.sstBp,
+          rounding: tot.rounding,
+          total: tot.total,
+          methodName: text.methodName(methodId, method?.name),
+          cashReceived: cashMinor,
+        },
+        confirm.print,
+      );
     });
   }
 
@@ -100,11 +143,17 @@ export function BillPanel({
         <div key={o.id} className="border-b border-line pb-2">
           <div className="flex items-center justify-between gap-2 text-[13px]">
             <span>
-              <b>{o.orderNo}</b> · {f.dateTime(new Date(o.createdAt), { timeStyle: "short" })}
+              <b>{o.orderNo}</b>
+              {o.id.startsWith("local:") ? <span className="ml-1 rounded-full bg-soft px-1.5 text-[11px] font-bold">{t("notSynced")}</span> : null} · {f.dateTime(new Date(o.createdAt), { timeStyle: "short" })}
             </span>
             <span className="flex items-center gap-1.5">
               <StatusPill status={o.status} label={tk(o.status)} />
-              <button className="px-1.5 text-[13px] font-bold text-bad" onClick={() => onSheet({ kind: "reason", target: { kind: "cancel", order: o } })}>
+              <button
+                className="px-1.5 text-[13px] font-bold text-bad disabled:opacity-40"
+                disabled={!online || o.id.startsWith("local:")}
+                title={online ? undefined : t("needsInternet")}
+                onClick={() => onSheet({ kind: "reason", target: { kind: "cancel", order: o } })}
+              >
                 {t("cancelOrder")}
               </button>
             </span>
@@ -118,7 +167,8 @@ export function BillPanel({
               </span>
               <span className="tabular-nums">{toDecimalString(l.unitPrice * l.qty)}</span>
               <button
-                className="min-h-7 px-1.5 font-bold text-bad"
+                disabled={!online || o.id.startsWith("local:")}
+                className="min-h-7 px-1.5 font-bold text-bad disabled:opacity-40"
                 title={t("removeItem")}
                 aria-label={t("removeNamed", { name: l.name })}
                 onClick={() => onSheet({ kind: "reason", target: { kind: "remove", order: o, line: l } })}

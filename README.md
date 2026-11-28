@@ -28,7 +28,12 @@ product brief and [reference/](reference/README.md) for the prototype.
   receipts as 576-dot raster (any language, logo), auto-cut, cash drawer on cash payments;
   print-dialog fallback. LAN printing needs the future Android app.
 
-Not yet: LAN/network printers, kitchen ticket printing, offline mode, subscriptions, equal split,
+- Offline mode: installable PWA; till and kitchen open without internet (service worker). Orders, full payments
+  and kitchen taps queue on the tablet and replay idempotently (client refs). Offline receipts print with a temporary
+  OFF-xxxxxx reference; the real YYMMDD-NNN number is assigned on sync. Offline orders print a kitchen ticket.
+  Remove/cancel/void/move/split need internet.
+
+Not yet: LAN/network printers, subscriptions, equal split,
 manager PIN, push realtime (screens poll every 3–5 s).
 
 ## Layout
@@ -46,6 +51,7 @@ src/modules/      shared modules every AOMI product reuses
   cashier/        open bills by table, cashier data
   reports/        summaries, CSV / accounting exports
   printing/       ESC/POS encoder, receipt layout, raster renderer, WebUSB transport
+  offline/        outbox (queued actions), sync hook, online state
 src/config/       pricing (draft prices live here, not in UI code)
 src/app/          screens (home, sign-in/up, onboarding, owner dashboard)
 src/proxy.ts      refreshes the Supabase session, guards owner pages

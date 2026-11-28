@@ -147,7 +147,7 @@ export function SplitSheet({
 
   function doPay() {
     start(async () => {
-      const r = await pay(outletId, bill.label, picked, methodId, null);
+      const r = await pay(outletId, bill.label, picked, methodId, null, crypto.randomUUID(), true);
       if (r.ok && r.data!.isCash) void printer.openDrawer();
       if (r.ok) onPaid(r.data!);
       else {

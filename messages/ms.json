@@ -477,7 +477,9 @@
       "thanks": "Terima kasih!",
       "poweredBy": "Dikuasakan oleh AOMI",
       "sstNo": "No. SST {no}",
-      "tel": "Tel: {phone}"
+      "tel": "Tel: {phone}",
+      "offline": "LUAR TALIAN",
+      "offlineNote": "Nombor sementara. Nombor resit diberi apabila kembali dalam talian."
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -497,7 +499,20 @@
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
-    "printNoteUsb": "Dicetak pada {name}."
+    "printNoteUsb": "Dicetak pada {name}.",
+    "kitchenTicket": "DAPUR",
+    "savedOffline": "Luar talian: pesanan disimpan pada tablet ini. Ia dihantar ke skrin dapur apabila internet pulih. Maklumkan dapur sekarang.",
+    "savedOfflinePrinted": "Luar talian: tiket dapur dicetak. Pesanan dihantar ke skrin dapur apabila internet pulih.",
+    "offlineBanner": "Luar talian. Pesanan dan bayaran disimpan pada tablet ini dan dihantar apabila internet pulih.",
+    "pendingSync": "{count, plural, other {# tindakan menunggu untuk diselaraskan.}}",
+    "syncNow": "Selaraskan sekarang",
+    "failedOrder": "Pesanan untuk {table} tidak dapat dihantar:",
+    "failedPay": "Bayaran untuk {table} tidak dapat disimpan:",
+    "dismiss": "Tutup",
+    "waitingSync": "Menunggu penyelarasan",
+    "needsInternet": "Perlu internet",
+    "notSynced": "belum dihantar",
+    "paidOffline": "Dibayar semasa luar talian. Nombor resit diberi apabila internet pulih."
   },
   "settings": {
     "title": "Tetapan",

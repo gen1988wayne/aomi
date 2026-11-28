@@ -43,6 +43,8 @@ export type CancelledOrder = { id: string; orderNo: string; tableLabel: string; 
 export type Removal = { id: string; name: string; qty: number; unitPrice: number; reason: string; note: string; removedAt: string };
 
 export type CashierData = {
+  /** When the server built this (to compare with the copy saved on the tablet). */
+  loadedAt: string;
   currency: CurrencyCode;
   timezone: string;
   tax: TaxSettings;
@@ -134,6 +136,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     }))
     .filter((r) => r.lines.length > 0);
   return {
+    loadedAt: new Date().toISOString(),
     currency: isCurrencyCode(o.currency) ? o.currency : "MYR",
     timezone: o.timezone,
     tax: { serviceChargeBp: o.service_charge_bp, sstBp: o.sst_bp, cashRounding: o.cash_rounding },

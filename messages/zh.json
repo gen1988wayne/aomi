@@ -477,7 +477,9 @@
       "thanks": "谢谢光临！",
       "poweredBy": "由 AOMI 提供",
       "sstNo": "SST 号码 {no}",
-      "tel": "电话：{phone}"
+      "tel": "电话：{phone}",
+      "offline": "离线",
+      "offlineNote": "临时编号，联网后会分配正式收据号。"
     },
     "errors": {
       "notAllowed": "您没有权限进行此操作。",
@@ -497,7 +499,20 @@
     },
     "printedUsb": "已发送到收据打印机。",
     "printerUnreachable": "USB 打印机没有响应，请检查线缆和电源。已改为打开打印窗口。",
-    "printNoteUsb": "使用 {name} 打印。"
+    "printNoteUsb": "使用 {name} 打印。",
+    "kitchenTicket": "厨房单",
+    "savedOffline": "离线：订单已保存在此平板上，网络恢复后会送到厨房屏幕。请现在通知厨房。",
+    "savedOfflinePrinted": "离线：已打印厨房单。网络恢复后订单会送到厨房屏幕。",
+    "offlineBanner": "离线中。订单和付款会保存在此平板上，网络恢复后自动发送。",
+    "pendingSync": "{count, plural, other {# 个操作等待同步。}}",
+    "syncNow": "立即同步",
+    "failedOrder": "{table}的订单无法发送：",
+    "failedPay": "{table}的付款无法保存：",
+    "dismiss": "关闭",
+    "waitingSync": "等待同步",
+    "needsInternet": "需要网络",
+    "notSynced": "未发送",
+    "paidOffline": "已离线付款。网络恢复后会分配收据号。"
   },
   "settings": {
     "title": "设置",

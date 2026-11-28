@@ -4,7 +4,7 @@ import { useLocalStore } from "@/lib/local-store";
 import { mediaUrl } from "@/modules/media/media";
 import type { CurrencyCode } from "@/modules/money";
 import { buildJob, type PaperWidth } from "./escpos";
-import { receiptLines, type ReceiptDocLike, type ReceiptInfoLike, type ReceiptLabels } from "./layout";
+import { receiptLines, type Line, type ReceiptDocLike, type ReceiptInfoLike, type ReceiptLabels } from "./layout";
 import { renderReceipt } from "./render";
 import { choosePrinter, rememberedPrinter, sendToPrinter, usbSupported } from "./usb";
 
@@ -72,6 +72,20 @@ export function usePrinter() {
     [settings.mode, settings.paper, send],
   );
 
+  /** Print arbitrary lines (kitchen ticket) on the USB printer. Returns false without one. */
+  const printLines = useCallback(
+    async (lines: Line[]) => {
+      if (settings.mode !== "usb") return false;
+      try {
+        await send(buildJob({ image: await renderReceipt(lines, settings.paper, null) }));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [settings.mode, settings.paper, send],
+  );
+
   /** Open the cash drawer (plugged into the printer's RJ11 port). Silent no-op without a USB printer. */
   const openDrawer = useCallback(
     async (force = false) => {
@@ -86,5 +100,5 @@ export function usePrinter() {
     [settings.mode, settings.drawerOnCash, send],
   );
 
-  return { settings, setSettings, connect, forget, printReceipt, openDrawer, send, usbSupported };
+  return { settings, setSettings, connect, forget, printReceipt, printLines, openDrawer, send, usbSupported };
 }

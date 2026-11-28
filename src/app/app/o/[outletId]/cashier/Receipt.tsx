@@ -16,6 +16,8 @@ export function useReceiptLabels(): ReceiptLabels {
     receiptSplit: t("receiptSplit"),
     prebill: t("prebill"),
     voided: t("voided"),
+    offline: t("offline"),
+    offlineNote: t("offlineNote"),
     receiptNo: t("receiptNo"),
     table: t("table"),
     date: t("date"),

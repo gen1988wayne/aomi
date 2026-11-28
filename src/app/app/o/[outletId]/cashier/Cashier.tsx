@@ -1,7 +1,7 @@
 "use client";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { ItemPicker, Qty } from "@/components/ItemPicker";
 import type { BillRow, CashierData, PaymentMethod } from "@/modules/cashier/data";
 import { billsByTable, tableGrid, type TableBill } from "@/modules/cashier/view";
@@ -11,7 +11,13 @@ import type { Category, MenuItem } from "@/modules/menu/data";
 import { priceSelection } from "@/modules/menu/menu";
 import { formatMoney } from "@/modules/money";
 import { mergeCartLine, type CartLine } from "@/modules/ordering/ordering";
-import { sendToKitchen } from "./actions";
+import { useLocalStore } from "@/lib/local-store";
+import { applyOutbox, offlineRef, type OrderOp, type PayOp } from "@/modules/offline/outbox";
+import { useOnline, useOutbox, type Outcome, type Runner } from "@/modules/offline/useOutbox";
+import { priceCart } from "@/modules/ordering/ordering";
+import { usePrinter } from "@/modules/printing/usePrinter";
+import type { Line } from "@/modules/printing/layout";
+import { pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
@@ -65,10 +71,12 @@ export function billToDoc(b: BillRow, tableName: string, methodName: string): Re
 
 const EMPTY: CartLine[] = [];
 
+type Snapshot = { data: CashierData; menu: { categories: Category[]; items: MenuItem[] } } | null;
+
 export function Cashier({
   outletId,
-  data,
-  menu,
+  data: freshData,
+  menu: freshMenu,
 }: {
   outletId: string;
   data: CashierData;
@@ -79,7 +87,6 @@ export function Cashier({
   const f = useFormatter();
   const locale = useLocale() as Locale;
   const router = useRouter();
-  const text = useCashierText(data.methods);
   const [sel, setSel] = useState<Selected | null>(null);
   const [cart, setCart] = useState<CartLine[]>(EMPTY);
   const [picking, setPicking] = useState<MenuItem | null>(null);
@@ -89,7 +96,33 @@ export function Cashier({
   const [leaveWarned, setLeaveWarned] = useState(false);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
   const [pending, start] = useTransition();
+  const online = useOnline();
+  const printer = usePrinter();
+
+  // Keep the latest server data on the tablet so the till still opens offline.
+  const [snap, setSnap] = useLocalStore<Snapshot>(`aomi:cashier:${outletId}`, null);
+  useEffect(() => {
+    if (!snap || snap.data.loadedAt < freshData.loadedAt) setSnap({ data: freshData, menu: freshMenu });
+  }, [freshData, freshMenu, snap, setSnap]);
+  const { data, menu } = snap && snap.data.loadedAt > freshData.loadedAt ? snap : { data: freshData, menu: freshMenu };
   const cur = data.currency;
+  const text = useCashierText(data.methods);
+
+  // Queued actions (sent now when online, later when not).
+  const runner = useCallback<Runner>(
+    async (op) => {
+      const r =
+        op.kind === "order"
+          ? await sendToKitchen(outletId, op.target, op.cart, op.ref)
+          : op.kind === "pay"
+            ? await pay(outletId, op.tableLabel, op.picks, op.methodId, op.cashReceived, op.ref, op.split)
+            : ({ ok: false, error: "failed" } as const);
+      if (r.ok) router.refresh();
+      return r;
+    },
+    [outletId, router],
+  );
+  const outbox = useOutbox(outletId, runner);
 
   // Live updates: re-read orders every 5 s while no sheet is open.
   useEffect(() => {
@@ -99,7 +132,8 @@ export function Cashier({
     return () => clearInterval(id);
   }, [router, sheet, picking]);
 
-  const bills = useMemo(() => billsByTable(data.open), [data.open]);
+  const openOrders = useMemo(() => applyOutbox(data.open, outbox.ops), [data.open, outbox.ops]);
+  const bills = useMemo(() => billsByTable(openOrders), [openOrders]);
   const grid = useMemo(() => tableGrid(data.tables, bills), [data.tables, bills]);
   const bill: TableBill | null = sel ? (bills.get(sel.label) ?? null) : null;
   const itemsById = useMemo(() => new Map(menu.items.map((i) => [i.id, i])), [menu.items]);
@@ -137,17 +171,75 @@ export function Cashier({
     setLeaveWarned(false);
   }
 
+  function kitchenTicket(op: OrderOp): Line[] {
+    return [
+      { kind: "center", text: text.tableName(op.target.label), bold: true, big: true },
+      { kind: "center", text: `${t("kitchenTicket")} · ${offlineRef(op.ref)}`, bold: true },
+      { kind: "center", text: f.dateTime(new Date(op.at), { timeStyle: "short" }) },
+      { kind: "rule" },
+      ...op.lines.flatMap((l): Line[] => [
+        { kind: "pair", left: `${l.qty} x ${l.name}${l.name_zh ? ` ${l.name_zh}` : ""}`, right: "", bold: true },
+        ...(l.options.length ? [{ kind: "note", text: l.options.map((o) => o.choice).join(", ") } as Line] : []),
+        ...(l.note ? [{ kind: "note", text: `“${l.note}”` } as Line] : []),
+      ]),
+      { kind: "rule" },
+    ];
+  }
+
   function send() {
     if (!sel || !cart.length) return;
+    const priced = priceCart(
+      cart,
+      menu.items.map((i) => ({ id: i.id, price: i.price, soldOut: i.soldOut, optionGroups: i.optionGroups })),
+    );
+    if (!priced.ok) return setMsg({ text: t(priced.error === "soldOut" ? "errors.soldOut" : "errors.changed"), bad: true });
+    const op: OrderOp = {
+      kind: "order",
+      ref: crypto.randomUUID(),
+      at: new Date().toISOString(),
+      target: sel,
+      cart,
+      lines: priced.lines.map((l) => ({ ...l, name: itemsById.get(l.itemId)?.name ?? "", name_zh: itemsById.get(l.itemId)?.name_zh ?? "" })),
+    };
     start(async () => {
-      const r = await sendToKitchen(outletId, sel, cart);
-      if (r.ok) {
-        setCart(EMPTY);
-        setLeaveWarned(false);
-        setMsg({ text: t("sent", { no: r.data!.orderNo }) });
-      } else setMsg({ text: t(`errors.${r.error}` as "errors.failed"), bad: true });
+      const r = await outbox.submit<{ orderNo: string }>(op);
+      if (r.status === "failed") return setMsg({ text: t(`errors.${r.error}` as "errors.failed"), bad: true });
+      setCart(EMPTY);
+      setLeaveWarned(false);
+      if (r.status === "done") return setMsg({ text: t("sent", { no: r.data!.orderNo }) });
+      // Offline: the kitchen screen can't get it yet, so print a kitchen ticket if a printer is connected.
+      const printed = await printer.printLines(kitchenTicket(op));
+      setMsg({ text: printed ? t("savedOfflinePrinted") : t("savedOffline") });
     });
   }
+
+  const submitPay = useCallback((op: PayOp) => outbox.submit<BillRow>(op) as Promise<Outcome<BillRow>>, [outbox]);
+
+  const banner =
+    !online || outbox.pending || outbox.failed.length ? (
+      <div role="status" className={`flex flex-col gap-1.5 rounded-xl p-3 text-sm ${online ? "bg-soft" : "bg-[color-mix(in_srgb,var(--warn)_16%,transparent)]"}`}>
+        {!online ? <b>{t("offlineBanner")}</b> : null}
+        {outbox.pending ? (
+          <span>
+            {t("pendingSync", { count: outbox.pending })}{" "}
+            {online ? (
+              <button className="font-bold text-brand" onClick={() => void outbox.flush()}>
+                {t("syncNow")}
+              </button>
+            ) : null}
+          </span>
+        ) : null}
+        {outbox.failed.map((o) => (
+          <span key={o.ref} className="font-semibold text-bad">
+            {o.kind === "order" ? t("failedOrder", { table: text.tableName(o.target.label) }) : o.kind === "pay" ? t("failedPay", { table: text.tableName(o.tableLabel) }) : ""}{" "}
+            {t(`errors.${o.error}` as "errors.failed")}{" "}
+            <button className="text-muted underline" onClick={() => outbox.dismiss(o.ref)}>
+              {t("dismiss")}
+            </button>
+          </span>
+        ))}
+      </div>
+    ) : null;
 
   const sheets = (
     <>
@@ -212,6 +304,7 @@ export function Cashier({
   // ---------------------------------------------------------------- grid view
   if (!sel) {
     const paid = data.paidToday;
+    const waiting = outbox.ops.filter((o): o is PayOp & { error?: string } => o.kind === "pay" && !o.error);
     return (
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -220,6 +313,7 @@ export function Cashier({
             + {t("counterOrder")}
           </button>
         </div>
+        {banner}
         {message}
         <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
           {grid.map((g) => (
@@ -246,7 +340,7 @@ export function Cashier({
 
         <section className="card">
           <h2 className="mb-2 text-[17px] font-bold">{t("paidToday")}</h2>
-          {paid.length ? (
+          {paid.length || waiting.length ? (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
@@ -260,6 +354,19 @@ export function Cashier({
                   </tr>
                 </thead>
                 <tbody>
+                  {waiting.map((w) => (
+                    <tr key={w.ref} className="text-muted">
+                      <td className="border-b border-line px-2.5 py-2 whitespace-nowrap">
+                        {offlineRef(w.ref)}
+                        <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold">{t("waitingSync")}</span>
+                      </td>
+                      <td className="border-b border-line px-2.5 py-2">{text.tableName(w.tableLabel)}</td>
+                      <td className="border-b border-line px-2.5 py-2">{f.dateTime(new Date(w.at), { timeStyle: "short" })}</td>
+                      <td className="border-b border-line px-2.5 py-2">{text.methodName(w.methodId)}</td>
+                      <td className="border-b border-line px-2.5 py-2 text-right font-bold tabular-nums">{formatMoney(w.totals.total, cur)}</td>
+                      <td className="border-b border-line px-2.5 py-2" />
+                    </tr>
+                  ))}
                   {paid.map((b) => (
                     <tr key={b.id} className={b.voidedAt ? "text-muted line-through" : ""}>
                       <td className="border-b border-line px-2.5 py-2 whitespace-nowrap">
@@ -279,7 +386,7 @@ export function Cashier({
                           {t("reprint")}
                         </button>{" "}
                         {!b.voidedAt ? (
-                          <button className="px-2 text-[13px] font-bold text-bad" onClick={() => setSheet({ kind: "reason", target: { kind: "void", bill: b } })}>
+                          <button className="px-2 text-[13px] font-bold text-bad disabled:opacity-40" disabled={!online} title={online ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "reason", target: { kind: "void", bill: b } })}>
                             {t("void")}
                           </button>
                         ) : null}
@@ -333,6 +440,8 @@ export function Cashier({
   }
 
   // --------------------------------------------------------------- table view
+  // Shared-bill changes need the server; offline orders must sync first.
+  const onlineOnlyOk = online && !(bill?.orders.some((o) => o.id.startsWith("local:")) ?? false);
   const cats = menu.categories.filter((c) => menu.items.some((i) => i.categoryId === c.id));
   const shown = menu.items
     .filter((i) => cat === "all" || i.categoryId === cat)
@@ -348,14 +457,15 @@ export function Cashier({
           <h2 className="text-2xl font-extrabold">{text.tableName(sel.label)}</h2>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <button className="btn btn-sec" disabled={!bill} onClick={() => setSheet({ kind: "move" })}>
+          <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "move" })}>
             {t("moveTable")}
           </button>
-          <button className="btn btn-sec" disabled={!bill} onClick={() => setSheet({ kind: "split" })}>
+          <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "split" })}>
             {t("splitBill")}
           </button>
         </div>
       </div>
+      {banner ? <div className="mb-3">{banner}</div> : null}
       {message ? <div className="mb-3">{message}</div> : null}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
         <section className="flex flex-col gap-3">
@@ -433,10 +543,17 @@ export function Cashier({
           {bill ? (
             <BillPanel
               key={sel.label}
-              outletId={outletId}
               data={data}
               bill={bill}
               onSheet={setSheet}
+              online={online}
+              submitPay={submitPay}
+              onPaidOffline={(doc, print) => {
+                setSel(null);
+                setCart(EMPTY);
+                setMsg({ text: t("paidOffline") });
+                if (print) setSheet({ kind: "receipt", doc, autoPrint: true });
+              }}
               onPaid={(b, print) => {
                 setSel(null);
                 setCart(EMPTY);

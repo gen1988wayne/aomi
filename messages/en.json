@@ -477,7 +477,9 @@
       "thanks": "Thank you!",
       "poweredBy": "Powered by AOMI",
       "sstNo": "SST no. {no}",
-      "tel": "Tel: {phone}"
+      "tel": "Tel: {phone}",
+      "offline": "OFFLINE",
+      "offlineNote": "Temporary number. The receipt number is given when back online."
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -497,7 +499,20 @@
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
-    "printNoteUsb": "Prints on {name}."
+    "printNoteUsb": "Prints on {name}.",
+    "kitchenTicket": "KITCHEN",
+    "savedOffline": "Offline: order saved on this tablet. It goes to the kitchen screen when the internet is back. Tell the kitchen now.",
+    "savedOfflinePrinted": "Offline: kitchen ticket printed. The order goes to the kitchen screen when the internet is back.",
+    "offlineBanner": "Offline. Orders and payments are saved on this tablet and sent when the internet is back.",
+    "pendingSync": "{count, plural, =1 {1 action waiting to sync.} other {# actions waiting to sync.}}",
+    "syncNow": "Sync now",
+    "failedOrder": "Order for {table} could not be sent:",
+    "failedPay": "Payment for {table} could not be saved:",
+    "dismiss": "Dismiss",
+    "waitingSync": "Waiting to sync",
+    "needsInternet": "Needs internet",
+    "notSynced": "not sent yet",
+    "paidOffline": "Paid offline. The receipt number is given when the internet is back."
   },
   "settings": {
     "title": "Settings",

@@ -22,6 +22,8 @@ export type ReceiptDocLike = {
   cashReceived?: number | null;
   split?: boolean;
   voided?: boolean;
+  /** Paid while offline: receiptNo is a temporary reference. */
+  offline?: boolean;
 };
 
 export type ReceiptInfoLike = {
@@ -40,6 +42,8 @@ export type ReceiptLabels = {
   receiptSplit: string;
   prebill: string;
   voided: string;
+  offline: string;
+  offlineNote: string;
   receiptNo: string;
   table: string;
   date: string;
@@ -78,7 +82,7 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
   if (info.phone) out.push({ kind: "center", text: L.tel(info.phone) });
   out.push({ kind: "rule" });
   const title = doc.kind === "prebill" ? L.prebill : doc.split ? L.receiptSplit : L.receipt;
-  out.push({ kind: "center", text: doc.voided ? `${title} · ${L.voided}` : title, bold: true });
+  out.push({ kind: "center", text: doc.voided ? `${title} · ${L.voided}` : doc.offline ? `${title} · ${L.offline}` : title, bold: true });
   if (doc.receiptNo) out.push({ kind: "pair", left: L.receiptNo, right: doc.receiptNo });
   out.push({ kind: "pair", left: L.table, right: doc.tableName });
   out.push({ kind: "pair", left: L.date, right: formattedDate });
@@ -100,6 +104,7 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     out.push({ kind: "pair", left: L.change, right: m(doc.cashReceived - doc.total) });
   }
   out.push({ kind: "rule" });
+  if (doc.offline) out.push({ kind: "note", text: L.offlineNote });
   out.push({ kind: "center", text: info.footer || L.thanks });
   if (info.showPoweredBy) out.push({ kind: "center", text: L.poweredBy, muted: true });
   return out;

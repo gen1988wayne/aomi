@@ -133,10 +133,3 @@ export async function setMyPin(outletId: string, pin: string): Promise<SettingsR
   const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
-
-export async function savePinAlways(outletId: string, on: boolean): Promise<SettingsResult> {
-  const g = await guard(outletId);
-  if (!g) return { ok: false, error: "notAllowed" };
-  const { error } = await g.db.from("outlets").update({ pin_always: !!on }).eq("id", outletId);
-  return error ? { ok: false, error: "failed" } : done(outletId);
-}

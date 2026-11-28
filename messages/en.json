@@ -664,10 +664,7 @@
       "saved": "PIN saved. Don't share it with cashiers.",
       "failed": "Could not save. Please try again.",
       "set": "Set PIN",
-      "change": "Change PIN",
-      "always": "Always ask for the PIN on this outlet",
-      "alwaysHint": "Turn on if staff use the owner's login on the till. Then removing items, cancelling and voiding always need a manager's PIN, even on the owner's login. Set your PIN first.",
-      "saved2": "Saved."
+      "change": "Change PIN"
     }
   },
   "reports": {

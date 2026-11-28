@@ -45,8 +45,6 @@ export type Removal = { id: string; name: string; qty: number; unitPrice: number
 export type CashierData = {
   /** When the server built this (to compare with the copy saved on the tablet). */
   loadedAt: string;
-  /** Ask for the manager PIN even for owner/manager logins (shared tills). */
-  pinAlways: boolean;
   currency: CurrencyCode;
   timezone: string;
   tax: TaxSettings;
@@ -100,7 +98,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const db = (await createClient())!;
   const { data: o, error } = await db
     .from("outlets")
-    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, pin_always, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path")
+    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path")
     .eq("id", outletId)
     .single();
   if (error) throw error;
@@ -139,7 +137,6 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     .filter((r) => r.lines.length > 0);
   return {
     loadedAt: new Date().toISOString(),
-    pinAlways: o.pin_always,
     currency: isCurrencyCode(o.currency) ? o.currency : "MYR",
     timezone: o.timezone,
     tax: { serviceChargeBp: o.service_charge_bp, sstBp: o.sst_bp, cashRounding: o.cash_rounding },

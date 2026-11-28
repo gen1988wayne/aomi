@@ -664,10 +664,7 @@
       "saved": "PIN disimpan. Jangan kongsi dengan juruwang.",
       "failed": "Tidak dapat simpan. Sila cuba lagi.",
       "set": "Tetapkan PIN",
-      "change": "Tukar PIN",
-      "always": "Sentiasa minta PIN di cawangan ini",
-      "alwaysHint": "Hidupkan jika kakitangan menggunakan log masuk pemilik di juruwang. Membuang item, membatal dan membatalkan resit akan sentiasa memerlukan PIN pengurus, walaupun dengan log masuk pemilik. Tetapkan PIN anda dahulu.",
-      "saved2": "Disimpan."
+      "change": "Tukar PIN"
     }
   },
   "reports": {

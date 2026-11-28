@@ -87,24 +87,7 @@ do $$ begin
   assert (select count(*) from public.pin_attempts where not ok) = 5, '5 wrong attempts recorded';
 end $$;
 
--- Shared till: with "always ask" on, even the owner's login needs a PIN
-set role authenticated;
-select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
-update public.outlets set pin_always = true where id = :'outlet';
-select coalesce(public.cancel_order(:'o1', 'changedMind', '', '9999'), 'ok') as owner_wrong \gset
-\set ON_ERROR_STOP 0
-select public.cancel_order(:'o1', 'changedMind');
-\set ON_ERROR_STOP 1
-update public.outlets set pin_always = false where id = :'outlet';
-reset role;
-select (:'owner_wrong' = 'pinWrong') as owner_needs_pin \gset
-\if :owner_needs_pin
-\else
-  select 1/0; -- owner should need the PIN when pin_always is on
-\endif
-do $$ begin assert (select cancelled_at is null from public.orders), 'not cancelled without PIN while pin_always'; end $$;
-
--- Owner acts without a PIN (pin_always off); approver is the owner
+-- Owner acts without a PIN; approver is the owner
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select public.cancel_order(:'o1', 'changedMind');

@@ -20,7 +20,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   const [{ data: o, error }, { data: addons }, { data: pinStatus }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, pin_always, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths")
+      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
@@ -75,7 +75,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
-        {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} pinAlways={o.pin_always} /> : null}
+        {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm
             outletId={outletId}

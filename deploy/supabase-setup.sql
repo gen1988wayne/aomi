@@ -1,0 +1,1353 @@
+-- AOMI Eats: full database setup. Paste into Supabase → SQL Editor → New query → Run (once, on a NEW project).
+-- Generated from supabase/migrations/* on 2026-11-28. Do not edit here.
+
+-- ===== 20261127000001_foundation.sql =====
+-- AOMI foundation: multi-tenant businesses, outlets, staff roles, profiles.
+-- Every tenant table is protected by row-level security; a user only sees
+-- businesses they are a member of, and outlets their membership allows.
+
+create extension if not exists pgcrypto;
+
+-- ---------------------------------------------------------------------------
+-- Types
+-- ---------------------------------------------------------------------------
+create type public.member_role as enum ('owner', 'manager', 'cashier', 'kitchen', 'waiter');
+
+-- ---------------------------------------------------------------------------
+-- Profiles (one per auth user)
+-- ---------------------------------------------------------------------------
+create table public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  display_name text check (char_length(display_name) <= 80),
+  locale text not null default 'en' check (locale in ('en', 'ms', 'zh')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- ---------------------------------------------------------------------------
+-- Businesses (the tenant) and outlets (branches)
+-- ---------------------------------------------------------------------------
+create table public.businesses (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(btrim(name)) between 1 and 80),
+  -- 'fnb' = AOMI Eats, 'shop' = AOMI Shop (later). New products add values here.
+  kind text not null default 'fnb' check (kind in ('fnb', 'shop')),
+  country char(2) not null default 'MY',
+  default_locale text not null default 'en' check (default_locale in ('en', 'ms', 'zh')),
+  billing_currency text not null default 'MYR' check (billing_currency in ('MYR', 'USD')),
+  created_by uuid not null references auth.users (id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table public.outlets (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 80),
+  currency text not null default 'MYR' check (currency in ('MYR', 'USD')),
+  timezone text not null default 'Asia/Kuala_Lumpur',
+  -- Taxes: basis points (600 = 6%). SST is charged on subtotal + service charge.
+  sst_bp integer not null default 0 check (sst_bp between 0 and 10000),
+  service_charge_bp integer not null default 0 check (service_charge_bp between 0 and 10000),
+  cash_rounding boolean not null default true,
+  -- Receipt details
+  company_reg_no text check (char_length(company_reg_no) <= 40),
+  sst_reg_no text check (char_length(sst_reg_no) <= 40),
+  address text check (char_length(address) <= 300),
+  phone text check (char_length(phone) <= 30),
+  receipt_footer text check (char_length(receipt_footer) <= 200),
+  -- Branding / display
+  brand_color text not null default '#e2582b' check (brand_color ~ '^#[0-9a-fA-F]{6}$'),
+  theme text not null default 'light' check (theme in ('light', 'dark')),
+  logo_path text,
+  cover_path text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index outlets_business_id_idx on public.outlets (business_id);
+
+-- ---------------------------------------------------------------------------
+-- Staff membership and roles
+-- outlet_ids null = all outlets of the business.
+-- ---------------------------------------------------------------------------
+create table public.business_members (
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  role public.member_role not null,
+  outlet_ids uuid[],
+  created_at timestamptz not null default now(),
+  primary key (business_id, user_id)
+);
+create index business_members_user_id_idx on public.business_members (user_id);
+
+-- ---------------------------------------------------------------------------
+-- updated_at
+-- ---------------------------------------------------------------------------
+create function public.touch_updated_at() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_at := now();
+  return new;
+end $$;
+
+create trigger profiles_touch before update on public.profiles
+  for each row execute function public.touch_updated_at();
+create trigger businesses_touch before update on public.businesses
+  for each row execute function public.touch_updated_at();
+create trigger outlets_touch before update on public.outlets
+  for each row execute function public.touch_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- Access helpers (security definer so policies don't recurse through RLS)
+-- ---------------------------------------------------------------------------
+create function public.is_business_member(p_business uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.business_members m
+    where m.business_id = p_business and m.user_id = (select auth.uid())
+  );
+$$;
+
+create function public.has_business_role(p_business uuid, p_roles public.member_role[]) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.business_members m
+    where m.business_id = p_business and m.user_id = (select auth.uid()) and m.role = any (p_roles)
+  );
+$$;
+
+-- Takes the outlet's business id as well, so policies never need to look the
+-- outlet row up (a row being inserted is not visible to that lookup yet).
+create function public.can_access_outlet(p_business uuid, p_outlet uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.business_members m
+    where m.business_id = p_business
+      and m.user_id = (select auth.uid())
+      and (m.outlet_ids is null or p_outlet = any (m.outlet_ids))
+  );
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Integrity: a business always keeps at least one owner
+-- ---------------------------------------------------------------------------
+create function public.keep_one_owner() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if old.role = 'owner'
+     and (tg_op = 'DELETE' or new.role <> 'owner')
+     and exists (select 1 from public.businesses b where b.id = old.business_id)
+     and not exists (
+       select 1 from public.business_members m
+       where m.business_id = old.business_id and m.role = 'owner' and m.user_id <> old.user_id
+     ) then
+    raise exception 'A business must keep at least one owner' using errcode = 'P0001';
+  end if;
+  return coalesce(new, old);
+end $$;
+
+create trigger business_members_keep_owner
+  before update or delete on public.business_members
+  for each row execute function public.keep_one_owner();
+
+-- Outlet ids on a membership must belong to the same business.
+create function public.check_member_outlets() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.outlet_ids is not null and exists (
+    select 1 from unnest(new.outlet_ids) as x(id)
+    where not exists (select 1 from public.outlets o where o.id = x.id and o.business_id = new.business_id)
+  ) then
+    raise exception 'Outlet does not belong to this business' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+
+create trigger business_members_check_outlets
+  before insert or update on public.business_members
+  for each row execute function public.check_member_outlets();
+
+-- ---------------------------------------------------------------------------
+-- Profile on sign-up
+-- ---------------------------------------------------------------------------
+create function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id) values (new.id) on conflict do nothing;
+  return new;
+end $$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------------------------------------------------------------------------
+-- Create business + first outlet + owner membership in one step
+-- ---------------------------------------------------------------------------
+create function public.create_business(
+  p_name text,
+  p_outlet_name text,
+  p_currency text default 'MYR',
+  p_locale text default 'en',
+  p_kind text default 'fnb'
+) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_business uuid;
+begin
+  if v_uid is null then
+    raise exception 'Not signed in' using errcode = '42501';
+  end if;
+  insert into public.businesses (name, kind, default_locale, billing_currency, created_by)
+  values (btrim(p_name), p_kind, p_locale, p_currency, v_uid)
+  returning id into v_business;
+  insert into public.business_members (business_id, user_id, role) values (v_business, v_uid, 'owner');
+  insert into public.outlets (business_id, name, currency)
+  values (v_business, btrim(coalesce(nullif(btrim(p_outlet_name), ''), p_name)), p_currency);
+  return v_business;
+end $$;
+
+revoke execute on function public.create_business(text, text, text, text, text) from public, anon;
+grant execute on function public.create_business(text, text, text, text, text) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Row-level security
+-- ---------------------------------------------------------------------------
+alter table public.profiles enable row level security;
+alter table public.businesses enable row level security;
+alter table public.outlets enable row level security;
+alter table public.business_members enable row level security;
+
+-- profiles: yourself, plus co-members of your businesses (to show staff names)
+create policy profiles_select on public.profiles for select to authenticated
+  using (
+    id = (select auth.uid())
+    or exists (
+      select 1 from public.business_members them
+      where them.user_id = profiles.id and public.is_business_member(them.business_id)
+    )
+  );
+create policy profiles_update on public.profiles for update to authenticated
+  using (id = (select auth.uid())) with check (id = (select auth.uid()));
+
+-- businesses: members read; owners edit and delete; create only via create_business()
+create policy businesses_select on public.businesses for select to authenticated
+  using (public.is_business_member(id));
+create policy businesses_update on public.businesses for update to authenticated
+  using (public.has_business_role(id, '{owner}')) with check (public.has_business_role(id, '{owner}'));
+create policy businesses_delete on public.businesses for delete to authenticated
+  using (public.has_business_role(id, '{owner}'));
+
+-- outlets: staff with access read; owners/managers create and edit; owners delete
+create policy outlets_select on public.outlets for select to authenticated
+  using (public.can_access_outlet(business_id, id));
+create policy outlets_insert on public.outlets for insert to authenticated
+  with check (public.has_business_role(business_id, '{owner,manager}'));
+create policy outlets_update on public.outlets for update to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, id))
+  with check (public.has_business_role(business_id, '{owner,manager}'));
+create policy outlets_delete on public.outlets for delete to authenticated
+  using (public.has_business_role(business_id, '{owner}'));
+
+-- members: members see the staff list; only owners add, change or remove staff
+create policy members_select on public.business_members for select to authenticated
+  using (public.is_business_member(business_id));
+create policy members_insert on public.business_members for insert to authenticated
+  with check (public.has_business_role(business_id, '{owner}'));
+create policy members_update on public.business_members for update to authenticated
+  using (public.has_business_role(business_id, '{owner}'))
+  with check (public.has_business_role(business_id, '{owner}'));
+create policy members_delete on public.business_members for delete to authenticated
+  using (public.has_business_role(business_id, '{owner}'));
+
+-- Table privileges (RLS still applies). Anonymous visitors get nothing here;
+-- the public QR menu will be served through dedicated read-only functions.
+revoke all on public.profiles, public.businesses, public.outlets, public.business_members from anon;
+grant select, update on public.profiles to authenticated;
+grant select, update, delete on public.businesses to authenticated;
+grant select, insert, update, delete on public.outlets to authenticated;
+grant select, insert, update, delete on public.business_members to authenticated;
+
+-- ===== 20261127000002_menu.sql =====
+-- Menu: categories and items per outlet (prices are in the outlet's currency).
+-- Option groups live on the item as JSON, checked by valid_option_groups().
+
+create table public.menu_categories (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 60),
+  name_ms text not null default '' check (char_length(name_ms) <= 60),
+  name_zh text not null default '' check (char_length(name_zh) <= 60),
+  sort integer not null default 0,
+  created_at timestamptz not null default now(),
+  unique (outlet_id, name)
+);
+create index menu_categories_outlet_idx on public.menu_categories (outlet_id, sort);
+
+-- Shape: [{name, name_ms, name_zh, required, maxPicks, choices: [{name, name_ms, name_zh, price}]}]
+create function public.valid_option_groups(g jsonb) returns boolean
+language plpgsql immutable set search_path = '' as $$
+declare
+  grp jsonb;
+  ch jsonb;
+begin
+  if jsonb_typeof(g) <> 'array' or jsonb_array_length(g) > 10 then return false; end if;
+  for grp in select * from jsonb_array_elements(g) loop
+    if jsonb_typeof(grp) <> 'object'
+       or jsonb_typeof(grp -> 'name') <> 'string' or char_length(btrim(grp ->> 'name')) not between 1 and 80
+       or jsonb_typeof(grp -> 'required') <> 'boolean'
+       or jsonb_typeof(grp -> 'maxPicks') <> 'number'
+       or (grp ->> 'maxPicks')::numeric <> floor((grp ->> 'maxPicks')::numeric)
+       or (grp ->> 'maxPicks')::numeric not between 1 and 20
+       or jsonb_typeof(grp -> 'choices') <> 'array'
+       or jsonb_array_length(grp -> 'choices') not between 1 and 30 then
+      return false;
+    end if;
+    for ch in select * from jsonb_array_elements(grp -> 'choices') loop
+      if jsonb_typeof(ch) <> 'object'
+         or jsonb_typeof(ch -> 'name') <> 'string' or char_length(btrim(ch ->> 'name')) not between 1 and 80
+         or jsonb_typeof(ch -> 'price') <> 'number'
+         or (ch ->> 'price')::numeric <> floor((ch ->> 'price')::numeric)
+         or (ch ->> 'price')::numeric not between 0 and 10000000 then
+        return false;
+      end if;
+    end loop;
+  end loop;
+  return true;
+end $$;
+
+create table public.menu_items (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  category_id uuid references public.menu_categories (id) on delete set null,
+  name text not null check (char_length(btrim(name)) between 1 and 80),
+  name_ms text not null default '' check (char_length(name_ms) <= 80),
+  name_zh text not null default '' check (char_length(name_zh) <= 80),
+  description text not null default '' check (char_length(description) <= 300),
+  -- Minor units (sen / cents) of the outlet's currency.
+  price integer not null check (price between 0 and 10000000),
+  option_groups jsonb not null default '[]' check (public.valid_option_groups(option_groups)),
+  photo_path text check (char_length(photo_path) <= 300),
+  sold_out boolean not null default false,
+  sort integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index menu_items_outlet_idx on public.menu_items (outlet_id, sort);
+
+create trigger menu_items_touch before update on public.menu_items
+  for each row execute function public.touch_updated_at();
+
+-- business_id must match the outlet; category must be in the same outlet.
+create function public.check_menu_tenant() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.outlets o where o.id = new.outlet_id and o.business_id = new.business_id) then
+    raise exception 'Outlet does not belong to this business' using errcode = 'P0001';
+  end if;
+  if tg_table_name = 'menu_items' then
+    -- (nested: categories rows have no category_id field)
+    if new.category_id is not null and not exists (
+      select 1 from public.menu_categories c where c.id = new.category_id and c.outlet_id = new.outlet_id
+    ) then
+      raise exception 'Category does not belong to this outlet' using errcode = 'P0001';
+    end if;
+  end if;
+  return new;
+end $$;
+
+create trigger menu_categories_tenant before insert or update on public.menu_categories
+  for each row execute function public.check_menu_tenant();
+create trigger menu_items_tenant before insert or update on public.menu_items
+  for each row execute function public.check_menu_tenant();
+
+-- ---------------------------------------------------------------------------
+-- RLS: outlet staff read; owners and managers edit. Sold-out can be switched
+-- by cashiers too (they see it first when the kitchen runs out).
+-- ---------------------------------------------------------------------------
+alter table public.menu_categories enable row level security;
+alter table public.menu_items enable row level security;
+
+create policy menu_categories_select on public.menu_categories for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy menu_categories_write on public.menu_categories for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+
+create policy menu_items_select on public.menu_items for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy menu_items_write on public.menu_items for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+
+revoke all on public.menu_categories, public.menu_items from anon;
+grant select, insert, update, delete on public.menu_categories, public.menu_items to authenticated;
+
+create function public.set_sold_out(p_item uuid, p_sold_out boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_outlet uuid;
+begin
+  select business_id, outlet_id into v_business, v_outlet from public.menu_items where id = p_item;
+  if v_business is null
+     or not public.has_business_role(v_business, '{owner,manager,cashier}')
+     or not public.can_access_outlet(v_business, v_outlet) then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  update public.menu_items set sold_out = p_sold_out where id = p_item;
+end $$;
+revoke execute on function public.set_sold_out(uuid, boolean) from public, anon;
+grant execute on function public.set_sold_out(uuid, boolean) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Bulk import: all rows or nothing. Categories are matched by name
+-- (case-insensitive) or created. Runs as the caller, so RLS applies.
+-- p_items: [{category, name, name_ms, name_zh, description, price, soldOut, optionGroups}]
+-- ---------------------------------------------------------------------------
+create function public.import_menu_items(p_outlet uuid, p_items jsonb) returns integer
+language plpgsql security invoker set search_path = '' as $$
+declare
+  v_business uuid;
+  v_item jsonb;
+  v_cat uuid;
+  v_sort integer;
+  v_cat_sort integer;
+  v_count integer := 0;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null or not public.has_business_role(v_business, '{owner,manager}') then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 1000 then
+    raise exception 'Too many items' using errcode = '22023';
+  end if;
+  select coalesce(max(sort), 0) into v_sort from public.menu_items where outlet_id = p_outlet;
+  select coalesce(max(sort), 0) into v_cat_sort from public.menu_categories where outlet_id = p_outlet;
+  for v_item in select * from jsonb_array_elements(p_items) loop
+    select id into v_cat from public.menu_categories
+      where outlet_id = p_outlet and lower(name) = lower(btrim(coalesce(v_item ->> 'category', 'Main')));
+    if v_cat is null then
+      v_cat_sort := v_cat_sort + 1;
+      insert into public.menu_categories (business_id, outlet_id, name, sort)
+      values (v_business, p_outlet, btrim(coalesce(nullif(v_item ->> 'category', ''), 'Main')), v_cat_sort)
+      returning id into v_cat;
+    end if;
+    v_sort := v_sort + 1;
+    insert into public.menu_items (business_id, outlet_id, category_id, name, name_ms, name_zh, description, price, sold_out, option_groups, sort)
+    values (
+      v_business, p_outlet, v_cat,
+      btrim(v_item ->> 'name'),
+      coalesce(v_item ->> 'name_ms', ''),
+      coalesce(v_item ->> 'name_zh', ''),
+      coalesce(v_item ->> 'description', ''),
+      (v_item ->> 'price')::integer,
+      coalesce((v_item ->> 'soldOut')::boolean, false),
+      coalesce(v_item -> 'optionGroups', '[]'),
+      v_sort
+    );
+    v_count := v_count + 1;
+  end loop;
+  return v_count;
+end $$;
+revoke execute on function public.import_menu_items(uuid, jsonb) from public, anon;
+grant execute on function public.import_menu_items(uuid, jsonb) to authenticated;
+
+-- ===== 20261127000003_media.sql =====
+-- Public bucket for menu photos and branding (logo, cover, vouchers).
+-- These images are shown on the public QR menu, so reads are public.
+-- Paths: <business_id>/<outlet_id>/<file>. Only owners/managers with access
+-- to that outlet may upload, replace or delete.
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+create function public.can_edit_media(p_path text) returns boolean
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  parts text[] := string_to_array(p_path, '/');
+  v_business uuid;
+  v_outlet uuid;
+  uuid_re constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+begin
+  if array_length(parts, 1) <> 3 or parts[1] !~ uuid_re or parts[2] !~ uuid_re
+     or parts[3] !~ '^[A-Za-z0-9_-]{1,80}\.(jpg|jpeg|png|webp)$' then
+    return false;
+  end if;
+  v_business := parts[1]::uuid;
+  v_outlet := parts[2]::uuid;
+  return exists (select 1 from public.outlets o where o.id = v_outlet and o.business_id = v_business)
+    and public.has_business_role(v_business, '{owner,manager}')
+    and public.can_access_outlet(v_business, v_outlet);
+end $$;
+
+create policy media_select on storage.objects for select to authenticated
+  using (bucket_id = 'media' and public.can_edit_media(name));
+create policy media_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'media' and public.can_edit_media(name));
+create policy media_update on storage.objects for update to authenticated
+  using (bucket_id = 'media' and public.can_edit_media(name))
+  with check (bucket_id = 'media' and public.can_edit_media(name));
+create policy media_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'media' and public.can_edit_media(name));
+
+-- ===== 20261127000004_tables.sql =====
+-- Tables & QR codes, and the add-on entitlements that gate them.
+
+-- ---------------------------------------------------------------------------
+-- Add-ons per outlet. Written only by billing (service role); staff can read.
+-- ---------------------------------------------------------------------------
+create table public.outlet_addons (
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  -- Ids match src/config/pricing.ts (AddonId), plus 'all_in_pro'.
+  addon text not null check (addon ~ '^[a-z_]{1,40}$'),
+  status text not null check (status in ('trialing', 'active', 'cancelled', 'expired')),
+  current_period_end timestamptz,
+  created_at timestamptz not null default now(),
+  primary key (outlet_id, addon)
+);
+alter table public.outlet_addons enable row level security;
+create policy outlet_addons_select on public.outlet_addons for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+revoke all on public.outlet_addons from anon;
+grant select on public.outlet_addons to authenticated;
+
+create function public.has_addon(p_outlet uuid, p_addon text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.outlet_addons a
+    where a.outlet_id = p_outlet
+      and a.addon in (p_addon, 'all_in_pro')
+      and a.status in ('trialing', 'active')
+      and (a.current_period_end is null or a.current_period_end > now())
+  );
+$$;
+
+-- Free plan: 5 tables (keep in sync with FREE_PLAN.maxTables in src/config/pricing.ts).
+-- With Unlimited QR tables there is still a sanity cap.
+create function public.table_limit(p_outlet uuid) returns integer
+language sql stable security definer set search_path = '' as $$
+  select case when public.has_addon(p_outlet, 'unlimited_tables') then 500 else 5 end;
+$$;
+grant execute on function public.table_limit(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Tables. qr_token is the secret in the customer's QR link (/t/<token>).
+-- ---------------------------------------------------------------------------
+create function public.new_qr_token() returns text
+language sql volatile set search_path = '' as $$
+  -- 122 random bits, URL-safe, 22 characters.
+  select rtrim(translate(encode(uuid_send(gen_random_uuid()), 'base64'), '+/', '-_'), '=');
+$$;
+
+create table public.dining_tables (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  label text not null check (char_length(btrim(label)) between 1 and 20),
+  sort integer not null default 0,
+  qr_token text not null unique default public.new_qr_token(),
+  created_at timestamptz not null default now(),
+  unique (outlet_id, label)
+);
+create index dining_tables_outlet_idx on public.dining_tables (outlet_id, sort);
+
+create trigger dining_tables_tenant before insert or update on public.dining_tables
+  for each row execute function public.check_menu_tenant();
+
+create function public.enforce_table_limit() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  -- Serialise concurrent inserts for the same outlet.
+  perform pg_advisory_xact_lock(hashtext(new.outlet_id::text));
+  if (select count(*) from public.dining_tables where outlet_id = new.outlet_id) >= public.table_limit(new.outlet_id) then
+    raise exception 'Table limit reached' using errcode = 'P0001', hint = 'table_limit';
+  end if;
+  return new;
+end $$;
+create trigger dining_tables_limit before insert on public.dining_tables
+  for each row execute function public.enforce_table_limit();
+
+alter table public.dining_tables enable row level security;
+create policy dining_tables_select on public.dining_tables for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy dining_tables_write on public.dining_tables for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.dining_tables from anon;
+-- qr_token is generated by the database only, so it is not in the column grants.
+grant select, delete on public.dining_tables to authenticated;
+grant insert (business_id, outlet_id, label, sort) on public.dining_tables to authenticated;
+grant update (label, sort) on public.dining_tables to authenticated;
+
+-- New QR code for one table (if a code was copied or misused). Old code stops working.
+create function public.reset_table_qr(p_table uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_outlet uuid;
+  v_token text;
+begin
+  select business_id, outlet_id into v_business, v_outlet from public.dining_tables where id = p_table;
+  if v_business is null
+     or not public.has_business_role(v_business, '{owner,manager}')
+     or not public.can_access_outlet(v_business, v_outlet) then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  update public.dining_tables set qr_token = public.new_qr_token() where id = p_table returning qr_token into v_token;
+  return v_token;
+end $$;
+revoke execute on function public.reset_table_qr(uuid) from public, anon;
+grant execute on function public.reset_table_qr(uuid) to authenticated;
+
+-- New businesses start with 5 tables (Table 1–5) on their first outlet.
+create or replace function public.create_business(
+  p_name text,
+  p_outlet_name text,
+  p_currency text default 'MYR',
+  p_locale text default 'en',
+  p_kind text default 'fnb'
+) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_business uuid;
+  v_outlet uuid;
+begin
+  if v_uid is null then
+    raise exception 'Not signed in' using errcode = '42501';
+  end if;
+  insert into public.businesses (name, kind, default_locale, billing_currency, created_by)
+  values (btrim(p_name), p_kind, p_locale, p_currency, v_uid)
+  returning id into v_business;
+  insert into public.business_members (business_id, user_id, role) values (v_business, v_uid, 'owner');
+  insert into public.outlets (business_id, name, currency)
+  values (v_business, btrim(coalesce(nullif(btrim(p_outlet_name), ''), p_name)), p_currency)
+  returning id into v_outlet;
+  if p_kind = 'fnb' then
+    insert into public.dining_tables (business_id, outlet_id, label, sort)
+    select v_business, v_outlet, n::text, n from generate_series(1, 5) as n;
+  end if;
+  return v_business;
+end $$;
+
+-- Existing F&B outlets without tables get Table 1–5.
+insert into public.dining_tables (business_id, outlet_id, label, sort)
+select o.business_id, o.id, n::text, n
+from public.outlets o
+join public.businesses b on b.id = o.business_id and b.kind = 'fnb'
+cross join generate_series(1, 5) as n
+where not exists (select 1 from public.dining_tables t where t.outlet_id = o.id);
+
+-- ===== 20261127000005_orders.sql =====
+-- Orders and order lines (shared by QR ordering, kitchen and cashier).
+-- Lines snapshot name, options and price at order time, so later menu edits
+-- never change a placed order. Orders are created only by create_order(),
+-- called from the server after it has priced every line.
+
+create type public.order_status as enum ('new', 'preparing', 'ready', 'served');
+
+create table public.orders (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  table_id uuid references public.dining_tables (id) on delete set null,
+  -- Where the bill lives: a table label ("3", "Patio 1") or a counter name ("Takeaway 12").
+  table_label text not null check (char_length(table_label) between 1 and 40),
+  order_no text not null,
+  source text not null check (source in ('qr', 'pos')),
+  customer_name text check (char_length(customer_name) <= 40),
+  -- Random id kept in the customer's browser; lets them see their own order status.
+  customer_session uuid,
+  status public.order_status not null default 'new',
+  subtotal integer not null check (subtotal >= 0),
+  created_by uuid references auth.users (id),
+  created_at timestamptz not null default now(),
+  status_changed_at timestamptz not null default now(),
+  cancelled_at timestamptz,
+  cancel_reason text check (char_length(cancel_reason) <= 80),
+  cancel_note text check (char_length(cancel_note) <= 200),
+  cancelled_by uuid references auth.users (id)
+);
+create index orders_outlet_open_idx on public.orders (outlet_id, created_at desc);
+create index orders_session_idx on public.orders (customer_session) where customer_session is not null;
+
+create table public.order_lines (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders (id) on delete cascade,
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  item_id uuid references public.menu_items (id) on delete set null,
+  position integer not null,
+  name text not null,
+  name_ms text not null default '',
+  name_zh text not null default '',
+  -- [{group, choice, price}] as chosen
+  options jsonb not null default '[]',
+  note text not null default '' check (char_length(note) <= 120),
+  unit_price integer not null check (unit_price >= 0),
+  qty integer not null check (qty between 1 and 50),
+  unique (order_id, position)
+);
+create index order_lines_order_idx on public.order_lines (order_id);
+
+-- Per-outlet, per-day counters for order numbers (Q001, C001) and, later, receipts.
+create table public.daily_counters (
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  day date not null,
+  kind text not null,
+  last integer not null default 0,
+  primary key (outlet_id, day, kind)
+);
+alter table public.daily_counters enable row level security;
+revoke all on public.daily_counters from anon, authenticated;
+
+create function public.next_daily_number(p_outlet uuid, p_kind text) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_day date;
+  v_n integer;
+begin
+  select (now() at time zone o.timezone)::date into v_day from public.outlets o where o.id = p_outlet;
+  insert into public.daily_counters (outlet_id, day, kind, last) values (p_outlet, v_day, p_kind, 1)
+  on conflict (outlet_id, day, kind) do update set last = public.daily_counters.last + 1
+  returning last into v_n;
+  return v_n;
+end $$;
+revoke execute on function public.next_daily_number(uuid, text) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- create_order: server-only (service role). The caller has already validated
+-- and priced lines; this re-checks that every item belongs to the outlet and
+-- is not sold out, applies spam limits, numbers the order and inserts it.
+-- p_lines: [{itemId, qty, unitPrice, options:[{group,choice,price}], note}]
+-- ---------------------------------------------------------------------------
+create function public.create_order(
+  p_outlet uuid,
+  p_table uuid,
+  p_table_label text,
+  p_source text,
+  p_customer_name text,
+  p_session uuid,
+  p_created_by uuid,
+  p_lines jsonb
+) returns table (order_id uuid, order_no text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_label text := p_table_label;
+  v_line jsonb;
+  v_item record;
+  v_pos integer := 0;
+  v_sub integer := 0;
+  v_id uuid;
+  v_no text;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  if jsonb_typeof(p_lines) <> 'array' or jsonb_array_length(p_lines) not between 1 and 30 then
+    raise exception 'Order must have 1 to 30 lines' using errcode = 'P0001', hint = 'lines';
+  end if;
+  if p_table is not null then
+    select label into v_label from public.dining_tables where id = p_table and outlet_id = p_outlet;
+    if v_label is null then raise exception 'Unknown table' using errcode = 'P0001'; end if;
+  end if;
+  if v_label is null or char_length(btrim(v_label)) = 0 then
+    raise exception 'Missing table' using errcode = 'P0001';
+  end if;
+  -- Spam guard for public QR orders: 10 orders per table per 10 minutes.
+  if p_source = 'qr' and (
+    select count(*) from public.orders
+    where outlet_id = p_outlet and table_id = p_table and created_at > now() - interval '10 minutes'
+  ) >= 10 then
+    raise exception 'Too many orders' using errcode = 'P0001', hint = 'rate';
+  end if;
+
+  insert into public.orders (business_id, outlet_id, table_id, table_label, order_no, source, customer_name, customer_session, subtotal, created_by)
+  values (
+    v_business, p_outlet, p_table, btrim(v_label),
+    (case when p_source = 'qr' then 'Q' else 'C' end) || lpad(public.next_daily_number(p_outlet, 'order')::text, 3, '0'),
+    p_source, nullif(btrim(coalesce(p_customer_name, '')), ''), p_session, 0, p_created_by
+  )
+  returning id, orders.order_no into v_id, v_no;
+
+  for v_line in select * from jsonb_array_elements(p_lines) loop
+    select id, name, name_ms, name_zh, sold_out into v_item
+      from public.menu_items where id = (v_line ->> 'itemId')::uuid and outlet_id = p_outlet;
+    if v_item.id is null then
+      raise exception 'Item not on this menu' using errcode = 'P0001', hint = 'item';
+    end if;
+    if v_item.sold_out then
+      raise exception 'Item sold out' using errcode = 'P0001', hint = 'soldout:' || v_item.id;
+    end if;
+    v_pos := v_pos + 1;
+    insert into public.order_lines (order_id, business_id, outlet_id, item_id, position, name, name_ms, name_zh, options, note, unit_price, qty)
+    values (
+      v_id, v_business, p_outlet, v_item.id, v_pos, v_item.name, v_item.name_ms, v_item.name_zh,
+      coalesce(v_line -> 'options', '[]'), left(coalesce(v_line ->> 'note', ''), 120),
+      (v_line ->> 'unitPrice')::integer, (v_line ->> 'qty')::integer
+    );
+    v_sub := v_sub + (v_line ->> 'unitPrice')::integer * (v_line ->> 'qty')::integer;
+  end loop;
+
+  update public.orders set subtotal = v_sub where id = v_id;
+  return query select v_id, v_no;
+end $$;
+revoke execute on function public.create_order(uuid, uuid, text, text, text, uuid, uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.create_order(uuid, uuid, text, text, text, uuid, uuid, jsonb) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- RLS: outlet staff read orders and lines. Changes go through functions
+-- (status moves, cancel, payment) added with the kitchen and cashier.
+-- ---------------------------------------------------------------------------
+alter table public.orders enable row level security;
+alter table public.order_lines enable row level security;
+create policy orders_select on public.orders for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy order_lines_select on public.order_lines for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+revoke all on public.orders, public.order_lines from anon;
+grant select on public.orders, public.order_lines to authenticated;
+
+-- ===== 20261127000006_kitchen.sql =====
+-- Kitchen screens: tablets paired by a secret link (no staff login on the
+-- device). Each screen can show only some categories and has its own alert.
+
+create table public.kitchen_screens (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  -- Alert sound id (see src/modules/kitchen/sounds.ts).
+  sound text not null default 'bell' check (sound ~ '^[a-z]{1,20}$'),
+  -- null = all categories; otherwise only lines from these categories.
+  category_ids uuid[],
+  token text not null unique default public.new_qr_token(),
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz
+);
+create index kitchen_screens_outlet_idx on public.kitchen_screens (outlet_id);
+
+create trigger kitchen_screens_tenant before insert or update on public.kitchen_screens
+  for each row execute function public.check_menu_tenant();
+
+alter table public.kitchen_screens enable row level security;
+create policy kitchen_screens_select on public.kitchen_screens for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy kitchen_screens_write on public.kitchen_screens for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.kitchen_screens from anon;
+grant select, delete on public.kitchen_screens to authenticated;
+grant insert (business_id, outlet_id, name, sound, category_ids) on public.kitchen_screens to authenticated;
+grant update (name, sound, category_ids) on public.kitchen_screens to authenticated;
+
+-- Category of each order line (for kitchen routing); snapshot at order time.
+alter table public.order_lines add column category_id uuid;
+
+create or replace function public.set_line_category() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.item_id is not null and new.category_id is null then
+    select category_id into new.category_id from public.menu_items where id = new.item_id;
+  end if;
+  return new;
+end $$;
+create trigger order_lines_category before insert on public.order_lines
+  for each row execute function public.set_line_category();
+
+-- ---------------------------------------------------------------------------
+-- Move an order between New / Preparing / Ready / Served (staff, any role at
+-- the outlet). Device screens use the server, which checks the screen token.
+-- ---------------------------------------------------------------------------
+create function public.set_order_status(p_order uuid, p_status public.order_status) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_outlet uuid;
+begin
+  select business_id, outlet_id into v_business, v_outlet from public.orders where id = p_order and cancelled_at is null;
+  if v_business is null or not public.can_access_outlet(v_business, v_outlet) then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  update public.orders set status = p_status, status_changed_at = now() where id = p_order and status <> p_status;
+end $$;
+revoke execute on function public.set_order_status(uuid, public.order_status) from public, anon;
+grant execute on function public.set_order_status(uuid, public.order_status) to authenticated;
+
+-- ===== 20261127000007_cashier.sql =====
+-- Cashier: payment methods, bills (receipts), removing items, cancelling
+-- orders, moving tables, paying (whole or split) and voiding.
+--
+-- The database is the authority for money: totals are computed here from the
+-- unpaid order lines and the outlet's tax settings, never taken from the
+-- browser. calc_totals() mirrors src/modules/money/money.ts (tested in both).
+
+-- ---------------------------------------------------------------------------
+-- Outlet settings used by the cashier
+-- ---------------------------------------------------------------------------
+alter table public.outlets
+  add column payment_methods jsonb not null default
+    '[{"id":"cash","on":true,"cash":true},{"id":"card","on":true},{"id":"tng","on":true},{"id":"grab","on":true},{"id":"duitnow","on":true}]'
+    check (jsonb_typeof(payment_methods) = 'array' and jsonb_array_length(payment_methods) <= 30);
+
+-- ---------------------------------------------------------------------------
+-- Money: same rules as money.ts
+-- ---------------------------------------------------------------------------
+create function public.div_round_half_up(n bigint, d bigint) returns bigint
+language sql immutable set search_path = '' as $$
+  select sign(n) * floor((2 * abs(n) + d) / (2 * d))::bigint;
+$$;
+
+create function public.round_cash(amount integer, unit integer) returns integer
+language sql immutable set search_path = '' as $$
+  select case when unit <= 1 then amount
+    else sign(amount)::integer * (case when (abs(amount) % unit) * 2 < unit
+      then abs(amount) - abs(amount) % unit
+      else abs(amount) - abs(amount) % unit + unit end) end;
+$$;
+
+create type public.bill_totals as (subtotal integer, service_charge integer, sst integer, rounding integer, total integer);
+
+create function public.calc_totals(p_subtotal integer, p_service_bp integer, p_sst_bp integer, p_cash_rounding boolean, p_currency text, p_is_cash boolean)
+returns public.bill_totals
+language plpgsql immutable set search_path = '' as $$
+declare
+  r public.bill_totals;
+  before_rounding integer;
+begin
+  r.subtotal := p_subtotal;
+  r.service_charge := public.div_round_half_up(p_subtotal::bigint * p_service_bp, 10000);
+  r.sst := public.div_round_half_up((p_subtotal + r.service_charge)::bigint * p_sst_bp, 10000);
+  before_rounding := r.subtotal + r.service_charge + r.sst;
+  r.total := case when p_is_cash and p_cash_rounding
+    then public.round_cash(before_rounding, case p_currency when 'MYR' then 5 else 1 end)
+    else before_rounding end;
+  r.rounding := r.total - before_rounding;
+  return r;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Bills = receipts. Lines are snapshotted for printing and reports.
+-- ---------------------------------------------------------------------------
+create table public.bills (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  receipt_no text not null,
+  table_label text not null,
+  split boolean not null default false,
+  method_id text not null,
+  method_name text not null default '',
+  is_cash boolean not null,
+  currency text not null,
+  service_bp integer not null,
+  sst_bp integer not null,
+  subtotal integer not null,
+  service_charge integer not null,
+  sst integer not null,
+  rounding integer not null,
+  total integer not null,
+  cash_received integer check (cash_received is null or cash_received >= total),
+  order_nos text[] not null,
+  -- [{name, name_zh, options:[...], unitPrice, qty}]
+  items jsonb not null,
+  paid_at timestamptz not null default now(),
+  paid_by uuid references auth.users (id),
+  voided_at timestamptz,
+  void_reason text,
+  void_note text,
+  voided_by uuid references auth.users (id),
+  unique (outlet_id, receipt_no)
+);
+create index bills_outlet_paid_idx on public.bills (outlet_id, paid_at desc);
+
+alter table public.order_lines add column bill_id uuid references public.bills (id) on delete set null;
+create index order_lines_bill_idx on public.order_lines (bill_id) where bill_id is not null;
+-- Lines are moved between orders' bills; positions only need to be unique while ordering.
+alter table public.order_lines drop constraint order_lines_order_id_position_key;
+
+create table public.order_line_removals (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  order_id uuid not null references public.orders (id) on delete cascade,
+  name text not null,
+  unit_price integer not null,
+  qty integer not null,
+  reason text not null,
+  note text not null default '',
+  removed_by uuid references auth.users (id),
+  removed_at timestamptz not null default now()
+);
+
+alter table public.bills enable row level security;
+alter table public.order_line_removals enable row level security;
+create policy bills_select on public.bills for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy removals_select on public.order_line_removals for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+revoke all on public.bills, public.order_line_removals from anon;
+grant select on public.bills, public.order_line_removals to authenticated;
+
+-- Staff who may take orders / payments at this outlet.
+create function public.require_cashier(p_business uuid, p_outlet uuid) returns void
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.has_business_role(p_business, '{owner,manager,cashier,waiter}')
+     or not public.can_access_outlet(p_business, p_outlet) then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+end $$;
+
+create function public.recalc_order(p_order uuid) returns void
+language sql security definer set search_path = '' as $$
+  update public.orders set subtotal = coalesce((select sum(unit_price * qty) from public.order_lines where order_id = p_order), 0)
+  where id = p_order;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Remove some units of one unpaid line (reason required).
+-- ---------------------------------------------------------------------------
+create function public.remove_order_line(p_line uuid, p_qty integer, p_reason text, p_note text default '') returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  l record;
+begin
+  select ol.*, o.cancelled_at into l from public.order_lines ol join public.orders o on o.id = ol.order_id where ol.id = p_line for update of ol;
+  if l.id is null then raise exception 'Unknown line' using errcode = 'P0001'; end if;
+  perform public.require_cashier(l.business_id, l.outlet_id);
+  if l.bill_id is not null or l.cancelled_at is not null then raise exception 'Line is already paid or cancelled' using errcode = 'P0001', hint = 'state'; end if;
+  if p_qty is null or p_qty < 1 or p_qty > l.qty then raise exception 'Bad quantity' using errcode = 'P0001'; end if;
+  if char_length(btrim(coalesce(p_reason, ''))) = 0 then raise exception 'Reason required' using errcode = 'P0001', hint = 'reason'; end if;
+  insert into public.order_line_removals (business_id, outlet_id, order_id, name, unit_price, qty, reason, note, removed_by)
+  values (l.business_id, l.outlet_id, l.order_id, l.name, l.unit_price, p_qty, left(p_reason, 80), left(coalesce(p_note, ''), 200), auth.uid());
+  if p_qty = l.qty then delete from public.order_lines where id = p_line;
+  else update public.order_lines set qty = qty - p_qty where id = p_line; end if;
+  perform public.recalc_order(l.order_id);
+  -- An order with nothing left is cancelled with the same reason.
+  if not exists (select 1 from public.order_lines where order_id = l.order_id) then
+    update public.orders set cancelled_at = now(), cancel_reason = left(p_reason, 80), cancel_note = left(coalesce(p_note, ''), 200), cancelled_by = auth.uid()
+    where id = l.order_id;
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Cancel a whole order (nothing on it may be paid).
+-- ---------------------------------------------------------------------------
+create function public.cancel_order(p_order uuid, p_reason text, p_note text default '') returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  o record;
+begin
+  select * into o from public.orders where id = p_order for update;
+  if o.id is null then raise exception 'Unknown order' using errcode = 'P0001'; end if;
+  perform public.require_cashier(o.business_id, o.outlet_id);
+  if o.cancelled_at is not null then raise exception 'Already cancelled' using errcode = 'P0001', hint = 'state'; end if;
+  if exists (select 1 from public.order_lines where order_id = p_order and bill_id is not null) then
+    raise exception 'Part of this order is paid' using errcode = 'P0001', hint = 'paid';
+  end if;
+  if char_length(btrim(coalesce(p_reason, ''))) = 0 then raise exception 'Reason required' using errcode = 'P0001', hint = 'reason'; end if;
+  update public.orders set cancelled_at = now(), cancel_reason = left(p_reason, 80), cancel_note = left(coalesce(p_note, ''), 200), cancelled_by = auth.uid()
+  where id = p_order;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Move every open order of a table to another table; a busy target merges.
+-- p_to_table: a dining table id, or null with p_to_label for a counter name.
+-- ---------------------------------------------------------------------------
+create function public.move_table(p_outlet uuid, p_from_label text, p_to_table uuid, p_to_label text default null) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_label text := p_to_label;
+  v_n integer;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  perform public.require_cashier(v_business, p_outlet);
+  if p_to_table is not null then
+    select label into v_label from public.dining_tables where id = p_to_table and outlet_id = p_outlet;
+    if v_label is null then raise exception 'Unknown table' using errcode = 'P0001'; end if;
+  end if;
+  if v_label is null or char_length(btrim(v_label)) = 0 or btrim(v_label) = p_from_label then
+    raise exception 'Bad target' using errcode = 'P0001';
+  end if;
+  update public.orders o set table_id = p_to_table, table_label = btrim(v_label)
+  where o.outlet_id = p_outlet and o.table_label = p_from_label and o.cancelled_at is null
+    and exists (select 1 from public.order_lines l where l.order_id = o.id and l.bill_id is null);
+  get diagnostics v_n = row_count;
+  return v_n;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Pay. p_picks null = the whole open bill of the table; otherwise
+-- [{"lineId": "...", "qty": n}] for a split. Partly-taken lines are cut in two.
+-- ---------------------------------------------------------------------------
+create function public.pay_bill(
+  p_outlet uuid,
+  p_table_label text,
+  p_picks jsonb,
+  p_method text,
+  p_cash_received integer default null
+) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_outlet record;
+  v_method jsonb;
+  v_is_cash boolean;
+  v_bill uuid := gen_random_uuid();
+  v_split boolean := p_picks is not null;
+  v_pick jsonb;
+  v_line record;
+  v_sub integer;
+  v_tot public.bill_totals;
+  v_day text;
+  v_no text;
+begin
+  select * into v_outlet from public.outlets where id = p_outlet;
+  if v_outlet.id is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  perform public.require_cashier(v_outlet.business_id, p_outlet);
+  select m into v_method from jsonb_array_elements(v_outlet.payment_methods) m where m ->> 'id' = p_method and (m ->> 'on')::boolean;
+  if v_method is null then raise exception 'Payment method not available' using errcode = 'P0001', hint = 'method'; end if;
+  v_is_cash := coalesce((v_method ->> 'cash')::boolean, false);
+
+  -- Lock this table's open lines so two tills can't pay the same items.
+  perform 1 from public.order_lines l join public.orders o on o.id = l.order_id
+  where o.outlet_id = p_outlet and o.table_label = p_table_label and o.cancelled_at is null and l.bill_id is null
+  for update of l;
+
+  -- Bill row first (totals filled in below), so lines can reference it.
+  insert into public.bills (id, business_id, outlet_id, receipt_no, table_label, split, method_id, method_name, is_cash, currency,
+    service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, order_nos, items, paid_by)
+  values (v_bill, v_outlet.business_id, p_outlet, 'pending-' || v_bill, p_table_label, v_split, p_method, coalesce(v_method ->> 'name', ''), v_is_cash,
+    v_outlet.currency, v_outlet.service_charge_bp, v_outlet.sst_bp, 0, 0, 0, 0, 0, '{}', '[]', auth.uid());
+
+  if not v_split then
+    update public.order_lines l set bill_id = v_bill
+    from public.orders o
+    where o.id = l.order_id and o.outlet_id = p_outlet and o.table_label = p_table_label and o.cancelled_at is null and l.bill_id is null;
+  else
+    if jsonb_typeof(p_picks) <> 'array' or jsonb_array_length(p_picks) = 0 then
+      raise exception 'Nothing picked' using errcode = 'P0001', hint = 'empty';
+    end if;
+    for v_pick in select * from jsonb_array_elements(p_picks) loop
+      select l.* into v_line from public.order_lines l join public.orders o on o.id = l.order_id
+      where l.id = (v_pick ->> 'lineId')::uuid and o.outlet_id = p_outlet and o.table_label = p_table_label
+        and o.cancelled_at is null and l.bill_id is null;
+      if v_line.id is null then raise exception 'Line not on this bill' using errcode = 'P0001', hint = 'line'; end if;
+      if (v_pick ->> 'qty')::integer < 1 or (v_pick ->> 'qty')::integer > v_line.qty then
+        raise exception 'Bad quantity' using errcode = 'P0001', hint = 'qty';
+      end if;
+      if (v_pick ->> 'qty')::integer = v_line.qty then
+        update public.order_lines set bill_id = v_bill where id = v_line.id;
+      else
+        update public.order_lines set qty = qty - (v_pick ->> 'qty')::integer where id = v_line.id;
+        insert into public.order_lines (order_id, business_id, outlet_id, item_id, position, name, name_ms, name_zh, options, note, unit_price, qty, category_id, bill_id)
+        values (v_line.order_id, v_line.business_id, v_line.outlet_id, v_line.item_id, v_line.position, v_line.name, v_line.name_ms, v_line.name_zh,
+          v_line.options, v_line.note, v_line.unit_price, (v_pick ->> 'qty')::integer, v_line.category_id, v_bill);
+      end if;
+    end loop;
+  end if;
+
+  select coalesce(sum(unit_price * qty), 0) into v_sub from public.order_lines where bill_id = v_bill;
+  if v_sub = 0 and not exists (select 1 from public.order_lines where bill_id = v_bill) then
+    raise exception 'Nothing to pay' using errcode = 'P0001', hint = 'empty';
+  end if;
+  v_tot := public.calc_totals(v_sub, v_outlet.service_charge_bp, v_outlet.sst_bp, v_outlet.cash_rounding, v_outlet.currency, v_is_cash);
+  if p_cash_received is not null and (not v_is_cash or p_cash_received < v_tot.total) then
+    raise exception 'Cash received is less than the total' using errcode = 'P0001', hint = 'short';
+  end if;
+
+  v_day := to_char(now() at time zone v_outlet.timezone, 'YYMMDD');
+  v_no := v_day || '-' || lpad(public.next_daily_number(p_outlet, 'receipt')::text, 3, '0');
+
+  update public.bills b set
+    receipt_no = v_no,
+    subtotal = v_tot.subtotal, service_charge = v_tot.service_charge, sst = v_tot.sst, rounding = v_tot.rounding, total = v_tot.total,
+    cash_received = p_cash_received,
+    order_nos = (select array_agg(distinct o.order_no order by o.order_no) from public.order_lines l join public.orders o on o.id = l.order_id where l.bill_id = v_bill),
+    items = (select coalesce(jsonb_agg(jsonb_build_object('name', g.name, 'name_zh', g.name_zh, 'options', g.options, 'unitPrice', g.unit_price, 'qty', g.qty) order by g.first_pos), '[]')
+             from (select l.name, l.name_zh, l.options, l.unit_price, sum(l.qty) as qty, min(o.created_at::text || lpad(l.position::text, 4, '0')) as first_pos
+                   from public.order_lines l join public.orders o on o.id = l.order_id
+                   where l.bill_id = v_bill group by l.item_id, l.name, l.name_zh, l.options, l.unit_price) g)
+  where b.id = v_bill;
+  return v_bill;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Void a receipt: its lines go back on the table's bill, re-joined with any
+-- unpaid line of the same item, options, note and price in the same order.
+-- ---------------------------------------------------------------------------
+create function public.void_bill(p_bill uuid, p_reason text, p_note text default '') returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  b record;
+  l record;
+  v_twin uuid;
+begin
+  select * into b from public.bills where id = p_bill for update;
+  if b.id is null then raise exception 'Unknown bill' using errcode = 'P0001'; end if;
+  perform public.require_cashier(b.business_id, b.outlet_id);
+  if b.voided_at is not null then raise exception 'Already voided' using errcode = 'P0001', hint = 'state'; end if;
+  if char_length(btrim(coalesce(p_reason, ''))) = 0 then raise exception 'Reason required' using errcode = 'P0001', hint = 'reason'; end if;
+  update public.bills set voided_at = now(), void_reason = left(p_reason, 80), void_note = left(coalesce(p_note, ''), 200), voided_by = auth.uid()
+  where id = p_bill;
+  for l in select * from public.order_lines where bill_id = p_bill loop
+    select id into v_twin from public.order_lines
+    where order_id = l.order_id and bill_id is null and id <> l.id
+      and item_id is not distinct from l.item_id and options = l.options and note = l.note and unit_price = l.unit_price
+    limit 1;
+    if v_twin is not null then
+      update public.order_lines set qty = qty + l.qty where id = v_twin;
+      delete from public.order_lines where id = l.id;
+    else
+      update public.order_lines set bill_id = null where id = l.id;
+    end if;
+  end loop;
+end $$;
+
+-- Payment-method list editing (owner/manager).
+create function public.set_payment_methods(p_outlet uuid, p_methods jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null or not public.has_business_role(v_business, '{owner,manager}') or not public.can_access_outlet(v_business, p_outlet) then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  if jsonb_typeof(p_methods) <> 'array' or jsonb_array_length(p_methods) > 30
+     or exists (select 1 from jsonb_array_elements(p_methods) m
+                where jsonb_typeof(m -> 'id') <> 'string' or (m ->> 'id') !~ '^[a-z0-9_-]{1,40}$'
+                   or jsonb_typeof(m -> 'on') <> 'boolean'
+                   or (m ? 'name' and (jsonb_typeof(m -> 'name') <> 'string' or char_length(m ->> 'name') > 30)))
+     or (select count(distinct m ->> 'id') from jsonb_array_elements(p_methods) m) <> jsonb_array_length(p_methods)
+     or not exists (select 1 from jsonb_array_elements(p_methods) m where m ->> 'id' = 'cash') then
+    raise exception 'Invalid payment methods' using errcode = 'P0001';
+  end if;
+  update public.outlets set payment_methods = p_methods where id = p_outlet;
+end $$;
+
+do $$
+declare f text;
+begin
+  foreach f in array array[
+    'remove_order_line(uuid, integer, text, text)', 'cancel_order(uuid, text, text)', 'move_table(uuid, text, uuid, text)',
+    'pay_bill(uuid, text, jsonb, text, integer)', 'void_bill(uuid, text, text)', 'set_payment_methods(uuid, jsonb)'] loop
+    execute format('revoke execute on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+end $$;
+revoke execute on function public.require_cashier(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.recalc_order(uuid) from public, anon, authenticated;
+
+-- ===== 20261127000008_settings.sql =====
+-- Settings: voucher images, and column-level update rights so settings forms
+-- can only change what they are meant to (never business_id, currency, ids).
+
+alter table public.outlets
+  add column voucher_paths text[] not null default '{}' check (cardinality(voucher_paths) <= 5);
+
+revoke update on public.outlets from authenticated;
+grant update (
+  name, timezone, sst_bp, service_charge_bp, cash_rounding,
+  company_reg_no, sst_reg_no, address, phone, receipt_footer,
+  brand_color, theme, logo_path, cover_path, voucher_paths
+) on public.outlets to authenticated;
+
+revoke update on public.businesses from authenticated;
+grant update (name, default_locale, billing_currency) on public.businesses to authenticated;
+
+-- ===== 20261128000009_offline.sql =====
+-- Offline support: idempotent order creation and payment.
+-- The tablet gives each queued action a random client_ref; replaying the same
+-- action (after a lost connection, a retry or a double tap) returns the first
+-- result instead of creating a second order or receipt.
+
+alter table public.orders add column client_ref uuid;
+create unique index orders_client_ref_idx on public.orders (outlet_id, client_ref) where client_ref is not null;
+alter table public.bills add column client_ref uuid;
+create unique index bills_client_ref_idx on public.bills (outlet_id, client_ref) where client_ref is not null;
+
+create function public.create_order_ref(
+  p_client_ref uuid,
+  p_outlet uuid,
+  p_table uuid,
+  p_table_label text,
+  p_source text,
+  p_customer_name text,
+  p_session uuid,
+  p_created_by uuid,
+  p_lines jsonb
+) returns table (order_id uuid, order_no text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_id uuid;
+  v_no text;
+begin
+  perform pg_advisory_xact_lock(hashtext(p_outlet::text || p_client_ref::text));
+  select o.id, o.order_no into v_id, v_no from public.orders o where o.outlet_id = p_outlet and o.client_ref = p_client_ref;
+  if v_id is null then
+    select c.order_id, c.order_no into v_id, v_no
+    from public.create_order(p_outlet, p_table, p_table_label, p_source, p_customer_name, p_session, p_created_by, p_lines) c;
+    update public.orders set client_ref = p_client_ref where id = v_id;
+  end if;
+  return query select v_id, v_no;
+end $$;
+revoke execute on function public.create_order_ref(uuid, uuid, uuid, text, text, text, uuid, uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.create_order_ref(uuid, uuid, uuid, text, text, text, uuid, uuid, jsonb) to service_role;
+
+-- p_picks items: {"lineId": uuid, "qty": n} or, for orders created offline,
+-- {"orderRef": client_ref, "position": n, "qty": n}. p_split marks a split receipt.
+create function public.pay_bill_ref(
+  p_client_ref uuid,
+  p_outlet uuid,
+  p_table_label text,
+  p_picks jsonb,
+  p_split boolean,
+  p_method text,
+  p_cash_received integer default null
+) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_bill uuid;
+  v_pick jsonb;
+  v_line uuid;
+  v_resolved jsonb := '[]';
+  v_business uuid;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  perform public.require_cashier(v_business, p_outlet);
+  perform pg_advisory_xact_lock(hashtext(p_outlet::text || p_client_ref::text));
+  select id into v_bill from public.bills where outlet_id = p_outlet and client_ref = p_client_ref;
+  if v_bill is not null then
+    return v_bill;
+  end if;
+  if p_picks is not null then
+    if jsonb_typeof(p_picks) <> 'array' then raise exception 'Bad picks' using errcode = 'P0001', hint = 'line'; end if;
+    for v_pick in select * from jsonb_array_elements(p_picks) loop
+      if v_pick ? 'orderRef' then
+        select l.id into v_line from public.order_lines l join public.orders o on o.id = l.order_id
+        where o.outlet_id = p_outlet and o.client_ref = (v_pick ->> 'orderRef')::uuid
+          and l.position = (v_pick ->> 'position')::integer and l.bill_id is null
+        order by l.qty desc limit 1;
+        if v_line is null then raise exception 'Line not on this bill' using errcode = 'P0001', hint = 'line'; end if;
+        v_resolved := v_resolved || jsonb_build_object('lineId', v_line, 'qty', v_pick -> 'qty');
+      else
+        v_resolved := v_resolved || jsonb_build_array(v_pick);
+      end if;
+    end loop;
+  end if;
+  v_bill := public.pay_bill(p_outlet, p_table_label, case when p_picks is null then null else v_resolved end, p_method, p_cash_received);
+  update public.bills set client_ref = p_client_ref, split = coalesce(p_split, p_picks is not null) where id = v_bill;
+  return v_bill;
+end $$;
+revoke execute on function public.pay_bill_ref(uuid, uuid, text, jsonb, boolean, text, integer) from public, anon;
+grant execute on function public.pay_bill_ref(uuid, uuid, text, jsonb, boolean, text, integer) to authenticated;

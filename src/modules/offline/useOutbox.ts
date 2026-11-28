@@ -44,28 +44,31 @@ export function useOutbox(key: string, run: Runner) {
 
   const flush = useCallback(async () => {
     if (running.current) return running.current;
-    running.current = (async () => {
-      try {
-        for (;;) {
-          const next = opsRef.current.find((o) => !o.error);
-          if (!next) return;
-          let r: RunResult<unknown>;
-          try {
-            r = await runRef.current(next);
-          } catch (e) {
-            if (isNetworkError(e)) return;
-            r = { ok: false, error: "failed" };
-          }
-          results.current.set(next.ref, r.ok ? { status: "done", data: r.data } : { status: "failed", error: r.error });
-          const update = (list: Op[]) => (r.ok ? list.filter((o) => o.ref !== next.ref) : list.map((o) => (o.ref === next.ref ? { ...o, error: r.ok ? undefined : r.error } : o)));
-          opsRef.current = update(opsRef.current);
-          setOps(update);
+    const run = async () => {
+      for (;;) {
+        const next = opsRef.current.find((o) => !o.error);
+        if (!next) return;
+        let r: RunResult<unknown>;
+        try {
+          r = await runRef.current(next);
+        } catch (e) {
+          console.warn("[aomi outbox]", next.kind, e);
+          if (isNetworkError(e)) return;
+          r = { ok: false, error: "failed" };
         }
-      } finally {
-        running.current = null;
+        results.current.set(next.ref, r.ok ? { status: "done", data: r.data } : { status: "failed", error: r.error });
+        const update = (list: Op[]) => (r.ok ? list.filter((o) => o.ref !== next.ref) : list.map((o) => (o.ref === next.ref ? { ...o, error: r.ok ? undefined : r.error } : o)));
+        opsRef.current = update(opsRef.current);
+        setOps(update);
       }
-    })();
-    return running.current;
+    };
+    // Set `running` before clearing it: a run with nothing to send finishes
+    // immediately, and clearing first would leave it marked busy forever.
+    const p: Promise<void> = run().finally(() => {
+      if (running.current === p) running.current = null;
+    });
+    running.current = p;
+    return p;
   }, [setOps]);
 
   /** Queue an action and try to send it now. */

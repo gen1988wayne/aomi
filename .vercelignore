@@ -1,0 +1,9 @@
+# Never upload local settings or build output to Vercel.
+.env
+.env.*
+!.env.example
+aomi.bundle
+node_modules
+.next
+supabase/.temp
+supabase/.branches

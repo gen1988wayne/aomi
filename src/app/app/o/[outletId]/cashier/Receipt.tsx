@@ -3,7 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { mediaUrl } from "@/modules/media/media";
 import type { CurrencyCode } from "@/modules/money";
 import type { ReceiptInfo } from "@/modules/cashier/data";
-import { receiptLines, type ReceiptDocLike, type ReceiptLabels } from "@/modules/printing/layout";
+import { receiptLines, type Line, type ReceiptDocLike, type ReceiptLabels } from "@/modules/printing/layout";
 
 export type ReceiptLine = { name: string; name_zh?: string; options: { choice: string }[]; unitPrice: number; qty: number };
 export type ReceiptDoc = ReceiptDocLike & { lines: ReceiptLine[] };
@@ -57,15 +57,18 @@ export function printWithDialog() {
 export function Receipt({ doc, info, currency }: { doc: ReceiptDoc; info: ReceiptInfo; currency: CurrencyCode }) {
   const labels = useReceiptLabels();
   const date = useReceiptDate();
-  const lines = receiptLines(doc, info, currency, labels, date(doc.at));
-  const logo = mediaUrl(info.logoPath);
+  return <Paper lines={receiptLines(doc, info, currency, labels, date(doc.at))} logoUrl={mediaUrl(info.logoPath)} />;
+}
+
+/** Any printout (receipt, bill, shift report) drawn as 80 mm paper on screen; prints via the dialog fallback. */
+export function Paper({ lines, logoUrl }: { lines: Line[]; logoUrl?: string | null }) {
   return (
     <div className="receipt-print mx-auto w-full max-w-[300px] rounded bg-white p-[18px] font-mono text-[13px] leading-[1.45] text-[#111] shadow">
       {lines.map((l, i) => {
         switch (l.kind) {
           case "logo":
             // eslint-disable-next-line @next/next/no-img-element
-            return logo ? <img key={i} src={logo} alt="" className="mx-auto mb-1.5 block max-h-[70px] max-w-[110px]" /> : null;
+            return logoUrl ? <img key={i} src={logoUrl} alt="" className="mx-auto mb-1.5 block max-h-[70px] max-w-[110px]" /> : null;
           case "rule":
             return <hr key={i} className="my-2 border-0 border-t border-dashed border-[#999]" />;
           case "center":

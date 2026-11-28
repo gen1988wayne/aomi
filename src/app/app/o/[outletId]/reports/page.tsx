@@ -10,6 +10,7 @@ import { periodDays, PERIODS, summarize, type Period } from "@/modules/reports/r
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { ReportsView } from "./ReportsView";
+import { ShiftList } from "./ShiftList";
 
 export default async function ReportsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/reports">) {
   const { outletId } = await params;
@@ -23,9 +24,18 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   const days = periodDays(period, ctx.outlet.timezone);
   // Start of the first day: today's local midnight minus (days - 1) days.
   const since = new Date(Date.parse(startOfToday(ctx.outlet.timezone)) - (days.length - 1) * 24 * 3600 * 1000).toISOString();
-  const [{ bills, historyLimited }, { data: o }] = await Promise.all([
+  const db = (await createClient())!;
+  const [{ bills, historyLimited }, { data: o }, { data: shifts }] = await Promise.all([
     loadReportBills(outletId, since),
-    (await createClient())!.from("outlets").select("payment_methods").eq("id", outletId).single(),
+    db.from("outlets").select("payment_methods").eq("id", outletId).single(),
+    db
+      .from("shifts")
+      .select("id, opened_at, closed_at, expected_cash, counted_cash")
+      .eq("outlet_id", outletId)
+      .not("closed_at", "is", null)
+      .gte("closed_at", since)
+      .order("closed_at", { ascending: false })
+      .limit(60),
   ]);
   const summary = summarize(bills, ctx.outlet.timezone, days);
   const t = await getTranslations("reports");
@@ -43,6 +53,15 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
         methods={(o?.payment_methods as PaymentMethod[]) ?? []}
         historyLimited={historyLimited}
       />
+      <div className="mt-3.5">
+        <ShiftList
+          outletId={outletId}
+          currency={ctx.outlet.currency}
+          outletName={ctx.outlet.name}
+          methods={(o?.payment_methods as PaymentMethod[]) ?? []}
+          rows={(shifts ?? []).map((x) => ({ id: x.id, openedAt: x.opened_at, closedAt: x.closed_at!, expected: x.expected_cash ?? 0, counted: x.counted_cash ?? 0 }))}
+        />
+      </div>
     </div>
   );
 }

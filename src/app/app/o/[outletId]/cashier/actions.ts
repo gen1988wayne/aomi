@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { BILL_COLUMNS, toBillRow, type BillRow } from "@/modules/cashier/data";
 import { cleanCounterName } from "@/modules/cashier/view";
+import type { ShiftSummary } from "@/modules/cashier/shift";
 import { optionGroupsSchema } from "@/modules/menu/menu";
 import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
 import { getOutletContext } from "@/modules/tenancy/outlet";
@@ -31,7 +32,7 @@ async function guard(outletId: string, permission: Permission) {
 function fail(error: { code?: string; hint?: string | null } | null): CashierResult<never> {
   if (error?.code === "42501") return { ok: false, error: "notAllowed" };
   const hint = error?.hint ?? "";
-  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin"].includes(hint)) return { ok: false, error: hint };
+  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount"].includes(hint)) return { ok: false, error: hint };
   return { ok: false, error: "failed" };
 }
 
@@ -146,4 +147,34 @@ export async function voidBill(outletId: string, billId: string, reason: string,
   if (!uuid.safeParse(billId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
   const { data, error } = await g.db.rpc("void_bill", { p_bill: billId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
+}
+
+// ------------------------------------------------------------------ shifts
+const amountSchema = z.number().int().min(0).max(100_000_000);
+
+export async function openShift(outletId: string, openingCash: number): Promise<CashierResult> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!amountSchema.safeParse(openingCash).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.rpc("open_shift", { p_outlet: outletId, p_opening_cash: openingCash });
+  return error ? fail(error.hint === "shiftOpen" ? { hint: "shiftOpen" } : error) : done(outletId);
+}
+
+export async function addCashMovement(outletId: string, shiftId: string, kind: "in" | "out", amount: number, reason: string): Promise<CashierResult> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(shiftId).success || (kind !== "in" && kind !== "out") || !amountSchema.min(1).safeParse(amount).success || !z.string().trim().min(1).max(120).safeParse(reason).success) {
+    return { ok: false, error: "invalid" };
+  }
+  const { error } = await g.db.rpc("add_cash_movement", { p_shift: shiftId, p_kind: kind, p_amount: amount, p_reason: reason });
+  return error ? fail(error) : done(outletId);
+}
+
+export async function closeShift(outletId: string, shiftId: string, counted: number, note: string): Promise<CashierResult<ShiftSummary>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(shiftId).success || !amountSchema.safeParse(counted).success) return { ok: false, error: "invalid" };
+  const { data, error } = await g.db.rpc("close_shift", { p_shift: shiftId, p_counted: counted, p_note: noteSchema.parse(note) });
+  if (error) return fail(error);
+  return done(outletId, data as ShiftSummary);
 }

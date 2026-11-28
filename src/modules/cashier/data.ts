@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
 import type { OpenOrder } from "./view";
+import type { ShiftSummary } from "./shift";
 
 export type PaymentMethod = { id: string; on: boolean; cash?: boolean; custom?: boolean; name?: string };
 
@@ -55,6 +56,8 @@ export type CashierData = {
   cancelledToday: CancelledOrder[];
   removedToday: Removal[];
   receipt: ReceiptInfo;
+  /** The open shift with live figures, or null. */
+  shift: ShiftSummary | null;
 };
 
 export const BILL_COLUMNS =
@@ -104,7 +107,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   if (error) throw error;
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand] = await Promise.all([
+  const [tables, orders, bills, cancelled, removed, brand, openShift] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -117,7 +120,9 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("orders").select("id, order_no, table_label, created_at, cancel_reason, cancel_note, subtotal").eq("outlet_id", outletId).gte("cancelled_at", today).order("cancelled_at", { ascending: false }),
     db.from("order_line_removals").select("id, name, qty, unit_price, reason, note, removed_at").eq("outlet_id", outletId).gte("removed_at", today).order("removed_at", { ascending: false }),
     db.rpc("has_addon", { p_outlet: outletId, p_addon: "remove_branding" }),
+    db.from("shifts").select("id").eq("outlet_id", outletId).is("closed_at", null).maybeSingle(),
   ]);
+  const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
   const open: OpenOrder[] = (orders.data ?? [])
     .map((r) => ({
@@ -159,5 +164,6 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       footer: o.receipt_footer,
       showPoweredBy: brand.data !== true,
     },
+    shift,
   };
 }

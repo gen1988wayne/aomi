@@ -21,6 +21,8 @@ import { pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
+import type { ShiftSummary } from "@/modules/cashier/shift";
+import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
 
 export type Selected = { label: string; tableId: string | null };
 
@@ -29,7 +31,10 @@ export type Sheet =
   | { kind: "split" }
   | { kind: "move" }
   | { kind: "counter" }
-  | { kind: "receipt"; doc: ReceiptDoc; autoPrint: boolean };
+  | { kind: "receipt"; doc: ReceiptDoc; autoPrint: boolean }
+  | { kind: "openShift" }
+  | { kind: "shift" }
+  | { kind: "shiftReport"; shift: ShiftSummary };
 
 /** Shared display helpers for the cashier. */
 export function useCashierText(methods: PaymentMethod[]) {
@@ -291,6 +296,34 @@ export function Cashier({
           }}
         />
       ) : null}
+      {sheet?.kind === "openShift" ? (
+        <OpenShiftSheet
+          outletId={outletId}
+          currency={cur}
+          onClose={() => setSheet(null)}
+          onDone={() => {
+            setSheet(null);
+            setMsg({ text: t("shiftOpened") });
+            router.refresh();
+          }}
+        />
+      ) : null}
+      {sheet?.kind === "shift" && data.shift ? (
+        <ShiftSheet
+          outletId={outletId}
+          shift={data.shift}
+          currency={cur}
+          methods={data.methods}
+          onClose={() => setSheet(null)}
+          onClosed={(s) => {
+            setSheet({ kind: "shiftReport", shift: s });
+            router.refresh();
+          }}
+        />
+      ) : null}
+      {sheet?.kind === "shiftReport" ? (
+        <ShiftReportSheet shift={sheet.shift} outletName={data.receipt.outletName} currency={cur} methods={data.methods} onClose={() => setSheet(null)} />
+      ) : null}
       {sheet?.kind === "receipt" ? (
         <ReceiptSheet doc={sheet.doc} info={data.receipt} currency={cur} autoPrint={sheet.autoPrint} onClose={() => setSheet(null)} />
       ) : null}
@@ -311,11 +344,24 @@ export function Cashier({
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
-          <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
-            + {t("counterOrder")}
-          </button>
+          <div className="flex flex-wrap gap-2.5">
+            <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
+              {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
+            </button>
+            <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
+              + {t("counterOrder")}
+            </button>
+          </div>
         </div>
         {banner}
+        {!data.shift && online ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
+            <span>{t("noShift")}</span>
+            <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => setSheet({ kind: "openShift" })}>
+              {t("openShift")}
+            </button>
+          </div>
+        ) : null}
         {message}
         <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
           {grid.map((g) => (

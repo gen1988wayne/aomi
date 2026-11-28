@@ -37,7 +37,8 @@
       "emailInvalid": "Please enter a valid email.",
       "weakPassword": "Password must be at least 8 characters.",
       "generic": "Something went wrong. Please try again.",
-      "notConfigured": "Sign-in is not set up on this server yet."
+      "notConfigured": "Sign-in is not set up on this server yet.",
+      "disabled": "This login has been switched off. Please ask the owner."
     }
   },
   "onboarding": {
@@ -532,7 +533,8 @@
       "display": "Display",
       "plan": "Plan & add-ons",
       "printer": "Printer",
-      "pin": "Manager PIN"
+      "pin": "Manager PIN",
+      "staff": "Staff"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -665,6 +667,55 @@
       "failed": "Could not save. Please try again.",
       "set": "Set PIN",
       "change": "Change PIN"
+    },
+    "staff": {
+      "title": "Staff",
+      "add": "Add staff",
+      "addButton": "Add",
+      "hint": "Give each staff member their own login. Cashiers and waiters then need your Manager PIN to remove items, cancel orders or void receipts.",
+      "you": "you",
+      "allOutlets": "All outlets",
+      "roleFor": "Role for {name}",
+      "roleChanged": "Role changed.",
+      "resetPassword": "Reset password",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "save": "Save",
+      "name": "Name",
+      "namePh": "e.g. Ali",
+      "email": "Login email",
+      "emailPh": "e.g. ali@leafylane.my",
+      "emailHint": "Used only to sign in. It doesn't need to be a real mailbox; no email is sent.",
+      "password": "Password",
+      "passwordHint": "At least 8 characters. Tell it to the staff member in person.",
+      "newPassword": "New password",
+      "role": "Role",
+      "outlets": "Outlets they can use",
+      "added": "{name} can now sign in.",
+      "passwordReset": "Password changed for {name}.",
+      "removed": "{name} removed.",
+      "resetTitle": "New password for {name}",
+      "removeTitle": "Remove {name}?",
+      "removeBody": "They lose access to this business. Their own AOMI account stays.",
+      "removeBodyLogin": "They lose access, and the login you created for them is switched off. Their past orders stay in your records.",
+      "rolesTitle": "What each role can do",
+      "roleInfo": {
+        "manager": "everything except staff and billing. Their PIN can approve voids.",
+        "cashier": "takes orders and payments. Removing items, cancelling and voiding need a Manager PIN.",
+        "kitchen": "sees the kitchen screen only.",
+        "waiter": "takes orders at the table and switches items sold out."
+      },
+      "errors": {
+        "notAllowed": "Only the owner can manage staff.",
+        "invalid": "Please check the details.",
+        "failed": "Could not save. Please try again.",
+        "alreadyStaff": "This person is already on your staff.",
+        "weakPassword": "Password must be at least 8 characters.",
+        "emailInvalid": "Please enter an email like ali@leafylane.my.",
+        "nameRequired": "Please enter a name.",
+        "pickOutlet": "Choose at least one outlet.",
+        "ownAccount": "This person signs in with their own account, so only they can change its password."
+      }
     }
   },
   "reports": {

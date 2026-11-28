@@ -37,7 +37,8 @@
       "emailInvalid": "请输入有效的邮箱。",
       "weakPassword": "密码至少需要 8 个字符。",
       "generic": "出了点问题，请重试。",
-      "notConfigured": "此服务器尚未设置登录功能。"
+      "notConfigured": "此服务器尚未设置登录功能。",
+      "disabled": "此登录账号已被停用，请联系老板。"
     }
   },
   "onboarding": {
@@ -532,7 +533,8 @@
       "display": "显示",
       "plan": "方案与附加功能",
       "printer": "打印机",
-      "pin": "经理密码"
+      "pin": "经理密码",
+      "staff": "员工"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -665,6 +667,55 @@
       "failed": "无法保存，请重试。",
       "set": "设置密码",
       "change": "修改密码"
+    },
+    "staff": {
+      "title": "员工",
+      "add": "添加员工",
+      "addButton": "添加",
+      "hint": "为每位员工设置自己的登录账号。之后收银员和服务员移除菜品、取消订单或作废收据时，需要您的经理密码。",
+      "you": "您",
+      "allOutlets": "所有分店",
+      "roleFor": "{name}的角色",
+      "roleChanged": "角色已更改。",
+      "resetPassword": "重设密码",
+      "remove": "移除",
+      "cancel": "取消",
+      "save": "保存",
+      "name": "姓名",
+      "namePh": "例如：Ali",
+      "email": "登录邮箱",
+      "emailPh": "例如：ali@leafylane.my",
+      "emailHint": "只用于登录，不需要是真实邮箱，也不会发送邮件。",
+      "password": "密码",
+      "passwordHint": "至少 8 个字符。请当面告诉员工。",
+      "newPassword": "新密码",
+      "role": "角色",
+      "outlets": "可使用的分店",
+      "added": "{name} 现在可以登录了。",
+      "passwordReset": "已更改 {name} 的密码。",
+      "removed": "已移除 {name}。",
+      "resetTitle": "{name}的新密码",
+      "removeTitle": "移除 {name}？",
+      "removeBody": "对方将无法再进入此商家。对方自己的 AOMI 账号会保留。",
+      "removeBodyLogin": "对方将无法再进入，您为对方创建的登录账号会被停用。对方以往的订单会保留在记录中。",
+      "rolesTitle": "各角色可以做什么",
+      "roleInfo": {
+        "manager": "除员工和订阅以外的所有功能。其密码可以批准作废。",
+        "cashier": "接单和收款。移除菜品、取消订单和作废收据需要经理密码。",
+        "kitchen": "只能看到厨房屏幕。",
+        "waiter": "在桌边点单，并可将菜品设为售罄。"
+      },
+      "errors": {
+        "notAllowed": "只有老板可以管理员工。",
+        "invalid": "请检查资料。",
+        "failed": "无法保存，请重试。",
+        "alreadyStaff": "此人已经是您的员工。",
+        "weakPassword": "密码至少需要 8 个字符。",
+        "emailInvalid": "请输入邮箱，例如 ali@leafylane.my。",
+        "nameRequired": "请输入姓名。",
+        "pickOutlet": "请至少选择一个分店。",
+        "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。"
+      }
     }
   },
   "reports": {

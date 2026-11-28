@@ -33,6 +33,9 @@ product brief and [reference/](reference/README.md) for the prototype.
   OFF-xxxxxx reference; the real YYMMDD-NNN number is assigned on sync. Offline orders print a kitchen ticket.
   Remove/cancel/void/move/split need internet.
 
+- Staff: owners add staff logins (manager / cashier / kitchen / waiter, per outlet), change roles, reset passwords,
+  remove (login switched off, history kept). Manager PIN (hashed, lockout) for cashier/waiter removals, cancels, voids.
+
 Not yet: LAN/network printers, subscriptions, equal split,
 manager PIN, push realtime (screens poll every 3–5 s).
 
@@ -52,6 +55,7 @@ src/modules/      shared modules every AOMI product reuses
   reports/        summaries, CSV / accounting exports
   printing/       ESC/POS encoder, receipt layout, raster renderer, WebUSB transport
   offline/        outbox (queued actions), sync hook, online state
+  staff/          staff roles and input checks
 src/config/       pricing (draft prices live here, not in UI code)
 src/app/          screens (home, sign-in/up, onboarding, owner dashboard)
 src/proxy.ts      refreshes the Supabase session, guards owner pages

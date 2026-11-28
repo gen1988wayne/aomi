@@ -6,9 +6,13 @@ import { ADDONS, ALL_IN_PRO, FREE_PLAN, TRIAL_DAYS, type AddonId } from "@/confi
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { bpToPercent } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
+import { can } from "@/modules/tenancy/roles";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { createdByBusiness } from "@/modules/staff/staff";
+import { StaffSection, type StaffRow } from "./StaffSection";
 import { BrandingForm, BusinessForm, DisplayForm, PaymentsForm, PinForm, PrinterView, TaxesForm } from "./SettingsForms";
 
-const SECTIONS = ["business", "taxes", "payments", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -28,6 +32,36 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   ]);
   if (error) throw error;
   const t = await getTranslations("settings");
+  const isOwner = can(ctx.role, "staff.manage");
+  const sections = SECTIONS.filter((x) => x !== "staff" || isOwner);
+
+  // Staff list (owners only): members + names (profiles) + login emails (admin).
+  let staff: StaffRow[] = [];
+  let outlets: { id: string; name: string }[] = [];
+  if (section === "staff" && isOwner) {
+    const admin = createAdminClient();
+    const [{ data: members }, { data: outs }] = await Promise.all([
+      db.from("business_members").select("user_id, role, outlet_ids").eq("business_id", ctx.business.id).order("created_at"),
+      db.from("outlets").select("id, name").eq("business_id", ctx.business.id).order("created_at"),
+    ]);
+    outlets = outs ?? [];
+    const ids = (members ?? []).map((m) => m.user_id);
+    const { data: profiles } = await db.from("profiles").select("id, display_name").in("id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]);
+    staff = await Promise.all(
+      (members ?? []).map(async (m) => {
+        const u = admin ? (await admin.auth.admin.getUserById(m.user_id)).data.user : null;
+        return {
+          userId: m.user_id,
+          name: profiles?.find((x) => x.id === m.user_id)?.display_name ?? "",
+          email: u?.email ?? "",
+          role: m.role,
+          outletIds: m.outlet_ids,
+          isMe: m.user_id === ctx.userId,
+          createdHere: createdByBusiness(u?.app_metadata, ctx.business.id),
+        };
+      }),
+    );
+  }
   const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const receiptInfo = {
     businessName: ctx.business.name,
@@ -45,7 +79,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
     <>
       <ScreenHead title={t("title")} topic="settings" />
       <nav aria-label={t("sections")} className="mb-5 flex max-w-full gap-1 overflow-x-auto rounded-xl bg-soft p-1 [scrollbar-width:none]">
-        {SECTIONS.map((s) => (
+        {sections.map((s) => (
           <Link
             key={s}
             href={`?s=${s}`}
@@ -75,6 +109,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
+        {section === "staff" && isOwner ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm

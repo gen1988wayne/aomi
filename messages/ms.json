@@ -37,7 +37,8 @@
       "emailInvalid": "Sila masukkan e-mel yang sah.",
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
-      "notConfigured": "Log masuk belum disediakan pada pelayan ini."
+      "notConfigured": "Log masuk belum disediakan pada pelayan ini.",
+      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik."
     }
   },
   "onboarding": {
@@ -532,7 +533,8 @@
       "display": "Paparan",
       "plan": "Pelan & tambahan",
       "printer": "Pencetak",
-      "pin": "PIN pengurus"
+      "pin": "PIN pengurus",
+      "staff": "Kakitangan"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -665,6 +667,55 @@
       "failed": "Tidak dapat simpan. Sila cuba lagi.",
       "set": "Tetapkan PIN",
       "change": "Tukar PIN"
+    },
+    "staff": {
+      "title": "Kakitangan",
+      "add": "Tambah kakitangan",
+      "addButton": "Tambah",
+      "hint": "Beri setiap kakitangan log masuk sendiri. Juruwang dan pelayan kemudian memerlukan PIN pengurus anda untuk membuang item, membatalkan pesanan atau resit.",
+      "you": "anda",
+      "allOutlets": "Semua cawangan",
+      "roleFor": "Peranan untuk {name}",
+      "roleChanged": "Peranan ditukar.",
+      "resetPassword": "Tetap semula kata laluan",
+      "remove": "Buang",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "name": "Nama",
+      "namePh": "cth. Ali",
+      "email": "E-mel log masuk",
+      "emailPh": "cth. ali@leafylane.my",
+      "emailHint": "Hanya untuk log masuk. Tidak perlu peti mel sebenar; tiada e-mel dihantar.",
+      "password": "Kata laluan",
+      "passwordHint": "Sekurang-kurangnya 8 aksara. Beritahu kakitangan secara bersemuka.",
+      "newPassword": "Kata laluan baru",
+      "role": "Peranan",
+      "outlets": "Cawangan yang boleh digunakan",
+      "added": "{name} kini boleh log masuk.",
+      "passwordReset": "Kata laluan ditukar untuk {name}.",
+      "removed": "{name} dibuang.",
+      "resetTitle": "Kata laluan baru untuk {name}",
+      "removeTitle": "Buang {name}?",
+      "removeBody": "Mereka hilang akses ke perniagaan ini. Akaun AOMI mereka sendiri kekal.",
+      "removeBodyLogin": "Mereka hilang akses, dan log masuk yang anda cipta untuk mereka dimatikan. Pesanan lepas mereka kekal dalam rekod anda.",
+      "rolesTitle": "Apa yang setiap peranan boleh buat",
+      "roleInfo": {
+        "manager": "semua kecuali kakitangan dan bil langganan. PIN mereka boleh meluluskan pembatalan.",
+        "cashier": "ambil pesanan dan bayaran. Membuang item, membatal dan membatalkan resit perlukan PIN pengurus.",
+        "kitchen": "hanya nampak skrin dapur.",
+        "waiter": "ambil pesanan di meja dan tandakan item habis."
+      },
+      "errors": {
+        "notAllowed": "Hanya pemilik boleh mengurus kakitangan.",
+        "invalid": "Sila semak butiran.",
+        "failed": "Tidak dapat simpan. Sila cuba lagi.",
+        "alreadyStaff": "Orang ini sudah menjadi kakitangan anda.",
+        "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
+        "emailInvalid": "Sila masukkan e-mel seperti ali@leafylane.my.",
+        "nameRequired": "Sila masukkan nama.",
+        "pickOutlet": "Pilih sekurang-kurangnya satu cawangan.",
+        "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya."
+      }
     }
   },
   "reports": {

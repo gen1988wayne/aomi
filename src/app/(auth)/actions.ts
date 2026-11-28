@@ -14,7 +14,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email };
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: error.code === "invalid_credentials" ? "invalid" : "generic", email };
+  if (error) return { error: error.code === "invalid_credentials" ? "invalid" : error.code === "user_banned" ? "disabled" : "generic", email };
   redirect(safeNextPath(formData.get("next"), "/app"));
 }
 

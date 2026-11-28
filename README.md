@@ -11,6 +11,22 @@ product brief and [reference/](reference/README.md) for the prototype.
 - next-intl: English, Malay, Chinese (`messages/*.json`)
 - Payment gateway: not chosen yet (only needed for subscriptions and pay-at-table)
 
+## What works (Step 1 + Step 2 free core)
+
+- Accounts, businesses, outlets, staff roles (owner, manager, cashier, kitchen, waiter); EN / BM / 中文
+- Menu: items, photos, option groups, categories, sold-out, sample menu, Excel/CSV bulk upload
+- Tables & QR: secret QR link per table, free 5-table limit (add-on gated), print sheet
+- Customer QR page: browse, options, cart, order, live status, vouchers, brand colour, dark mode
+- Kitchen screens: paired tablets, category routing (e.g. bar), loud alert, New → Preparing → Ready → Served
+- Cashier: table grid, POS orders, remove/cancel with reasons, print bill, cash and change,
+  split by item, void, move/merge tables, counter orders, receipts (80 mm)
+- Settings: business/receipt details, SST/service/rounding, payment methods, branding, display, plan, printer test
+- Reports: today / 7 / 30 days, best sellers, payment methods, busy hours, daily sales,
+  CSV and PDF export, SQL Accounting and Bukku exports (drafts, see docs/accounting-exports.md)
+
+Not yet: direct thermal printer / cash drawer, offline mode, subscriptions, equal split,
+manager PIN, push realtime (screens poll every 3–5 s).
+
 ## Layout
 
 ```
@@ -18,6 +34,13 @@ src/modules/      shared modules every AOMI product reuses
   money/          sen-based money, SST/service/rounding, split & void, receipt numbers
   i18n/           locales, language negotiation, translated field picker
   tenancy/        roles & permissions, business/outlet data access, input schemas
+  menu/           option groups, picks & pricing, bulk-upload parsing
+  media/          image paths, upload resize
+  tables/         table labels and QR links
+  ordering/       cart pricing on the server, public QR menu
+  kitchen/        tickets, routing by category, alert sounds
+  cashier/        open bills by table, cashier data
+  reports/        summaries, CSV / accounting exports
 src/config/       pricing (draft prices live here, not in UI code)
 src/app/          screens (home, sign-in/up, onboarding, owner dashboard)
 src/proxy.ts      refreshes the Supabase session, guards owner pages
@@ -33,7 +56,7 @@ Money is always an integer number of sen/cents; tax rates are basis points
 ```bash
 npm install
 npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta,storage-api,realtime,mailpit
-cp .env.example .env.local   # fill in API_URL and PUBLISHABLE_KEY printed by `supabase start`
+cp .env.example .env.local   # fill in API_URL, PUBLISHABLE_KEY and SECRET_KEY printed by `supabase start`
 npm run dev
 ```
 
@@ -41,7 +64,7 @@ npm run dev
 
 ```bash
 npm test          # money, i18n, roles, validation (vitest)
-npm run test:db   # applies migrations to a fresh Postgres and checks RLS (needs psql/createdb)
+npm run test:db   # fresh Postgres per file: RLS, money in SQL (parity with money.ts), orders, cashier
 npm run typecheck && npm run lint
 ```
 
@@ -49,5 +72,6 @@ npm run typecheck && npm run lint
 
 Create a Supabase project in Singapore (ap-southeast-1), run
 `npx supabase link` and `npx supabase db push`, then deploy to Vercel with the
-two `NEXT_PUBLIC_SUPABASE_*` variables. Set the Auth site URL and redirect URL
+two `NEXT_PUBLIC_SUPABASE_*` variables, `SUPABASE_SECRET_KEY` (server only) and
+`NEXT_PUBLIC_SITE_URL` (the domain printed in table QR codes). Set the Auth site URL and redirect URL
 (`https://<domain>/auth/callback`) in Supabase.

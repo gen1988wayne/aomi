@@ -610,5 +610,62 @@
       "note": "目前收据通过此设备的打印窗口打印（选择收据打印机，80 毫米纸张）。直接热敏打印和打开钱箱将在下一步推出。",
       "testPrint": "测试打印"
     }
+  },
+  "reports": {
+    "title": "报表",
+    "noAccess": "报表仅限老板和经理查看。",
+    "period": "时间段",
+    "periods": {
+      "today": "今天",
+      "d7": "7 天",
+      "d30": "30 天"
+    },
+    "historyNote": "免费方案保留 31 天的销售记录。",
+    "kpi": {
+      "sales": "销售额",
+      "receipts": "收据数",
+      "orders": "订单数",
+      "average": "平均账单"
+    },
+    "bestSellers": "畅销品",
+    "methods": "付款方式",
+    "busyHours": "繁忙时段",
+    "busyHoursSub": "按付款时间统计的每小时销售额",
+    "daily": "每日销售",
+    "dailySub": "此时间段内每天的销售额",
+    "empty": "此时间段还没有销售。",
+    "showTable": "以表格显示",
+    "item": "菜品",
+    "qtyAmount": "售出 · 金额",
+    "method": "方式",
+    "amountCount": "金额 · 收据",
+    "hour": "时段",
+    "day": "日期",
+    "sales": "销售额",
+    "receiptsN": "{count, plural, other {# 张收据}}",
+    "export": "导出",
+    "exportHint": "{count, plural, =0 {此时间段没有收据。} other {此时间段共 # 张收据。}}",
+    "exportExcel": "销售数据（Excel .csv）",
+    "exportPdf": "打印或另存为 PDF",
+    "exportSql": "SQL Accounting（草稿）",
+    "exportBukku": "Bukku（草稿）",
+    "draftNote": "SQL Accounting 和 Bukku 文件目前是草稿，上线前会按照各系统的官方导入模板调整列。导入前请先和您的会计确认。",
+    "csv": {
+      "date": "日期",
+      "time": "时间",
+      "receipt": "收据",
+      "table": "桌号",
+      "orders": "订单",
+      "items": "菜品",
+      "subtotal": "小计",
+      "service": "服务费",
+      "sst": "SST",
+      "rounding": "四舍五入",
+      "total": "合计",
+      "method": "付款方式",
+      "status": "状态",
+      "voided": "已作废",
+      "split": "分单"
+    }
   }
 }

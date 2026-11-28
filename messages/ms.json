@@ -610,5 +610,62 @@
       "note": "Buat masa ini resit dicetak melalui dialog cetak peranti ini (pilih pencetak resit, kertas 80 mm). Cetakan terma terus dan membuka laci wang akan datang dalam langkah seterusnya.",
       "testPrint": "Cetak ujian"
     }
+  },
+  "reports": {
+    "title": "Laporan",
+    "noAccess": "Laporan untuk pemilik dan pengurus sahaja.",
+    "period": "Tempoh",
+    "periods": {
+      "today": "Hari ini",
+      "d7": "7 hari",
+      "d30": "30 hari"
+    },
+    "historyNote": "Pelan percuma menyimpan sejarah jualan 31 hari.",
+    "kpi": {
+      "sales": "Jualan",
+      "receipts": "Resit",
+      "orders": "Pesanan",
+      "average": "Purata bil"
+    },
+    "bestSellers": "Paling laris",
+    "methods": "Cara bayaran",
+    "busyHours": "Waktu sibuk",
+    "busyHoursSub": "Jualan mengikut jam bil dibayar",
+    "daily": "Jualan harian",
+    "dailySub": "Jualan setiap hari dalam tempoh ini",
+    "empty": "Belum ada jualan dalam tempoh ini.",
+    "showTable": "Papar sebagai jadual",
+    "item": "Item",
+    "qtyAmount": "Dijual · jumlah",
+    "method": "Cara",
+    "amountCount": "Jumlah · resit",
+    "hour": "Jam",
+    "day": "Hari",
+    "sales": "Jualan",
+    "receiptsN": "{count, plural, other {# resit}}",
+    "export": "Eksport",
+    "exportHint": "{count, plural, =0 {Tiada resit dalam tempoh ini.} other {# resit dalam tempoh ini.}}",
+    "exportExcel": "Jualan untuk Excel (.csv)",
+    "exportPdf": "Cetak atau simpan sebagai PDF",
+    "exportSql": "SQL Accounting (draf)",
+    "exportBukku": "Bukku (draf)",
+    "draftNote": "Fail SQL Accounting dan Bukku masih draf. Lajurnya akan dipadankan dengan templat import rasmi setiap sistem sebelum pelancaran. Semak dengan akauntan anda sebelum mengimport.",
+    "csv": {
+      "date": "Tarikh",
+      "time": "Masa",
+      "receipt": "Resit",
+      "table": "Meja",
+      "orders": "Pesanan",
+      "items": "Item",
+      "subtotal": "Jumlah kecil",
+      "service": "Caj perkhidmatan",
+      "sst": "SST",
+      "rounding": "Pembundaran",
+      "total": "Jumlah",
+      "method": "Cara bayaran",
+      "status": "Status",
+      "voided": "Dibatalkan",
+      "split": "Pecah"
+    }
   }
 }

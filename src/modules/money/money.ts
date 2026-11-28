@@ -52,10 +52,11 @@ export function toDecimalString(amount: Minor): string {
   return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")}`;
 }
 
-/** "RM 12.90" / "-RM 0.02" / "USD 3.90". */
+/** "RM 12.90" / "-RM 0.02" / "RM 7,568.87" / "USD 3.90". Screens only; receipts and exports use toDecimalString. */
 export function formatMoney(amount: Minor, currency: CurrencyCode): string {
-  const s = toDecimalString(Math.abs(amount));
-  return `${amount < 0 ? "-" : ""}${CURRENCIES[currency].symbol} ${s}`;
+  const [whole, frac] = toDecimalString(Math.abs(amount)).split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${amount < 0 ? "-" : ""}${CURRENCIES[currency].symbol} ${grouped}.${frac}`;
 }
 
 /** Round a non-negative or negative ratio n/d half away from zero, integers only. */

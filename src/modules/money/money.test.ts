@@ -45,6 +45,9 @@ describe("parsing and formatting", () => {
     expect(formatMoney(1290, "MYR")).toBe("RM 12.90");
     expect(formatMoney(-2, "MYR")).toBe("-RM 0.02");
     expect(formatMoney(390, "USD")).toBe("USD 3.90");
+    expect(formatMoney(756887, "MYR")).toBe("RM 7,568.87");
+    expect(formatMoney(123456789, "MYR")).toBe("RM 1,234,567.89");
+    expect(formatMoney(-100000, "MYR")).toBe("-RM 1,000.00");
   });
 });
 

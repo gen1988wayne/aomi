@@ -28,23 +28,22 @@ export const getOutletContext = cache(async (outletId: string): Promise<OutletCo
   if (!user) redirect(`/login?next=/app/o/${outletId}`);
   if (!/^[0-9a-f-]{36}$/i.test(outletId)) notFound();
   const supabase = (await createClient())!;
-  const { data: outlet } = await supabase
-    .from("outlets")
-    .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name )")
-    .eq("id", outletId)
-    .maybeSingle();
+  // Both lookups at once (RLS already limits both to this user).
+  const [{ data: outlet }, { data: member }] = await Promise.all([
+    supabase
+      .from("outlets")
+      .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name )")
+      .eq("id", outletId)
+      .maybeSingle(),
+    supabase.from("business_members").select("role, business_id").eq("user_id", user.id),
+  ]);
   if (!outlet) notFound();
-  const { data: member } = await supabase
-    .from("business_members")
-    .select("role")
-    .eq("business_id", outlet.business_id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!member || !isRole(member.role)) notFound();
+  const membership = (member ?? []).find((m) => m.business_id === outlet.business_id);
+  if (!membership || !isRole(membership.role)) notFound();
   const biz = outlet.businesses as unknown as { id: string; name: string };
   return {
     userId: user.id,
-    role: member.role,
+    role: membership.role,
     business: { id: biz.id, name: biz.name },
     outlet: {
       id: outlet.id,

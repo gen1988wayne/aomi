@@ -2,11 +2,16 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 /** The "?" on every screen: opens that screen's how-to video / help topic. */
-export async function HelpButton({ topic }: { topic: string }) {
+/** Link to a help topic; with the outlet id, the topic's "Open this screen" button works. */
+export function helpHref(topic: string, outlet?: string) {
+  return `/help/${topic}${outlet ? `?o=${outlet}` : ""}`;
+}
+
+export async function HelpButton({ topic, outlet }: { topic: string; outlet?: string }) {
   const t = await getTranslations("common");
   return (
     <Link
-      href={`/help/${topic}`}
+      href={helpHref(topic, outlet)}
       target="_blank"
       aria-label={t("help")}
       title={t("help")}
@@ -17,12 +22,12 @@ export async function HelpButton({ topic }: { topic: string }) {
   );
 }
 
-export async function ScreenHead({ title, topic, children }: { title: string; topic: string; children?: React.ReactNode }) {
+export async function ScreenHead({ title, topic, outlet, children }: { title: string; topic: string; outlet?: string; children?: React.ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-3 print:hidden">
       <div className="flex items-center gap-2.5">
         <h1 className="text-2xl font-extrabold">{title}</h1>
-        <HelpButton topic={topic} />
+        <HelpButton topic={topic} outlet={outlet} />
       </div>
       <div className="flex flex-wrap items-center gap-2.5">{children}</div>
     </div>

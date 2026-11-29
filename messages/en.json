@@ -3,11 +3,12 @@
     "language": "Language",
     "signOut": "Sign out",
     "loading": "Loading…",
-    "help": "How-to video for this screen",
+    "help": "Help for this screen",
     "back": "Back",
     "close": "Close",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "helpCentre": "Help"
   },
   "home": {
     "title": "QR ordering and POS for your F&B business",
@@ -98,8 +99,188 @@
     "comingSoonBody": "This screen is being built next. Set up your menu in the meantime."
   },
   "help": {
+    "centreTitle": "Help Centre",
+    "centreHint": "How to use AOMI Eats. Search, or pick a topic.",
+    "search": "Search help, e.g. split bill, printer",
+    "noResults": "Nothing found. Try another word.",
+    "groups": {
+      "start": "Getting started",
+      "daily": "Daily use",
+      "setup": "Set up"
+    },
+    "openScreen": "Open this screen",
+    "related": "Related topics",
+    "steps": "Step by step",
+    "allTopics": "All help topics",
+    "videoSoon": "Video coming soon. We are filming these during the pilot.",
+    "videoTitle": "How-to video: {topic}",
+    "notFound": "This help topic doesn't exist.",
+    "stepN": "Step {n}",
     "title": "How-to: {topic}",
-    "videoSoon": "Video coming soon. We are filming these during the pilot."
+    "topics": {
+      "getting-started": {
+        "title": "Get started in 10 minutes",
+        "summary": "Set up your menu, tables and printer, then take your first order.",
+        "s1": "Menu: tap Load sample menu to start fast, or add your own items (Menu → Add item).",
+        "s2": "Tables & QR: print each table's QR code and stick it on the table. The free plan has 5 tables.",
+        "s3": "Settings → Business: add your company registration no., address and phone for receipts. Settings → Taxes: set SST and service charge.",
+        "s4": "Settings → Printer: connect your receipt printer and tap Test print.",
+        "s5": "Kitchen: add a kitchen screen and scan its code on the kitchen tablet. You're ready to take orders!"
+      },
+      "menu": {
+        "title": "Add and edit menu items",
+        "summary": "Photo, names in 3 languages, price, category and options.",
+        "s1": "Go to Menu and tap Add item.",
+        "s2": "Type the name in English (Malay and Chinese are optional), the price and the category. Add a photo if you like.",
+        "s3": "Options: add groups like Size or Sugar level, with extra prices. Mark a group Required and set how many choices a customer can pick.",
+        "s4": "Tap Save. The item appears on the QR menu and the cashier straight away.",
+        "s5": "Sold out? Switch the item off. It disappears from the QR menu at once. Switch it on again when it's back."
+      },
+      "bulk-upload": {
+        "title": "Upload your menu from Excel",
+        "summary": "Add many items at once from an Excel or Google Sheets file.",
+        "s1": "Go to Menu → Bulk upload and download the template.",
+        "s2": "Fill in one item per row: name, price, category (and Malay or Chinese names if you have them). From Google Sheets, use File → Download → .xlsx or .csv.",
+        "s3": "Upload the file. AOMI shows a preview and marks any rows with mistakes.",
+        "s4": "Fix the mistakes (or skip those rows) and tap Import."
+      },
+      "tables": {
+        "title": "Tables and QR codes",
+        "summary": "Each table has its own QR code. Customers scan it to order.",
+        "s1": "Go to Tables & QR and add your tables (e.g. 1, 2, 3 or Patio 1).",
+        "s2": "Print the QR codes and stick one on each table. You can also copy a table's link.",
+        "s3": "The free plan includes 5 tables. The Unlimited tables add-on removes the limit.",
+        "s4": "Customers scan and order. Their orders show on the cashier and kitchen screens."
+      },
+      "cashier": {
+        "title": "Take orders at the cashier",
+        "summary": "Open a table, add items, send them to the kitchen.",
+        "s1": "Tap a table (free or with a bill). For takeaway, tap + Counter / takeaway order and type the customer's name.",
+        "s2": "Tap items on the left to add them. Items with options open a picker.",
+        "s3": "Check the new items on the right. Change quantities with − and +.",
+        "s4": "Tap Send to kitchen. It's added to the table's bill as a new order.",
+        "s5": "The table page shows the whole bill: every order, its time and status, and the total."
+      },
+      "payment": {
+        "title": "Take payment and print the receipt",
+        "summary": "Choose the payment method, give change, print.",
+        "s1": "Open the table and tap Pay.",
+        "s2": "Check the items and total, then choose the payment method (Cash, Card, TNG, GrabPay, DuitNow…).",
+        "s3": "Cash: type what the customer gave, or tap a quick amount (RM 20, 50…). AOMI shows the change.",
+        "s4": "Tap Paid · print receipt (or Paid without printing) and confirm. For cash, the drawer opens.",
+        "s5": "Need the receipt again? Use Reprint in Paid today, under the tables."
+      },
+      "split-bill": {
+        "title": "Split the bill",
+        "summary": "By item, or equally between people.",
+        "s1": "Open the table, tap Pay, then Split bill.",
+        "s2": "By item: choose what this customer pays for. The rest stays on the table.",
+        "s3": "Equally: choose how many people and each person's payment method. Each gets their own receipt (Share 1 of 3…).",
+        "s4": "Voiding a split receipt puts its items back on the table. Voiding one equal share voids all the shares."
+      },
+      "move-table": {
+        "title": "Move or merge tables",
+        "summary": "Customers changed seats? Move the bill.",
+        "s1": "Open the table and tap Move table.",
+        "s2": "Choose the new table. Free and busy tables are shown.",
+        "s3": "Moving onto a busy table merges the two bills into one."
+      },
+      "cancel-void": {
+        "title": "Remove items, cancel orders, void receipts",
+        "summary": "Every change needs a reason. Cashiers need a manager's PIN.",
+        "s1": "Remove one item: tap ✕ next to it. Cancel a whole order: tap Cancel order.",
+        "s2": "Choose a reason and add a note if you like. Cashiers and waiters need an owner's or manager's PIN.",
+        "s3": "Void a paid receipt: in Paid today, tap Void. The bill goes back on the table as unpaid.",
+        "s4": "All removals, cancellations and voids are listed under the tables, with their reasons."
+      },
+      "shift": {
+        "title": "Open and close a shift",
+        "summary": "Opening cash, cash in and out, and the end-of-day count.",
+        "s1": "Start of the day: tap Open shift and count the cash in the drawer (note by note, or type the total).",
+        "s2": "Money added or taken out during the day (change from the bank, paying a supplier): tap Shift → Cash in or Cash out, with a reason.",
+        "s3": "End of the day: tap Shift → Close shift and count the drawer again.",
+        "s4": "AOMI shows what should be in the drawer and whether you're over or short. Add a note if needed.",
+        "s5": "Print the shift report. Past reports are in Reports → Past shifts."
+      },
+      "customer-qr": {
+        "title": "What customers see on the QR page",
+        "summary": "Menu, cart, live order status, call waiter.",
+        "s1": "Customers scan the table's QR code with their phone camera. No app needed.",
+        "s2": "They can switch language (EN / BM / 中文), browse, choose options and place the order.",
+        "s3": "They see their order status live: Received → Preparing → Ready → Served.",
+        "s4": "Call waiter and Request bill alert the cashier with a chime. Turn them off in Settings → Features if you don't need them."
+      },
+      "kitchen": {
+        "title": "Kitchen screens",
+        "summary": "Orders appear on a kitchen tablet with a loud alert.",
+        "s1": "Go to Kitchen and tap Add kitchen screen. Choose a name and an alert sound.",
+        "s2": "On the kitchen tablet, scan the screen's QR code and tap Start to turn on the alert.",
+        "s3": "Tap Start when cooking begins, Ready when it's done and Served when it reaches the table. Customers see each step.",
+        "s4": "Bar and kitchen: add a second screen and choose which categories each one shows (e.g. drinks to the bar).",
+        "s5": "Each screen moves only its own items. The order is Ready when every screen is done."
+      },
+      "reports": {
+        "title": "Sales reports and exports",
+        "summary": "Today, 7 days, 30 days, best sellers, busy hours.",
+        "s1": "Go to Reports and choose Today, 7 days or 30 days.",
+        "s2": "See total sales, orders, best sellers, payment methods and busy hours.",
+        "s3": "Export to Excel or PDF, or in SQL Accounting or Bukku format for your accountant.",
+        "s4": "Past shifts lists each closed shift with its cash count. The free plan keeps 31 days of sales."
+      },
+      "offline": {
+        "title": "When the internet is down",
+        "summary": "Keep taking orders and payments. AOMI catches up later.",
+        "s1": "If the internet drops, the cashier shows Offline. You can still take orders and payments.",
+        "s2": "With a USB printer, kitchen tickets and receipts still print (with a temporary number).",
+        "s3": "When the internet is back, everything is sent automatically. Moving tables, splitting and voiding need the internet."
+      },
+      "printer": {
+        "title": "Connect a receipt printer",
+        "summary": "USB cable, Epson on the network, or other brands with RawBT.",
+        "s1": "On the cashier tablet, go to Settings → Printer.",
+        "s2": "Choose how your printer connects: USB cable, Epson on Wi-Fi / LAN, or another brand through the RawBT app.",
+        "s3": "Follow the picture steps, then tap Test print and Open drawer.",
+        "s4": "Printer not answering? Close other AOMI tabs, check the power, paper and lid, and try again. The message tells you what's wrong."
+      },
+      "payments-taxes": {
+        "title": "Payment methods, SST and service charge",
+        "summary": "Set your taxes and the ways customers can pay.",
+        "s1": "Settings → Taxes: set SST (e.g. 6%) and service charge (e.g. 10%). SST is charged on subtotal + service charge.",
+        "s2": "Switch on cash rounding to round cash payments to the nearest 5 sen.",
+        "s3": "Settings → Payments: switch payment methods on or off.",
+        "s4": "Add your own methods (e.g. ShopeePay, Boost, Bank transfer). You can delete the ones you added."
+      },
+      "staff": {
+        "title": "Staff logins and Manager PIN",
+        "summary": "Give each staff member their own login.",
+        "s1": "Settings → Staff (owners only): tap + Add staff, type their name, email and a password, and choose a role.",
+        "s2": "Roles: Manager (everything except staff), Cashier, Waiter and Kitchen.",
+        "s3": "Settings → Manager PIN: owners and managers each set a 4–6 digit PIN. Cashiers need it to remove items, cancel orders and void.",
+        "s4": "Someone leaves? Tap Remove. Their login stops working; their past sales stay in your reports."
+      },
+      "features": {
+        "title": "Turn features on or off",
+        "summary": "Keep the screens simple: hide what you don't use.",
+        "s1": "Go to Settings → Features.",
+        "s2": "Switch off what you don't need: Call waiter, Request bill, Split bill, Move table or Shift close.",
+        "s3": "Changes apply straight away on the cashier and on customers' phones."
+      },
+      "branding": {
+        "title": "Logo, colours and dark mode",
+        "summary": "Make the QR page and receipts look like your shop.",
+        "s1": "Settings → Branding: upload your logo and a landscape cover photo.",
+        "s2": "Add up to 5 promotion images. They show at the top of the QR menu.",
+        "s3": "Pick your brand colour. Buttons on the QR page use it.",
+        "s4": "Settings → Display: choose Day (white) or Dark mode. Kitchen screens always stay dark."
+      },
+      "settings": {
+        "title": "Settings overview",
+        "summary": "Business details, receipts, taxes and more.",
+        "s1": "Business: company name, registration no., address, phone and receipt footer.",
+        "s2": "Taxes and Payments: SST, service charge, rounding and payment methods.",
+        "s3": "Also: Features, Staff, Manager PIN, Branding, Display, Plan & add-ons and Printer. Tap ? on any section for help with it."
+      }
+    }
   },
   "menu": {
     "title": "Menu",

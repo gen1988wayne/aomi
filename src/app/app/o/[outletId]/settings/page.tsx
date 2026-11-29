@@ -12,6 +12,7 @@ import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
 import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
 import { PrinterSetup } from "./PrinterSetup";
+import { SETTINGS_HELP } from "@/modules/help/topics";
 import { readFeatures } from "@/modules/features/features";
 
 const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
@@ -79,7 +80,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
 
   return (
     <>
-      <ScreenHead title={t("title")} topic="settings" />
+      <ScreenHead title={t("title")} topic={SETTINGS_HELP[section] ?? "settings"} outlet={outletId} />
       <nav aria-label={t("sections")} className="mb-5 flex max-w-full gap-1 overflow-x-auto rounded-xl bg-soft p-1 [scrollbar-width:none]">
         {sections.map((s) => (
           <Link

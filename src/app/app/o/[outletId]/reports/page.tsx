@@ -41,7 +41,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   const t = await getTranslations("reports");
   return (
     <div style={{ "--chart": chartColor(ctx.outlet.brandColor, ctx.outlet.theme) } as CSSProperties}>
-      <ScreenHead title={t("title")} topic="reports" />
+      <ScreenHead title={t("title")} topic="reports" outlet={outletId} />
       <ReportsView
         period={period}
         days={days}

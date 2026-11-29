@@ -3,11 +3,12 @@
     "language": "Bahasa",
     "signOut": "Log keluar",
     "loading": "Memuatkan…",
-    "help": "Video cara guna untuk skrin ini",
+    "help": "Bantuan untuk skrin ini",
     "back": "Kembali",
     "close": "Tutup",
     "cancel": "Batal",
-    "save": "Simpan"
+    "save": "Simpan",
+    "helpCentre": "Bantuan"
   },
   "home": {
     "title": "Pesanan QR dan POS untuk perniagaan F&B anda",
@@ -98,8 +99,188 @@
     "comingSoonBody": "Skrin ini sedang dibina. Sementara itu, sediakan menu anda."
   },
   "help": {
+    "centreTitle": "Pusat Bantuan",
+    "centreHint": "Cara menggunakan AOMI Eats. Cari, atau pilih topik.",
+    "search": "Cari bantuan, cth. bahagi bil, pencetak",
+    "noResults": "Tiada hasil. Cuba perkataan lain.",
+    "groups": {
+      "start": "Bermula",
+      "daily": "Kegunaan harian",
+      "setup": "Tetapan"
+    },
+    "openScreen": "Buka skrin ini",
+    "related": "Topik berkaitan",
+    "steps": "Langkah demi langkah",
+    "allTopics": "Semua topik bantuan",
+    "videoSoon": "Video akan datang. Kami sedang merakamnya semasa perintis.",
+    "videoTitle": "Video cara: {topic}",
+    "notFound": "Topik bantuan ini tidak wujud.",
+    "stepN": "Langkah {n}",
     "title": "Cara guna: {topic}",
-    "videoSoon": "Video akan datang. Kami sedang merakamnya semasa perintis."
+    "topics": {
+      "getting-started": {
+        "title": "Mula dalam 10 minit",
+        "summary": "Sediakan menu, meja dan pencetak, kemudian ambil pesanan pertama.",
+        "s1": "Menu: tekan Muat menu contoh untuk mula cepat, atau tambah item sendiri (Menu → Tambah item).",
+        "s2": "Meja & QR: cetak kod QR setiap meja dan tampal di meja. Pelan percuma ada 5 meja.",
+        "s3": "Tetapan → Perniagaan: tambah no. pendaftaran syarikat, alamat dan telefon untuk resit. Tetapan → Cukai: tetapkan SST dan caj perkhidmatan.",
+        "s4": "Tetapan → Pencetak: sambungkan pencetak resit dan tekan Cetak ujian.",
+        "s5": "Dapur: tambah skrin dapur dan imbas kodnya pada tablet dapur. Anda sedia menerima pesanan!"
+      },
+      "menu": {
+        "title": "Tambah dan sunting item menu",
+        "summary": "Foto, nama dalam 3 bahasa, harga, kategori dan pilihan.",
+        "s1": "Pergi ke Menu dan tekan Tambah item.",
+        "s2": "Taip nama dalam bahasa Inggeris (Melayu dan Cina pilihan), harga dan kategori. Tambah foto jika mahu.",
+        "s3": "Pilihan: tambah kumpulan seperti Saiz atau Tahap gula, dengan harga tambahan. Tandakan kumpulan Wajib dan tetapkan berapa pilihan boleh dipilih.",
+        "s4": "Tekan Simpan. Item terus muncul pada menu QR dan juruwang.",
+        "s5": "Habis dijual? Matikan item itu. Ia terus hilang dari menu QR. Hidupkan semula apabila ada."
+      },
+      "bulk-upload": {
+        "title": "Muat naik menu dari Excel",
+        "summary": "Tambah banyak item sekali gus dari fail Excel atau Google Sheets.",
+        "s1": "Pergi ke Menu → Muat naik pukal dan muat turun templat.",
+        "s2": "Isi satu item setiap baris: nama, harga, kategori (dan nama Melayu atau Cina jika ada). Dari Google Sheets, guna File → Download → .xlsx atau .csv.",
+        "s3": "Muat naik fail. AOMI menunjukkan pratonton dan menandakan baris yang ada kesilapan.",
+        "s4": "Betulkan kesilapan (atau langkau baris itu) dan tekan Import."
+      },
+      "tables": {
+        "title": "Meja dan kod QR",
+        "summary": "Setiap meja ada kod QR sendiri. Pelanggan imbas untuk memesan.",
+        "s1": "Pergi ke Meja & QR dan tambah meja anda (cth. 1, 2, 3 atau Luar 1).",
+        "s2": "Cetak kod QR dan tampal satu di setiap meja. Anda juga boleh salin pautan meja.",
+        "s3": "Pelan percuma termasuk 5 meja. Tambahan Meja tanpa had membuang had itu.",
+        "s4": "Pelanggan imbas dan pesan. Pesanan muncul pada skrin juruwang dan dapur."
+      },
+      "cashier": {
+        "title": "Ambil pesanan di juruwang",
+        "summary": "Buka meja, tambah item, hantar ke dapur.",
+        "s1": "Tekan meja (kosong atau ada bil). Untuk bungkus, tekan + Pesanan kaunter / bungkus dan taip nama pelanggan.",
+        "s2": "Tekan item di sebelah kiri untuk menambah. Item yang ada pilihan akan membuka pemilih.",
+        "s3": "Semak item baharu di sebelah kanan. Ubah kuantiti dengan − dan +.",
+        "s4": "Tekan Hantar ke dapur. Ia ditambah ke bil meja sebagai pesanan baharu.",
+        "s5": "Halaman meja menunjukkan seluruh bil: setiap pesanan, masa dan statusnya, serta jumlah."
+      },
+      "payment": {
+        "title": "Terima bayaran dan cetak resit",
+        "summary": "Pilih cara bayaran, beri baki, cetak.",
+        "s1": "Buka meja dan tekan Bayar.",
+        "s2": "Semak item dan jumlah, kemudian pilih cara bayaran (Tunai, Kad, TNG, GrabPay, DuitNow…).",
+        "s3": "Tunai: taip wang yang diberi pelanggan, atau tekan jumlah pantas (RM 20, 50…). AOMI menunjukkan baki.",
+        "s4": "Tekan Dibayar · cetak resit (atau Dibayar tanpa cetak) dan sahkan. Untuk tunai, laci terbuka.",
+        "s5": "Perlu resit sekali lagi? Guna Cetak semula dalam Dibayar hari ini, di bawah senarai meja."
+      },
+      "split-bill": {
+        "title": "Bahagi bil",
+        "summary": "Ikut item, atau sama rata antara orang.",
+        "s1": "Buka meja, tekan Bayar, kemudian Bahagi bil.",
+        "s2": "Ikut item: pilih apa yang pelanggan ini bayar. Selebihnya kekal di meja.",
+        "s3": "Sama rata: pilih berapa orang dan cara bayaran setiap orang. Setiap orang dapat resit sendiri (Bahagian 1 daripada 3…).",
+        "s4": "Membatalkan resit bahagi mengembalikan itemnya ke meja. Membatalkan satu bahagian sama rata membatalkan semua bahagian."
+      },
+      "move-table": {
+        "title": "Pindah atau gabung meja",
+        "summary": "Pelanggan tukar tempat? Pindahkan bil.",
+        "s1": "Buka meja dan tekan Pindah meja.",
+        "s2": "Pilih meja baharu. Meja kosong dan sibuk ditunjukkan.",
+        "s3": "Pindah ke meja yang sibuk akan menggabungkan dua bil menjadi satu."
+      },
+      "cancel-void": {
+        "title": "Buang item, batal pesanan, batal resit",
+        "summary": "Setiap perubahan perlukan sebab. Juruwang perlukan PIN pengurus.",
+        "s1": "Buang satu item: tekan ✕ di sebelahnya. Batal seluruh pesanan: tekan Batal pesanan.",
+        "s2": "Pilih sebab dan tambah nota jika mahu. Juruwang dan pelayan perlukan PIN pemilik atau pengurus.",
+        "s3": "Batal resit yang sudah dibayar: dalam Dibayar hari ini, tekan Batal. Bil kembali ke meja sebagai belum dibayar.",
+        "s4": "Semua item dibuang, pesanan dibatal dan resit dibatal disenaraikan di bawah senarai meja, bersama sebabnya."
+      },
+      "shift": {
+        "title": "Buka dan tutup syif",
+        "summary": "Tunai pembukaan, tunai masuk dan keluar, dan kiraan akhir hari.",
+        "s1": "Awal hari: tekan Buka syif dan kira tunai dalam laci (ikut not, atau taip jumlah).",
+        "s2": "Wang ditambah atau dikeluarkan pada siang hari (duit kecil dari bank, bayar pembekal): tekan Syif → Tunai masuk atau Tunai keluar, dengan sebab.",
+        "s3": "Akhir hari: tekan Syif → Tutup syif dan kira laci sekali lagi.",
+        "s4": "AOMI menunjukkan jumlah yang sepatutnya dalam laci dan sama ada lebih atau kurang. Tambah nota jika perlu.",
+        "s5": "Cetak laporan syif. Laporan lepas ada dalam Laporan → Syif lepas."
+      },
+      "customer-qr": {
+        "title": "Apa yang pelanggan lihat pada halaman QR",
+        "summary": "Menu, troli, status pesanan, panggil pelayan.",
+        "s1": "Pelanggan imbas kod QR meja dengan kamera telefon. Tiada aplikasi diperlukan.",
+        "s2": "Mereka boleh tukar bahasa (EN / BM / 中文), lihat menu, pilih pilihan dan membuat pesanan.",
+        "s3": "Mereka nampak status pesanan secara langsung: Diterima → Sedang disediakan → Siap → Dihidang.",
+        "s4": "Panggil pelayan dan Minta bil memberi amaran kepada juruwang dengan bunyi. Matikan dalam Tetapan → Ciri jika tidak perlu."
+      },
+      "kitchen": {
+        "title": "Skrin dapur",
+        "summary": "Pesanan muncul pada tablet dapur dengan amaran kuat.",
+        "s1": "Pergi ke Dapur dan tekan Tambah skrin dapur. Pilih nama dan bunyi amaran.",
+        "s2": "Pada tablet dapur, imbas kod QR skrin dan tekan Mula untuk menghidupkan amaran.",
+        "s3": "Tekan Mula apabila mula memasak, Siap apabila selesai dan Dihidang apabila sampai ke meja. Pelanggan nampak setiap langkah.",
+        "s4": "Bar dan dapur: tambah skrin kedua dan pilih kategori yang ditunjukkan setiap skrin (cth. minuman ke bar).",
+        "s5": "Setiap skrin hanya menggerakkan item sendiri. Pesanan Siap apabila semua skrin selesai."
+      },
+      "reports": {
+        "title": "Laporan jualan dan eksport",
+        "summary": "Hari ini, 7 hari, 30 hari, terlaris, waktu sibuk.",
+        "s1": "Pergi ke Laporan dan pilih Hari ini, 7 hari atau 30 hari.",
+        "s2": "Lihat jumlah jualan, pesanan, item terlaris, cara bayaran dan waktu sibuk.",
+        "s3": "Eksport ke Excel atau PDF, atau format SQL Accounting atau Bukku untuk akauntan anda.",
+        "s4": "Syif lepas menyenaraikan setiap syif yang ditutup dengan kiraan tunainya. Pelan percuma menyimpan 31 hari jualan."
+      },
+      "offline": {
+        "title": "Apabila internet terputus",
+        "summary": "Terus ambil pesanan dan bayaran. AOMI hantar kemudian.",
+        "s1": "Jika internet terputus, juruwang menunjukkan Luar talian. Anda masih boleh ambil pesanan dan bayaran.",
+        "s2": "Dengan pencetak USB, tiket dapur dan resit masih dicetak (dengan nombor sementara).",
+        "s3": "Apabila internet kembali, semuanya dihantar secara automatik. Pindah meja, bahagi bil dan batal memerlukan internet."
+      },
+      "printer": {
+        "title": "Sambung pencetak resit",
+        "summary": "Kabel USB, Epson melalui rangkaian, atau jenama lain dengan RawBT.",
+        "s1": "Pada tablet juruwang, pergi ke Tetapan → Pencetak.",
+        "s2": "Pilih cara pencetak disambung: kabel USB, Epson melalui Wi-Fi / LAN, atau jenama lain melalui aplikasi RawBT.",
+        "s3": "Ikut langkah bergambar, kemudian tekan Cetak ujian dan Buka laci.",
+        "s4": "Pencetak tidak menjawab? Tutup tab AOMI lain, semak kuasa, kertas dan penutup, dan cuba lagi. Mesej akan memberitahu masalahnya."
+      },
+      "payments-taxes": {
+        "title": "Cara bayaran, SST dan caj perkhidmatan",
+        "summary": "Tetapkan cukai dan cara pelanggan boleh membayar.",
+        "s1": "Tetapan → Cukai: tetapkan SST (cth. 6%) dan caj perkhidmatan (cth. 10%). SST dikenakan pada subjumlah + caj perkhidmatan.",
+        "s2": "Hidupkan pembundaran tunai untuk membundarkan bayaran tunai kepada 5 sen terdekat.",
+        "s3": "Tetapan → Bayaran: hidupkan atau matikan cara bayaran.",
+        "s4": "Tambah cara sendiri (cth. ShopeePay, Boost, Pindahan bank). Anda boleh padam yang anda tambah."
+      },
+      "staff": {
+        "title": "Log masuk staf dan PIN Pengurus",
+        "summary": "Beri setiap staf log masuk sendiri.",
+        "s1": "Tetapan → Staf (pemilik sahaja): tekan + Tambah staf, taip nama, e-mel dan kata laluan, dan pilih peranan.",
+        "s2": "Peranan: Pengurus (semua kecuali staf), Juruwang, Pelayan dan Dapur.",
+        "s3": "Tetapan → PIN Pengurus: pemilik dan pengurus masing-masing tetapkan PIN 4–6 digit. Juruwang memerlukannya untuk buang item, batal pesanan dan batal resit.",
+        "s4": "Ada yang berhenti? Tekan Buang. Log masuk mereka tidak lagi berfungsi; jualan lepas kekal dalam laporan."
+      },
+      "features": {
+        "title": "Hidupkan atau matikan ciri",
+        "summary": "Pastikan skrin ringkas: sembunyikan apa yang tidak digunakan.",
+        "s1": "Pergi ke Tetapan → Ciri.",
+        "s2": "Matikan apa yang tidak perlu: Panggil pelayan, Minta bil, Bahagi bil, Pindah meja atau Tutup syif.",
+        "s3": "Perubahan berkuat kuasa serta-merta pada juruwang dan telefon pelanggan."
+      },
+      "branding": {
+        "title": "Logo, warna dan mod gelap",
+        "summary": "Jadikan halaman QR dan resit seperti kedai anda.",
+        "s1": "Tetapan → Penjenamaan: muat naik logo dan foto muka depan landskap.",
+        "s2": "Tambah sehingga 5 gambar promosi. Ia dipaparkan di atas menu QR.",
+        "s3": "Pilih warna jenama. Butang pada halaman QR menggunakannya.",
+        "s4": "Tetapan → Paparan: pilih mod Siang (putih) atau Gelap. Skrin dapur sentiasa gelap."
+      },
+      "settings": {
+        "title": "Gambaran keseluruhan tetapan",
+        "summary": "Butiran perniagaan, resit, cukai dan lain-lain.",
+        "s1": "Perniagaan: nama syarikat, no. pendaftaran, alamat, telefon dan nota kaki resit.",
+        "s2": "Cukai dan Bayaran: SST, caj perkhidmatan, pembundaran dan cara bayaran.",
+        "s3": "Juga: Ciri, Staf, PIN Pengurus, Penjenamaan, Paparan, Pelan & tambahan dan Pencetak. Tekan ? pada mana-mana bahagian untuk bantuan."
+      }
+    }
   },
   "menu": {
     "title": "Menu",

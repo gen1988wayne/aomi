@@ -35,7 +35,7 @@ export default async function KitchenTab({ params }: PageProps<"/app/o/[outletId
   const t = await getTranslations("kitchen");
   return (
     <>
-      <ScreenHead title={t("title")} topic="kitchen" />
+      <ScreenHead title={t("title")} topic="kitchen" outlet={outletId} />
       <KitchenSetup outletId={outletId} screens={cards} categories={cats.data ?? []} canEdit={can(ctx.role, "outlet.settings")} />
     </>
   );

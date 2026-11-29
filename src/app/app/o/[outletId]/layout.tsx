@@ -38,6 +38,9 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </Link>
           <span className="hidden truncate text-sm text-muted sm:inline">· {ctx.outlet.name}</span>
           <div className="grow" />
+          <Link href={`/help?o=${outletId}`} target="_blank" className="px-1.5 text-sm font-bold text-muted hover:text-ink">
+            {tc("helpCentre")}
+          </Link>
           <LanguageSwitcher />
           <form action={signOut}>
             <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">{tc("signOut")}</button>

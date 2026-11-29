@@ -29,7 +29,7 @@ export default async function TablesPage({ params }: PageProps<"/app/o/[outletId
   const t = await getTranslations("tables");
   return (
     <>
-      <ScreenHead title={t("title")} topic="tables" />
+      <ScreenHead title={t("title")} topic="tables" outlet={outletId} />
       <TablesManager
         outletId={outletId}
         businessName={ctx.business.name}

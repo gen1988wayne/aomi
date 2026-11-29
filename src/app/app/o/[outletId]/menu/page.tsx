@@ -12,7 +12,7 @@ export default async function MenuPage({ params }: PageProps<"/app/o/[outletId]/
   const t = await getTranslations("menu");
   return (
     <>
-      <ScreenHead title={t("title")} topic="menu" />
+      <ScreenHead title={t("title")} topic="menu" outlet={outletId} />
       <MenuEditor
         outletId={outletId}
         businessId={ctx.business.id}

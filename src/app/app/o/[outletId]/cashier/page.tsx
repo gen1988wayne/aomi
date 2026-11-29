@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ScreenHead } from "@/components/HelpButton";
+import { HelpButton, ScreenHead } from "@/components/HelpButton";
 import { loadCashier } from "@/modules/cashier/data";
 import { loadMenu } from "@/modules/menu/data";
 import { getOutletContext } from "@/modules/tenancy/outlet";
@@ -12,8 +12,10 @@ export default async function CashierPage({ params }: PageProps<"/app/o/[outletI
   const t = await getTranslations("cashier");
   return (
     <>
-      <ScreenHead title={t("title")} topic="cashier" />
-      <Cashier outletId={outletId} data={data} menu={menu} needsPin={ctx.role === "cashier" || ctx.role === "waiter"} />
+      <Cashier
+        head={<ScreenHead title={t("title")} topic="cashier" />}
+        help={<HelpButton topic="cashier" />}
+        outletId={outletId} data={data} menu={menu} needsPin={ctx.role === "cashier" || ctx.role === "waiter"} />
     </>
   );
 }

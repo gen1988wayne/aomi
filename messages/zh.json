@@ -560,7 +560,8 @@
     "paidEqualMsg": "已分 {count} 份付款（收据 {first} 至 {last}）。",
     "printAll": "全部打印",
     "receiptsLabel": "收据",
-    "voidShares": "此账单是平均分付的，所有 {count} 份都会作废，菜品回到该桌。"
+    "voidShares": "此账单是平均分付的，所有 {count} 份都会作废，菜品回到该桌。",
+    "cashGiven": "收到现金"
   },
   "settings": {
     "title": "设置",

@@ -1,6 +1,6 @@
 "use client";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { Sheet as Dialog } from "@/components/Sheet";
 import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
@@ -19,7 +19,10 @@ export function BillPanel({
   onPaidOffline,
   online,
   submitPay,
+  top,
 }: {
+  /** Shown above the bill in the scrolling part (the new items being added). */
+  top?: ReactNode;
   data: CashierData;
   bill: TableBill;
   onSheet: (s: Sheet) => void;
@@ -133,6 +136,9 @@ export function BillPanel({
 
   return (
     <>
+      {/* Scrolls inside the column; the payment part below always stays on screen. */}
+      <div className="flex min-h-24 flex-col gap-3 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+      {top}
       <div className="flex items-center justify-between">
         <h3 className="text-[17px] font-bold">{t("bill")}</h3>
         <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={preBill}>
@@ -179,20 +185,22 @@ export function BillPanel({
           ))}
         </div>
       ))}
-      <div>
+      </div>
+      <div className="flex flex-none flex-col gap-2 border-t border-line pt-2">
+      <div className="text-sm">
         <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
         {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
         {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
         {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
-        <div className="flex justify-between py-1.5 text-[22px]">
+        <div className="flex justify-between pt-1 text-[22px] leading-tight">
           <b>{t("total")}</b>
           <b className="tabular-nums">{formatMoney(tot.total, cur)}</b>
         </div>
       </div>
-      {notServed ? <div className="text-sm font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
+      {notServed ? <div className="text-[13px] font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
 
       {methods.length ? (
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("paymentMethod")}>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="radiogroup" aria-label={t("paymentMethod")}>
           {methods.map((m) => (
             <button
               key={m.id}
@@ -202,7 +210,7 @@ export function BillPanel({
                 setMethodId(m.id);
                 setError(null);
               }}
-              className={`min-h-[46px] rounded-[10px] border-2 px-2 py-3 text-sm font-bold ${m.id === methodId ? "border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand" : "border-line bg-card"}`}
+              className={`min-h-10 rounded-[10px] border-2 px-1.5 py-1.5 text-sm leading-tight font-bold ${m.id === methodId ? "border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand" : "border-line bg-card"}`}
             >
               {text.methodName(m.id, m.name)}
             </button>
@@ -213,12 +221,12 @@ export function BillPanel({
       )}
 
       {isCash ? (
-        <>
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-1.5">
             <input
-              className="inp"
+              className="inp min-h-10 w-auto min-w-0 flex-1 px-2.5 py-1.5"
               inputMode="decimal"
-              placeholder={t("cashReceived")}
+              placeholder={t("cashGiven")}
               aria-label={t("cashReceived")}
               value={cashIn}
               onChange={(e) => {
@@ -226,38 +234,39 @@ export function BillPanel({
                 setError(null);
               }}
             />
-            <div className="min-w-[130px] text-right text-sm" aria-live="polite">
-              {change ? (
-                change.ok ? (
-                  <>
-                    {t("change")} <b className="text-lg">{formatMoney(change.change, cur)}</b>
-                  </>
-                ) : (
-                  <span className="font-semibold text-bad">{t("short", { amount: formatMoney(change.short, cur) })}</span>
-                )
-              ) : null}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
             {quickCashAmounts(tot.total).map((v) => (
-              <button key={v} className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={() => setCashIn(toDecimalString(v))}>
+              <button key={v} className="btn btn-sec min-h-10 flex-none px-2 py-1 text-sm" onClick={() => setCashIn(toDecimalString(v))}>
                 {CURRENCIES[cur].symbol} {v % 100 === 0 ? v / 100 : toDecimalString(v)}
               </button>
             ))}
           </div>
-        </>
+          {change ? (
+            <div className="text-right text-sm" aria-live="polite">
+              {change.ok ? (
+                <>
+                  {t("change")} <b className="text-lg">{formatMoney(change.change, cur)}</b>
+                </>
+              ) : (
+                <span className="font-semibold text-bad">{t("short", { amount: formatMoney(change.short, cur) })}</span>
+              )}
+            </div>
+          ) : null}
+        </div>
       ) : null}
       {error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
           {error}
         </p>
       ) : null}
-      <button className="btn min-h-14 w-full text-lg" disabled={!method || pending} onClick={() => askPay(true)}>
-        {t("paidPrint")}
-      </button>
-      <button className="btn btn-sec w-full border-0 bg-transparent text-brand" disabled={!method || pending} onClick={() => askPay(false)}>
-        {t("paidNoPrint")}
-      </button>
+      <div className="flex gap-2">
+        <button className="btn btn-sec min-h-12 flex-1 whitespace-normal" disabled={!method || pending} onClick={() => askPay(false)}>
+          {t("paidNoPrint")}
+        </button>
+        <button className="btn min-h-12 flex-[1.4] text-lg whitespace-normal" disabled={!method || pending} onClick={() => askPay(true)}>
+          {t("paidPrint")}
+        </button>
+      </div>
+      </div>
 
       {confirm ? (
         <Dialog
@@ -286,7 +295,7 @@ export function BillPanel({
 
 function Line({ a, b }: { a: string; b: string }) {
   return (
-    <div className="flex justify-between gap-2.5 py-1">
+    <div className="flex justify-between gap-2.5 py-0.5">
       <span>{a}</span>
       <span className="tabular-nums">{b}</span>
     </div>

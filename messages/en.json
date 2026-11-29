@@ -560,7 +560,8 @@
     "paidEqualMsg": "Paid in {count} shares (receipts {first} to {last}).",
     "printAll": "Print all",
     "receiptsLabel": "Receipts",
-    "voidShares": "This bill was split equally, so all {count} shares will be voided and the items go back to the table."
+    "voidShares": "This bill was split equally, so all {count} shares will be voided and the items go back to the table.",
+    "cashGiven": "Cash given"
   },
   "settings": {
     "title": "Settings",

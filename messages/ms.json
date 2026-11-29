@@ -560,7 +560,8 @@
     "paidEqualMsg": "Dibayar dalam {count} bahagian (resit {first} hingga {last}).",
     "printAll": "Cetak semua",
     "receiptsLabel": "Resit",
-    "voidShares": "Bil ini dibahagi sama rata, jadi kesemua {count} bahagian akan dibatalkan dan item kembali ke meja."
+    "voidShares": "Bil ini dibahagi sama rata, jadi kesemua {count} bahagian akan dibatalkan dan item kembali ke meja.",
+    "cashGiven": "Tunai"
   },
   "settings": {
     "title": "Tetapan",

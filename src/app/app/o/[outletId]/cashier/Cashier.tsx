@@ -1,7 +1,7 @@
 "use client";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { ItemPicker, Qty } from "@/components/ItemPicker";
 import type { BillRow, CashierData, PaymentMethod, TableCall } from "@/modules/cashier/data";
 import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
@@ -25,6 +25,7 @@ import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type Re
 import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
+import { useFitToScreen } from "@/lib/use-fit-to-screen";
 
 export type Selected = { label: string; tableId: string | null };
 
@@ -86,7 +87,13 @@ export function Cashier({
   data: freshData,
   menu: freshMenu,
   needsPin,
+  head,
+  help,
 }: {
+  /** Page heading (shown on the table grid; the table view uses the space for the bill). */
+  head?: ReactNode;
+  /** The "?" help button, shown next to the table name in the table view. */
+  help?: ReactNode;
   outletId: string;
   needsPin: boolean;
   data: CashierData;
@@ -108,6 +115,7 @@ export function Cashier({
   const [pending, start] = useTransition();
   const online = useOnline();
   const printer = usePrinter();
+  const billColumn = useFitToScreen<HTMLElement>(!!sel);
 
   // Keep the latest server data on the tablet so the till still opens offline.
   const [snap, setSnap] = useLocalStore<Snapshot>(`aomi:cashier:${outletId}`, null);
@@ -408,6 +416,7 @@ export function Cashier({
     const waiting = outbox.ops.filter((o): o is PayOp & { error?: string } => o.kind === "pay" && !o.error);
     return (
       <div className="flex flex-col gap-3.5">
+        {head ? <div className="-mb-3.5">{head}</div> : null}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
           <div className="flex flex-wrap gap-2.5">
@@ -571,6 +580,34 @@ export function Cashier({
     .filter((i) => cat === "all" || i.categoryId === cat)
     .filter((i) => !q || `${i.name} ${i.name_ms} ${i.name_zh}`.toLowerCase().includes(q.toLowerCase()));
 
+  const cartBlock = cart.length ? (
+            <div className="flex flex-col gap-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] p-3">
+              <b>{t("newItems")}</b>
+              {cart.map((l, k) => {
+                const it = itemsById.get(l.itemId);
+                if (!it) return null;
+                const p = priceSelection(it.price, it.optionGroups, l.selection);
+                const opts = it.optionGroups.flatMap((g, gi) => (l.selection[gi] ?? []).map((ci) => g.choices[ci].name));
+                return (
+                  <div key={`${l.itemId}-${k}`} className="flex items-start gap-2">
+                    <div className="grow text-sm">
+                      <b>{it.name}</b>
+                      {opts.length ? <div className="text-muted">{opts.join(", ")}</div> : null}
+                      {l.note ? <div className="text-warn">“{l.note}”</div> : null}
+                      <div className="font-bold tabular-nums">{p.ok ? formatMoney(p.unitPrice * l.qty, cur) : ""}</div>
+                    </div>
+                    <Qty value={l.qty} onChange={(v) => setCart((c) => (v <= 0 ? c.filter((_, j) => j !== k) : c.map((x, j) => (j === k ? { ...x, qty: v } : x))))} />
+                  </div>
+                );
+              })}
+              <button className="btn min-h-14 w-full text-lg" disabled={pending} onClick={send}>
+                {t("sendToKitchen")} · {formatMoney(cartTotal, cur)}
+              </button>
+            </div>
+          ) : (
+            <p className="m-0 text-sm text-muted">{t("tapToAdd")}</p>
+          );
+
   return (
     <>
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
@@ -579,6 +616,7 @@ export function Cashier({
             ← {t("tables")}
           </button>
           <h2 className="text-2xl font-extrabold">{text.tableName(sel.label)}</h2>
+          {help}
         </div>
         <div className="flex flex-wrap gap-2.5">
           {feat.moveTable ? (
@@ -641,36 +679,10 @@ export function Cashier({
           )}
         </section>
 
-        <aside className="card flex flex-col gap-3 lg:sticky lg:top-[120px] lg:max-h-[calc(100vh-140px)] lg:overflow-auto">
-          {cart.length ? (
-            <div className="flex flex-col gap-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] p-3">
-              <b>{t("newItems")}</b>
-              {cart.map((l, k) => {
-                const it = itemsById.get(l.itemId);
-                if (!it) return null;
-                const p = priceSelection(it.price, it.optionGroups, l.selection);
-                const opts = it.optionGroups.flatMap((g, gi) => (l.selection[gi] ?? []).map((ci) => g.choices[ci].name));
-                return (
-                  <div key={`${l.itemId}-${k}`} className="flex items-start gap-2">
-                    <div className="grow text-sm">
-                      <b>{it.name}</b>
-                      {opts.length ? <div className="text-muted">{opts.join(", ")}</div> : null}
-                      {l.note ? <div className="text-warn">“{l.note}”</div> : null}
-                      <div className="font-bold tabular-nums">{p.ok ? formatMoney(p.unitPrice * l.qty, cur) : ""}</div>
-                    </div>
-                    <Qty value={l.qty} onChange={(v) => setCart((c) => (v <= 0 ? c.filter((_, j) => j !== k) : c.map((x, j) => (j === k ? { ...x, qty: v } : x))))} />
-                  </div>
-                );
-              })}
-              <button className="btn min-h-14 w-full text-lg" disabled={pending} onClick={send}>
-                {t("sendToKitchen")} · {formatMoney(cartTotal, cur)}
-              </button>
-            </div>
-          ) : (
-            <p className="m-0 text-sm text-muted">{t("tapToAdd")}</p>
-          )}
+        <aside ref={billColumn} className="card flex flex-col gap-3 lg:sticky lg:top-3 lg:gap-2 lg:overflow-y-auto lg:p-3.5">
           {bill ? (
             <BillPanel
+              top={cartBlock}
               key={sel.label}
               data={data}
               bill={bill}
@@ -692,7 +704,10 @@ export function Cashier({
               }}
             />
           ) : (
-            <p className="m-0 text-muted">{t("noOpenBill")}</p>
+            <>
+              {cartBlock}
+              <p className="m-0 text-muted">{t("noOpenBill")}</p>
+            </>
           )}
         </aside>
       </div>

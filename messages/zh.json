@@ -857,5 +857,18 @@
       "voids": "作废收据",
       "note": "备注"
     }
+  },
+  "calculator": {
+    "title": "总额计算器",
+    "items": {
+      "bread": "面包",
+      "egg": "鸡蛋"
+    },
+    "each": "每个 {price}",
+    "less": "减一个",
+    "more": "加一个",
+    "calculate": "计算总额",
+    "total": "总额",
+    "empty": "请先添加至少一个项目。"
   }
 }

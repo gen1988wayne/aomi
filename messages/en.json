@@ -857,5 +857,18 @@
       "voids": "Voided receipts",
       "note": "Note"
     }
+  },
+  "calculator": {
+    "title": "Total calculator",
+    "items": {
+      "bread": "Bread",
+      "egg": "Egg"
+    },
+    "each": "{price} each",
+    "less": "Remove one",
+    "more": "Add one",
+    "calculate": "Calculate total",
+    "total": "Total",
+    "empty": "Add at least one item first."
   }
 }

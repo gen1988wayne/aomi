@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Logo({ label = "AOMI Eats" }: { label?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight">
+    <Link href="/" className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight whitespace-nowrap">
       <i className="grid size-[30px] place-items-center rounded-[9px] bg-brand text-base not-italic text-white">A</i>
       {label}
     </Link>

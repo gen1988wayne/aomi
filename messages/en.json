@@ -22,6 +22,146 @@
     "haveAccount": "Already using AOMI?",
     "signIn": "Sign in"
   },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "badge": "Made in Malaysia · 0% commission",
+    "trust": {
+      "free": "Free forever plan",
+      "noCard": "No credit card needed",
+      "langs": "English, Bahasa Melayu, 中文"
+    },
+    "mock": {
+      "table": "Table 5",
+      "latte": "Iced Latte",
+      "nasi": "Nasi Lemak Ayam",
+      "kaya": "Kaya Toast",
+      "total": "Total",
+      "order": "Place order",
+      "kitchen": "Kitchen",
+      "new": "New order"
+    },
+    "commission": {
+      "title": "0% commission from AOMI",
+      "body": "Every ringgit your customers pay is yours. You only pay your own payment gateway's fee, never a cut to us."
+    },
+    "features": {
+      "title": "Everything to run your cafe, in one app",
+      "lead": "Customers order from their table, the kitchen sees it at once, and the cashier closes the bill. Works on any phone, tablet or computer.",
+      "qr": {
+        "title": "QR table ordering",
+        "body": "Each table gets its own QR code. Customers scan, browse your menu with photos, pick options and order. No app to download."
+      },
+      "pos": {
+        "title": "Cashier POS",
+        "body": "Open bills by table, counter and takeaway orders, split bill, move or merge tables, void, and payment by cash, DuitNow, TNG, GrabPay or card."
+      },
+      "kitchen": {
+        "title": "Kitchen screen",
+        "body": "New orders arrive on any tablet with a loud alert. Tap to move tickets from New to Preparing, Ready and Served. Send drinks to the bar."
+      },
+      "menu": {
+        "title": "Menu with options",
+        "body": "Photos, names in 3 languages, sizes, sugar levels and add-ons. Mark items sold out in one tap. Upload your whole menu from Excel."
+      },
+      "print": {
+        "title": "Receipts and cash drawer",
+        "body": "Print bills, receipts and kitchen tickets on thermal printers. The cash drawer opens on cash payments. SST, service charge and 5 sen rounding done for you."
+      },
+      "reports": {
+        "title": "Sales reports",
+        "body": "Today, 7 and 30 days: sales, best sellers, payment methods and busy hours. Export to Excel, PDF, SQL Accounting and Bukku."
+      },
+      "offline": {
+        "title": "Works offline",
+        "body": "Internet down? The cashier and kitchen keep working and sync when you are back online."
+      },
+      "brand": {
+        "title": "Your brand",
+        "body": "Your logo, cover photo, vouchers and brand colour on the customer page. Day or dark mode."
+      },
+      "staff": {
+        "title": "Staff and manager PIN",
+        "body": "Logins for cashier, kitchen and waiters. Voids and cancels need a manager PIN, with reasons recorded."
+      }
+    },
+    "steps": {
+      "title": "Live in 10 minutes",
+      "lead": "No hardware to buy and no installer. Follow these 4 steps.",
+      "s1": {
+        "title": "Sign up free",
+        "body": "Create your account, then add your business and outlet name. Choose RM or USD."
+      },
+      "s2": {
+        "title": "Add your menu",
+        "body": "Load the sample menu to try it out, add items one by one, or upload your Excel / Google Sheets menu."
+      },
+      "s3": {
+        "title": "Print table QR codes",
+        "body": "Add your tables and print the QR sheet. Stick one code on each table."
+      },
+      "s4": {
+        "title": "Open the till and kitchen",
+        "body": "Open the cashier on a tablet, pair a kitchen tablet by scanning a code, and start taking orders."
+      },
+      "cta": "Start step 1 now"
+    },
+    "pricing": {
+      "title": "Simple pricing, per outlet",
+      "lead": "Start free and keep it free. Add only what you need. Each add-on has a {days}-day free trial. Cancel anytime.",
+      "freeName": "Free forever",
+      "freePrice": "RM 0",
+      "freeSub": "For every cafe, forever",
+      "freeList": {
+        "pos": "Cashier POS and receipts",
+        "menu": "Menu, options and Excel upload",
+        "kitchen": "Kitchen screen",
+        "tables": "{tables} QR tables",
+        "points": "Basic points and membership",
+        "reports": "{days}-day sales reports",
+        "brand": "Your logo, colours and cover photo"
+      },
+      "freeCta": "Get started free",
+      "proName": "All-in Pro",
+      "proBadge": "Best value",
+      "perMonth": "/month",
+      "proYear": "or {year}/year · {usd}/month in USD",
+      "proSub": "Everything in Free, plus every add-on:",
+      "proCta": "Try {days} days free",
+      "addonsTitle": "Or pick single add-ons",
+      "addonPrice": "{price}/month",
+      "note": "Prices per outlet. 0% commission on your sales on every plan. Payment gateway fees are charged by your gateway."
+    },
+    "faq": {
+      "title": "Questions",
+      "q1": "Is the free plan really free?",
+      "a1": "Yes. The POS, menu, kitchen screen, {tables} QR tables and {days}-day reports are free forever. No credit card needed.",
+      "q2": "What hardware do I need?",
+      "a2": "Any phone, tablet or computer with a browser. A thermal receipt printer and cash drawer are optional and can be added later.",
+      "q3": "Do customers need to download an app?",
+      "a3": "No. They scan the QR code on the table and the menu opens in their phone's browser, in English, Malay or Chinese.",
+      "q4": "Does AOMI take a commission on orders?",
+      "a4": "No, 0% commission. You only pay your payment gateway's usual fee for card and e-wallet payments.",
+      "q5": "What if the internet goes down?",
+      "a5": "The cashier and kitchen screens keep working offline. Orders and payments sync automatically when the connection is back."
+    },
+    "final": {
+      "title": "Ready to take your first QR order?",
+      "body": "Set up your cafe in 10 minutes. Free forever, 0% commission.",
+      "cta": "Get started free"
+    },
+    "footer": {
+      "tagline": "Free POS and QR table ordering for cafes and restaurants.",
+      "help": "Help Centre",
+      "signIn": "Sign in",
+      "signUp": "Sign up",
+      "rights": "© {year} AOMI. Made in Malaysia."
+    }
+  },
   "auth": {
     "signInTitle": "Sign in to AOMI",
     "signUpTitle": "Create your AOMI account",

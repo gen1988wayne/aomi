@@ -22,6 +22,146 @@
     "haveAccount": "Sudah menggunakan AOMI?",
     "signIn": "Log masuk"
   },
+  "landing": {
+    "nav": {
+      "features": "Ciri-ciri",
+      "howItWorks": "Cara guna",
+      "pricing": "Harga",
+      "faq": "Soalan lazim"
+    },
+    "badge": "Buatan Malaysia · 0% komisen",
+    "trust": {
+      "free": "Pelan percuma selamanya",
+      "noCard": "Tiada kad kredit diperlukan",
+      "langs": "English, Bahasa Melayu, 中文"
+    },
+    "mock": {
+      "table": "Meja 5",
+      "latte": "Latte Ais",
+      "nasi": "Nasi Lemak Ayam",
+      "kaya": "Roti Bakar Kaya",
+      "total": "Jumlah",
+      "order": "Buat pesanan",
+      "kitchen": "Dapur",
+      "new": "Pesanan baharu"
+    },
+    "commission": {
+      "title": "0% komisen daripada AOMI",
+      "body": "Setiap ringgit yang pelanggan bayar adalah milik anda. Anda hanya bayar caj gerbang pembayaran anda sendiri, tiada potongan untuk kami."
+    },
+    "features": {
+      "title": "Semua yang anda perlukan untuk kafe anda, dalam satu aplikasi",
+      "lead": "Pelanggan memesan dari meja, dapur nampak serta-merta, dan juruwang menutup bil. Berfungsi pada mana-mana telefon, tablet atau komputer.",
+      "qr": {
+        "title": "Pesanan QR di meja",
+        "body": "Setiap meja ada kod QR sendiri. Pelanggan imbas, lihat menu bergambar, pilih pilihan dan pesan. Tiada aplikasi perlu dimuat turun."
+      },
+      "pos": {
+        "title": "POS juruwang",
+        "body": "Bil terbuka mengikut meja, pesanan kaunter dan bungkus, pecah bil, pindah atau gabung meja, batal, dan bayaran tunai, DuitNow, TNG, GrabPay atau kad."
+      },
+      "kitchen": {
+        "title": "Skrin dapur",
+        "body": "Pesanan baharu tiba di mana-mana tablet dengan bunyi kuat. Ketik untuk gerakkan tiket dari Baharu ke Disediakan, Siap dan Dihidang. Hantar minuman ke bar."
+      },
+      "menu": {
+        "title": "Menu dengan pilihan",
+        "body": "Gambar, nama dalam 3 bahasa, saiz, tahap gula dan tambahan. Tanda item habis dengan satu ketik. Muat naik seluruh menu dari Excel."
+      },
+      "print": {
+        "title": "Resit dan laci tunai",
+        "body": "Cetak bil, resit dan tiket dapur pada pencetak terma. Laci tunai terbuka untuk bayaran tunai. SST, caj perkhidmatan dan pembundaran 5 sen dikira untuk anda."
+      },
+      "reports": {
+        "title": "Laporan jualan",
+        "body": "Hari ini, 7 dan 30 hari: jualan, item terlaris, kaedah bayaran dan waktu sibuk. Eksport ke Excel, PDF, SQL Accounting dan Bukku."
+      },
+      "offline": {
+        "title": "Berfungsi luar talian",
+        "body": "Internet terputus? Juruwang dan dapur terus berfungsi dan diselaraskan apabila talian kembali."
+      },
+      "brand": {
+        "title": "Jenama anda",
+        "body": "Logo, foto muka depan, baucar dan warna jenama anda di halaman pelanggan. Mod siang atau gelap."
+      },
+      "staff": {
+        "title": "Staf dan PIN pengurus",
+        "body": "Log masuk untuk juruwang, dapur dan pelayan. Batal pesanan perlukan PIN pengurus, dengan sebab direkodkan."
+      }
+    },
+    "steps": {
+      "title": "Sedia dalam 10 minit",
+      "lead": "Tiada perkakasan perlu dibeli dan tiada pemasangan. Ikut 4 langkah ini.",
+      "s1": {
+        "title": "Daftar percuma",
+        "body": "Cipta akaun, kemudian tambah nama perniagaan dan cawangan anda. Pilih RM atau USD."
+      },
+      "s2": {
+        "title": "Tambah menu anda",
+        "body": "Muatkan menu contoh untuk mencuba, tambah item satu per satu, atau muat naik menu Excel / Google Sheets anda."
+      },
+      "s3": {
+        "title": "Cetak kod QR meja",
+        "body": "Tambah meja anda dan cetak helaian QR. Lekatkan satu kod pada setiap meja."
+      },
+      "s4": {
+        "title": "Buka juruwang dan dapur",
+        "body": "Buka juruwang pada tablet, pasangkan tablet dapur dengan mengimbas kod, dan mula terima pesanan."
+      },
+      "cta": "Mula langkah 1 sekarang"
+    },
+    "pricing": {
+      "title": "Harga mudah, setiap cawangan",
+      "lead": "Mula percuma dan kekal percuma. Tambah hanya apa yang anda perlukan. Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
+      "freeName": "Percuma selamanya",
+      "freePrice": "RM 0",
+      "freeSub": "Untuk setiap kafe, selamanya",
+      "freeList": {
+        "pos": "POS juruwang dan resit",
+        "menu": "Menu, pilihan dan muat naik Excel",
+        "kitchen": "Skrin dapur",
+        "tables": "{tables} meja QR",
+        "points": "Mata ganjaran dan keahlian asas",
+        "reports": "Laporan jualan {days} hari",
+        "brand": "Logo, warna dan foto muka depan anda"
+      },
+      "freeCta": "Mula secara percuma",
+      "proName": "All-in Pro",
+      "proBadge": "Paling berbaloi",
+      "perMonth": "/bulan",
+      "proYear": "atau {year}/tahun · {usd}/bulan dalam USD",
+      "proSub": "Semua dalam Percuma, ditambah setiap tambahan:",
+      "proCta": "Cuba {days} hari percuma",
+      "addonsTitle": "Atau pilih tambahan satu per satu",
+      "addonPrice": "{price}/bulan",
+      "note": "Harga setiap cawangan. 0% komisen atas jualan anda dalam setiap pelan. Caj gerbang pembayaran dikenakan oleh gerbang anda."
+    },
+    "faq": {
+      "title": "Soalan lazim",
+      "q1": "Adakah pelan percuma benar-benar percuma?",
+      "a1": "Ya. POS, menu, skrin dapur, {tables} meja QR dan laporan {days} hari adalah percuma selamanya. Tiada kad kredit diperlukan.",
+      "q2": "Perkakasan apa yang saya perlukan?",
+      "a2": "Mana-mana telefon, tablet atau komputer dengan pelayar. Pencetak resit terma dan laci tunai adalah pilihan dan boleh ditambah kemudian.",
+      "q3": "Perlukah pelanggan memuat turun aplikasi?",
+      "a3": "Tidak. Mereka imbas kod QR di meja dan menu dibuka dalam pelayar telefon mereka, dalam bahasa Inggeris, Melayu atau Cina.",
+      "q4": "Adakah AOMI mengambil komisen atas pesanan?",
+      "a4": "Tidak, 0% komisen. Anda hanya bayar caj biasa gerbang pembayaran anda untuk bayaran kad dan e-dompet.",
+      "q5": "Bagaimana jika internet terputus?",
+      "a5": "Skrin juruwang dan dapur terus berfungsi luar talian. Pesanan dan bayaran diselaraskan secara automatik apabila sambungan kembali."
+    },
+    "final": {
+      "title": "Sedia menerima pesanan QR pertama anda?",
+      "body": "Sediakan kafe anda dalam 10 minit. Percuma selamanya, 0% komisen.",
+      "cta": "Mula secara percuma"
+    },
+    "footer": {
+      "tagline": "POS percuma dan pesanan QR di meja untuk kafe dan restoran.",
+      "help": "Pusat Bantuan",
+      "signIn": "Log masuk",
+      "signUp": "Daftar",
+      "rights": "© {year} AOMI. Buatan Malaysia."
+    }
+  },
   "auth": {
     "signInTitle": "Log masuk ke AOMI",
     "signUpTitle": "Cipta akaun AOMI anda",

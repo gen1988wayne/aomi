@@ -467,7 +467,7 @@
     "counterHint": "打开菜单输入订单，订单会像扫码订单一样送到厨房。",
     "print": "打印",
     "done": "完成",
-    "printNote": "会打印到此设备连接的打印机。热敏打印机和钱箱的直接支持即将推出。",
+    "printNote": "会打开打印对话框。要直接打印到收据打印机，请在 设置 → 打印机 中设置。",
     "receipt": {
       "receipt": "收据",
       "receiptSplit": "收据（分单）",
@@ -682,29 +682,137 @@
       }
     },
     "printer": {
-      "title": "此设备的打印机",
+      "title": "这台平板的打印机",
       "deviceHint": "每台平板会记住自己的打印机。请在收银平板上设置。",
-      "usbConnected": "USB 打印机",
+      "usingDialog": "还没有设置收据打印机。收据会打开打印对话框。",
       "forget": "移除打印机",
-      "usingDialog": "还没有设置 USB 打印机，收据会打开打印窗口。",
-      "connectUsb": "连接 USB 打印机",
-      "changeUsb": "选择其他打印机",
-      "showAll": "列表里没有？显示所有 USB 设备",
-      "noUsb": "直接 USB 打印需要在安卓平板上使用 Chrome（或电脑上的 Chrome）。在此浏览器上，收据会使用打印窗口。",
-      "connected": "打印机已连接，请点击“测试打印”。",
-      "connectFailed": "无法连接。请拔掉线缆再插回去，然后重试。",
+      "mode": {
+        "dialog": "打印对话框",
+        "usb": "USB 线",
+        "epson": "网络（Wi-Fi / LAN）",
+        "rawbt": "RawBT 桥接应用"
+      },
       "paper": "纸张宽度",
       "drawerOnCash": "现金付款时打开钱箱",
       "testPrint": "测试打印",
       "testDrawer": "打开钱箱",
       "drawerOpened": "钱箱已打开。",
-      "printerUnreachable": "打印机没有响应，请检查 USB 线缆和电源。",
-      "setupTitle": "设置 XPrinter XP-N160II（或类似的 80 毫米打印机）",
-      "step1": "打印机接上电源并开机，装入 80 毫米纸卷。",
-      "step2": "用 USB-C（OTG）线或集线器把打印机的 USB 接口连接到平板。带充电功能的集线器可以让平板保持充电。",
-      "step3": "把钱箱的线插入打印机的 RJ11（钱箱）接口。",
-      "step4": "在平板的 Chrome 中打开此页面，点击“连接 USB 打印机”并选择打印机，然后点击“测试打印”和“打开钱箱”。",
-      "lanNote": "网页无法使用打印机的网络（LAN）接口。目前请使用 USB 线；厨房或吧台的网络打印会随 AOMI 安卓应用推出。"
+      "connected": "打印机已连接。请点「测试打印」。",
+      "connectFailed": "无法连接。请拔掉线再插回去，然后再试。",
+      "changeUsb": "选择其他打印机",
+      "connectUsb": "连接 USB 打印机",
+      "showAll": "列表里没有？显示所有 USB 设备",
+      "noUsb": "USB 打印需要在安卓平板（或电脑）上使用 Chrome。iPad 请使用 Epson 网络打印机。",
+      "ipLabel": "打印机 IP 地址",
+      "saveIp": "保存",
+      "ipSaved": "已保存：{ip}。现在进行下一步。",
+      "ipInvalid": "这不像 IP 地址，应该像 192.168.1.50。",
+      "ipFirst": "请先输入并保存 IP 地址（上一步）。",
+      "openPrinterPage": "打开打印机页面",
+      "getRawbt": "在 Google Play 下载 RawBT",
+      "useRawbt": "在这台平板使用 RawBT",
+      "rawbtSaved": "这台平板现在通过 RawBT 打印。请点「测试打印」。",
+      "androidOnly": "RawBT 应用适用于安卓平板。请在安卓平板的 Chrome 中打开此页面。",
+      "setupTitle": "设置打印机",
+      "howConnect": "你的打印机怎样连接这台平板？",
+      "flow": {
+        "usb": {
+          "name": "USB 线",
+          "where": "安卓平板 · 任何品牌",
+          "intro": "大多数打印机最简单的方式，包括 Xprinter、Zywell 和 Epson。需要安卓平板上的 Chrome，以及 USB-C（OTG）线或转接器。"
+        },
+        "epson": {
+          "name": "Epson Wi-Fi / LAN",
+          "where": "任何平板，包括 iPad",
+          "intro": "适用于 Epson TM 打印机（TM-m30III、TM-T82X-II、TM-T82IV、TM-T20IV…）。打印机连上店里的网络，平板不需要接线。"
+        },
+        "rawbt": {
+          "name": "其他品牌 Wi-Fi / LAN / 蓝牙",
+          "where": "安卓平板 · 免费桥接应用",
+          "intro": "适用于经济型打印机（Xprinter、Zywell、Aiyin、Caysn、Posmac…）的网络或蓝牙接口。免费应用 RawBT 会把收据传给打印机。"
+        },
+        "builtIn": {
+          "name": "内置打印机",
+          "where": "Sunmi、iMin · 即将推出",
+          "intro": "内置打印机的平板（Sunmi、iMin）将通过即将推出的 AOMI 安卓应用使用。在此之前，请连接 USB 打印机。"
+        }
+      },
+      "art": {
+        "power": {
+          "title": "开机",
+          "text": "插上电源线，打开打印机。"
+        },
+        "paper": {
+          "title": "装纸",
+          "text": "打开盖子，放入 80 mm 纸卷，纸从下面出来，然后盖好。"
+        },
+        "usbCable": {
+          "title": "接线",
+          "text": "用 USB-C（OTG）线或转接器把打印机的 USB 口接到平板。带充电的转接器可以让平板保持供电。"
+        },
+        "drawerCable": {
+          "title": "钱箱",
+          "text": "把钱箱的线插到打印机的钱箱接口（标着 DK 或 DRAWER，像电话插座）。不是 LAN 网口。"
+        },
+        "tapConnect": {
+          "title": "在 AOMI 连接",
+          "text": "点「连接 USB 打印机」，在列表中选择你的打印机，再点连接。如果安卓问用哪个应用打开，选 Chrome。"
+        },
+        "testPrint": {
+          "title": "测试",
+          "text": "点「测试打印」，应该会打出一张样本收据；点「打开钱箱」，钱箱应该会弹开。"
+        },
+        "lanRouter": {
+          "title": "连上网络",
+          "text": "用网线把打印机接到 Wi-Fi 路由器。（Wi-Fi 型号：用 Epson 免费的 TM Utility 应用设置 Wi-Fi。）平板必须连同一个 Wi-Fi。"
+        },
+        "statusSheet": {
+          "title": "找到 IP 地址",
+          "text": "关掉打印机。按住 FEED 键再开机，3 秒后放开。它会打印一张单子：找到 IP 地址，例如 192.168.1.50。"
+        },
+        "typeIp": {
+          "title": "输入 IP",
+          "text": "在这里输入打印机的 IP 地址，然后点保存。"
+        },
+        "trust": {
+          "title": "信任打印机（只需一次）",
+          "text": "点「打开打印机页面」。如果 Chrome 提示连接不是私密连接，点「高级」，再点「继续前往」。然后回到这个分页。如果 Chrome 询问是否允许访问本地网络，点「允许」。"
+        },
+        "playStore": {
+          "title": "安装 RawBT",
+          "text": "在安卓平板上，从 Google Play 安装免费的 RawBT 应用。"
+        },
+        "bridgeApp": {
+          "title": "在 RawBT 添加打印机",
+          "text": "打开 RawBT → Settings → Connection。选择 Network（输入打印机 IP，端口 9100）或 Bluetooth（配对打印机）。在 RawBT 里点 Test 检查。"
+        },
+        "useBridge": {
+          "title": "在 AOMI 使用 RawBT",
+          "text": "点「在这台平板使用 RawBT」。当 Chrome 询问是否打开 RawBT 时，勾选「始终」。"
+        },
+        "builtIn": {
+          "title": "即将推出",
+          "text": "我们会通过 AOMI 安卓应用支持 Sunmi 和 iMin。目前请给平板接 USB 打印机。"
+        }
+      },
+      "recommendTitle": "推荐打印机",
+      "recommendHint": "不知道买哪台？这些都可以配合 AOMI 使用。「已测试」= 已在我们的试点咖啡馆验证。",
+      "status": {
+        "tested": "已测试 ✓",
+        "supported": "支持",
+        "soon": "即将推出"
+      },
+      "connect": {
+        "usb": "USB",
+        "epson": "Wi-Fi / LAN",
+        "rawbt": "通过 RawBT",
+        "soon": "即将推出"
+      },
+      "use": {
+        "counter": "柜台收据 + 钱箱",
+        "kitchen": "厨房 / 吧台单"
+      },
+      "kitchenNote": "厨房和吧台打印机：将随云打印推出（Epson 和 Star 打印机直接从 AOMI 打印订单，不需要平板）。目前请使用厨房屏幕。"
     },
     "pin": {
       "title": "经理密码",

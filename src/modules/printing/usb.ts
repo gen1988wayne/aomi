@@ -40,13 +40,14 @@ export function findOut(device: USBDevice): { config: number; iface: number; alt
   return fallback;
 }
 
-/** Why the last USB job failed, for a helpful message. */
-export type UsbProblem = "noPrinter" | "busy" | "noAnswer";
+/** Why the last print job failed (any printer type), for a helpful message. */
+export type UsbProblem = "noPrinter" | "busy" | "noAnswer" | "unreachable" | "coverOpen" | "paperOut" | "notAndroid";
 let lastProblem: UsbProblem = "noAnswer";
 export const usbProblem = () => lastProblem;
-export const markNoPrinter = () => {
-  lastProblem = "noPrinter";
+export const setPrinterProblem = (p: UsbProblem) => {
+  lastProblem = p;
 };
+export const markNoPrinter = () => setPrinterProblem("noPrinter");
 
 export function classifyUsbError(e: unknown): UsbProblem {
   const err = e as { name?: string; message?: string } | null;

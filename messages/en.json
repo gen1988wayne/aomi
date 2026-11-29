@@ -467,7 +467,7 @@
     "counterHint": "Opens the menu so you can key in the order. It goes to the kitchen like a QR order.",
     "print": "Print",
     "done": "Done",
-    "printNote": "Prints to the printer connected to this device. Direct thermal-printer and cash-drawer support comes next.",
+    "printNote": "Opens the print dialog. To print straight to a receipt printer, set it up in Settings → Printer.",
     "receipt": {
       "receipt": "Receipt",
       "receiptSplit": "Receipt (Split)",
@@ -682,29 +682,137 @@
       }
     },
     "printer": {
-      "title": "Printer on this device",
+      "title": "Printer on this tablet",
       "deviceHint": "Each tablet remembers its own printer. Set this up on the cashier tablet.",
-      "usbConnected": "USB printer",
+      "usingDialog": "No receipt printer set up yet. Receipts open the print dialog.",
       "forget": "Forget printer",
-      "usingDialog": "No USB printer set up. Receipts open the print dialog.",
-      "connectUsb": "Connect USB printer",
-      "changeUsb": "Choose another printer",
-      "showAll": "Not listed? Show all USB devices",
-      "noUsb": "Direct USB printing needs Chrome on an Android tablet (or a computer with Chrome). On this browser, receipts use the print dialog.",
-      "connected": "Printer connected. Tap Test print.",
-      "connectFailed": "Could not connect. Unplug and plug the cable back in, then try again.",
+      "mode": {
+        "dialog": "Print dialog",
+        "usb": "USB cable",
+        "epson": "Network (Wi-Fi / LAN)",
+        "rawbt": "RawBT bridge app"
+      },
       "paper": "Paper width",
       "drawerOnCash": "Open cash drawer on cash payments",
       "testPrint": "Test print",
       "testDrawer": "Open drawer",
       "drawerOpened": "Drawer opened.",
-      "printerUnreachable": "The printer didn't answer. Check the USB cable and power.",
-      "setupTitle": "Set up an XPrinter XP-N160II (or similar 80 mm printer)",
-      "step1": "Plug the printer into power and switch it on. Load 80 mm paper.",
-      "step2": "Connect the printer's USB port to the tablet with a USB-C (OTG) cable or hub. A hub with charging keeps the tablet powered.",
-      "step3": "Plug the cash drawer's cable into the printer's RJ11 (drawer) port.",
-      "step4": "Open this page in Chrome on the tablet, tap Connect USB printer and choose the printer. Then tap Test print and Open drawer.",
-      "lanNote": "The printer's network (LAN) port can't be used from a web page. Use the USB cable for now; network printing for kitchen or bar printers comes with the AOMI Android app."
+      "connected": "Printer connected. Tap Test print.",
+      "connectFailed": "Could not connect. Unplug and plug the cable back in, then try again.",
+      "changeUsb": "Choose another printer",
+      "connectUsb": "Connect USB printer",
+      "showAll": "Not listed? Show all USB devices",
+      "noUsb": "USB printing needs Chrome on an Android tablet (or a computer). On iPad, use an Epson network printer.",
+      "ipLabel": "Printer IP address",
+      "saveIp": "Save",
+      "ipSaved": "Saved: {ip}. Now do the next step.",
+      "ipInvalid": "That doesn't look like an IP address. It should look like 192.168.1.50.",
+      "ipFirst": "Type and save the IP address first (step above).",
+      "openPrinterPage": "Open printer page",
+      "getRawbt": "Get RawBT on Google Play",
+      "useRawbt": "Use RawBT on this tablet",
+      "rawbtSaved": "This tablet now prints through RawBT. Tap Test print.",
+      "androidOnly": "The RawBT app is for Android tablets. Open this page in Chrome on the Android tablet.",
+      "setupTitle": "Set up a printer",
+      "howConnect": "How does your printer connect to this tablet?",
+      "flow": {
+        "usb": {
+          "name": "USB cable",
+          "where": "Android tablet · any brand",
+          "intro": "Easiest for most printers, including Xprinter, Zywell and Epson. You need Chrome on an Android tablet and a USB-C (OTG) cable or hub."
+        },
+        "epson": {
+          "name": "Epson on Wi-Fi / LAN",
+          "where": "Any tablet, also iPad",
+          "intro": "For Epson TM printers (TM-m30III, TM-T82X-II, TM-T82IV, TM-T20IV…). The printer joins your shop network, so the tablet needs no cable."
+        },
+        "rawbt": {
+          "name": "Other brand on Wi-Fi / LAN / Bluetooth",
+          "where": "Android tablet · free bridge app",
+          "intro": "For budget printers (Xprinter, Zywell, Aiyin, Caysn, Posmac…) using their network or Bluetooth port. A free app called RawBT passes receipts to the printer."
+        },
+        "builtIn": {
+          "name": "Built-in printer",
+          "where": "Sunmi, iMin · coming soon",
+          "intro": "Tablets with a printer inside (Sunmi, iMin) will work with the AOMI Android app, coming soon. Until then, connect a USB printer."
+        }
+      },
+      "art": {
+        "power": {
+          "title": "Power on",
+          "text": "Plug in the power cable and switch the printer on."
+        },
+        "paper": {
+          "title": "Load paper",
+          "text": "Open the lid, drop in an 80 mm roll with the paper coming out from underneath, close the lid."
+        },
+        "usbCable": {
+          "title": "Connect the cable",
+          "text": "Connect the printer's USB port to the tablet with a USB-C (OTG) cable or hub. A hub with charging keeps the tablet powered."
+        },
+        "drawerCable": {
+          "title": "Cash drawer",
+          "text": "Plug the cash drawer's cable into the printer's drawer port (marked DK or DRAWER, it looks like a phone socket). Not the LAN port."
+        },
+        "tapConnect": {
+          "title": "Connect in AOMI",
+          "text": "Tap Connect USB printer, choose your printer in the list and tap Connect. If Android asks which app to open, choose Chrome."
+        },
+        "testPrint": {
+          "title": "Test",
+          "text": "Tap Test print. A sample receipt should come out, and Open drawer should pop the drawer."
+        },
+        "lanRouter": {
+          "title": "Join your network",
+          "text": "Plug a network cable from the printer into your Wi-Fi router. (Wi-Fi models: set up Wi-Fi with Epson's free TM Utility app.) The tablet must use the same Wi-Fi."
+        },
+        "statusSheet": {
+          "title": "Find the IP address",
+          "text": "Switch the printer off. Hold the FEED button, switch it on, and let go after 3 seconds. It prints a sheet: find the IP address, e.g. 192.168.1.50."
+        },
+        "typeIp": {
+          "title": "Type the IP",
+          "text": "Type the printer's IP address here and tap Save."
+        },
+        "trust": {
+          "title": "Trust the printer (once)",
+          "text": "Tap Open printer page. If Chrome warns the connection isn't private, tap Advanced, then Proceed. Then come back to this tab. If Chrome asks to allow local network access, tap Allow."
+        },
+        "playStore": {
+          "title": "Install RawBT",
+          "text": "On the Android tablet, install the free RawBT app from Google Play."
+        },
+        "bridgeApp": {
+          "title": "Add your printer in RawBT",
+          "text": "Open RawBT → Settings → Connection. Choose Network (type the printer's IP, port 9100) or Bluetooth (pair the printer). Tap Test in RawBT to check."
+        },
+        "useBridge": {
+          "title": "Use RawBT in AOMI",
+          "text": "Tap Use RawBT on this tablet. When Chrome asks to open RawBT, tick Always."
+        },
+        "builtIn": {
+          "title": "Coming soon",
+          "text": "We'll add Sunmi and iMin with the AOMI Android app. For now, use a USB printer with the tablet."
+        }
+      },
+      "recommendTitle": "Recommended printers",
+      "recommendHint": "Not sure what to buy? These work with AOMI. Tested = checked in our pilot cafes.",
+      "status": {
+        "tested": "Tested ✓",
+        "supported": "Supported",
+        "soon": "Coming soon"
+      },
+      "connect": {
+        "usb": "USB",
+        "epson": "Wi-Fi / LAN",
+        "rawbt": "via RawBT",
+        "soon": "Coming soon"
+      },
+      "use": {
+        "counter": "Counter receipts + drawer",
+        "kitchen": "Kitchen / bar tickets"
+      },
+      "kitchenNote": "Kitchen and bar printers: coming with cloud printing (Epson and Star printers print orders straight from AOMI, no tablet needed). For now, use the Kitchen screens."
     },
     "pin": {
       "title": "Manager PIN",

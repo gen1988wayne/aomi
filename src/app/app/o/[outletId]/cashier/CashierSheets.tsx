@@ -8,7 +8,7 @@ import { cleanCounterName, type GridEntry, type OpenLine, type OpenOrder, type T
 import { calcTotals, formatMoney, MAX_EQUAL_SHARES, splitEqually, toDecimalString, type CurrencyCode } from "@/modules/money";
 import { cancelOrder, moveTable, pay, payEqual, removeLine, voidBill } from "./actions";
 import { useCashierText, type Selected } from "./Cashier";
-import { usePrinter } from "@/modules/printing/usePrinter";
+import { printerName, usePrinter } from "@/modules/printing/usePrinter";
 import { readFeatures } from "@/modules/features/features";
 import { printWithDialog, Receipt, useReceiptDate, useReceiptLabels, type ReceiptDoc } from "./Receipt";
 
@@ -591,7 +591,8 @@ export function ReceiptSheet({
   const [all] = useState(() => [firstDoc, ...(more ?? [])]);
   const [index, setIndex] = useState(0);
   const doc = all[Math.min(index, all.length - 1)];
-  const usb = printer.settings.mode === "usb";
+  // Printers that print every receipt in a row without help (the RawBT app takes one at a time).
+  const usb = printer.settings.mode === "usb" || printer.settings.mode === "epson";
   const printDocs = useCallback(
     async (docs: ReceiptDoc[]) => {
       setStatus(null);
@@ -657,7 +658,7 @@ export function ReceiptSheet({
       <div className="bg-soft p-3">
         <Receipt doc={doc} info={info} currency={currency} />
       </div>
-      <p className="m-0 text-center text-[13px] text-muted">{printer.settings.mode === "usb" ? t("printNoteUsb", { name: printer.settings.device?.name ?? "USB" }) : t("printNote")}</p>
+      <p className="m-0 text-center text-[13px] text-muted">{printer.settings.mode === "dialog" ? t("printNote") : t("printNoteUsb", { name: printerName(printer.settings) })}</p>
     </Sheet>
   );
 }

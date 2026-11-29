@@ -1,18 +1,14 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 
-const noSubscribe = () => () => {};
 import { Switch } from "@/components/Sheet";
 import { createClient } from "@/lib/supabase/client";
-import type { PaymentMethod, ReceiptInfo } from "@/modules/cashier/data";
+import type { PaymentMethod } from "@/modules/cashier/data";
 import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
-import { usePrinter } from "@/modules/printing/usePrinter";
 import { useCashierText } from "../cashier/Cashier";
-import { ReceiptSheet } from "../cashier/CashierSheets";
-import type { ReceiptDoc } from "../cashier/Receipt";
 import { saveBranding, saveBusiness, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
 import { FEATURE_GROUPS, type FeatureId, type Features } from "@/modules/features/features";
 
@@ -442,127 +438,5 @@ export function FeaturesForm({ outletId, initial }: { outletId: string; initial:
       ))}
       {s.status}
     </Card>
-  );
-}
-
-// ------------------------------------------------------------------- printer
-export function PrinterView({ currency, info }: { currency: CurrencyCode; info: ReceiptInfo }) {
-  const t = useTranslations("settings.printer");
-  const tp = useTranslations("cashier");
-  const printer = usePrinter();
-  const [doc, setDoc] = useState<ReceiptDoc | null>(null);
-  const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
-  const [busy, setBusy] = useState(false);
-  const text = useCashierText([]);
-  // Browser-only check (false during server render) to avoid a hydration mismatch.
-  const supported = useSyncExternalStore(noSubscribe, printer.usbSupported, () => false);
-  const usb = printer.settings.mode === "usb" && printer.settings.device;
-
-  function test() {
-    const tot = calcTotals(2630, { sstBp: 600, serviceChargeBp: 1000, cashRounding: true }, currency, true);
-    setDoc({
-      kind: "receipt",
-      receiptNo: "TEST-001",
-      tableName: text.tableName("1"),
-      at: new Date().toISOString(),
-      orderNos: ["Q001"],
-      lines: [
-        { name: "Latte 拿铁", options: [{ choice: "Large" }], unitPrice: 990, qty: 2 },
-        { name: "Roti bakar kaya", options: [], unitPrice: 650, qty: 1 },
-      ],
-      subtotal: tot.subtotal,
-      serviceCharge: tot.serviceCharge,
-      serviceBp: 1000,
-      sst: tot.sst,
-      sstBp: 600,
-      rounding: tot.rounding,
-      total: tot.total,
-      methodName: text.methodName("cash"),
-      cashReceived: 5000,
-    });
-  }
-
-  async function connect(showAll: boolean) {
-    setMsg(null);
-    try {
-      await printer.connect(showAll);
-      setMsg({ text: t("connected") });
-    } catch (e) {
-      if ((e as Error).name !== "NotFoundError") setMsg({ text: t("connectFailed"), bad: true });
-    }
-  }
-
-  async function drawer() {
-    setBusy(true);
-    const ok = await printer.openDrawer(true);
-    setBusy(false);
-    setMsg(ok ? { text: t("drawerOpened") } : { text: tp(`printerProblem.${printer.usbProblem()}`), bad: true });
-  }
-
-  return (
-    <div className="flex flex-col gap-3.5">
-      <Card title={t("title")} hint={t("deviceHint")}>
-        {usb ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-soft p-3">
-            <span>
-              <b>{printer.settings.device!.name}</b> · {t("usbConnected")}
-            </span>
-            <button className="text-sm font-bold text-bad" onClick={() => printer.forget()}>
-              {t("forget")}
-            </button>
-          </div>
-        ) : (
-          <p className="m-0 rounded-xl bg-soft p-3 text-sm">{t("usingDialog")}</p>
-        )}
-        {supported ? (
-          <div className="flex flex-wrap gap-2.5">
-            <button className="btn" onClick={() => connect(false)}>
-              {usb ? t("changeUsb") : t("connectUsb")}
-            </button>
-            <button className="btn btn-sec" onClick={() => connect(true)}>
-              {t("showAll")}
-            </button>
-          </div>
-        ) : (
-          <p className="m-0 text-sm font-semibold text-warn">{t("noUsb")}</p>
-        )}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="field">
-            {t("paper")}
-            <select className="inp" value={printer.settings.paper} onChange={(e) => printer.setSettings((x) => ({ ...x, paper: Number(e.target.value) === 58 ? 58 : 80 }))}>
-              <option value={80}>80 mm</option>
-              <option value={58}>58 mm</option>
-            </select>
-          </label>
-          <div className="flex items-center justify-between gap-3 self-end">
-            <span className="text-sm font-semibold">{t("drawerOnCash")}</span>
-            <Switch on={printer.settings.drawerOnCash} label={t("drawerOnCash")} onChange={(v) => printer.setSettings((x) => ({ ...x, drawerOnCash: v }))} />
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          <button className="btn btn-sec" onClick={test}>
-            {t("testPrint")}
-          </button>
-          <button className="btn btn-sec" disabled={!usb || busy} onClick={drawer}>
-            {t("testDrawer")}
-          </button>
-        </div>
-        {msg ? (
-          <p role={msg.bad ? "alert" : "status"} className={`m-0 rounded-xl bg-soft p-3 text-sm font-semibold ${msg.bad ? "text-bad" : ""}`}>
-            {msg.text}
-          </p>
-        ) : null}
-      </Card>
-      <Card title={t("setupTitle")}>
-        <ol className="m-0 flex flex-col gap-1 pl-5">
-          <li>{t("step1")}</li>
-          <li>{t("step2")}</li>
-          <li>{t("step3")}</li>
-          <li>{t("step4")}</li>
-        </ol>
-        <p className="m-0 text-sm text-muted">{t("lanNote")}</p>
-      </Card>
-      {doc ? <ReceiptSheet doc={doc} info={info} currency={currency} autoPrint onClose={() => setDoc(null)} /> : null}
-    </div>
   );
 }

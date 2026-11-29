@@ -467,7 +467,7 @@
     "counterHint": "Membuka menu supaya anda boleh masukkan pesanan. Ia dihantar ke dapur seperti pesanan QR.",
     "print": "Cetak",
     "done": "Selesai",
-    "printNote": "Dicetak ke pencetak yang disambung ke peranti ini. Sokongan terus pencetak terma dan laci wang akan datang.",
+    "printNote": "Membuka dialog cetak. Untuk cetak terus ke pencetak resit, sediakannya di Tetapan → Pencetak.",
     "receipt": {
       "receipt": "Resit",
       "receiptSplit": "Resit (Pecah)",
@@ -682,29 +682,137 @@
       }
     },
     "printer": {
-      "title": "Pencetak pada peranti ini",
+      "title": "Pencetak pada tablet ini",
       "deviceHint": "Setiap tablet mengingati pencetaknya sendiri. Sediakan ini pada tablet juruwang.",
-      "usbConnected": "Pencetak USB",
+      "usingDialog": "Belum ada pencetak resit. Resit akan membuka dialog cetak.",
       "forget": "Lupakan pencetak",
-      "usingDialog": "Tiada pencetak USB disediakan. Resit membuka dialog cetak.",
-      "connectUsb": "Sambung pencetak USB",
-      "changeUsb": "Pilih pencetak lain",
-      "showAll": "Tiada dalam senarai? Papar semua peranti USB",
-      "noUsb": "Cetakan USB terus memerlukan Chrome pada tablet Android (atau komputer dengan Chrome). Pada pelayar ini, resit menggunakan dialog cetak.",
-      "connected": "Pencetak disambung. Tekan Cetak ujian.",
-      "connectFailed": "Tidak dapat menyambung. Cabut dan pasang semula kabel, kemudian cuba lagi.",
+      "mode": {
+        "dialog": "Dialog cetak",
+        "usb": "Kabel USB",
+        "epson": "Rangkaian (Wi-Fi / LAN)",
+        "rawbt": "Aplikasi jambatan RawBT"
+      },
       "paper": "Lebar kertas",
       "drawerOnCash": "Buka laci wang untuk bayaran tunai",
       "testPrint": "Cetak ujian",
       "testDrawer": "Buka laci",
       "drawerOpened": "Laci dibuka.",
-      "printerUnreachable": "Pencetak tidak menjawab. Semak kabel USB dan kuasa.",
-      "setupTitle": "Sediakan XPrinter XP-N160II (atau pencetak 80 mm yang serupa)",
-      "step1": "Sambungkan pencetak ke kuasa dan hidupkan. Masukkan kertas 80 mm.",
-      "step2": "Sambungkan port USB pencetak ke tablet dengan kabel atau hab USB-C (OTG). Hab dengan pengecasan memastikan tablet terus dicas.",
-      "step3": "Masukkan kabel laci wang ke port RJ11 (laci) pencetak.",
-      "step4": "Buka halaman ini dalam Chrome pada tablet, tekan Sambung pencetak USB dan pilih pencetak. Kemudian tekan Cetak ujian dan Buka laci.",
-      "lanNote": "Port rangkaian (LAN) pencetak tidak boleh digunakan dari halaman web. Gunakan kabel USB buat masa ini; cetakan rangkaian untuk pencetak dapur atau bar akan datang dengan aplikasi Android AOMI."
+      "connected": "Pencetak disambung. Tekan Cetak ujian.",
+      "connectFailed": "Tidak dapat menyambung. Cabut dan pasang semula kabel, kemudian cuba lagi.",
+      "changeUsb": "Pilih pencetak lain",
+      "connectUsb": "Sambung pencetak USB",
+      "showAll": "Tiada dalam senarai? Tunjuk semua peranti USB",
+      "noUsb": "Cetakan USB memerlukan Chrome pada tablet Android (atau komputer). Pada iPad, guna pencetak rangkaian Epson.",
+      "ipLabel": "Alamat IP pencetak",
+      "saveIp": "Simpan",
+      "ipSaved": "Disimpan: {ip}. Sekarang buat langkah seterusnya.",
+      "ipInvalid": "Itu bukan alamat IP. Ia sepatutnya seperti 192.168.1.50.",
+      "ipFirst": "Taip dan simpan alamat IP dahulu (langkah di atas).",
+      "openPrinterPage": "Buka halaman pencetak",
+      "getRawbt": "Dapatkan RawBT di Google Play",
+      "useRawbt": "Guna RawBT pada tablet ini",
+      "rawbtSaved": "Tablet ini kini mencetak melalui RawBT. Tekan Cetak ujian.",
+      "androidOnly": "Aplikasi RawBT untuk tablet Android. Buka halaman ini dalam Chrome pada tablet Android.",
+      "setupTitle": "Sediakan pencetak",
+      "howConnect": "Bagaimana pencetak anda disambung ke tablet ini?",
+      "flow": {
+        "usb": {
+          "name": "Kabel USB",
+          "where": "Tablet Android · semua jenama",
+          "intro": "Paling mudah untuk kebanyakan pencetak, termasuk Xprinter, Zywell dan Epson. Anda perlukan Chrome pada tablet Android dan kabel atau hab USB-C (OTG)."
+        },
+        "epson": {
+          "name": "Epson melalui Wi-Fi / LAN",
+          "where": "Semua tablet, termasuk iPad",
+          "intro": "Untuk pencetak Epson TM (TM-m30III, TM-T82X-II, TM-T82IV, TM-T20IV…). Pencetak menyertai rangkaian kedai, jadi tablet tidak perlu kabel."
+        },
+        "rawbt": {
+          "name": "Jenama lain melalui Wi-Fi / LAN / Bluetooth",
+          "where": "Tablet Android · aplikasi percuma",
+          "intro": "Untuk pencetak bajet (Xprinter, Zywell, Aiyin, Caysn, Posmac…) melalui port rangkaian atau Bluetooth. Aplikasi percuma RawBT menghantar resit ke pencetak."
+        },
+        "builtIn": {
+          "name": "Pencetak terbina dalam",
+          "where": "Sunmi, iMin · akan datang",
+          "intro": "Tablet dengan pencetak di dalam (Sunmi, iMin) akan berfungsi dengan aplikasi Android AOMI, akan datang. Buat masa ini, sambungkan pencetak USB."
+        }
+      },
+      "art": {
+        "power": {
+          "title": "Hidupkan",
+          "text": "Pasang kabel kuasa dan hidupkan pencetak."
+        },
+        "paper": {
+          "title": "Masukkan kertas",
+          "text": "Buka penutup, masukkan gulungan 80 mm dengan kertas keluar dari bawah, tutup penutup."
+        },
+        "usbCable": {
+          "title": "Sambung kabel",
+          "text": "Sambungkan port USB pencetak ke tablet dengan kabel atau hab USB-C (OTG). Hab yang boleh mengecas memastikan tablet berkuasa."
+        },
+        "drawerCable": {
+          "title": "Laci wang",
+          "text": "Pasang kabel laci wang ke port laci pencetak (bertanda DK atau DRAWER, seperti soket telefon). Bukan port LAN."
+        },
+        "tapConnect": {
+          "title": "Sambung dalam AOMI",
+          "text": "Tekan Sambung pencetak USB, pilih pencetak dalam senarai dan tekan Sambung. Jika Android tanya aplikasi mana, pilih Chrome."
+        },
+        "testPrint": {
+          "title": "Uji",
+          "text": "Tekan Cetak ujian. Resit contoh sepatutnya keluar, dan Buka laci sepatutnya membuka laci."
+        },
+        "lanRouter": {
+          "title": "Sertai rangkaian",
+          "text": "Pasang kabel rangkaian dari pencetak ke penghala Wi-Fi. (Model Wi-Fi: sediakan Wi-Fi dengan aplikasi percuma Epson TM Utility.) Tablet mesti guna Wi-Fi yang sama."
+        },
+        "statusSheet": {
+          "title": "Cari alamat IP",
+          "text": "Matikan pencetak. Tekan dan tahan butang FEED, hidupkan, lepaskan selepas 3 saat. Ia mencetak helaian: cari alamat IP, cth. 192.168.1.50."
+        },
+        "typeIp": {
+          "title": "Taip IP",
+          "text": "Taip alamat IP pencetak di sini dan tekan Simpan."
+        },
+        "trust": {
+          "title": "Percayai pencetak (sekali)",
+          "text": "Tekan Buka halaman pencetak. Jika Chrome memberi amaran sambungan tidak peribadi, tekan Lanjutan, kemudian Teruskan. Kemudian kembali ke tab ini. Jika Chrome minta akses rangkaian tempatan, tekan Benarkan."
+        },
+        "playStore": {
+          "title": "Pasang RawBT",
+          "text": "Pada tablet Android, pasang aplikasi percuma RawBT dari Google Play."
+        },
+        "bridgeApp": {
+          "title": "Tambah pencetak dalam RawBT",
+          "text": "Buka RawBT → Settings → Connection. Pilih Network (taip IP pencetak, port 9100) atau Bluetooth (pasangkan pencetak). Tekan Test dalam RawBT untuk semak."
+        },
+        "useBridge": {
+          "title": "Guna RawBT dalam AOMI",
+          "text": "Tekan Guna RawBT pada tablet ini. Apabila Chrome minta membuka RawBT, tandakan Sentiasa."
+        },
+        "builtIn": {
+          "title": "Akan datang",
+          "text": "Kami akan tambah Sunmi dan iMin dengan aplikasi Android AOMI. Buat masa ini, guna pencetak USB dengan tablet."
+        }
+      },
+      "recommendTitle": "Pencetak disyorkan",
+      "recommendHint": "Tidak pasti apa nak beli? Ini berfungsi dengan AOMI. Diuji = disemak di kafe perintis kami.",
+      "status": {
+        "tested": "Diuji ✓",
+        "supported": "Disokong",
+        "soon": "Akan datang"
+      },
+      "connect": {
+        "usb": "USB",
+        "epson": "Wi-Fi / LAN",
+        "rawbt": "melalui RawBT",
+        "soon": "Akan datang"
+      },
+      "use": {
+        "counter": "Resit kaunter + laci",
+        "kitchen": "Tiket dapur / bar"
+      },
+      "kitchenNote": "Pencetak dapur dan bar: akan datang dengan cetakan awan (pencetak Epson dan Star mencetak pesanan terus dari AOMI, tanpa tablet). Buat masa ini, guna skrin Dapur."
     },
     "pin": {
       "title": "PIN pengurus",

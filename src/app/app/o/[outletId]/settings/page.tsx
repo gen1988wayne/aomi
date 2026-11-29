@@ -10,7 +10,8 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, PrinterView, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
+import { PrinterSetup } from "./PrinterSetup";
 import { readFeatures } from "@/modules/features/features";
 
 const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
@@ -147,7 +148,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             <p className="m-0 text-sm text-muted">{t("plan.soon")}</p>
           </section>
         ) : null}
-        {section === "printer" ? <PrinterView currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
+        {section === "printer" ? <PrinterSetup currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
       </div>
     </>
   );

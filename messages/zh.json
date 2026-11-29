@@ -575,7 +575,8 @@
       "plan": "方案与附加功能",
       "printer": "打印机",
       "pin": "经理密码",
-      "staff": "员工"
+      "staff": "员工",
+      "features": "功能"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -756,6 +757,38 @@
         "nameRequired": "请输入姓名。",
         "pickOutlet": "请至少选择一个分店。",
         "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。"
+      }
+    },
+    "features": {
+      "title": "功能",
+      "hint": "关闭店里用不到的功能，让画面更简单。更改立即生效。",
+      "group": {
+        "customer": "顾客扫码点餐页",
+        "cashier": "收银"
+      },
+      "callWaiter": {
+        "name": "呼叫服务员按钮",
+        "hint": "顾客可以呼叫店员到桌前。"
+      },
+      "requestBill": {
+        "name": "请求结账按钮",
+        "hint": "顾客可以用手机请求结账。"
+      },
+      "splitByItem": {
+        "name": "按菜品分单",
+        "hint": "每位顾客支付自己选的菜品。"
+      },
+      "splitEqual": {
+        "name": "平均分单",
+        "hint": "整张账单由 2–20 人平分。"
+      },
+      "moveTable": {
+        "name": "换桌",
+        "hint": "把账单移到另一桌，或合并两桌。"
+      },
+      "shifts": {
+        "name": "交班",
+        "hint": "开班现金、放入/取出现金和每日现金点算。"
       }
     }
   },

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { ItemPicker, Qty } from "@/components/ItemPicker";
 import type { BillRow, CashierData, PaymentMethod, TableCall } from "@/modules/cashier/data";
 import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
+import { readFeatures } from "@/modules/features/features";
 import { billsByTable, tableGrid, type TableBill } from "@/modules/cashier/view";
 import { pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
@@ -116,6 +117,8 @@ export function Cashier({
   const { data, menu } = snap && snap.data.loadedAt > freshData.loadedAt ? snap : { data: freshData, menu: freshMenu };
   const cur = data.currency;
   const text = useCashierText(data.methods);
+  // A copy saved on the tablet by an older version has no features: treat as all on.
+  const feat = readFeatures(data.features);
 
   // Queued actions (sent now when online, later when not).
   const runner = useCallback<Runner>(
@@ -408,9 +411,11 @@ export function Cashier({
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
           <div className="flex flex-wrap gap-2.5">
-            <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
-              {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
-            </button>
+            {feat.shifts ? (
+              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
+                {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
+              </button>
+            ) : null}
             <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
               + {t("counterOrder")}
             </button>
@@ -418,7 +423,7 @@ export function Cashier({
         </div>
         {banner}
         {callList(waitingCalls)}
-        {!data.shift && online ? (
+        {feat.shifts && !data.shift && online ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
             <span>{t("noShift")}</span>
             <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => setSheet({ kind: "openShift" })}>
@@ -576,12 +581,16 @@ export function Cashier({
           <h2 className="text-2xl font-extrabold">{text.tableName(sel.label)}</h2>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "move" })}>
-            {t("moveTable")}
-          </button>
-          <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "split" })}>
-            {t("splitBill")}
-          </button>
+          {feat.moveTable ? (
+            <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "move" })}>
+              {t("moveTable")}
+            </button>
+          ) : null}
+          {feat.splitByItem || feat.splitEqual ? (
+            <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "split" })}>
+              {t("splitBill")}
+            </button>
+          ) : null}
         </div>
       </div>
       {banner ? <div className="mb-3">{banner}</div> : null}

@@ -575,7 +575,8 @@
       "plan": "Plan & add-ons",
       "printer": "Printer",
       "pin": "Manager PIN",
-      "staff": "Staff"
+      "staff": "Staff",
+      "features": "Features"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -756,6 +757,38 @@
         "nameRequired": "Please enter a name.",
         "pickOutlet": "Choose at least one outlet.",
         "ownAccount": "This person signs in with their own account, so only they can change its password."
+      }
+    },
+    "features": {
+      "title": "Features",
+      "hint": "Turn off what your shop doesn't use, to keep the screens simple. Changes apply right away.",
+      "group": {
+        "customer": "Customer QR page",
+        "cashier": "Cashier"
+      },
+      "callWaiter": {
+        "name": "Call waiter button",
+        "hint": "Customers can call staff to their table."
+      },
+      "requestBill": {
+        "name": "Request bill button",
+        "hint": "Customers can ask for the bill from their phone."
+      },
+      "splitByItem": {
+        "name": "Split bill by item",
+        "hint": "Each customer pays for the items they choose."
+      },
+      "splitEqual": {
+        "name": "Split bill equally",
+        "hint": "Divide the whole bill between 2–20 people."
+      },
+      "moveTable": {
+        "name": "Move table",
+        "hint": "Move a bill to another table or merge two tables."
+      },
+      "shifts": {
+        "name": "Shift close",
+        "hint": "Opening cash, cash in/out and the end-of-day cash count."
       }
     }
   },

@@ -10,9 +10,10 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, DisplayForm, PaymentsForm, PinForm, PrinterView, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, PrinterView, TaxesForm } from "./SettingsForms";
+import { readFeatures } from "@/modules/features/features";
 
-const SECTIONS = ["business", "taxes", "payments", "staff", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -24,7 +25,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   const [{ data: o, error }, { data: addons }, { data: pinStatus }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths")
+      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
@@ -109,6 +110,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
+        {section === "features" ? <FeaturesForm outletId={outletId} initial={readFeatures(o.features)} /> : null}
         {section === "staff" && isOwner ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (

@@ -575,7 +575,8 @@
       "plan": "Pelan & tambahan",
       "printer": "Pencetak",
       "pin": "PIN pengurus",
-      "staff": "Kakitangan"
+      "staff": "Kakitangan",
+      "features": "Ciri"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -756,6 +757,38 @@
         "nameRequired": "Sila masukkan nama.",
         "pickOutlet": "Pilih sekurang-kurangnya satu cawangan.",
         "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya."
+      }
+    },
+    "features": {
+      "title": "Ciri",
+      "hint": "Matikan apa yang kedai anda tidak guna, supaya skrin lebih ringkas. Perubahan berkuat kuasa serta-merta.",
+      "group": {
+        "customer": "Halaman QR pelanggan",
+        "cashier": "Juruwang"
+      },
+      "callWaiter": {
+        "name": "Butang panggil pelayan",
+        "hint": "Pelanggan boleh memanggil staf ke meja."
+      },
+      "requestBill": {
+        "name": "Butang minta bil",
+        "hint": "Pelanggan boleh minta bil dari telefon."
+      },
+      "splitByItem": {
+        "name": "Bahagi bil ikut item",
+        "hint": "Setiap pelanggan bayar item yang dipilih."
+      },
+      "splitEqual": {
+        "name": "Bahagi bil sama rata",
+        "hint": "Bahagikan seluruh bil antara 2–20 orang."
+      },
+      "moveTable": {
+        "name": "Pindah meja",
+        "hint": "Pindahkan bil ke meja lain atau gabungkan dua meja."
+      },
+      "shifts": {
+        "name": "Tutup syif",
+        "hint": "Tunai pembukaan, tunai masuk/keluar dan kiraan tunai akhir hari."
       }
     }
   },

@@ -57,6 +57,7 @@ export async function callStaff(token: string, kind: "waiter" | "bill"): Promise
   const pub = await loadPublicTable(token);
   const db = createAdminClient();
   if (!pub || !db) return { ok: false, error: "notFound" };
+  if (!pub.outlet.features[kind === "waiter" ? "callWaiter" : "requestBill"]) return { ok: false, error: "invalid" };
   const { error } = await db.rpc("call_table", { p_table: pub.table.id, p_kind: kind });
   if (error) return { ok: false, error: error.hint === "rate" ? "tooMany" : "failed" };
   return { ok: true };

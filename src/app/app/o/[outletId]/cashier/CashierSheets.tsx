@@ -9,6 +9,7 @@ import { calcTotals, formatMoney, MAX_EQUAL_SHARES, splitEqually, toDecimalStrin
 import { cancelOrder, moveTable, pay, payEqual, removeLine, voidBill } from "./actions";
 import { useCashierText, type Selected } from "./Cashier";
 import { usePrinter } from "@/modules/printing/usePrinter";
+import { readFeatures } from "@/modules/features/features";
 import { printWithDialog, Receipt, useReceiptDate, useReceiptLabels, type ReceiptDoc } from "./Receipt";
 
 const REASONS = ["changedMind", "outOfStock", "wrongOrder", "duplicate", "other"] as const;
@@ -154,16 +155,21 @@ export function SplitSheet({
   onPaid: (b: BillRow) => void;
   onPaidEqual: (bills: BillRow[], print: boolean) => void;
 }) {
-  const [mode, setMode] = useState<"items" | "equal">("items");
+  const feat = readFeatures(data.features);
+  // Only one kind switched on in Settings → no tabs, just that one.
+  const both = feat.splitByItem && feat.splitEqual;
+  const [mode, setMode] = useState<"items" | "equal">(feat.splitByItem ? "items" : "equal");
+  const onMode = both ? setMode : null;
   return mode === "equal" ? (
-    <EqualSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={setMode} onPaid={onPaidEqual} />
+    <EqualSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={onMode} onPaid={onPaidEqual} />
   ) : (
-    <ItemSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={setMode} onPaid={onPaid} />
+    <ItemSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={onMode} onPaid={onPaid} />
   );
 }
 
-function SplitModes({ mode, onMode }: { mode: "items" | "equal"; onMode: (m: "items" | "equal") => void }) {
+function SplitModes({ mode, onMode }: { mode: "items" | "equal"; onMode: ((m: "items" | "equal") => void) | null }) {
   const t = useTranslations("cashier");
+  if (!onMode) return null;
   return (
     <div className="grid grid-cols-2 gap-1 rounded-xl bg-soft p-1" role="tablist">
       {(["items", "equal"] as const).map((m) => (
@@ -193,7 +199,7 @@ function ItemSplit({
   data: CashierData;
   bill: TableBill;
   onClose: () => void;
-  onMode: (m: "items" | "equal") => void;
+  onMode: ((m: "items" | "equal") => void) | null;
   onPaid: (b: BillRow) => void;
 }) {
   const t = useTranslations("cashier");
@@ -341,7 +347,7 @@ function EqualSplit({
   data: CashierData;
   bill: TableBill;
   onClose: () => void;
-  onMode: (m: "items" | "equal") => void;
+  onMode: ((m: "items" | "equal") => void) | null;
   onPaid: (bills: BillRow[], print: boolean) => void;
 }) {
   const t = useTranslations("cashier");

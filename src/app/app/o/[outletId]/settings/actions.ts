@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
+import { cleanFeatures } from "@/modules/features/features";
 import { percentToBp } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
@@ -131,5 +132,13 @@ export async function setMyPin(outletId: string, pin: string): Promise<SettingsR
   if (!g) return { ok: false, error: "notAllowed" };
   if (!/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
   const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+/** Switch optional features on or off for this outlet. */
+export async function saveFeatures(outletId: string, features: Record<string, boolean>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const { error } = await g.db.from("outlets").update({ features: cleanFeatures(features) }).eq("id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }

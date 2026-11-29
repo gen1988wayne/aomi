@@ -13,7 +13,8 @@ import { usePrinter } from "@/modules/printing/usePrinter";
 import { useCashierText } from "../cashier/Cashier";
 import { ReceiptSheet } from "../cashier/CashierSheets";
 import type { ReceiptDoc } from "../cashier/Receipt";
-import { saveBranding, saveBusiness, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
+import { saveBranding, saveBusiness, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
+import { FEATURE_GROUPS, type FeatureId, type Features } from "@/modules/features/features";
 
 function useSaver() {
   const t = useTranslations("settings");
@@ -408,6 +409,37 @@ export function DisplayForm({ outletId, initial }: { outletId: string; initial: 
           </button>
         ))}
       </div>
+      {s.status}
+    </Card>
+  );
+}
+
+// ------------------------------------------------------------------ features
+export function FeaturesForm({ outletId, initial }: { outletId: string; initial: Features }) {
+  const t = useTranslations("settings.features");
+  const [f, setF] = useState(initial);
+  const s = useSaver();
+  function toggle(id: FeatureId, on: boolean) {
+    const next = { ...f, [id]: on };
+    setF(next);
+    s.run(() => saveFeatures(outletId, next));
+  }
+  return (
+    <Card title={t("title")} hint={t("hint")}>
+      {(["customer", "cashier"] as const).map((g) => (
+        <div key={g} className="flex flex-col gap-1">
+          <h3 className="mt-1 text-sm font-bold tracking-wide text-muted uppercase">{t(`group.${g}`)}</h3>
+          {FEATURE_GROUPS[g].map((id) => (
+            <div key={id} className="flex items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
+              <div>
+                <b className="block">{t(`${id}.name`)}</b>
+                <span className="text-[13px] text-muted">{t(`${id}.hint`)}</span>
+              </div>
+              <Switch on={f[id]} label={t(`${id}.name`)} disabled={s.pending} onChange={(v) => toggle(id, v)} />
+            </div>
+          ))}
+        </div>
+      ))}
       {s.status}
     </Card>
   );

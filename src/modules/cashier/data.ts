@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
 import type { OpenOrder } from "./view";
 import type { ShiftSummary } from "./shift";
+import { readFeatures, type Features } from "@/modules/features/features";
 
 export type PaymentMethod = { id: string; on: boolean; cash?: boolean; custom?: boolean; name?: string };
 
@@ -66,6 +67,8 @@ export type CashierData = {
   shift: ShiftSummary | null;
   /** Waiting customer calls, oldest first. */
   calls: TableCall[];
+  /** Optional features switched on for this outlet. */
+  features: Features;
 };
 
 export const BILL_COLUMNS =
@@ -111,7 +114,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const db = (await createClient())!;
   const { data: o, error } = await db
     .from("outlets")
-    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path")
+    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path, features")
     .eq("id", outletId)
     .single();
   if (error) throw error;
@@ -177,6 +180,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       showPoweredBy: brand.data !== true,
     },
     shift,
+    features: readFeatures(o.features),
     calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
   };
 }

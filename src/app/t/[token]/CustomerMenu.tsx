@@ -74,6 +74,8 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const cover = mediaUrl(data.outlet.coverPath);
   const logo = mediaUrl(data.outlet.logoPath);
 
+  const callKinds = (["waiter", "bill"] as const).filter((k) => data.outlet.features[k === "waiter" ? "callWaiter" : "requestBill"]);
+
   async function call(kind: CallKind) {
     if (calling || calls.includes(kind)) return;
     setCalling(kind);
@@ -159,22 +161,24 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 px-[18px] pt-3.5">
-          {(["waiter", "bill"] as const).map((k) => {
-            const waiting = calls.includes(k);
-            return (
-              <button
-                key={k}
-                className={`btn btn-sec min-h-12 whitespace-normal ${waiting ? "border-ok text-ok" : "border-brand text-brand"}`}
-                aria-pressed={waiting}
-                disabled={calling !== null && !waiting}
-                onClick={() => void call(k)}
-              >
-                {waiting ? t(k === "waiter" ? "waiterOnTheWay" : "billOnTheWay") : t(k === "waiter" ? "callWaiter" : "requestBill")}
-              </button>
-            );
-          })}
-        </div>
+        {callKinds.length ? (
+          <div className={`grid gap-2.5 px-[18px] pt-3.5 ${callKinds.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
+            {callKinds.map((k) => {
+              const waiting = calls.includes(k);
+              return (
+                <button
+                  key={k}
+                  className={`btn btn-sec min-h-12 whitespace-normal ${waiting ? "border-ok text-ok" : "border-brand text-brand"}`}
+                  aria-pressed={waiting}
+                  disabled={calling !== null && !waiting}
+                  onClick={() => void call(k)}
+                >
+                  {waiting ? t(k === "waiter" ? "waiterOnTheWay" : "billOnTheWay") : t(k === "waiter" ? "callWaiter" : "requestBill")}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
 
         {data.outlet.voucherPaths.length ? (
           <div className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-[18px] pt-3">

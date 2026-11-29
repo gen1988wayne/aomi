@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { optionGroupsSchema, type OptionGroup } from "@/modules/menu/menu";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
+import { readFeatures, type Features } from "@/modules/features/features";
 
 export type PublicItem = {
   id: string;
@@ -26,6 +27,7 @@ export type PublicTable = {
     logoPath: string | null;
     coverPath: string | null;
     voucherPaths: string[];
+    features: Features;
   };
   businessName: string;
   showPoweredBy: boolean;
@@ -43,13 +45,13 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
   if (!db) return null;
   const { data: t } = await db
     .from("dining_tables")
-    .select("id, label, outlet_id, outlets ( id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, businesses ( name ) )")
+    .select("id, label, outlet_id, outlets ( id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, features, businesses ( name ) )")
     .eq("qr_token", token)
     .maybeSingle();
   if (!t) return null;
   const o = t.outlets as unknown as {
     id: string; name: string; currency: string; brand_color: string; theme: string;
-    logo_path: string | null; cover_path: string | null; voucher_paths: string[]; businesses: { name: string };
+    logo_path: string | null; cover_path: string | null; voucher_paths: string[]; features: unknown; businesses: { name: string };
   };
   const [cats, items, addon] = await Promise.all([
     db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
@@ -72,6 +74,7 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
       logoPath: o.logo_path,
       coverPath: o.cover_path,
       voucherPaths: o.voucher_paths ?? [],
+      features: readFeatures(o.features),
     },
     businessName: o.businesses.name,
     showPoweredBy: addon.data !== true,

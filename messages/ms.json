@@ -876,5 +876,18 @@
       "voids": "Resit dibatalkan",
       "note": "Nota"
     }
+  },
+  "calculator": {
+    "title": "Kalkulator jumlah",
+    "items": {
+      "bread": "Roti",
+      "egg": "Telur"
+    },
+    "each": "{price} seunit",
+    "less": "Kurang satu",
+    "more": "Tambah satu",
+    "calculate": "Kira jumlah",
+    "total": "Jumlah",
+    "empty": "Tambah sekurang-kurangnya satu item dahulu."
   }
 }

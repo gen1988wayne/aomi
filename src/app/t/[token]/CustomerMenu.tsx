@@ -103,6 +103,8 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
         setCartOpen(false);
         setNotice({ key: "placed", values: { no: r.orderNo } });
         poll();
+        // The confirmation and live status are at the top of the page.
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         if (r.error === "soldOut" || r.error === "changed") {
           const name = r.itemId ? pickLocalized(itemsById.get(r.itemId) ?? { name: "" }, "name", locale) : "";
@@ -233,7 +235,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
               <button
                 key={i.id}
                 onClick={() => setPicking(i)}
-                className="grid w-full grid-cols-[minmax(0,1fr)_96px] gap-3 border-b border-line px-[18px] py-3.5 text-left"
+                className={`grid w-full gap-3 border-b border-line px-[18px] py-3.5 text-left ${photo ? "grid-cols-[minmax(0,1fr)_96px]" : "grid-cols-1"}`}
               >
                 <div>
                   <b>{nm}</b>
@@ -241,7 +243,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
                   {i.description ? <div className="text-[13px] text-muted">{i.description}</div> : null}
                   <div className="mt-1.5 font-bold tabular-nums">{formatMoney(i.price, cur)}</div>
                 </div>
-                <div className="size-24 rounded-[14px] bg-soft bg-cover bg-center" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
+                {photo ? <div className="size-24 rounded-[14px] bg-soft bg-cover bg-center" style={{ backgroundImage: `url("${photo}")` }} /> : null}
               </button>
             );
           })

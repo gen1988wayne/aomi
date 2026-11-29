@@ -782,7 +782,8 @@
       "busy": "打印机正被另一个 AOMI 分页或应用使用。请关闭平板上其他的 AOMI 分页（只保留一个），然后再试。",
       "noAnswer": "USB 打印机没有回应。请检查打印机已开机、有纸、盖子已盖好，然后再试。"
     },
-    "dialogInstead": "已改为打开打印对话框。"
+    "dialogInstead": "已改为打开打印对话框。",
+    "newItemsCount": "{count} 个新菜品"
   },
   "settings": {
     "title": "设置",

@@ -782,7 +782,8 @@
       "busy": "The printer is being used by another AOMI tab or app. Close other AOMI tabs on this tablet (keep only one open) and try again.",
       "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
     },
-    "dialogInstead": "Opened the print dialog instead."
+    "dialogInstead": "Opened the print dialog instead.",
+    "newItemsCount": "{count, plural, =1 {1 new item} other {# new items}}"
   },
   "settings": {
     "title": "Settings",

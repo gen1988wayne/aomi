@@ -782,7 +782,8 @@
       "busy": "Pencetak sedang digunakan oleh tab atau aplikasi AOMI lain. Tutup tab AOMI lain di tablet ini (biar satu sahaja) dan cuba lagi.",
       "noAnswer": "Pencetak USB tidak menjawab. Pastikan pencetak dihidupkan, ada kertas dan penutup ditutup, kemudian cuba lagi."
     },
-    "dialogInstead": "Dialog cetak dibuka sebagai ganti."
+    "dialogInstead": "Dialog cetak dibuka sebagai ganti.",
+    "newItemsCount": "{count} item baharu"
   },
   "settings": {
     "title": "Tetapan",

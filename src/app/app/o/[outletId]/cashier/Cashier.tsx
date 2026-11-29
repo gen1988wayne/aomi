@@ -11,7 +11,7 @@ import { pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
 import type { Category, MenuItem } from "@/modules/menu/data";
 import { priceSelection } from "@/modules/menu/menu";
-import { formatMoney } from "@/modules/money";
+import { formatMoney, type CurrencyCode } from "@/modules/money";
 import { mergeCartLine, type CartLine } from "@/modules/ordering/ordering";
 import { useLocalStore } from "@/lib/local-store";
 import { applyOutbox, offlineRef, type OrderOp, type PayOp } from "@/modules/offline/outbox";
@@ -215,6 +215,8 @@ export function Cashier({
   const grid = useMemo(() => tableGrid(data.tables, bills), [data.tables, bills]);
   const bill: TableBill | null = sel ? (bills.get(sel.label) ?? null) : null;
   const itemsById = useMemo(() => new Map(menu.items.map((i) => [i.id, i])), [menu.items]);
+  // Without any item photos, tiles drop the picture box so twice as many fit.
+  const withPhotos = useMemo(() => menu.items.some((i) => i.photoPath), [menu.items]);
   const cartTotal = cart.reduce((s, l) => {
     const it = itemsById.get(l.itemId);
     const p = it ? priceSelection(it.price, it.optionGroups, l.selection) : null;
@@ -656,7 +658,7 @@ export function Cashier({
             ))}
           </div>
           {shown.length ? (
-            <div className="grid gap-2.5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))]">
+            <div className={`grid gap-2.5 ${withPhotos ? "[grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))]" : "[grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))]"}`}>
               {shown.map((i) => {
                 const photo = mediaUrl(i.photoPath);
                 return (
@@ -666,7 +668,9 @@ export function Cashier({
                     onClick={() => tapItem(i)}
                     className="card flex flex-col gap-1.5 p-2.5 text-left disabled:opacity-45"
                   >
-                    <span className="h-[84px] w-full rounded-[10px] bg-soft bg-cover bg-center" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
+                    {withPhotos ? (
+                      <span className="h-[84px] w-full rounded-[10px] bg-soft bg-cover bg-center" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
+                    ) : null}
                     <b className="text-[15px] leading-tight">{pickLocalized(i, "name", locale)}</b>
                     <span className="flex w-full items-center justify-between">
                       <span className="text-[13px] font-bold tabular-nums">{formatMoney(i.price, cur)}</span>
@@ -718,7 +722,27 @@ export function Cashier({
           )}
         </aside>
       </div>
+      {cart.length ? <PhoneSendBar cart={cart} total={cartTotal} currency={cur} pending={pending} onSend={send} /> : null}
       {sheets}
+    </>
+  );
+}
+
+/** Phones: the new items are far below the menu, so Send stays at the bottom of the screen. */
+function PhoneSendBar({ cart, total, currency, pending, onSend }: { cart: CartLine[]; total: number; currency: CurrencyCode; pending: boolean; onSend: () => void }) {
+  const t = useTranslations("cashier");
+  const count = cart.reduce((n, l) => n + l.qty, 0);
+  return (
+    <>
+      <div className="h-20 lg:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-card p-3 shadow-[0_-4px_14px_rgba(0,0,0,.08)] lg:hidden">
+        <span className="grow text-sm">
+          <b>{t("newItemsCount", { count })}</b> · {formatMoney(total, currency)}
+        </span>
+        <button className="btn min-h-12" disabled={pending} onClick={onSend}>
+          {t("sendToKitchen")}
+        </button>
+      </div>
     </>
   );
 }

@@ -217,7 +217,8 @@
         "s2": "On the kitchen tablet, scan the screen's QR code and tap Start to turn on the alert.",
         "s3": "Tap Start when cooking begins, Ready when it's done and Served when it reaches the table. Customers see each step.",
         "s4": "Bar and kitchen: add a second screen and choose which categories each one shows (e.g. drinks to the bar).",
-        "s5": "Each screen moves only its own items. The order is Ready when every screen is done."
+        "s5": "Each screen moves only its own items. The order is Ready when every screen is done.",
+        "s6": "Want paper tickets too? On the kitchen screen tap 🖨 Printer, connect the printer and switch on Print new orders automatically. Each order prints once."
       },
       "reports": {
         "title": "Sales reports and exports",
@@ -535,7 +536,35 @@
       "saveFailed": "Could not save. Please try again."
     },
     "uncovered": "These categories are not on any kitchen screen, so their orders won't show anywhere: {list}. Edit a screen to add them.",
-    "routingBody": "With more than one screen, each screen moves only its own items. For example, the bar can mark drinks Ready while the kitchen is still cooking. Customers and the cashier see the order as Ready only when every screen is done."
+    "routingBody": "With more than one screen, each screen moves only its own items. For example, the bar can mark drinks Ready while the kitchen is still cooking. Customers and the cashier see the order as Ready only when every screen is done.",
+    "printer": {
+      "title": "Kitchen printer",
+      "hint": "Print each new order on a printer here in the kitchen. This tablet remembers its own printer.",
+      "none": "No printer yet.",
+      "forget": "Forget printer",
+      "usbTitle": "USB printer (Android tablet)",
+      "usbHint": "Plug the printer into this tablet with a USB-C (OTG) cable, then tap Connect.",
+      "connectUsb": "Connect USB printer",
+      "noUsb": "USB needs Chrome on an Android tablet. On iPad, use an Epson network printer below.",
+      "connected": "Printer connected. Switch on auto-print and tap Test print.",
+      "connectFailed": "Could not connect. Unplug and plug the cable back in, then try again.",
+      "epsonTitle": "Epson on Wi-Fi / LAN (also iPad)",
+      "epsonHint": "Type the printer's IP address (from its status sheet), Save, then tap Trust printer once and choose Advanced → Proceed.",
+      "ip": "Printer IP address",
+      "save": "Save",
+      "ipSaved": "Saved: {ip}. Tap Trust printer once, then Test print.",
+      "trust": "Trust printer",
+      "auto": "Print new orders automatically",
+      "autoHint": "Each order prints once, with only this screen's items. Orders already on screen are not printed.",
+      "paper": "Paper",
+      "test": "Test print",
+      "testOk": "Sent to the printer.",
+      "button": "Printer",
+      "autoOn": "Auto-print on",
+      "problem": "Printer problem",
+      "reprint": "Print again",
+      "reprintMark": "REPRINT"
+    }
   },
   "cashier": {
     "title": "Cashier",
@@ -994,7 +1023,7 @@
         "kitchen": "Kitchen / bar tickets",
         "mobile": "Carried by staff, outdoor events"
       },
-      "kitchenNote": "Kitchen and bar printers: coming with cloud printing (Epson and Star printers print orders straight from AOMI, no tablet needed). For now, use the Kitchen screens.",
+      "kitchenNote": "Kitchen and bar printers: on the kitchen screen tap 🖨 Printer, connect a USB printer (Android tablet) or an Epson on Wi-Fi (also iPad), and switch on auto-print. Printing without any tablet (cloud printing) is coming.",
       "group": {
         "shopee": "Easy to buy on Shopee",
         "pro": "Pro printers"

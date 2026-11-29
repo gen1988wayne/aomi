@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import type { KitchenScreen } from "@/modules/kitchen/server";
@@ -7,6 +7,10 @@ import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
 import { COLUMNS, minutesSince, newTicketIds, NEXT_STATUS, type OrderStatus, type Ticket } from "@/modules/kitchen/tickets";
 import { isNetworkError } from "@/modules/offline/outbox";
 import { moveTicket } from "./actions";
+import { readLocal, useLocalStore } from "@/lib/local-store";
+import { AUTO_PRINT_OFF, enableAutoPrint, kitchenTicketLines, markPrinted, ticketsToPrint, type AutoPrintState } from "@/modules/kitchen/autoprint";
+import { usePrinter } from "@/modules/printing/usePrinter";
+import { KitchenPrinter } from "./KitchenPrinter";
 
 const POLL_MS = 3000;
 const LATE_MIN = 15;
@@ -14,7 +18,16 @@ const LATE_MIN = 15;
 export function KitchenBoard({ token, screen, initial }: { token: string; screen: KitchenScreen; initial: Ticket[] }) {
   const t = useTranslations("kitchen");
   const tt = useTranslations("tables");
+  const tc = useTranslations("cashier");
+  const f = useFormatter();
   const [started, setStarted] = useState(false);
+  // This screen's own printer and auto-print memory (kept on the tablet).
+  const printer = usePrinter(`aomi:kprinter:${token}`);
+  const autoKey = `aomi:kautoprint:${token}`;
+  const [auto, setAuto] = useLocalStore<AutoPrintState>(autoKey, AUTO_PRINT_OFF);
+  const [printerOpen, setPrinterOpen] = useState(false);
+  const [printProblem, setPrintProblem] = useState<string | null>(null);
+  const printing = useRef(false);
   const [tickets, setTickets] = useState(initial);
   const [now, setNow] = useState(() => Date.now());
   const [offline, setOffline] = useState(false);
@@ -48,6 +61,37 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  const tableName = useCallback((label: string) => (/^\d+$/.test(label) ? tt("tableN", { n: label }) : label), [tt]);
+  const ticketLines = useCallback(
+    (x: Ticket, reprint = false) =>
+      kitchenTicketLines(x, { tableName, screenName: screen.name, time: f.dateTime(new Date(x.createdAt), { timeStyle: "short" }), reprint: reprint ? t("printer.reprintMark") : undefined }),
+    [tableName, screen.name, f, t],
+  );
+
+  /** Print orders not printed yet, one at a time; stop at the first failure and retry on the next refresh. */
+  const autoPrint = useCallback(
+    async (list: Ticket[]) => {
+      if (printing.current || printer.settings.mode === "dialog") return;
+      const todo = ticketsToPrint(list, readLocal(autoKey, AUTO_PRINT_OFF));
+      if (!todo.length) return;
+      printing.current = true;
+      try {
+        for (const x of todo) {
+          const ok = await printer.printLines(ticketLines(x));
+          if (!ok) {
+            setPrintProblem(tc(`printerProblem.${printer.usbProblem()}`));
+            return;
+          }
+          setPrintProblem(null);
+          setAuto((st) => markPrinted(st, [x.id], Date.now()));
+        }
+      } finally {
+        printing.current = false;
+      }
+    },
+    [printer, ticketLines, autoKey, setAuto, tc],
+  );
+
   const refresh = useCallback(async () => {
     try {
       if (moves().size) await replay();
@@ -75,11 +119,12 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
       setTickets(merged);
       setNow(body.serverTime);
       setOffline(false);
+      void autoPrint(merged);
     } catch {
       setOffline(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token, screen.sound, replay]);
+  }, [token, screen.sound, replay, autoPrint]);
 
   useEffect(() => {
     if (!started) return;
@@ -115,8 +160,6 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
       });
   }
 
-  const tableName = (label: string) => (/^\d+$/.test(label) ? tt("tableN", { n: label }) : label);
-
   if (!started) {
     return (
       <div className="grid min-h-screen grow place-items-center bg-[#16130f] p-4 text-center text-[#f3eee9]">
@@ -149,9 +192,41 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
         </div>
         <div className="flex items-center gap-2.5">
           {offline ? <span className="rounded-full bg-[#c2362b] px-2.5 py-0.5 text-xs font-bold text-white">{t("offline")}</span> : null}
+          <button
+            className={`rounded-full px-3 py-1.5 text-sm font-bold ${printProblem ? "bg-[#c2362b] text-white" : auto.enabledAt && printer.settings.mode !== "dialog" ? "bg-[#2f9e63] text-white" : "bg-[#2a2420] text-[#f3eee9]"}`}
+            onClick={() => setPrinterOpen(true)}
+          >
+            🖨 {printProblem ? t("printer.problem") : auto.enabledAt && printer.settings.mode !== "dialog" ? t("printer.autoOn") : t("printer.button")}
+          </button>
           <LanguageSwitcher />
         </div>
       </div>
+      {printProblem ? (
+        <p role="alert" className="mt-0 mb-3 rounded-xl bg-[#c2362b] p-3 font-semibold text-white">
+          {printProblem}
+        </p>
+      ) : null}
+      {printerOpen ? (
+        <KitchenPrinter
+          printer={printer}
+          autoOn={!!auto.enabledAt}
+          onAuto={(on) => setAuto(on ? enableAutoPrint(new Date()) : AUTO_PRINT_OFF)}
+          onTest={() =>
+            printer.printLines(
+              ticketLines({
+                id: "test",
+                orderNo: "TEST",
+                tableLabel: "1",
+                customerName: null,
+                status: "new",
+                createdAt: new Date().toISOString(),
+                lines: [{ qty: 1, name: "Nasi lemak", name_zh: "椰浆饭", options: [{ choice: "Extra sambal" }], note: "", categoryId: null }],
+              }),
+            )
+          }
+          onClose={() => setPrinterOpen(false)}
+        />
+      ) : null}
       <div className="grid gap-3 md:grid-cols-3">
         {COLUMNS.map((col) => {
           const list = tickets.filter((x) => x.status === col);
@@ -199,6 +274,19 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
                           onClick={() => move(x.id, x.status === "ready" ? "preparing" : "new")}
                         >
                           ↩
+                        </button>
+                      ) : null}
+                      {printer.settings.mode !== "dialog" ? (
+                        <button
+                          className="btn min-h-11 border border-[#d9d0c5] bg-transparent px-3 text-[#6f6760]"
+                          aria-label={t("printer.reprint")}
+                          title={t("printer.reprint")}
+                          onClick={async () => {
+                            const ok = await printer.printLines(ticketLines(x, true));
+                            setPrintProblem(ok ? null : tc(`printerProblem.${printer.usbProblem()}`));
+                          }}
+                        >
+                          🖨
                         </button>
                       ) : null}
                       {next ? (

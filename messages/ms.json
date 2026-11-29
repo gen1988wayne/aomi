@@ -217,7 +217,8 @@
         "s2": "Pada tablet dapur, imbas kod QR skrin dan tekan Mula untuk menghidupkan amaran.",
         "s3": "Tekan Mula apabila mula memasak, Siap apabila selesai dan Dihidang apabila sampai ke meja. Pelanggan nampak setiap langkah.",
         "s4": "Bar dan dapur: tambah skrin kedua dan pilih kategori yang ditunjukkan setiap skrin (cth. minuman ke bar).",
-        "s5": "Setiap skrin hanya menggerakkan item sendiri. Pesanan Siap apabila semua skrin selesai."
+        "s5": "Setiap skrin hanya menggerakkan item sendiri. Pesanan Siap apabila semua skrin selesai.",
+        "s6": "Mahu tiket kertas juga? Pada skrin dapur tekan 🖨 Pencetak, sambungkan pencetak dan hidupkan Cetak pesanan baharu secara automatik. Setiap pesanan dicetak sekali."
       },
       "reports": {
         "title": "Laporan jualan dan eksport",
@@ -535,7 +536,35 @@
       "saveFailed": "Tidak dapat simpan. Sila cuba lagi."
     },
     "uncovered": "Kategori ini tiada di mana-mana skrin dapur, jadi pesanannya tidak akan muncul: {list}. Sunting skrin untuk menambahnya.",
-    "routingBody": "Jika ada lebih daripada satu skrin, setiap skrin hanya menggerakkan item sendiri. Contohnya, bar boleh tandakan minuman Siap sementara dapur masih memasak. Pelanggan dan juruwang melihat pesanan Siap hanya apabila semua skrin selesai."
+    "routingBody": "Jika ada lebih daripada satu skrin, setiap skrin hanya menggerakkan item sendiri. Contohnya, bar boleh tandakan minuman Siap sementara dapur masih memasak. Pelanggan dan juruwang melihat pesanan Siap hanya apabila semua skrin selesai.",
+    "printer": {
+      "title": "Pencetak dapur",
+      "hint": "Cetak setiap pesanan baharu pada pencetak di dapur ini. Tablet ini mengingati pencetaknya sendiri.",
+      "none": "Belum ada pencetak.",
+      "forget": "Lupakan pencetak",
+      "usbTitle": "Pencetak USB (tablet Android)",
+      "usbHint": "Sambungkan pencetak ke tablet ini dengan kabel USB-C (OTG), kemudian tekan Sambung.",
+      "connectUsb": "Sambung pencetak USB",
+      "noUsb": "USB memerlukan Chrome pada tablet Android. Pada iPad, guna pencetak rangkaian Epson di bawah.",
+      "connected": "Pencetak disambung. Hidupkan cetak automatik dan tekan Cetak ujian.",
+      "connectFailed": "Tidak dapat menyambung. Cabut dan pasang semula kabel, kemudian cuba lagi.",
+      "epsonTitle": "Epson melalui Wi-Fi / LAN (juga iPad)",
+      "epsonHint": "Taip alamat IP pencetak (dari helaian status), Simpan, kemudian tekan Percayai pencetak sekali dan pilih Lanjutan → Teruskan.",
+      "ip": "Alamat IP pencetak",
+      "save": "Simpan",
+      "ipSaved": "Disimpan: {ip}. Tekan Percayai pencetak sekali, kemudian Cetak ujian.",
+      "trust": "Percayai pencetak",
+      "auto": "Cetak pesanan baharu secara automatik",
+      "autoHint": "Setiap pesanan dicetak sekali, dengan item skrin ini sahaja. Pesanan yang sudah ada di skrin tidak dicetak.",
+      "paper": "Kertas",
+      "test": "Cetak ujian",
+      "testOk": "Dihantar ke pencetak.",
+      "button": "Pencetak",
+      "autoOn": "Cetak auto hidup",
+      "problem": "Masalah pencetak",
+      "reprint": "Cetak semula",
+      "reprintMark": "CETAK SEMULA"
+    }
   },
   "cashier": {
     "title": "Juruwang",
@@ -994,7 +1023,7 @@
         "kitchen": "Tiket dapur / bar",
         "mobile": "Dibawa staf, acara luar"
       },
-      "kitchenNote": "Pencetak dapur dan bar: akan datang dengan cetakan awan (pencetak Epson dan Star mencetak pesanan terus dari AOMI, tanpa tablet). Buat masa ini, guna skrin Dapur.",
+      "kitchenNote": "Pencetak dapur dan bar: pada skrin dapur tekan 🖨 Pencetak, sambungkan pencetak USB (tablet Android) atau Epson melalui Wi-Fi (juga iPad), dan hidupkan cetak automatik. Cetakan tanpa tablet (cetakan awan) akan datang.",
       "group": {
         "shopee": "Mudah dibeli di Shopee",
         "pro": "Pencetak pro"

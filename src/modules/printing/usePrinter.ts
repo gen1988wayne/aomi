@@ -32,8 +32,9 @@ export function printerName(s: PrinterSettings): string {
 
 export type PrintOutcome = "usb" | "dialog" | "usbFailed";
 
-export function usePrinter() {
-  const [settings, setSettings] = useLocalStore<PrinterSettings>("aomi:printer", DEFAULTS);
+/** `storageKey` lets a device keep a separate printer, e.g. a kitchen screen. */
+export function usePrinter(storageKey = "aomi:printer") {
+  const [settings, setSettings] = useLocalStore<PrinterSettings>(storageKey, DEFAULTS);
 
   const device = useCallback(async () => (settings.mode === "usb" ? rememberedPrinter(settings.device) : null), [settings.mode, settings.device]);
 

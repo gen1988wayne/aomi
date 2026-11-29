@@ -29,6 +29,11 @@ function subscribe(cb: () => void) {
   };
 }
 
+/** Current value without subscribing (e.g. inside an async loop). */
+export function readLocal<T>(key: string, fallback: T): T {
+  return read(key, fallback);
+}
+
 export function writeLocal(key: string, value: unknown) {
   localStorage.setItem(key, JSON.stringify(value));
   window.dispatchEvent(new Event(EVENT));

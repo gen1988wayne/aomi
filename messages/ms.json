@@ -352,7 +352,9 @@
       "notAllowed": "Anda tiada kebenaran untuk mengubah skrin dapur.",
       "invalid": "Sila semak butiran.",
       "saveFailed": "Tidak dapat simpan. Sila cuba lagi."
-    }
+    },
+    "uncovered": "Kategori ini tiada di mana-mana skrin dapur, jadi pesanannya tidak akan muncul: {list}. Sunting skrin untuk menambahnya.",
+    "routingBody": "Jika ada lebih daripada satu skrin, setiap skrin hanya menggerakkan item sendiri. Contohnya, bar boleh tandakan minuman Siap sementara dapur masih memasak. Pelanggan dan juruwang melihat pesanan Siap hanya apabila semua skrin selesai."
   },
   "cashier": {
     "title": "Juruwang",

@@ -352,7 +352,9 @@
       "notAllowed": "You don't have permission to change kitchen screens.",
       "invalid": "Please check the details.",
       "saveFailed": "Could not save. Please try again."
-    }
+    },
+    "uncovered": "These categories are not on any kitchen screen, so their orders won't show anywhere: {list}. Edit a screen to add them.",
+    "routingBody": "With more than one screen, each screen moves only its own items. For example, the bar can mark drinks Ready while the kitchen is still cooking. Customers and the cashier see the order as Ready only when every screen is done."
   },
   "cashier": {
     "title": "Cashier",

@@ -38,7 +38,7 @@ export async function loadScreen(token: string): Promise<KitchenScreen | null> {
 export async function loadTickets(screen: KitchenScreen): Promise<Ticket[]> {
   const db = createAdminClient()!;
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const [{ data, error }] = await Promise.all([
+  const [{ data, error }, { data: states }] = await Promise.all([
     db
       .from("orders")
       .select("id, order_no, table_label, customer_name, status, created_at, order_lines ( position, qty, name, name_zh, options, note, category_id )")
@@ -47,16 +47,19 @@ export async function loadTickets(screen: KitchenScreen): Promise<Ticket[]> {
       .neq("status", "served")
       .gte("created_at", since)
       .order("created_at"),
+    // This screen's own progress on each order (kitchen routing).
+    db.from("kitchen_ticket_states").select("order_id, status").eq("screen_id", screen.id).gte("changed_at", since),
     db.from("kitchen_screens").update({ last_seen_at: new Date().toISOString() }).eq("id", screen.id),
   ]);
   if (error) throw error;
   type L = { position: number; qty: number; name: string; name_zh: string; options: { choice: string }[]; note: string; category_id: string | null };
+  const mine = new Map((states ?? []).map((st) => [st.order_id as string, st.status as OrderStatus]));
   const tickets: Ticket[] = (data ?? []).map((o) => ({
     id: o.id,
     orderNo: o.order_no,
     tableLabel: o.table_label,
     customerName: o.customer_name,
-    status: o.status as OrderStatus,
+    status: mine.get(o.id) ?? (o.status as OrderStatus),
     createdAt: o.created_at,
     lines: (o.order_lines as L[])
       .sort((a, b) => a.position - b.position)
@@ -65,17 +68,11 @@ export async function loadTickets(screen: KitchenScreen): Promise<Ticket[]> {
   return ticketsForScreen(tickets, screen.categoryIds);
 }
 
-/** Move a ticket from a paired screen. The order must belong to the screen's outlet. */
+/** Move this screen's part of an order. The order must belong to the screen's outlet. */
 export async function moveTicketForScreen(token: string, orderId: string, status: OrderStatus): Promise<boolean> {
   const screen = await loadScreen(token);
   if (!screen || !/^[0-9a-f-]{36}$/i.test(orderId)) return false;
   const db = createAdminClient()!;
-  const { data, error } = await db
-    .from("orders")
-    .update({ status, status_changed_at: new Date().toISOString() })
-    .eq("id", orderId)
-    .eq("outlet_id", screen.outletId)
-    .is("cancelled_at", null)
-    .select("id");
-  return !error && (data?.length ?? 0) === 1;
+  const { data, error } = await db.rpc("move_station_ticket", { p_screen: screen.id, p_order: orderId, p_status: status });
+  return !error && data === true;
 }

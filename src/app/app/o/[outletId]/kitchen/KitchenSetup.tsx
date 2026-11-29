@@ -35,6 +35,8 @@ export function KitchenSetup({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const catName = (id: string) => categories.find((c) => c.id === id)?.name;
+  // Categories no screen shows: their items would never reach the kitchen.
+  const uncovered = screens.length && screens.every((s) => s.categoryIds) ? categories.filter((c) => !screens.some((s) => s.categoryIds!.includes(c.id))) : [];
 
   function save() {
     if (!draft) return;
@@ -91,9 +93,15 @@ export function KitchenSetup({
           ))}
         </div>
       )}
+      {uncovered.length ? (
+        <p role="alert" className="mt-4 mb-0 max-w-2xl rounded-xl border border-warn bg-[color-mix(in_srgb,var(--warn)_14%,transparent)] p-3 text-sm font-semibold">
+          {t("uncovered", { list: uncovered.map((c) => c.name).join(", ") })}
+        </p>
+      ) : null}
       <div className="card mt-4 max-w-2xl">
         <h2 className="mb-1 text-[17px] font-bold">{t("howTitle")}</h2>
         <p className="m-0 text-muted">{t("howBody")}</p>
+        {screens.length > 1 ? <p className="mt-2 mb-0 text-muted">{t("routingBody")}</p> : null}
       </div>
 
       {draft ? (

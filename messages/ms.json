@@ -561,7 +561,10 @@
     "printAll": "Cetak semua",
     "receiptsLabel": "Resit",
     "voidShares": "Bil ini dibahagi sama rata, jadi kesemua {count} bahagian akan dibatalkan dan item kembali ke meja.",
-    "cashGiven": "Tunai"
+    "cashGiven": "Tunai",
+    "sendFirst": "Hantar item baharu ke dapur dahulu (atau buang), kemudian terima bayaran.",
+    "paymentTitle": "Bayaran · {table}",
+    "orderedItems": "Item dipesan"
   },
   "settings": {
     "title": "Tetapan",

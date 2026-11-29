@@ -561,7 +561,10 @@
     "printAll": "Print all",
     "receiptsLabel": "Receipts",
     "voidShares": "This bill was split equally, so all {count} shares will be voided and the items go back to the table.",
-    "cashGiven": "Cash given"
+    "cashGiven": "Cash given",
+    "sendFirst": "Send the new items to the kitchen first (or remove them), then take payment.",
+    "paymentTitle": "Payment · {table}",
+    "orderedItems": "Items ordered"
   },
   "settings": {
     "title": "Settings",

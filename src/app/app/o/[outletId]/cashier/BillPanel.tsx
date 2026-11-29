@@ -6,6 +6,7 @@ import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
 import { calcTotals, cashChange, CURRENCIES, formatMoney, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
+import { readFeatures } from "@/modules/features/features";
 import { offlineRef, picksFor, type PayOp } from "@/modules/offline/outbox";
 import type { Outcome } from "@/modules/offline/useOutbox";
 import type { ReceiptDoc } from "./Receipt";
@@ -20,7 +21,10 @@ export function BillPanel({
   online,
   submitPay,
   top,
+  unsent = false,
 }: {
+  /** New items not yet sent to the kitchen: they must be sent before paying. */
+  unsent?: boolean;
   /** Shown above the bill in the scrolling part (the new items being added). */
   top?: ReactNode;
   data: CashierData;
@@ -41,6 +45,7 @@ export function BillPanel({
   const [methodId, setMethodId] = useState(methods[0]?.id ?? "");
   const [cashIn, setCashIn] = useState("");
   const [confirm, setConfirm] = useState<null | { print: boolean }>(null);
+  const [paying, setPaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const printer = usePrinter();
@@ -134,17 +139,25 @@ export function BillPanel({
     });
   }
 
+  const feat = readFeatures(data.features);
+  const lines = mergeForPrint(bill);
+  // Total before any cash rounding (the payment screen shows the exact amount per method).
+  const plain = calcTotals(bill.subtotal, data.tax, cur, false);
+
+  function openPay() {
+    if (unsent) return setError(t("sendFirst"));
+    setError(null);
+    setCashIn("");
+    setMethodId(methods.find((m) => m.cash)?.id ?? methods[0]?.id ?? "");
+    setPaying(true);
+  }
+
   return (
     <>
-      {/* Scrolls inside the column; the payment part below always stays on screen. */}
+      {/* Scrolls inside the column; the totals and buttons below always stay on screen. */}
       <div className="flex min-h-24 flex-col gap-3 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
-      {top}
-      <div className="flex items-center justify-between">
+        {top}
         <h3 className="text-[17px] font-bold">{t("bill")}</h3>
-        <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={preBill}>
-          {t("printBill")}
-        </button>
-      </div>
       {bill.orders.map((o) => (
         <div key={o.id} className="border-b border-line pb-2">
           <div className="flex items-center justify-between gap-2 text-[13px]">
@@ -187,86 +200,150 @@ export function BillPanel({
       ))}
       </div>
       <div className="flex flex-none flex-col gap-2 border-t border-line pt-2">
-      <div className="text-sm">
-        <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
-        {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
-        {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
-        {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
-        <div className="flex justify-between pt-1 text-[22px] leading-tight">
-          <b>{t("total")}</b>
-          <b className="tabular-nums">{formatMoney(tot.total, cur)}</b>
-        </div>
-      </div>
-      {notServed ? <div className="text-[13px] font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
-
-      {methods.length ? (
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="radiogroup" aria-label={t("paymentMethod")}>
-          {methods.map((m) => (
-            <button
-              key={m.id}
-              role="radio"
-              aria-checked={m.id === methodId}
-              onClick={() => {
-                setMethodId(m.id);
-                setError(null);
-              }}
-              className={`min-h-10 rounded-[10px] border-2 px-1.5 py-1.5 text-sm leading-tight font-bold ${m.id === methodId ? "border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand" : "border-line bg-card"}`}
-            >
-              {text.methodName(m.id, m.name)}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <p className="m-0 text-sm font-semibold text-bad">{t("noMethods")}</p>
-      )}
-
-      {isCash ? (
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1.5">
-            <input
-              className="inp min-h-10 w-auto min-w-0 flex-1 px-2.5 py-1.5"
-              inputMode="decimal"
-              placeholder={t("cashGiven")}
-              aria-label={t("cashReceived")}
-              value={cashIn}
-              onChange={(e) => {
-                setCashIn(e.target.value);
-                setError(null);
-              }}
-            />
-            {quickCashAmounts(tot.total).map((v) => (
-              <button key={v} className="btn btn-sec min-h-10 flex-none px-2 py-1 text-sm" onClick={() => setCashIn(toDecimalString(v))}>
-                {CURRENCIES[cur].symbol} {v % 100 === 0 ? v / 100 : toDecimalString(v)}
-              </button>
-            ))}
+        <div className="text-sm">
+          <Line a={t("subtotal")} b={toDecimalString(plain.subtotal)} />
+          {plain.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(plain.serviceCharge)} /> : null}
+          {plain.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(plain.sst)} /> : null}
+          <div className="flex justify-between pt-1 text-[22px] leading-tight">
+            <b>{t("total")}</b>
+            <b className="tabular-nums">{formatMoney(plain.total, cur)}</b>
           </div>
-          {change ? (
-            <div className="text-right text-sm" aria-live="polite">
-              {change.ok ? (
-                <>
-                  {t("change")} <b className="text-lg">{formatMoney(change.change, cur)}</b>
-                </>
-              ) : (
-                <span className="font-semibold text-bad">{t("short", { amount: formatMoney(change.short, cur) })}</span>
-              )}
-            </div>
-          ) : null}
         </div>
-      ) : null}
-      {error ? (
-        <p role="alert" className="m-0 font-semibold text-bad">
-          {error}
-        </p>
-      ) : null}
-      <div className="flex gap-2">
-        <button className="btn btn-sec min-h-12 flex-1 whitespace-normal" disabled={!method || pending} onClick={() => askPay(false)}>
-          {t("paidNoPrint")}
-        </button>
-        <button className="btn min-h-12 flex-[1.4] text-lg whitespace-normal" disabled={!method || pending} onClick={() => askPay(true)}>
-          {t("paidPrint")}
-        </button>
+        {notServed ? <div className="text-[13px] font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
+        {error && !paying ? (
+          <p role="alert" className="m-0 text-sm font-semibold text-bad">
+            {error}
+          </p>
+        ) : null}
+        <div className="flex gap-2">
+          <button className="btn btn-sec min-h-14 flex-1" onClick={preBill}>
+            {t("printBill")}
+          </button>
+          <button className="btn min-h-14 flex-[1.6] text-lg" disabled={!methods.length} onClick={openPay}>
+            {t("payAmount", { amount: formatMoney(plain.total, cur) })}
+          </button>
+        </div>
+        {!methods.length ? <p className="m-0 text-sm font-semibold text-bad">{t("noMethods")}</p> : null}
       </div>
-      </div>
+
+      {paying ? (
+        <Dialog
+          wide
+          title={t("paymentTitle", { table: text.tableName(bill.label) })}
+          onClose={() => setPaying(false)}
+          footer={
+            <>
+              {feat.splitByItem || feat.splitEqual ? (
+                <button
+                  className="btn btn-sec"
+                  disabled={!online || bill.orders.some((o) => o.id.startsWith("local:"))}
+                  onClick={() => {
+                    setPaying(false);
+                    onSheet({ kind: "split" });
+                  }}
+                >
+                  {t("splitBill")}
+                </button>
+              ) : null}
+              <div className="grow" />
+              <button className="btn btn-sec min-h-14" disabled={!method || pending} onClick={() => askPay(false)}>
+                {t("paidNoPrint")}
+              </button>
+              <button className="btn min-h-14 text-lg" disabled={!method || pending} onClick={() => askPay(true)}>
+                {t("paidPrint")}
+              </button>
+            </>
+          }
+        >
+          <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <section className="flex flex-col gap-1" aria-label={t("orderedItems")}>
+              <b className="mb-1">{t("orderedItems")}</b>
+              <div className="text-[13px] text-muted">{bill.orders.map((o) => o.orderNo).join(", ")}</div>
+              {lines.map((l) => (
+                <div key={l.key} className="flex justify-between gap-2.5 border-b border-line py-1.5 text-sm">
+                  <span>
+                    <b>{l.qty}×</b> {l.name}
+                    {l.options.length ? <span className="block text-muted">{l.options.map((x) => x.choice).join(", ")}</span> : null}
+                  </span>
+                  <span className="tabular-nums">{toDecimalString(l.unitPrice * l.qty)}</span>
+                </div>
+              ))}
+              <div className="mt-1 text-sm">
+                <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
+                {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
+                {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
+                {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
+              </div>
+              <div className="flex justify-between pt-1 text-[26px] leading-tight">
+                <b>{t("total")}</b>
+                <b className="tabular-nums">{formatMoney(tot.total, cur)}</b>
+              </div>
+            </section>
+            <section className="flex flex-col gap-3" aria-label={t("paymentMethod")}>
+              <b>{t("paymentMethod")}</b>
+              {methods.length ? (
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label={t("paymentMethod")}>
+                  {methods.map((m) => (
+                    <button
+                      key={m.id}
+                      role="radio"
+                      aria-checked={m.id === methodId}
+                      onClick={() => {
+                        setMethodId(m.id);
+                        setError(null);
+                      }}
+                      className={`min-h-14 rounded-xl border-2 px-2 py-2 text-[15px] leading-tight font-bold ${m.id === methodId ? "border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] text-brand" : "border-line bg-card"}`}
+                    >
+                      {text.methodName(m.id, m.name)}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="m-0 text-sm font-semibold text-bad">{t("noMethods")}</p>
+              )}
+
+              {isCash ? (
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      className="inp min-h-12 w-auto min-w-0 flex-1 px-3 py-2 text-lg"
+                      inputMode="decimal"
+                      placeholder={t("cashGiven")}
+                      aria-label={t("cashReceived")}
+                      value={cashIn}
+                      onChange={(e) => {
+                        setCashIn(e.target.value);
+                        setError(null);
+                      }}
+                    />
+                    {quickCashAmounts(tot.total).map((v) => (
+                      <button key={v} className="btn btn-sec min-h-12 flex-none px-2.5 py-1" onClick={() => setCashIn(toDecimalString(v))}>
+                        {CURRENCIES[cur].symbol} {v % 100 === 0 ? v / 100 : toDecimalString(v)}
+                      </button>
+                    ))}
+                  </div>
+                  {change ? (
+                    <div className="text-right text-sm" aria-live="polite">
+                      {change.ok ? (
+                        <>
+                          {t("change")} <b className="text-lg">{formatMoney(change.change, cur)}</b>
+                        </>
+                      ) : (
+                        <span className="font-semibold text-bad">{t("short", { amount: formatMoney(change.short, cur) })}</span>
+                      )}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              {error ? (
+                <p role="alert" className="m-0 font-semibold text-bad">
+                  {error}
+                </p>
+              ) : null}
+            </section>
+          </div>
+        </Dialog>
+      ) : null}
 
       {confirm ? (
         <Dialog

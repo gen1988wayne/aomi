@@ -683,6 +683,7 @@ export function Cashier({
           {bill ? (
             <BillPanel
               top={cartBlock}
+              unsent={cart.length > 0}
               key={sel.label}
               data={data}
               bill={bill}

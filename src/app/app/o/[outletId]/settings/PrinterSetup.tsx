@@ -1,9 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Switch } from "@/components/Sheet";
 import { PrinterArt, type ArtId } from "@/components/PrinterArt";
-import { RECOMMENDED_PRINTERS, type PrinterConnect } from "@/config/printers";
+import { RECOMMENDED_PRINTERS, shopeeSearchUrl, type PrinterConnect, type RecommendedPrinter } from "@/config/printers";
 import type { ReceiptInfo } from "@/modules/cashier/data";
 import { calcTotals, type CurrencyCode } from "@/modules/money";
 import { cleanPrinterAddress, trustUrl } from "@/modules/printing/epson";
@@ -53,6 +53,15 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
   const [busy, setBusy] = useState(false);
   const ready = s.mode !== "dialog";
   const cleanAddress = cleanPrinterAddress(address);
+  const wizard = useRef<HTMLElement>(null);
+
+  /** "Set up" on a recommended printer: right paper width, right picture steps. */
+  function setUp(p: RecommendedPrinter) {
+    printer.setSettings((x) => ({ ...x, paper: p.paper }));
+    setFlow(p.setup);
+    setMsg(null);
+    wizard.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function test() {
     setMsg(null);
@@ -221,7 +230,7 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
       </section>
 
       {/* Set-up wizard: pick the connection, then follow the pictures */}
-      <section className="card flex flex-col gap-3">
+      <section ref={wizard} className="card flex scroll-mt-28 flex-col gap-3">
         <h2 className="text-lg font-bold">{t("setupTitle")}</h2>
         <p className="m-0 text-sm text-muted">{t("howConnect")}</p>
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4" role="radiogroup" aria-label={t("howConnect")}>
@@ -259,33 +268,52 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
       <section className="card flex flex-col gap-3">
         <h2 className="text-lg font-bold">{t("recommendTitle")}</h2>
         <p className="m-0 text-sm text-muted">{t("recommendHint")}</p>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {RECOMMENDED_PRINTERS.map((p) => (
-            <div key={p.id} className="flex flex-col gap-1.5 rounded-[14px] border border-line p-3">
-              <div className="flex items-start justify-between gap-2">
-                <b className="leading-tight">
-                  {p.brand} {p.model}
-                </b>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap ${
-                    p.status === "tested" ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : p.status === "supported" ? "bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] text-brand" : "bg-soft text-muted"
-                  }`}
-                >
-                  {t(`status.${p.status}`)}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {p.connect.map((c: PrinterConnect) => (
-                  <span key={c} className="rounded-full border border-line px-2 py-0.5 text-xs">
-                    {t(`connect.${c}`)}
-                  </span>
-                ))}
-              </div>
-              <span className="text-xs text-muted">{p.use.map((u) => t(`use.${u}`)).join(" · ")}</span>
-              {p.price ? <span className="text-xs text-muted">{p.price}</span> : null}
+        {(["shopee", "pro"] as const).map((g) => (
+          <div key={g} className="flex flex-col gap-2">
+            <h3 className="mt-1 text-sm font-bold tracking-wide text-muted uppercase">{t(`group.${g}`)}</h3>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {RECOMMENDED_PRINTERS.filter((p) => p.group === g).map((p) => (
+                <div key={p.id} className="flex flex-col gap-1.5 rounded-[14px] border border-line p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <b className="leading-tight">
+                      {p.brand} {p.model}
+                    </b>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap ${
+                        p.status === "tested" ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : p.status === "supported" ? "bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] text-brand" : "bg-soft text-muted"
+                      }`}
+                    >
+                      {t(`status.${p.status}`)}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full border border-line px-2 py-0.5 text-xs">{p.paper} mm</span>
+                    {p.connect.map((c: PrinterConnect) => (
+                      <span key={c} className="rounded-full border border-line px-2 py-0.5 text-xs">
+                        {t(`connect.${c}`)}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-xs text-muted">{p.use.map((u) => t(`use.${u}`)).join(" · ")}</span>
+                  {p.note ? <span className="text-xs">{t(`notes.${p.note}`)}</span> : null}
+                  {p.price ? <span className="text-xs text-muted">{p.price}</span> : null}
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
+                    {p.status !== "soon" ? (
+                      <button className="btn min-h-9 px-3 py-1 text-sm" onClick={() => setUp(p)}>
+                        {t("setUpThis")}
+                      </button>
+                    ) : null}
+                    {p.shopee ? (
+                      <a className="btn btn-sec min-h-9 px-3 py-1 text-sm" href={shopeeSearchUrl(p.shopee)} target="_blank" rel="noreferrer">
+                        {t("findShopee")}
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
         <p className="m-0 text-sm text-muted">{t("kitchenNote")}</p>
       </section>
 

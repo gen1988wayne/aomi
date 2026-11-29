@@ -977,7 +977,7 @@
         }
       },
       "recommendTitle": "Recommended printers",
-      "recommendHint": "Not sure what to buy? These work with AOMI. Tested = checked in our pilot cafes.",
+      "recommendHint": "Not sure what to buy? These work with AOMI. Tap Set up for the right steps. Tested = checked in our pilot cafes. Buy from a seller with Malaysian warranty.",
       "status": {
         "tested": "Tested ✓",
         "supported": "Supported",
@@ -991,9 +991,22 @@
       },
       "use": {
         "counter": "Counter receipts + drawer",
-        "kitchen": "Kitchen / bar tickets"
+        "kitchen": "Kitchen / bar tickets",
+        "mobile": "Carried by staff, outdoor events"
       },
-      "kitchenNote": "Kitchen and bar printers: coming with cloud printing (Epson and Star printers print orders straight from AOMI, no tablet needed). For now, use the Kitchen screens."
+      "kitchenNote": "Kitchen and bar printers: coming with cloud printing (Epson and Star printers print orders straight from AOMI, no tablet needed). For now, use the Kitchen screens.",
+      "group": {
+        "shopee": "Easy to buy on Shopee",
+        "pro": "Pro printers"
+      },
+      "setUpThis": "Set up",
+      "findShopee": "Find on Shopee",
+      "notes": {
+        "cheapest": "Cheapest. Narrow 58 mm paper and no auto-cutter: fine for small stalls.",
+        "portable": "Battery + Bluetooth, via RawBT on Android. Not for the kitchen: it must stay paired with a phone.",
+        "cloud": "Best for kitchens: will print orders by itself over the internet, no tablet needed (cloud printing coming soon).",
+        "network": "Also works on iPad over Wi-Fi / LAN."
+      }
     },
     "pin": {
       "title": "Manager PIN",

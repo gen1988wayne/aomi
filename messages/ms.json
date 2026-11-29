@@ -977,7 +977,7 @@
         }
       },
       "recommendTitle": "Pencetak disyorkan",
-      "recommendHint": "Tidak pasti apa nak beli? Ini berfungsi dengan AOMI. Diuji = disemak di kafe perintis kami.",
+      "recommendHint": "Tidak pasti apa nak beli? Ini berfungsi dengan AOMI. Tekan Sediakan untuk langkah yang betul. Diuji = disemak di kafe perintis kami. Beli dari penjual yang ada waranti Malaysia.",
       "status": {
         "tested": "Diuji ✓",
         "supported": "Disokong",
@@ -991,9 +991,22 @@
       },
       "use": {
         "counter": "Resit kaunter + laci",
-        "kitchen": "Tiket dapur / bar"
+        "kitchen": "Tiket dapur / bar",
+        "mobile": "Dibawa staf, acara luar"
       },
-      "kitchenNote": "Pencetak dapur dan bar: akan datang dengan cetakan awan (pencetak Epson dan Star mencetak pesanan terus dari AOMI, tanpa tablet). Buat masa ini, guna skrin Dapur."
+      "kitchenNote": "Pencetak dapur dan bar: akan datang dengan cetakan awan (pencetak Epson dan Star mencetak pesanan terus dari AOMI, tanpa tablet). Buat masa ini, guna skrin Dapur.",
+      "group": {
+        "shopee": "Mudah dibeli di Shopee",
+        "pro": "Pencetak pro"
+      },
+      "setUpThis": "Sediakan",
+      "findShopee": "Cari di Shopee",
+      "notes": {
+        "cheapest": "Paling murah. Kertas 58 mm dan tiada pemotong automatik: sesuai untuk gerai kecil.",
+        "portable": "Bateri + Bluetooth, melalui RawBT pada Android. Bukan untuk dapur: ia mesti kekal berpasangan dengan telefon.",
+        "cloud": "Terbaik untuk dapur: akan mencetak pesanan sendiri melalui internet, tanpa tablet (cetakan awan akan datang).",
+        "network": "Juga berfungsi pada iPad melalui Wi-Fi / LAN."
+      }
     },
     "pin": {
       "title": "PIN pengurus",

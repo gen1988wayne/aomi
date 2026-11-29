@@ -977,7 +977,7 @@
         }
       },
       "recommendTitle": "推荐打印机",
-      "recommendHint": "不知道买哪台？这些都可以配合 AOMI 使用。「已测试」= 已在我们的试点咖啡馆验证。",
+      "recommendHint": "不知道买哪台？这些都可以配合 AOMI 使用。点「设置」查看对应步骤。「已测试」= 已在试点咖啡馆验证。请向有马来西亚保修的卖家购买。",
       "status": {
         "tested": "已测试 ✓",
         "supported": "支持",
@@ -991,9 +991,22 @@
       },
       "use": {
         "counter": "柜台收据 + 钱箱",
-        "kitchen": "厨房 / 吧台单"
+        "kitchen": "厨房 / 吧台单",
+        "mobile": "员工随身携带、户外活动"
       },
-      "kitchenNote": "厨房和吧台打印机：将随云打印推出（Epson 和 Star 打印机直接从 AOMI 打印订单，不需要平板）。目前请使用厨房屏幕。"
+      "kitchenNote": "厨房和吧台打印机：将随云打印推出（Epson 和 Star 打印机直接从 AOMI 打印订单，不需要平板）。目前请使用厨房屏幕。",
+      "group": {
+        "shopee": "Shopee 容易买到",
+        "pro": "专业打印机"
+      },
+      "setUpThis": "设置",
+      "findShopee": "在 Shopee 找",
+      "notes": {
+        "cheapest": "最便宜。58 mm 窄纸、没有自动切纸：适合小档口。",
+        "portable": "电池 + 蓝牙，在安卓上通过 RawBT 使用。不适合厨房：必须一直和手机配对。",
+        "cloud": "最适合厨房：将能自己通过网络打印订单，不需要平板（云打印即将推出）。",
+        "network": "也可在 iPad 上通过 Wi-Fi / LAN 使用。"
+      }
     },
     "pin": {
       "title": "经理密码",

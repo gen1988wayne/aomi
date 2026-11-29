@@ -1003,6 +1003,18 @@
         "builtIn": {
           "title": "Coming soon",
           "text": "We'll add Sunmi and iMin with the AOMI Android app. For now, use a USB printer with the tablet."
+        },
+        "lanCable": {
+          "title": "Plug into the router",
+          "text": "Plug a LAN cable from the printer's LAN port into a LAN port on your internet router (e.g. TIME). Not the WAN/Internet port. Switch the printer on. (Using Bluetooth instead? Skip to step 4.)"
+        },
+        "lanSelfTest": {
+          "title": "Print the self-test",
+          "text": "Switch the printer off. Hold FEED, switch it on, let go after 3 seconds. The sheet shows the printer's IP address (Xprinter's default is 192.168.123.100) and whether DHCP is on."
+        },
+        "lanMatch": {
+          "title": "Same network as the tablet",
+          "text": "On the tablet: Settings → Wi-Fi → tap your network to see its IP, e.g. 192.168.1.23. The first three numbers must match the printer's (192.168.1.x). If not, set the printer to a fixed IP such as 192.168.1.200 with Xprinter's free PC tool (printer connected to a laptop by USB). Don't use the router's Guest Wi-Fi: it blocks printers."
         }
       },
       "recommendTitle": "Recommended printers",

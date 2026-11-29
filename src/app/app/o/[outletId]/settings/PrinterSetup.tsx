@@ -18,7 +18,8 @@ const noSubscribe = () => () => {};
 /** How the printer reaches the tablet; each has its own picture steps. */
 type Flow = "usb" | "epson" | "rawbt" | "builtIn";
 type Action = "connectUsb" | "address" | "trust" | "playStore" | "useBridge" | "test";
-type Step = { art: ArtId; action?: Action };
+/** `words` picks other words for the same picture (key under settings.printer.art). */
+type Step = { art: ArtId; action?: Action; words?: string };
 
 const FLOWS: Record<Flow, Step[]> = {
   usb: [{ art: "power" }, { art: "paper" }, { art: "usbCable" }, { art: "drawerCable" }, { art: "tapConnect", action: "connectUsb" }, { art: "testPrint", action: "test" }],
@@ -32,7 +33,16 @@ const FLOWS: Record<Flow, Step[]> = {
     { art: "trust", action: "trust" },
     { art: "testPrint", action: "test" },
   ],
-  rawbt: [{ art: "playStore", action: "playStore" }, { art: "bridgeApp" }, { art: "drawerCable" }, { art: "useBridge", action: "useBridge" }, { art: "testPrint", action: "test" }],
+  rawbt: [
+    { art: "lanRouter", words: "lanCable" },
+    { art: "statusSheet", words: "lanSelfTest" },
+    { art: "typeIp", words: "lanMatch" },
+    { art: "playStore", action: "playStore" },
+    { art: "bridgeApp" },
+    { art: "drawerCable" },
+    { art: "useBridge", action: "useBridge" },
+    { art: "testPrint", action: "test" },
+  ],
   builtIn: [{ art: "builtIn" }],
 };
 const FLOW_ART: Record<Flow, ArtId> = { usb: "usbCable", epson: "lanRouter", rawbt: "bridgeApp", builtIn: "builtIn" };
@@ -251,13 +261,13 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
         <p className="m-0 rounded-xl bg-soft p-3 text-sm">{t(`flow.${flow}.intro`)}</p>
         <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {FLOWS[flow].map((step, i) => (
-            <li key={`${flow}-${step.art}`} className="flex flex-col gap-2 rounded-[14px] border border-line p-3">
+            <li key={`${flow}-${step.words ?? step.art}`} className="flex flex-col gap-2 rounded-[14px] border border-line p-3">
               <div className="flex items-center gap-2">
                 <span className="grid size-8 flex-none place-items-center rounded-full bg-ink text-sm font-extrabold text-bg">{i + 1}</span>
-                <b className="text-[15px] leading-tight">{t(`art.${step.art}.title`)}</b>
+                <b className="text-[15px] leading-tight">{t(`art.${step.words ?? step.art}.title`)}</b>
               </div>
               <PrinterArt id={step.art} className="rounded-lg bg-[color-mix(in_srgb,var(--soft)_55%,transparent)]" />
-              <p className="m-0 text-sm">{t(`art.${step.art}.text`)}</p>
+              <p className="m-0 text-sm">{t(`art.${step.words ?? step.art}.text`)}</p>
               {step.action ? action(step.action) : null}
             </li>
           ))}

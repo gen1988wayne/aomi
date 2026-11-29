@@ -1003,6 +1003,18 @@
         "builtIn": {
           "title": "Akan datang",
           "text": "Kami akan tambah Sunmi dan iMin dengan aplikasi Android AOMI. Buat masa ini, guna pencetak USB dengan tablet."
+        },
+        "lanCable": {
+          "title": "Pasang ke penghala",
+          "text": "Pasang kabel LAN dari port LAN pencetak ke port LAN pada penghala internet anda (cth. TIME). Bukan port WAN/Internet. Hidupkan pencetak. (Guna Bluetooth? Langkau ke langkah 4.)"
+        },
+        "lanSelfTest": {
+          "title": "Cetak ujian kendiri",
+          "text": "Matikan pencetak. Tahan FEED, hidupkan, lepaskan selepas 3 saat. Helaian menunjukkan alamat IP pencetak (lalai Xprinter ialah 192.168.123.100) dan sama ada DHCP hidup."
+        },
+        "lanMatch": {
+          "title": "Rangkaian sama dengan tablet",
+          "text": "Pada tablet: Tetapan → Wi-Fi → tekan rangkaian anda untuk melihat IP, cth. 192.168.1.23. Tiga nombor pertama mesti sama dengan pencetak (192.168.1.x). Jika tidak, tetapkan IP tetap pada pencetak seperti 192.168.1.200 dengan alat PC percuma Xprinter (pencetak disambung ke komputer riba melalui USB). Jangan guna Wi-Fi Tetamu penghala: ia menyekat pencetak."
         }
       },
       "recommendTitle": "Pencetak disyorkan",

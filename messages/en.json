@@ -564,7 +564,13 @@
     "cashGiven": "Cash given",
     "sendFirst": "Send the new items to the kitchen first (or remove them), then take payment.",
     "paymentTitle": "Payment · {table}",
-    "orderedItems": "Items ordered"
+    "orderedItems": "Items ordered",
+    "printerProblem": {
+      "noPrinter": "This tablet can't find the USB printer. Check the cable is plugged in and the printer is on. If it still doesn't print, go to Settings → Printer and tap Connect USB printer again.",
+      "busy": "The printer is being used by another AOMI tab or app. Close other AOMI tabs on this tablet (keep only one open) and try again.",
+      "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
+    },
+    "dialogInstead": "Opened the print dialog instead."
   },
   "settings": {
     "title": "Settings",

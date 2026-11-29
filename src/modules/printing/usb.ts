@@ -40,16 +40,70 @@ export function findOut(device: USBDevice): { config: number; iface: number; alt
   return fallback;
 }
 
-export async function sendToPrinter(device: USBDevice, bytes: Uint8Array, chunk = 4096): Promise<void> {
+/** Why the last USB job failed, for a helpful message. */
+export type UsbProblem = "noPrinter" | "busy" | "noAnswer";
+let lastProblem: UsbProblem = "noAnswer";
+export const usbProblem = () => lastProblem;
+export const markNoPrinter = () => {
+  lastProblem = "noPrinter";
+};
+
+export function classifyUsbError(e: unknown): UsbProblem {
+  const err = e as { name?: string; message?: string } | null;
+  const msg = `${err?.name ?? ""} ${err?.message ?? ""}`.toLowerCase();
+  if (msg.includes("noprinter") || err?.name === "NotFoundError") return "noPrinter";
+  // Another tab (or another app on the tablet) is holding the printer.
+  if (msg.includes("claim") || err?.name === "SecurityError" || msg.includes("access denied") || msg.includes("busy")) return "busy";
+  return "noAnswer";
+}
+
+async function release(device: USBDevice, iface: number) {
+  try {
+    if (device.opened) await device.releaseInterface(iface);
+  } catch {}
+  try {
+    if (device.opened) await device.close();
+  } catch {}
+}
+
+/** One job: open, claim, send, then let go so other tabs and later jobs can use the printer. */
+async function sendOnce(device: USBDevice, bytes: Uint8Array, chunk: number): Promise<void> {
   const out = findOut(device);
   if (!out) throw new Error("noEndpoint");
-  if (!device.opened) await device.open();
-  if (!device.configuration || device.configuration.configurationValue !== out.config) await device.selectConfiguration(out.config);
-  const iface = device.configuration!.interfaces.find((i) => i.interfaceNumber === out.iface);
-  if (!iface?.claimed) await device.claimInterface(out.iface);
-  if (out.alt) await device.selectAlternateInterface(out.iface, out.alt);
-  for (let i = 0; i < bytes.length; i += chunk) {
-    const r = await device.transferOut(out.endpoint, bytes.slice(i, i + chunk));
-    if (r.status !== "ok") throw new Error("transfer");
+  try {
+    if (!device.opened) await device.open();
+    if (!device.configuration || device.configuration.configurationValue !== out.config) await device.selectConfiguration(out.config);
+    const iface = device.configuration!.interfaces.find((i) => i.interfaceNumber === out.iface);
+    if (!iface?.claimed) await device.claimInterface(out.iface);
+    if (out.alt) await device.selectAlternateInterface(out.iface, out.alt);
+    for (let i = 0; i < bytes.length; i += chunk) {
+      const r = await device.transferOut(out.endpoint, bytes.slice(i, i + chunk));
+      if (r.status !== "ok") throw new Error("transfer");
+    }
+  } finally {
+    await release(device, out.iface);
   }
+}
+
+// Jobs go to the printer one at a time (e.g. "open drawer" and the receipt
+// right after a cash payment), never at the same moment.
+let queue: Promise<unknown> = Promise.resolve();
+
+export function sendToPrinter(device: USBDevice, bytes: Uint8Array, chunk = 4096): Promise<void> {
+  const job = queue.then(async () => {
+    try {
+      await sendOnce(device, bytes, chunk);
+    } catch (first) {
+      // A tablet that slept or a re-plugged cable leaves a stale connection: try once more, fresh.
+      await new Promise((r) => setTimeout(r, 400));
+      try {
+        await sendOnce(device, bytes, chunk);
+      } catch {
+        lastProblem = classifyUsbError(first);
+        throw first;
+      }
+    }
+  });
+  queue = job.catch(() => {});
+  return job;
 }

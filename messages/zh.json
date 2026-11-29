@@ -564,7 +564,13 @@
     "cashGiven": "收到现金",
     "sendFirst": "请先把新菜品送到厨房（或删除），再收款。",
     "paymentTitle": "付款 · {table}",
-    "orderedItems": "已点菜品"
+    "orderedItems": "已点菜品",
+    "printerProblem": {
+      "noPrinter": "这台平板找不到 USB 打印机。请检查线已插好、打印机已开机。如果还是不能打印，请到 设置 → 打印机，再点一次「连接 USB 打印机」。",
+      "busy": "打印机正被另一个 AOMI 分页或应用使用。请关闭平板上其他的 AOMI 分页（只保留一个），然后再试。",
+      "noAnswer": "USB 打印机没有回应。请检查打印机已开机、有纸、盖子已盖好，然后再试。"
+    },
+    "dialogInstead": "已改为打开打印对话框。"
   },
   "settings": {
     "title": "设置",

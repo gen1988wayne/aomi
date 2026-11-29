@@ -448,6 +448,7 @@ export function FeaturesForm({ outletId, initial }: { outletId: string; initial:
 // ------------------------------------------------------------------- printer
 export function PrinterView({ currency, info }: { currency: CurrencyCode; info: ReceiptInfo }) {
   const t = useTranslations("settings.printer");
+  const tp = useTranslations("cashier");
   const printer = usePrinter();
   const [doc, setDoc] = useState<ReceiptDoc | null>(null);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -495,7 +496,7 @@ export function PrinterView({ currency, info }: { currency: CurrencyCode; info: 
     setBusy(true);
     const ok = await printer.openDrawer(true);
     setBusy(false);
-    setMsg(ok ? { text: t("drawerOpened") } : { text: t("printerUnreachable"), bad: true });
+    setMsg(ok ? { text: t("drawerOpened") } : { text: tp(`printerProblem.${printer.usbProblem()}`), bad: true });
   }
 
   return (

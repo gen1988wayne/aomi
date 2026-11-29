@@ -600,7 +600,7 @@ export function ReceiptSheet({
         r = await printer.printReceipt(d, info, currency, labels, date(d.at), printWithDialog);
         if (r !== "usb") break;
       }
-      setStatus(r === "usb" ? t("printedUsb") : r === "usbFailed" ? t("printerUnreachable") : null);
+      setStatus(r === "usb" ? t("printedUsb") : r === "usbFailed" ? `${t(`printerProblem.${printer.usbProblem()}`)} ${t("dialogInstead")}` : null);
     },
     [printer, info, currency, labels, date, t],
   );

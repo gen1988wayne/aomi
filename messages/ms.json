@@ -564,7 +564,13 @@
     "cashGiven": "Tunai",
     "sendFirst": "Hantar item baharu ke dapur dahulu (atau buang), kemudian terima bayaran.",
     "paymentTitle": "Bayaran · {table}",
-    "orderedItems": "Item dipesan"
+    "orderedItems": "Item dipesan",
+    "printerProblem": {
+      "noPrinter": "Tablet ini tidak menjumpai pencetak USB. Pastikan kabel dipasang dan pencetak dihidupkan. Jika masih tidak mencetak, pergi ke Tetapan → Pencetak dan tekan Sambung pencetak USB sekali lagi.",
+      "busy": "Pencetak sedang digunakan oleh tab atau aplikasi AOMI lain. Tutup tab AOMI lain di tablet ini (biar satu sahaja) dan cuba lagi.",
+      "noAnswer": "Pencetak USB tidak menjawab. Pastikan pencetak dihidupkan, ada kertas dan penutup ditutup, kemudian cuba lagi."
+    },
+    "dialogInstead": "Dialog cetak dibuka sebagai ganti."
   },
   "settings": {
     "title": "Tetapan",

@@ -6,7 +6,7 @@ import type { CurrencyCode } from "@/modules/money";
 import { buildJob, type PaperWidth } from "./escpos";
 import { receiptLines, type Line, type ReceiptDocLike, type ReceiptInfoLike, type ReceiptLabels } from "./layout";
 import { renderReceipt } from "./render";
-import { choosePrinter, rememberedPrinter, sendToPrinter, usbSupported } from "./usb";
+import { choosePrinter, markNoPrinter, rememberedPrinter, sendToPrinter, usbProblem, usbSupported } from "./usb";
 
 /** Printer settings belong to this device (each tablet has its own printer). */
 export type PrinterSettings = {
@@ -47,7 +47,11 @@ export function usePrinter() {
   const send = useCallback(
     async (bytes: Uint8Array) => {
       const d = await device();
-      if (!d) throw new Error("noPrinter");
+      if (!d) {
+        // This tablet no longer has Chrome's permission for the printer (or it isn't plugged in).
+        markNoPrinter();
+        throw new Error("noPrinter");
+      }
       await sendToPrinter(d, bytes);
     },
     [device],
@@ -100,5 +104,5 @@ export function usePrinter() {
     [settings.mode, settings.drawerOnCash, send],
   );
 
-  return { settings, setSettings, connect, forget, printReceipt, printLines, openDrawer, send, usbSupported };
+  return { settings, setSettings, connect, forget, printReceipt, printLines, openDrawer, send, usbSupported, usbProblem };
 }

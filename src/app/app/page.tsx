@@ -4,15 +4,9 @@ import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
 import { signOut } from "@/app/actions";
 import { getCurrentUser, listMyBusinesses } from "@/modules/tenancy/data";
-import { createClient } from "@/lib/supabase/server";
+import { loadSetupFacts } from "@/modules/setup/data";
+import { SetupChecklist } from "@/components/SetupChecklist";
 
-const CHECKLIST = [
-  { key: "business", path: "" },
-  { key: "menu", path: "menu" },
-  { key: "tables", path: "tables" },
-  { key: "printer", path: "settings?s=printer" },
-  { key: "kitchen", path: "kitchen" },
-] as const;
 
 export default async function OwnerHome() {
   const user = await getCurrentUser();
@@ -23,20 +17,7 @@ export default async function OwnerHome() {
   const t = await getTranslations("dashboard");
   // Checklist for the first outlet the user can open.
   const first = businesses[0]?.outlets[0];
-  const supabase = (await createClient())!;
-  const [menuCount, screenSeen] = first
-    ? await Promise.all([
-        supabase.from("menu_items").select("id", { count: "exact", head: true }).eq("outlet_id", first.id),
-        supabase.from("kitchen_screens").select("id", { count: "exact", head: true }).eq("outlet_id", first.id).not("last_seen_at", "is", null),
-      ])
-    : [{ count: 0 }, { count: 0 }];
-  const done: Record<string, boolean> = {
-    business: true,
-    menu: (menuCount.count ?? 0) > 0,
-    tables: false,
-    printer: false,
-    kitchen: (screenSeen.count ?? 0) > 0,
-  };
+  const facts = first ? await loadSetupFacts(first.id) : null;
   const tr = await getTranslations("roles");
   const tc = await getTranslations("common");
   return (
@@ -78,26 +59,7 @@ export default async function OwnerHome() {
             </article>
           ))}
         </section>
-        <aside className="card h-fit">
-          <h2 className="mb-2 text-lg font-bold">{t("checklistTitle")}</h2>
-          <ol className="m-0 flex list-none flex-col gap-1 p-0">
-            {CHECKLIST.map((c, i) => (
-              <li key={c.key}>
-                <Link href={first ? `/app/o/${first.id}/${c.path}` : "/onboarding"} className="flex items-center gap-2 py-1">
-                  <span
-                    className={`grid size-6 flex-none place-items-center rounded-full text-xs font-bold ${
-                      done[c.key] ? "bg-ok text-white" : "bg-soft text-muted"
-                    }`}
-                  >
-                    {done[c.key] ? "✓" : i + 1}
-                  </span>
-                  <span className="grow">{t(`checklist.${c.key}`)}</span>
-                  {!done[c.key] ? <span aria-hidden className="text-muted">→</span> : null}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </aside>
+        <aside className="h-fit">{first && facts ? <SetupChecklist outletId={first.id} facts={facts} alwaysShow narrow /> : null}</aside>
       </main>
     </>
   );

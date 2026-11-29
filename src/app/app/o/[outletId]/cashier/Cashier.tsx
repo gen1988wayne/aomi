@@ -26,6 +26,8 @@ import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
 import { useFitToScreen } from "@/lib/use-fit-to-screen";
+import { SetupChecklist } from "@/components/SetupChecklist";
+import type { SetupFacts } from "@/modules/setup/checklist";
 
 export type Selected = { label: string; tableId: string | null };
 
@@ -89,7 +91,10 @@ export function Cashier({
   needsPin,
   head,
   help,
+  setup,
 }: {
+  /** Set-up checklist facts (owners and managers only). */
+  setup?: SetupFacts | null;
   /** Page heading (shown on the table grid; the table view uses the space for the bill). */
   head?: ReactNode;
   /** The "?" help button, shown next to the table name in the table view. */
@@ -417,6 +422,7 @@ export function Cashier({
     return (
       <div className="flex flex-col gap-3.5">
         {head ? <div className="-mb-3.5">{head}</div> : null}
+        {setup ? <SetupChecklist outletId={outletId} facts={setup} /> : null}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
           <div className="flex flex-wrap gap-2.5">

@@ -1271,5 +1271,47 @@
       "voids": "Voided receipts",
       "note": "Note"
     }
+  },
+  "setup": {
+    "title": "Go live in 10 minutes",
+    "progress": "{done} of {total} done. Tap Open on the next step.",
+    "doneTitle": "You're ready to go live 🎉",
+    "doneHint": "Everything is set up. Change anything later in Settings.",
+    "hide": "Hide",
+    "open": "Open",
+    "how": "How?",
+    "notNeeded": "Not needed",
+    "steps": {
+      "menu": {
+        "name": "Add your menu",
+        "hint": "Load the sample menu or add your own items."
+      },
+      "receipt": {
+        "name": "Add receipt details",
+        "hint": "Company registration no., address and phone, printed on every receipt."
+      },
+      "taxes": {
+        "name": "Set SST and service charge",
+        "hint": "Leave them at 0 if you don't charge them, then tap Not needed."
+      },
+      "qr": {
+        "name": "Test a QR order",
+        "hint": "Print or open a table's QR code, scan it with your phone and place an order."
+      },
+      "printer": {
+        "name": "Connect the receipt printer",
+        "hint": "On this cashier tablet. Tap Test print and Open drawer."
+      },
+      "kitchen": {
+        "name": "Open the kitchen screen",
+        "hint": "Add a kitchen screen and scan its code on the kitchen tablet."
+      },
+      "payment": {
+        "name": "Take a test payment",
+        "hint": "Open the table with your test order, tap Pay and finish the payment. Void it afterwards if you like."
+      }
+    },
+    "showAll": "Show all {total} steps",
+    "showLess": "Show less"
   }
 }

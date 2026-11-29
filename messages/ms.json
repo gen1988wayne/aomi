@@ -1271,5 +1271,47 @@
       "voids": "Resit dibatalkan",
       "note": "Nota"
     }
+  },
+  "setup": {
+    "title": "Mula beroperasi dalam 10 minit",
+    "progress": "{done} daripada {total} selesai. Tekan Buka pada langkah seterusnya.",
+    "doneTitle": "Anda sedia beroperasi 🎉",
+    "doneHint": "Semua sudah disediakan. Ubah apa-apa kemudian dalam Tetapan.",
+    "hide": "Sembunyi",
+    "open": "Buka",
+    "how": "Bagaimana?",
+    "notNeeded": "Tidak perlu",
+    "steps": {
+      "menu": {
+        "name": "Tambah menu",
+        "hint": "Muat menu contoh atau tambah item sendiri."
+      },
+      "receipt": {
+        "name": "Tambah butiran resit",
+        "hint": "No. pendaftaran syarikat, alamat dan telefon, dicetak pada setiap resit."
+      },
+      "taxes": {
+        "name": "Tetapkan SST dan caj perkhidmatan",
+        "hint": "Biarkan 0 jika tidak dikenakan, kemudian tekan Tidak perlu."
+      },
+      "qr": {
+        "name": "Uji pesanan QR",
+        "hint": "Cetak atau buka kod QR meja, imbas dengan telefon anda dan buat pesanan."
+      },
+      "printer": {
+        "name": "Sambung pencetak resit",
+        "hint": "Pada tablet juruwang ini. Tekan Cetak ujian dan Buka laci."
+      },
+      "kitchen": {
+        "name": "Buka skrin dapur",
+        "hint": "Tambah skrin dapur dan imbas kodnya pada tablet dapur."
+      },
+      "payment": {
+        "name": "Buat bayaran ujian",
+        "hint": "Buka meja dengan pesanan ujian, tekan Bayar dan selesaikan bayaran. Batalkannya selepas itu jika mahu."
+      }
+    },
+    "showAll": "Tunjuk semua {total} langkah",
+    "showLess": "Tunjuk kurang"
   }
 }

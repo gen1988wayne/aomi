@@ -488,7 +488,9 @@
       "sstNo": "SST no. {no}",
       "tel": "Tel: {phone}",
       "offline": "OFFLINE",
-      "offlineNote": "Temporary number. The receipt number is given when back online."
+      "offlineNote": "Temporary number. The receipt number is given when back online.",
+      "billSubtotal": "Bill subtotal",
+      "shareOf": "Share {no} of {count}"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -511,7 +513,8 @@
       "noManagerPin": "No manager PIN is set yet. Ask the owner to set one in Settings → Manager PIN.",
       "shiftOpen": "A shift is already open on this outlet.",
       "shiftClosed": "This shift is already closed.",
-      "amount": "Please enter a valid amount."
+      "amount": "Please enter a valid amount.",
+      "shares": "Split between 2 and 20 people."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -539,7 +542,23 @@
       "waiter": "Calling waiter",
       "bill": "Wants the bill",
       "done": "Done"
-    }
+    },
+    "splitByItem": "By item",
+    "splitEqually": "Equally",
+    "equalHint": "Everyone pays the same share of the whole bill, each with their own payment method and receipt.",
+    "billTotal": "Bill total",
+    "howManyPeople": "How many people?",
+    "personN": "Person {n}",
+    "paymentMethodFor": "Payment method for person {n}",
+    "payShares": "Pay {count} shares",
+    "equalRoundingNote": "Cash shares are rounded to the nearest 5 sen.",
+    "confirmEqualTitle": "Confirm split between {count} people",
+    "confirmEqualBody": "Collect each person's payment, then tap Paid.",
+    "paidPrintAll": "Paid · print receipts",
+    "paidEqualMsg": "Paid in {count} shares (receipts {first} to {last}).",
+    "printAll": "Print all",
+    "receiptsLabel": "Receipts",
+    "voidShares": "This bill was split equally, so all {count} shares will be voided and the items go back to the table."
   },
   "settings": {
     "title": "Settings",

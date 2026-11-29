@@ -21,6 +21,8 @@ export type ReceiptDocLike = {
   methodName?: string;
   cashReceived?: number | null;
   split?: boolean;
+  /** Equal split: this receipt is share `no` of `count`; `lines` are the whole table's items. */
+  share?: { no: number; count: number } | null;
   voided?: boolean;
   /** Paid while offline: receiptNo is a temporary reference. */
   offline?: boolean;
@@ -60,6 +62,8 @@ export type ReceiptLabels = {
   poweredBy: string;
   sstNo: (no: string) => string;
   tel: (phone: string) => string;
+  billSubtotal: string;
+  shareOf: (no: number, count: number) => string;
 };
 
 export type Line =
@@ -93,6 +97,10 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     if (l.options.length) out.push({ kind: "note", text: l.options.map((o) => o.choice).join(", ") });
   }
   out.push({ kind: "rule" });
+  if (doc.share) {
+    out.push({ kind: "pair", left: L.billSubtotal, right: m(doc.lines.reduce((s, l) => s + l.unitPrice * l.qty, 0)) });
+    out.push({ kind: "center", text: L.shareOf(doc.share.no, doc.share.count), bold: true });
+  }
   out.push({ kind: "pair", left: L.subtotal, right: m(doc.subtotal) });
   if (doc.serviceCharge) out.push({ kind: "pair", left: L.service(pct(doc.serviceBp)), right: m(doc.serviceCharge) });
   if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp)), right: m(doc.sst) });

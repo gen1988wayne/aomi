@@ -34,6 +34,8 @@ export function useReceiptLabels(): ReceiptLabels {
     poweredBy: t("poweredBy"),
     sstNo: (no) => t("sstNo", { no }),
     tel: (phone) => t("tel", { phone }),
+    billSubtotal: t("billSubtotal"),
+    shareOf: (no, count) => t("shareOf", { no, count }),
   };
 }
 

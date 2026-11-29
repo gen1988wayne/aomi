@@ -7,6 +7,7 @@ import { BILL_COLUMNS, toBillRow, type BillRow } from "@/modules/cashier/data";
 import { cleanCounterName } from "@/modules/cashier/view";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { optionGroupsSchema } from "@/modules/menu/menu";
+import { MAX_EQUAL_SHARES } from "@/modules/money";
 import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
@@ -32,7 +33,7 @@ async function guard(outletId: string, permission: Permission) {
 function fail(error: { code?: string; hint?: string | null } | null): CashierResult<never> {
   if (error?.code === "42501") return { ok: false, error: "notAllowed" };
   const hint = error?.hint ?? "";
-  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount"].includes(hint)) return { ok: false, error: hint };
+  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount", "shares"].includes(hint)) return { ok: false, error: hint };
   return { ok: false, error: "failed" };
 }
 
@@ -139,6 +140,23 @@ export async function pay(
   if (error) return fail(error);
   const { data: bill } = await g.db.from("bills").select(BILL_COLUMNS).eq("id", billId as string).single();
   return done(outletId, toBillRow(bill as Record<string, unknown>));
+}
+
+/** Split the whole table's bill equally; methodIds[i] is person i's payment. Returns one receipt per person. */
+export async function payEqual(outletId: string, tableLabel: string, methodIds: string[], clientRef: string): Promise<CashierResult<BillRow[]>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (
+    !uuid.safeParse(clientRef).success ||
+    !z.array(z.string().regex(/^[a-z0-9_-]{1,40}$/)).min(2).max(MAX_EQUAL_SHARES).safeParse(methodIds).success ||
+    !z.string().min(1).max(60).safeParse(tableLabel).success
+  ) {
+    return { ok: false, error: "invalid" };
+  }
+  const { data: ids, error } = await g.db.rpc("pay_bill_equal", { p_client_ref: clientRef, p_outlet: outletId, p_table_label: tableLabel, p_methods: methodIds });
+  if (error) return fail(error);
+  const { data: rows } = await g.db.from("bills").select(BILL_COLUMNS).in("id", ids as string[]).order("share_no");
+  return done(outletId, (rows ?? []).map((r) => toBillRow(r as Record<string, unknown>)));
 }
 
 export async function voidBill(outletId: string, billId: string, reason: string, note: string, pin: string | null): Promise<CashierResult> {

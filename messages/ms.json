@@ -488,7 +488,9 @@
       "sstNo": "No. SST {no}",
       "tel": "Tel: {phone}",
       "offline": "LUAR TALIAN",
-      "offlineNote": "Nombor sementara. Nombor resit diberi apabila kembali dalam talian."
+      "offlineNote": "Nombor sementara. Nombor resit diberi apabila kembali dalam talian.",
+      "billSubtotal": "Subjumlah bil",
+      "shareOf": "Bahagian {no} daripada {count}"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -511,7 +513,8 @@
       "noManagerPin": "Belum ada PIN pengurus. Minta pemilik tetapkan dalam Tetapan → PIN pengurus.",
       "shiftOpen": "Syif sudah dibuka di cawangan ini.",
       "shiftClosed": "Syif ini sudah ditutup.",
-      "amount": "Sila masukkan jumlah yang sah."
+      "amount": "Sila masukkan jumlah yang sah.",
+      "shares": "Bahagi antara 2 hingga 20 orang."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -539,7 +542,23 @@
       "waiter": "Panggil pelayan",
       "bill": "Minta bil",
       "done": "Selesai"
-    }
+    },
+    "splitByItem": "Ikut item",
+    "splitEqually": "Sama rata",
+    "equalHint": "Setiap orang bayar bahagian yang sama daripada seluruh bil, masing-masing dengan cara bayaran dan resit sendiri.",
+    "billTotal": "Jumlah bil",
+    "howManyPeople": "Berapa orang?",
+    "personN": "Orang {n}",
+    "paymentMethodFor": "Cara bayaran untuk orang {n}",
+    "payShares": "Bayar {count} bahagian",
+    "equalRoundingNote": "Bahagian tunai dibundarkan kepada 5 sen terdekat.",
+    "confirmEqualTitle": "Sahkan bahagi antara {count} orang",
+    "confirmEqualBody": "Terima bayaran setiap orang, kemudian tekan Dibayar.",
+    "paidPrintAll": "Dibayar · cetak resit",
+    "paidEqualMsg": "Dibayar dalam {count} bahagian (resit {first} hingga {last}).",
+    "printAll": "Cetak semua",
+    "receiptsLabel": "Resit",
+    "voidShares": "Bil ini dibahagi sama rata, jadi kesemua {count} bahagian akan dibatalkan dan item kembali ke meja."
   },
   "settings": {
     "title": "Tetapan",

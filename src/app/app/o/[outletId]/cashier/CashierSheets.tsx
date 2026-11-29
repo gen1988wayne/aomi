@@ -5,8 +5,8 @@ import { Qty } from "@/components/ItemPicker";
 import { Sheet } from "@/components/Sheet";
 import type { BillRow, CashierData, ReceiptInfo } from "@/modules/cashier/data";
 import { cleanCounterName, type GridEntry, type OpenLine, type OpenOrder, type TableBill } from "@/modules/cashier/view";
-import { calcTotals, formatMoney, toDecimalString, type CurrencyCode } from "@/modules/money";
-import { cancelOrder, moveTable, pay, removeLine, voidBill } from "./actions";
+import { calcTotals, formatMoney, MAX_EQUAL_SHARES, splitEqually, toDecimalString, type CurrencyCode } from "@/modules/money";
+import { cancelOrder, moveTable, pay, payEqual, removeLine, voidBill } from "./actions";
 import { useCashierText, type Selected } from "./Cashier";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import { printWithDialog, Receipt, useReceiptDate, useReceiptLabels, type ReceiptDoc } from "./Receipt";
@@ -59,7 +59,9 @@ export function ReasonSheet({
           table: text.tableName(target.order.tableLabel),
         })
       : target.kind === "void"
-        ? t("voidSub")
+        ? target.bill.shareCount
+          ? `${t("voidSub")} ${t("voidShares", { count: target.bill.shareCount })}`
+          : t("voidSub")
         : null;
 
   function confirm() {
@@ -143,11 +145,55 @@ export function SplitSheet({
   bill,
   onClose,
   onPaid,
+  onPaidEqual,
 }: {
   outletId: string;
   data: CashierData;
   bill: TableBill;
   onClose: () => void;
+  onPaid: (b: BillRow) => void;
+  onPaidEqual: (bills: BillRow[], print: boolean) => void;
+}) {
+  const [mode, setMode] = useState<"items" | "equal">("items");
+  return mode === "equal" ? (
+    <EqualSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={setMode} onPaid={onPaidEqual} />
+  ) : (
+    <ItemSplit outletId={outletId} data={data} bill={bill} onClose={onClose} onMode={setMode} onPaid={onPaid} />
+  );
+}
+
+function SplitModes({ mode, onMode }: { mode: "items" | "equal"; onMode: (m: "items" | "equal") => void }) {
+  const t = useTranslations("cashier");
+  return (
+    <div className="grid grid-cols-2 gap-1 rounded-xl bg-soft p-1" role="tablist">
+      {(["items", "equal"] as const).map((m) => (
+        <button
+          key={m}
+          role="tab"
+          aria-selected={mode === m}
+          onClick={() => onMode(m)}
+          className={`min-h-10 rounded-[9px] px-2 text-sm font-bold ${mode === m ? "bg-card text-brand shadow-sm" : "text-muted"}`}
+        >
+          {t(m === "items" ? "splitByItem" : "splitEqually")}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ItemSplit({
+  outletId,
+  data,
+  bill,
+  onClose,
+  onMode,
+  onPaid,
+}: {
+  outletId: string;
+  data: CashierData;
+  bill: TableBill;
+  onClose: () => void;
+  onMode: (m: "items" | "equal") => void;
   onPaid: (b: BillRow) => void;
 }) {
   const t = useTranslations("cashier");
@@ -215,6 +261,7 @@ export function SplitSheet({
         </>
       }
     >
+      <SplitModes mode="items" onMode={onMode} />
       <p className="m-0 text-sm text-muted">{t("splitHint")}</p>
       <div className="flex flex-wrap gap-2">
         <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={() => setPicks(Object.fromEntries(lines.map(({ l }) => [l.id, l.qty])))}>
@@ -277,6 +324,132 @@ export function SplitSheet({
           </button>
         ))}
       </div>
+      {error ? <p role="alert" className="m-0 font-semibold text-bad">{error}</p> : null}
+    </Sheet>
+  );
+}
+
+function EqualSplit({
+  outletId,
+  data,
+  bill,
+  onClose,
+  onMode,
+  onPaid,
+}: {
+  outletId: string;
+  data: CashierData;
+  bill: TableBill;
+  onClose: () => void;
+  onMode: (m: "items" | "equal") => void;
+  onPaid: (bills: BillRow[], print: boolean) => void;
+}) {
+  const t = useTranslations("cashier");
+  const tc = useTranslations("common");
+  const text = useCashierText(data.methods);
+  const methods = data.methods.filter((m) => m.on);
+  const [people, setPeople] = useState<string[]>(() => Array(2).fill(methods[0]?.id ?? ""));
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const [ref] = useState(() => crypto.randomUUID());
+  const printer = usePrinter();
+  const cur = data.currency;
+  const isCash = (id: string) => !!methods.find((m) => m.id === id)?.cash;
+  const shares = splitEqually(bill.subtotal, data.tax, cur, people.map(isCash));
+  const whole = calcTotals(bill.subtotal, data.tax, cur, false);
+
+  function setCount(n: number) {
+    const k = Math.min(MAX_EQUAL_SHARES, Math.max(2, n));
+    setPeople((p) => (k <= p.length ? p.slice(0, k) : [...p, ...Array(k - p.length).fill(p[p.length - 1] ?? methods[0]?.id ?? "")]));
+  }
+
+  function doPay(print: boolean) {
+    start(async () => {
+      const r = await payEqual(outletId, bill.label, people, ref);
+      if (r.ok) {
+        if (r.data!.some((b) => b.isCash)) void printer.openDrawer();
+        onPaid(r.data!, print);
+      } else {
+        setConfirming(false);
+        setError(t(`errors.${r.error}` as "errors.failed"));
+      }
+    });
+  }
+
+  if (confirming) {
+    return (
+      <Sheet
+        title={t("confirmEqualTitle", { count: people.length })}
+        onClose={() => setConfirming(false)}
+        footer={
+          <>
+            <button className="btn btn-sec" onClick={() => setConfirming(false)}>
+              {tc("cancel")}
+            </button>
+            <div className="grow" />
+            <button className="btn btn-sec" disabled={pending} onClick={() => doPay(false)}>
+              {t("paidNoPrint")}
+            </button>
+            <button className="btn" disabled={pending} onClick={() => doPay(true)}>
+              {t("paidPrintAll")}
+            </button>
+          </>
+        }
+      >
+        <p className="m-0 text-sm text-muted">{t("confirmEqualBody")}</p>
+        {shares.map((sh, i) => (
+          <Row key={i} a={`${t("personN", { n: i + 1 })} · ${text.methodName(people[i])}`} b={formatMoney(sh.total, cur)} />
+        ))}
+      </Sheet>
+    );
+  }
+
+  return (
+    <Sheet
+      title={t("splitTitle", { table: text.tableName(bill.label) })}
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn btn-sec" onClick={onClose}>
+            {tc("cancel")}
+          </button>
+          <div className="grow" />
+          <button className="btn min-h-14 text-lg" disabled={!methods.length || pending} onClick={() => setConfirming(true)}>
+            {t("payShares", { count: people.length })}
+          </button>
+        </>
+      }
+    >
+      <SplitModes mode="equal" onMode={onMode} />
+      <p className="m-0 text-sm text-muted">{t("equalHint")}</p>
+      <div className="flex justify-between text-[17px]">
+        <b>{t("billTotal")}</b>
+        <b className="tabular-nums">{formatMoney(whole.total, cur)}</b>
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="font-semibold">{t("howManyPeople")}</span>
+        <Qty value={people.length} min={2} onChange={setCount} />
+      </div>
+      {shares.map((sh, i) => (
+        <div key={i} className="flex flex-wrap items-center gap-2.5 border-b border-line pb-2">
+          <b className="min-w-[9ch]">{t("personN", { n: i + 1 })}</b>
+          <select
+            className="inp min-h-10 w-auto grow py-1.5"
+            aria-label={t("paymentMethodFor", { n: i + 1 })}
+            value={people[i]}
+            onChange={(e) => setPeople((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
+          >
+            {methods.map((m) => (
+              <option key={m.id} value={m.id}>
+                {text.methodName(m.id, m.name)}
+              </option>
+            ))}
+          </select>
+          <b className="min-w-[10ch] text-right text-[17px] tabular-nums">{formatMoney(sh.total, cur)}</b>
+        </div>
+      ))}
+      {shares.some((sh) => sh.rounding) ? <p className="m-0 text-[13px] text-muted">{t("equalRoundingNote")}</p> : null}
       {error ? <p role="alert" className="m-0 font-semibold text-bad">{error}</p> : null}
     </Sheet>
   );
@@ -389,13 +562,16 @@ export function CounterSheet({ onClose, onOpen }: { onClose: () => void; onOpen:
 }
 
 export function ReceiptSheet({
-  doc,
+  doc: firstDoc,
+  more,
   info,
   currency,
   autoPrint,
   onClose,
 }: {
   doc: ReceiptDoc;
+  /** Further receipts shown with this one (equal-split shares). */
+  more?: ReceiptDoc[];
   info: ReceiptInfo;
   currency: CurrencyCode;
   autoPrint: boolean;
@@ -406,18 +582,31 @@ export function ReceiptSheet({
   const labels = useReceiptLabels();
   const date = useReceiptDate();
   const [status, setStatus] = useState<string | null>(null);
-  const print = useCallback(async () => {
-    setStatus(null);
-    const r = await printer.printReceipt(doc, info, currency, labels, date(doc.at), printWithDialog);
-    setStatus(r === "usb" ? t("printedUsb") : r === "usbFailed" ? t("printerUnreachable") : null);
-  }, [printer, doc, info, currency, labels, date, t]);
+  const [all] = useState(() => [firstDoc, ...(more ?? [])]);
+  const [index, setIndex] = useState(0);
+  const doc = all[Math.min(index, all.length - 1)];
+  const usb = printer.settings.mode === "usb";
+  const printDocs = useCallback(
+    async (docs: ReceiptDoc[]) => {
+      setStatus(null);
+      let r = "dialog";
+      for (const d of docs) {
+        r = await printer.printReceipt(d, info, currency, labels, date(d.at), printWithDialog);
+        if (r !== "usb") break;
+      }
+      setStatus(r === "usb" ? t("printedUsb") : r === "usbFailed" ? t("printerUnreachable") : null);
+    },
+    [printer, info, currency, labels, date, t],
+  );
+  const print = useCallback(() => printDocs([doc]), [printDocs, doc]);
   const started = useRef(false);
   useEffect(() => {
     if (autoPrint && !started.current) {
       started.current = true;
-      void print();
+      // USB prints every share; the print dialog can only do the one on screen.
+      void printDocs(usb ? all : [all[0]]);
     }
-  }, [autoPrint, print]);
+  }, [autoPrint, printDocs, usb, all]);
   return (
     <Sheet
       title={doc.kind === "prebill" ? t("receipt.prebill") : t("receipt.receipt")}
@@ -427,6 +616,11 @@ export function ReceiptSheet({
           <button className="btn btn-sec" onClick={print}>
             {t("print")}
           </button>
+          {all.length > 1 && usb ? (
+            <button className="btn btn-sec" onClick={() => void printDocs(all)}>
+              {t("printAll")}
+            </button>
+          ) : null}
           <div className="grow" />
           <button className="btn" onClick={onClose}>
             {t("done")}
@@ -438,6 +632,21 @@ export function ReceiptSheet({
         <p role="status" className="m-0 rounded-xl bg-soft p-2.5 text-center text-sm font-semibold">
           {status}
         </p>
+      ) : null}
+      {all.length > 1 ? (
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t("receiptsLabel")}>
+          {all.map((d, i) => (
+            <button
+              key={d.receiptNo ?? i}
+              role="tab"
+              aria-selected={i === index}
+              onClick={() => setIndex(i)}
+              className={`min-h-9 rounded-full border px-3 text-sm font-bold ${i === index ? "border-brand bg-brand text-brand-ink" : "border-line bg-card"}`}
+            >
+              {t("personN", { n: i + 1 })}
+            </button>
+          ))}
+        </div>
       ) : null}
       <div className="bg-soft p-3">
         <Receipt doc={doc} info={info} currency={currency} />

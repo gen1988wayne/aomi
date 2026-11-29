@@ -5,6 +5,7 @@ const L: ReceiptLabels = {
   receipt: "RECEIPT", receiptSplit: "RECEIPT (SPLIT)", prebill: "BILL (NOT PAID)", voided: "VOIDED", offline: "OFFLINE", offlineNote: "Number given when online", receiptNo: "Receipt no.", table: "Table", date: "Date",
   orders: "Orders", subtotal: "Subtotal", service: (p) => `Service ${p}`, sst: (p) => `SST ${p}`, rounding: "Rounding", total: (s) => `TOTAL (${s})`,
   paidBy: "Paid by", cashReceived: "Cash", change: "Change", thanks: "Thank you!", poweredBy: "Powered by AOMI", sstNo: (n) => `SST ${n}`, tel: (p) => `Tel ${p}`,
+  billSubtotal: "Bill subtotal", shareOf: (n, c) => `Share ${n} of ${c}`,
 };
 const info = { businessName: "Leafy", logoPath: "x/y/z.png", companyRegNo: "2026 (1-A)", sstRegNo: null, address: "12 Jalan Telawi\n\nBangsar", phone: "03-1", footer: null, showPoweredBy: true };
 const doc = {
@@ -18,6 +19,18 @@ describe("offline receipts", () => {
     const lines = receiptLines({ ...doc, receiptNo: "OFF-1A2B3C", offline: true }, info, "MYR", L, "d");
     expect(lines.find((l) => l.kind === "center" && l.text.startsWith("RECEIPT"))).toMatchObject({ text: "RECEIPT · OFFLINE" });
     expect(lines.some((l) => l.kind === "note" && l.text === "Number given when online")).toBe(true);
+  });
+});
+
+describe("equal-split receipts", () => {
+  it("show the whole bill's items, then this person's share", () => {
+    const lines = receiptLines({ ...doc, lines: [{ name: "Platter", options: [], unitPrice: 5000, qty: 2 }], subtotal: 3334, share: { no: 1, count: 3 } }, info, "MYR", L, "d");
+    const texts = lines.map((l) => (l.kind === "pair" ? `${l.left}=${l.right}` : l.kind === "center" ? l.text : l.kind));
+    const at = (t: string) => texts.indexOf(t);
+    expect(at("2 x Platter=100.00")).toBeGreaterThan(0);
+    expect(at("Bill subtotal=100.00")).toBeGreaterThan(at("2 x Platter=100.00"));
+    expect(at("Share 1 of 3")).toBeGreaterThan(at("Bill subtotal=100.00"));
+    expect(at("Subtotal=33.34")).toBeGreaterThan(at("Share 1 of 3"));
   });
 });
 

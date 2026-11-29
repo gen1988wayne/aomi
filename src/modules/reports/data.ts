@@ -14,7 +14,7 @@ export async function loadReportBills(outletId: string, sinceIso: string): Promi
   const since = unlimited ? sinceIso : sinceIso > floor ? sinceIso : floor;
   const { data, error } = await db
     .from("bills")
-    .select("receipt_no, paid_at, table_label, split, method_id, method_name, subtotal, service_charge, sst, rounding, total, order_nos, items, voided_at")
+    .select("receipt_no, paid_at, table_label, split, method_id, method_name, subtotal, service_charge, sst, rounding, total, order_nos, items, voided_at, share_no")
     .eq("outlet_id", outletId)
     .gte("paid_at", since)
     .order("paid_at")
@@ -35,7 +35,8 @@ export async function loadReportBills(outletId: string, sinceIso: string): Promi
       rounding: b.rounding,
       total: b.total,
       orderNos: b.order_nos,
-      items: (b.items as { name: string; qty: number; unitPrice: number }[]).map((i) => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice })),
+      // Equal-split shares all list the table's items; count them once (on share 1).
+      items: ((b.share_no ?? 1) > 1 ? [] : (b.items as { name: string; qty: number; unitPrice: number }[])).map((i) => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice })),
       voided: !!b.voided_at,
     })),
   };

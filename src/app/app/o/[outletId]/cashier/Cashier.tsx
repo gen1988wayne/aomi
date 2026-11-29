@@ -32,7 +32,7 @@ export type Sheet =
   | { kind: "split" }
   | { kind: "move" }
   | { kind: "counter" }
-  | { kind: "receipt"; doc: ReceiptDoc; autoPrint: boolean }
+  | { kind: "receipt"; doc: ReceiptDoc; more?: ReceiptDoc[]; autoPrint: boolean }
   | { kind: "openShift" }
   | { kind: "shift" }
   | { kind: "shiftReport"; shift: ShiftSummary };
@@ -71,6 +71,7 @@ export function billToDoc(b: BillRow, tableName: string, methodName: string): Re
     methodName,
     cashReceived: b.cashReceived,
     split: b.split,
+    share: b.shareNo && b.shareCount ? { no: b.shareNo, count: b.shareCount } : null,
     voided: !!b.voidedAt,
   };
 }
@@ -171,6 +172,10 @@ export function Cashier({
         setMsg({ text: t(`errors.${r.error}` as "errors.failed"), bad: true });
       }
     });
+  }
+  // A fully paid table no longer needs its "Request bill" alert.
+  function clearBillCalls(label: string) {
+    waitingCalls.filter((c) => c.tableLabel === label && c.kind === "bill").forEach(markCallDone);
   }
   const callList = (list: TableCall[]) =>
     list.length ? (
@@ -321,6 +326,14 @@ export function Cashier({
           bill={bill}
           onClose={() => setSheet(null)}
           onPaid={(b) => setSheet({ kind: "receipt", doc: billToDoc(b, text.tableName(b.tableLabel), text.methodName(b.methodId, b.methodName)), autoPrint: false })}
+          onPaidEqual={(bs, print) => {
+            const docs = bs.map((b) => billToDoc(b, text.tableName(b.tableLabel), text.methodName(b.methodId, b.methodName)));
+            if (bs[0]) clearBillCalls(bs[0].tableLabel);
+            setSel(null);
+            setCart(EMPTY);
+            setMsg({ text: t("paidEqualMsg", { count: bs.length, first: bs[0]?.receiptNo ?? "", last: bs[bs.length - 1]?.receiptNo ?? "" }) });
+            setSheet({ kind: "receipt", doc: docs[0], more: docs.slice(1), autoPrint: print });
+          }}
         />
       ) : null}
       {sheet?.kind === "move" && sel ? (
@@ -375,7 +388,7 @@ export function Cashier({
         <ShiftReportSheet shift={sheet.shift} outletName={data.receipt.outletName} currency={cur} methods={data.methods} onClose={() => setSheet(null)} />
       ) : null}
       {sheet?.kind === "receipt" ? (
-        <ReceiptSheet doc={sheet.doc} info={data.receipt} currency={cur} autoPrint={sheet.autoPrint} onClose={() => setSheet(null)} />
+        <ReceiptSheet doc={sheet.doc} more={sheet.more} info={data.receipt} currency={cur} autoPrint={sheet.autoPrint} onClose={() => setSheet(null)} />
       ) : null}
     </>
   );
@@ -477,7 +490,7 @@ export function Cashier({
                     <tr key={b.id} className={b.voidedAt ? "text-muted line-through" : ""}>
                       <td className="border-b border-line px-2.5 py-2 whitespace-nowrap">
                         {b.receiptNo}
-                        {b.split ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold no-underline">{t("split")}</span> : null}
+                        {b.split ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold no-underline">{b.shareNo ? `${t("split")} ${b.shareNo}/${b.shareCount}` : t("split")}</span> : null}
                         {b.voidedAt ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-bad">{t("voided")}</span> : null}
                       </td>
                       <td className="border-b border-line px-2.5 py-2">{text.tableName(b.tableLabel)}</td>
@@ -662,6 +675,7 @@ export function Cashier({
                 if (print) setSheet({ kind: "receipt", doc, autoPrint: true });
               }}
               onPaid={(b, print) => {
+                clearBillCalls(b.tableLabel);
                 setSel(null);
                 setCart(EMPTY);
                 setMsg({ text: t("paidMsg", { no: b.receiptNo }) });

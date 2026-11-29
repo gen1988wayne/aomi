@@ -488,7 +488,9 @@
       "sstNo": "SST 号码 {no}",
       "tel": "电话：{phone}",
       "offline": "离线",
-      "offlineNote": "临时编号，联网后会分配正式收据号。"
+      "offlineNote": "临时编号，联网后会分配正式收据号。",
+      "billSubtotal": "账单小计",
+      "shareOf": "第 {no} 份，共 {count} 份"
     },
     "errors": {
       "notAllowed": "您没有权限进行此操作。",
@@ -511,7 +513,8 @@
       "noManagerPin": "还没有设置经理密码。请老板在 设置 → 经理密码 中设置。",
       "shiftOpen": "此分店已经有一个班次在进行中。",
       "shiftClosed": "此班次已经结束。",
-      "amount": "请输入有效的金额。"
+      "amount": "请输入有效的金额。",
+      "shares": "请在 2 到 20 人之间平分。"
     },
     "printedUsb": "已发送到收据打印机。",
     "printerUnreachable": "USB 打印机没有响应，请检查线缆和电源。已改为打开打印窗口。",
@@ -539,7 +542,23 @@
       "waiter": "呼叫服务员",
       "bill": "要结账",
       "done": "已处理"
-    }
+    },
+    "splitByItem": "按菜品",
+    "splitEqually": "平均分",
+    "equalHint": "每人平分整张账单，各自选择付款方式并拿到自己的收据。",
+    "billTotal": "账单总额",
+    "howManyPeople": "几个人？",
+    "personN": "第 {n} 人",
+    "paymentMethodFor": "第 {n} 人的付款方式",
+    "payShares": "支付 {count} 份",
+    "equalRoundingNote": "现金付款的份额会四舍五入到最接近的 5 仙。",
+    "confirmEqualTitle": "确认由 {count} 人平分",
+    "confirmEqualBody": "向每个人收款后，再点「已付款」。",
+    "paidPrintAll": "已付款 · 打印收据",
+    "paidEqualMsg": "已分 {count} 份付款（收据 {first} 至 {last}）。",
+    "printAll": "全部打印",
+    "receiptsLabel": "收据",
+    "voidShares": "此账单是平均分付的，所有 {count} 份都会作废，菜品回到该桌。"
   },
   "settings": {
     "title": "设置",

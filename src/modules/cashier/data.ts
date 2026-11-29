@@ -38,6 +38,9 @@ export type BillRow = {
   items: { name: string; name_zh: string; options: { choice: string }[]; unitPrice: number; qty: number }[];
   paidAt: string;
   voidedAt: string | null;
+  /** Equal split: share number and number of people, else null. */
+  shareNo: number | null;
+  shareCount: number | null;
 };
 
 export type CancelledOrder = { id: string; orderNo: string; tableLabel: string; createdAt: string; reason: string; note: string; subtotal: number };
@@ -66,7 +69,7 @@ export type CashierData = {
 };
 
 export const BILL_COLUMNS =
-  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at";
+  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at, share_no, share_count";
 
 export function toBillRow(b: Record<string, unknown>): BillRow {
   return {
@@ -89,6 +92,8 @@ export function toBillRow(b: Record<string, unknown>): BillRow {
     items: b.items as BillRow["items"],
     paidAt: b.paid_at as string,
     voidedAt: b.voided_at as string | null,
+    shareNo: (b.share_no as number | null) ?? null,
+    shareCount: (b.share_count as number | null) ?? null,
   };
 }
 
@@ -122,7 +127,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       .is("cancelled_at", null)
       .gte("created_at", since)
       .order("created_at"),
-    db.from("bills").select(BILL_COLUMNS).eq("outlet_id", outletId).gte("paid_at", today).order("paid_at", { ascending: false }),
+    db.from("bills").select(BILL_COLUMNS).eq("outlet_id", outletId).gte("paid_at", today).order("paid_at", { ascending: false }).order("receipt_no", { ascending: false }),
     db.from("orders").select("id, order_no, table_label, created_at, cancel_reason, cancel_note, subtotal").eq("outlet_id", outletId).gte("cancelled_at", today).order("cancelled_at", { ascending: false }),
     db.from("order_line_removals").select("id, name, qty, unit_price, reason, note, removed_at").eq("outlet_id", outletId).gte("removed_at", today).order("removed_at", { ascending: false }),
     db.rpc("has_addon", { p_outlet: outletId, p_addon: "remove_branding" }),

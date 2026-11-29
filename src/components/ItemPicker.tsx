@@ -49,7 +49,11 @@ export function ItemPicker({
 }) {
   const t = useTranslations("customer");
   const locale = useLocale() as Locale;
-  const [sel, setSel] = useState<Selection>(item.optionGroups.map(() => []));
+  // Required single-choice groups start on their first choice when it costs nothing extra
+  // (e.g. Regular, Hot), so most items are one tap. Paid choices are never picked for the customer.
+  const [sel, setSel] = useState<Selection>(() =>
+    item.optionGroups.map((g) => (g.required && g.maxPicks === 1 && g.choices[0]?.price === 0 ? [0] : [])),
+  );
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
   const [missing, setMissing] = useState<number | null>(null);
@@ -59,7 +63,10 @@ export function ItemPicker({
 
   function add() {
     if (!priced.ok) {
-      setMissing(priced.issues[0].group);
+      const gi = priced.issues[0].group;
+      setMissing(gi);
+      // The group may be further down the sheet: bring it into view so the message is seen.
+      document.getElementById(`opt-group-${gi}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     onAdd({ itemId: item.id, selection: sel, qty, note: note.trim() });
@@ -78,7 +85,7 @@ export function ItemPicker({
       {photo ? <div className="h-[200px] rounded-[14px] bg-cover bg-center" style={{ backgroundImage: `url("${photo}")` }} /> : null}
       {item.description ? <p className="m-0 text-muted">{item.description}</p> : null}
       {item.optionGroups.map((g, gi) => (
-        <div key={gi} className="flex flex-col gap-2" role={g.maxPicks > 1 ? "group" : "radiogroup"} aria-label={pickLocalized(g, "name", locale)}>
+        <div key={gi} id={`opt-group-${gi}`} className="flex flex-col gap-2" role={g.maxPicks > 1 ? "group" : "radiogroup"} aria-label={pickLocalized(g, "name", locale)}>
           <div className="flex items-center justify-between">
             <b>{pickLocalized(g, "name", locale)}</b>
             <span

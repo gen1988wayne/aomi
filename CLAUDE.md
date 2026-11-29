@@ -147,7 +147,7 @@ Founding offer idea: first 50 cafes 30% off for life.
 ## Decisions so far (confirmed with the owner)
 
 - Stack: Next.js + TypeScript + Supabase (Postgres/RLS, Auth, Realtime, Storage). See README.md.
-- Payment gateway: decided later; keep payments behind the shared payments module.
+- Payment gateway: **HitPay** (chosen 29 Nov 2026), for both pay-at-table (each cafe connects its own HitPay account via HitPay's Platform API / OAuth) and AOMI subscription billing. Fiuu is the possible second option. **Built last**, after the pilot flow is smooth (owner's decision); until then the cashier records the payment method manually. Keep payments behind the shared payments module.
 - Money: integer sen/cents everywhere, rates in basis points; logic lives in `src/modules/money` with tests.
 - Shared modules live in `src/modules/*`; product screens in `src/app`.
 - Every tenant table gets RLS policies plus tests in `supabase/tests/rls_test.sql` (`npm run test:db`).

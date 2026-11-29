@@ -33,7 +33,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "kitchen", group: "daily", steps: 6, screen: "kitchen", related: ["customer-qr", "cashier"] },
   { id: "reports", group: "daily", steps: 4, screen: "reports", related: ["shift"] },
   { id: "offline", group: "daily", steps: 3, screen: "cashier", related: ["printer"] },
-  { id: "printer", group: "setup", steps: 4, screen: "settings?s=printer", related: ["payment", "offline"] },
+  { id: "printer", group: "setup", steps: 6, screen: "settings?s=printer", related: ["payment", "offline"] },
   { id: "payments-taxes", group: "setup", steps: 4, screen: "settings?s=payments", related: ["payment"] },
   { id: "staff", group: "setup", steps: 4, screen: "settings?s=staff", related: ["cancel-void"] },
   { id: "features", group: "setup", steps: 3, screen: "settings?s=features", related: ["split-bill", "customer-qr"] },

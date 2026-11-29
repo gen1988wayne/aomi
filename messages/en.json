@@ -241,7 +241,9 @@
         "s1": "On the cashier tablet, go to Settings → Printer.",
         "s2": "Choose how your printer connects: USB cable, Epson on Wi-Fi / LAN, or another brand through the RawBT app.",
         "s3": "Follow the picture steps, then tap Test print and Open drawer.",
-        "s4": "Printer not answering? Close other AOMI tabs, check the power, paper and lid, and try again. The message tells you what's wrong."
+        "s4": "Only one USB-C port on the tablet? Use a USB-C hub with PD charging: charger into the PD port, printer into USB-A, hub into the tablet. Plug the charger in first.",
+        "s5": "Printer not found or stops after a while? Turn on OTG (Settings → More connections → OTG) and check the cable.",
+        "s6": "Printer not answering? Close other AOMI tabs, check the power, paper and lid, and try again. The message tells you what's wrong."
       },
       "payments-taxes": {
         "title": "Payment methods, SST and service charge",
@@ -966,7 +968,7 @@
         },
         "tapConnect": {
           "title": "Connect in AOMI",
-          "text": "Tap Connect USB printer, choose your printer in the list and tap Connect. If Android asks which app to open, choose Chrome."
+          "text": "Tap Connect USB printer, choose your printer in the list and tap Connect. If Android asks which app to open, choose Chrome. Nothing found? Turn on OTG (Settings → More connections → OTG); on some tablets it switches off after a while."
         },
         "testPrint": {
           "title": "Test",
@@ -1015,6 +1017,10 @@
         "lanMatch": {
           "title": "Same network as the tablet",
           "text": "On the tablet: Settings → Wi-Fi → tap your network to see its IP, e.g. 192.168.1.23. The first three numbers must match the printer's (192.168.1.x). If not, set the printer to a fixed IP such as 192.168.1.200 with Xprinter's free PC tool (printer connected to a laptop by USB). Don't use the router's Guest Wi-Fi: it blocks printers."
+        },
+        "pdHub": {
+          "title": "Keep the tablet charging",
+          "text": "The tablet has one USB-C port. Use a USB-C hub with PD charging (Ugreen, Baseus, Orico…): charger into the hub's PD port, printer into its USB-A port, hub into the tablet. Plug the charger in first and check the battery shows charging."
         }
       },
       "recommendTitle": "Recommended printers",
@@ -1047,7 +1053,8 @@
         "portable": "Battery + Bluetooth, via RawBT on Android. Not for the kitchen: it must stay paired with a phone.",
         "cloud": "Best for kitchens: will print orders by itself over the internet, no tablet needed (cloud printing coming soon).",
         "network": "Also works on iPad over Wi-Fi / LAN."
-      }
+      },
+      "findHub": "Find a PD hub on Shopee"
     },
     "pin": {
       "title": "Manager PIN",

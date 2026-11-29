@@ -17,12 +17,12 @@ const noSubscribe = () => () => {};
 
 /** How the printer reaches the tablet; each has its own picture steps. */
 type Flow = "usb" | "epson" | "rawbt" | "builtIn";
-type Action = "connectUsb" | "address" | "trust" | "playStore" | "useBridge" | "test";
+type Action = "connectUsb" | "address" | "trust" | "playStore" | "useBridge" | "test" | "shopeeHub";
 /** `words` picks other words for the same picture (key under settings.printer.art). */
 type Step = { art: ArtId; action?: Action; words?: string };
 
 const FLOWS: Record<Flow, Step[]> = {
-  usb: [{ art: "power" }, { art: "paper" }, { art: "usbCable" }, { art: "drawerCable" }, { art: "tapConnect", action: "connectUsb" }, { art: "testPrint", action: "test" }],
+  usb: [{ art: "power" }, { art: "paper" }, { art: "usbCable" }, { art: "pdHub", action: "shopeeHub" }, { art: "drawerCable" }, { art: "tapConnect", action: "connectUsb" }, { art: "testPrint", action: "test" }],
   epson: [
     { art: "power" },
     { art: "paper" },
@@ -181,6 +181,12 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
           </button>
         ) : (
           <p className="m-0 text-sm font-semibold text-warn">{t("androidOnly")}</p>
+        );
+      case "shopeeHub":
+        return (
+          <a className="btn btn-sec w-fit max-w-full whitespace-normal" href={shopeeSearchUrl("USB-C hub PD charging")} target="_blank" rel="noreferrer">
+            {t("findHub")}
+          </a>
         );
       case "test":
         return (

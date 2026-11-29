@@ -241,7 +241,9 @@
         "s1": "Pada tablet juruwang, pergi ke Tetapan → Pencetak.",
         "s2": "Pilih cara pencetak disambung: kabel USB, Epson melalui Wi-Fi / LAN, atau jenama lain melalui aplikasi RawBT.",
         "s3": "Ikut langkah bergambar, kemudian tekan Cetak ujian dan Buka laci.",
-        "s4": "Pencetak tidak menjawab? Tutup tab AOMI lain, semak kuasa, kertas dan penutup, dan cuba lagi. Mesej akan memberitahu masalahnya."
+        "s4": "Tablet hanya ada satu port USB-C? Guna hab USB-C dengan cas PD: pengecas ke port PD, pencetak ke USB-A, hab ke tablet. Pasang pengecas dahulu.",
+        "s5": "Pencetak tidak dijumpai atau berhenti selepas beberapa ketika? Hidupkan OTG (Tetapan → Lagi sambungan → OTG) dan semak kabel.",
+        "s6": "Pencetak tidak menjawab? Tutup tab AOMI lain, semak kuasa, kertas dan penutup, dan cuba lagi. Mesej akan memberitahu masalahnya."
       },
       "payments-taxes": {
         "title": "Cara bayaran, SST dan caj perkhidmatan",
@@ -966,7 +968,7 @@
         },
         "tapConnect": {
           "title": "Sambung dalam AOMI",
-          "text": "Tekan Sambung pencetak USB, pilih pencetak dalam senarai dan tekan Sambung. Jika Android tanya aplikasi mana, pilih Chrome."
+          "text": "Tekan Sambung pencetak USB, pilih pencetak dalam senarai dan tekan Sambung. Jika Android tanya aplikasi mana, pilih Chrome. Tiada dijumpai? Hidupkan OTG (Tetapan → Lagi sambungan → OTG); pada sesetengah tablet ia mati sendiri selepas beberapa ketika."
         },
         "testPrint": {
           "title": "Uji",
@@ -1015,6 +1017,10 @@
         "lanMatch": {
           "title": "Rangkaian sama dengan tablet",
           "text": "Pada tablet: Tetapan → Wi-Fi → tekan rangkaian anda untuk melihat IP, cth. 192.168.1.23. Tiga nombor pertama mesti sama dengan pencetak (192.168.1.x). Jika tidak, tetapkan IP tetap pada pencetak seperti 192.168.1.200 dengan alat PC percuma Xprinter (pencetak disambung ke komputer riba melalui USB). Jangan guna Wi-Fi Tetamu penghala: ia menyekat pencetak."
+        },
+        "pdHub": {
+          "title": "Pastikan tablet dicas",
+          "text": "Tablet ada satu port USB-C. Guna hab USB-C dengan cas PD (Ugreen, Baseus, Orico…): pengecas ke port PD hab, pencetak ke port USB-A, hab ke tablet. Pasang pengecas dahulu dan pastikan bateri menunjukkan sedang dicas."
         }
       },
       "recommendTitle": "Pencetak disyorkan",
@@ -1047,7 +1053,8 @@
         "portable": "Bateri + Bluetooth, melalui RawBT pada Android. Bukan untuk dapur: ia mesti kekal berpasangan dengan telefon.",
         "cloud": "Terbaik untuk dapur: akan mencetak pesanan sendiri melalui internet, tanpa tablet (cetakan awan akan datang).",
         "network": "Juga berfungsi pada iPad melalui Wi-Fi / LAN."
-      }
+      },
+      "findHub": "Cari hab PD di Shopee"
     },
     "pin": {
       "title": "PIN pengurus",

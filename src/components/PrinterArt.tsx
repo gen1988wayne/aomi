@@ -8,6 +8,7 @@ export const ART = [
   "power",
   "paper",
   "usbCable",
+  "pdHub",
   "drawerCable",
   "tapConnect",
   "testPrint",
@@ -134,6 +135,27 @@ function scene(id: ArtId): ReactNode {
           <path {...S} d="M84 104 q40 0 46 -20 q6 -20 40 -20" />
           <rect {...S} fill={BRAND} x="166" y="58" width="10" height="12" rx="2" />
           <Tablet x={176} y={22} w={56} h={84} />
+        </>
+      );
+    case "pdHub":
+      return (
+        <>
+          <Printer x={0} y={86} />
+          <path {...S} d="M76 118 q22 0 30 -22" />
+          <g transform="translate(96 62)">
+            <rect {...S} fill={SOFT} width="40" height="34" rx="7" />
+            <rect x="8" y="9" width="10" height="6" rx="1.5" fill={BRAND} />
+            <rect x="22" y="9" width="10" height="6" rx="1.5" fill="currentColor" />
+            <text x="20" y="28" fontSize="8" fontWeight="700" textAnchor="middle" fill="currentColor">
+              PD
+            </text>
+          </g>
+          <path {...S} d="M136 78 q14 0 22 -16" />
+          <Tablet x={158} y={8} w={60} h={86} />
+          <path {...S} stroke={BRAND} d="M116 62 q0 -35 -40 -35" />
+          <rect {...S} fill={SOFT} x="20" y="14" width="34" height="26" rx="5" />
+          <path {...S} d="M30 14 v-7 M44 14 v-7 M54 27 h22" />
+          <path fill="none" stroke={BRAND} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" d="M196 40 l-6 12 h8 l-6 12" />
         </>
       );
     case "drawerCable":

@@ -26,6 +26,10 @@
     "tryDemo": "Try the demo"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · Free QR ordering and POS for cafes",
+      "description": "Customers order from their table with a QR code, the kitchen sees it at once and the cashier closes the bill. Free forever for up to {tables} tables, 0% commission. English, Bahasa Melayu and 中文."
+    },
     "nav": {
       "why": "Why AOMI",
       "features": "Features",

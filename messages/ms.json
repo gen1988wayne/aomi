@@ -26,6 +26,10 @@
     "tryDemo": "Cuba demo"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · Pesanan QR dan POS percuma untuk kafe",
+      "description": "Pelanggan memesan dari meja dengan kod QR, dapur nampak serta-merta dan juruwang menutup bil. Percuma selamanya sehingga {tables} meja, 0% komisen. English, Bahasa Melayu dan 中文."
+    },
     "nav": {
       "why": "Kenapa AOMI",
       "features": "Ciri-ciri",

@@ -26,6 +26,10 @@
     "tryDemo": "试用示范"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · 咖啡馆免费扫码点餐和收银系统",
+      "description": "顾客在桌上扫码点餐，厨房立即看到，收银台完成结账。最多 {tables} 张桌永久免费，0% 佣金。支持英文、马来文和中文。"
+    },
     "nav": {
       "why": "为什么选 AOMI",
       "features": "功能",

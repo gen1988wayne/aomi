@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
@@ -22,6 +23,19 @@ import { formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 /** Marketing price: "RM 59" rather than "RM 59.00"; keeps sen when there are any. */
 function price(amount: Minor | undefined, currency: CurrencyCode): string {
   return formatMoney(amount ?? 0, currency).replace(/\.00$/, "");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("landing.meta");
+  const title = t("title");
+  const description = t("description", { tables: FREE_PLAN.maxTables });
+  return {
+    title,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/", siteName: "AOMI Eats", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;

@@ -24,6 +24,7 @@
   },
   "landing": {
     "nav": {
+      "why": "Why AOMI",
       "features": "Features",
       "howItWorks": "How it works",
       "pricing": "Pricing",
@@ -45,9 +46,41 @@
       "kitchen": "Kitchen",
       "new": "New order"
     },
-    "commission": {
-      "title": "0% commission from AOMI",
-      "body": "Every ringgit your customers pay is yours. You only pay your own payment gateway's fee, never a cut to us."
+    "why": {
+      "title": "Why cafes choose AOMI",
+      "lead": "Built with real cafes in Malaysia. Four reasons owners switch.",
+      "qr": {
+        "title": "QR ordering, no app",
+        "body": "Customers scan the table QR and order from their own phone. Fewer waiters running, fewer wrong orders, bigger baskets."
+      },
+      "commission": {
+        "title": "0% commission",
+        "body": "Every ringgit your customers pay is yours. You only pay your own payment gateway's fee, never a cut to us."
+      },
+      "free": {
+        "title": "Free forever",
+        "body": "POS, menu, kitchen screen and {tables} QR tables cost nothing. Add paid extras only when you grow."
+      },
+      "fast": {
+        "title": "Live in 10 minutes",
+        "body": "Use the phone or tablet you already have. Load a sample menu, print QR codes and take your first order today."
+      }
+    },
+    "flow": {
+      "title": "How QR table ordering works",
+      "lead": "From the customer's phone to the kitchen to the bill, in real time.",
+      "s1": {
+        "title": "Customer scans and orders",
+        "body": "They scan the QR on the table, choose items and options, and send the order."
+      },
+      "s2": {
+        "title": "Kitchen gets it instantly",
+        "body": "The kitchen tablet rings with the new ticket. Drinks can go to the bar."
+      },
+      "s3": {
+        "title": "Cashier closes the bill",
+        "body": "Every order lands on the table's bill. Take payment and print the receipt."
+      }
     },
     "features": {
       "title": "Everything to run your cafe, in one app",
@@ -114,7 +147,6 @@
       "title": "Simple pricing, per outlet",
       "lead": "Start free and keep it free. Add only what you need. Each add-on has a {days}-day free trial. Cancel anytime.",
       "freeName": "Free forever",
-      "freePrice": "RM 0",
       "freeSub": "For every cafe, forever",
       "freeList": {
         "pos": "Cashier POS and receipts",
@@ -129,12 +161,13 @@
       "proName": "All-in Pro",
       "proBadge": "Best value",
       "perMonth": "/month",
-      "proYear": "or {year}/year · {usd}/month in USD",
+      "proYear": "or {year}/year",
       "proSub": "Everything in Free, plus every add-on:",
       "proCta": "Try {days} days free",
       "addonsTitle": "Or pick single add-ons",
       "addonPrice": "{price}/month",
-      "note": "Prices per outlet. 0% commission on your sales on every plan. Payment gateway fees are charged by your gateway."
+      "note": "Prices per outlet. 0% commission on your sales on every plan. Payment gateway fees are charged by your gateway.",
+      "currency": "Show prices in"
     },
     "faq": {
       "title": "Questions",

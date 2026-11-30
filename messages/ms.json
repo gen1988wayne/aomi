@@ -24,6 +24,7 @@
   },
   "landing": {
     "nav": {
+      "why": "Kenapa AOMI",
       "features": "Ciri-ciri",
       "howItWorks": "Cara guna",
       "pricing": "Harga",
@@ -45,9 +46,41 @@
       "kitchen": "Dapur",
       "new": "Pesanan baharu"
     },
-    "commission": {
-      "title": "0% komisen daripada AOMI",
-      "body": "Setiap ringgit yang pelanggan bayar adalah milik anda. Anda hanya bayar caj gerbang pembayaran anda sendiri, tiada potongan untuk kami."
+    "why": {
+      "title": "Kenapa kafe memilih AOMI",
+      "lead": "Dibina bersama kafe sebenar di Malaysia. Empat sebab pemilik beralih.",
+      "qr": {
+        "title": "Pesanan QR, tanpa aplikasi",
+        "body": "Pelanggan imbas QR di meja dan pesan dari telefon sendiri. Kurang pelayan berlari, kurang pesanan salah, jualan lebih besar."
+      },
+      "commission": {
+        "title": "0% komisen",
+        "body": "Setiap ringgit yang pelanggan bayar adalah milik anda. Anda hanya bayar caj gerbang pembayaran anda sendiri, tiada potongan untuk kami."
+      },
+      "free": {
+        "title": "Percuma selamanya",
+        "body": "POS, menu, skrin dapur dan {tables} meja QR adalah percuma. Tambah ciri berbayar hanya apabila anda berkembang."
+      },
+      "fast": {
+        "title": "Sedia dalam 10 minit",
+        "body": "Guna telefon atau tablet yang sedia ada. Muatkan menu contoh, cetak kod QR dan terima pesanan pertama hari ini."
+      }
+    },
+    "flow": {
+      "title": "Cara pesanan QR di meja berfungsi",
+      "lead": "Dari telefon pelanggan ke dapur hingga ke bil, secara masa nyata.",
+      "s1": {
+        "title": "Pelanggan imbas dan pesan",
+        "body": "Mereka imbas QR di meja, pilih item dan pilihan, kemudian hantar pesanan."
+      },
+      "s2": {
+        "title": "Dapur terima serta-merta",
+        "body": "Tablet dapur berbunyi dengan tiket baharu. Minuman boleh dihantar ke bar."
+      },
+      "s3": {
+        "title": "Juruwang tutup bil",
+        "body": "Setiap pesanan masuk ke bil meja. Terima bayaran dan cetak resit."
+      }
     },
     "features": {
       "title": "Semua yang anda perlukan untuk kafe anda, dalam satu aplikasi",
@@ -114,7 +147,6 @@
       "title": "Harga mudah, setiap cawangan",
       "lead": "Mula percuma dan kekal percuma. Tambah hanya apa yang anda perlukan. Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
       "freeName": "Percuma selamanya",
-      "freePrice": "RM 0",
       "freeSub": "Untuk setiap kafe, selamanya",
       "freeList": {
         "pos": "POS juruwang dan resit",
@@ -129,12 +161,13 @@
       "proName": "All-in Pro",
       "proBadge": "Paling berbaloi",
       "perMonth": "/bulan",
-      "proYear": "atau {year}/tahun · {usd}/bulan dalam USD",
+      "proYear": "atau {year}/tahun",
       "proSub": "Semua dalam Percuma, ditambah setiap tambahan:",
       "proCta": "Cuba {days} hari percuma",
       "addonsTitle": "Atau pilih tambahan satu per satu",
       "addonPrice": "{price}/bulan",
-      "note": "Harga setiap cawangan. 0% komisen atas jualan anda dalam setiap pelan. Caj gerbang pembayaran dikenakan oleh gerbang anda."
+      "note": "Harga setiap cawangan. 0% komisen atas jualan anda dalam setiap pelan. Caj gerbang pembayaran dikenakan oleh gerbang anda.",
+      "currency": "Papar harga dalam"
     },
     "faq": {
       "title": "Soalan lazim",

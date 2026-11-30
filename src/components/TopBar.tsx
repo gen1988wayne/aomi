@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { AomiWordmark } from "./AomiLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export function Logo({ label = "AOMI Eats" }: { label?: string }) {
+export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight whitespace-nowrap">
-      <i className="grid size-[30px] place-items-center rounded-[9px] bg-brand text-base not-italic text-white">A</i>
-      {label}
+    <Link href="/" aria-label="AOMI Eats" className="text-[20px]">
+      <AomiWordmark product="Eats" />
     </Link>
   );
 }

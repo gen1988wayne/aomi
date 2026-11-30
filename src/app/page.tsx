@@ -2,7 +2,21 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
-import { ADDONS, ALL_IN_PRO, FREE_PLAN, TRIAL_DAYS, type AddonId } from "@/config/pricing";
+import { FREE_PLAN, TRIAL_DAYS } from "@/config/pricing";
+import { AomiWordmark } from "@/components/AomiLogo";
+import {
+  CashierScene,
+  CoinsScene,
+  GiftScene,
+  KitchenScene,
+  MenuScene,
+  PairScene,
+  PrintQrScene,
+  ScanScene,
+  SignupScene,
+  TimerScene,
+} from "@/components/landing/Illustrations";
+import { Pricing } from "@/components/landing/Pricing";
 import { formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 
 /** Marketing price: "RM 59" rather than "RM 59.00"; keeps sen when there are any. */
@@ -11,8 +25,23 @@ function price(amount: Minor | undefined, currency: CurrencyCode): string {
 }
 
 const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;
-const STEPS = ["s1", "s2", "s3", "s4"] as const;
-const FREE_LIST = ["pos", "menu", "kitchen", "tables", "points", "reports", "brand"] as const;
+const STEPS = [
+  ["s1", SignupScene],
+  ["s2", MenuScene],
+  ["s3", PrintQrScene],
+  ["s4", PairScene],
+] as const;
+const WHY = [
+  ["qr", ScanScene],
+  ["commission", CoinsScene],
+  ["free", GiftScene],
+  ["fast", TimerScene],
+] as const;
+const FLOW = [
+  ["s1", ScanScene],
+  ["s2", KitchenScene],
+  ["s3", CashierScene],
+] as const;
 const FAQ = [1, 2, 3, 4, 5] as const;
 
 /** Simple line icons (24px, stroke = currentColor). */
@@ -166,13 +195,15 @@ async function HeroPreview() {
 
 export default async function Home() {
   const [tHome, t] = await Promise.all([getTranslations("home"), getTranslations("landing")]);
-  const tAddons = await getTranslations("settings.plan.addons");
   const limits = { tables: FREE_PLAN.maxTables, days: FREE_PLAN.reportHistoryDays };
 
   return (
     <>
       <TopBar>
         <nav className="hidden items-center gap-1 text-sm font-bold text-muted lg:flex">
+          <a href="#why" className="px-2 hover:text-ink">
+            {t("nav.why")}
+          </a>
           <a href="#features" className="px-2 hover:text-ink">
             {t("nav.features")}
           </a>
@@ -236,16 +267,50 @@ export default async function Home() {
           <HeroPreview />
         </div>
 
-        {/* 0% commission */}
-        <div className="bg-ink text-bg">
-          <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-3 px-[max(5vw,16px)] py-8 md:flex-row md:items-center md:gap-8">
-            <p className="shrink-0 text-[clamp(24px,3.5vw,32px)] font-extrabold">{t("commission.title")}</p>
-            <p className="text-pretty opacity-80">{t("commission.body")}</p>
+        {/* Selling points */}
+        <Section id="why" className="bg-soft">
+          <SectionHead title={t("why.title")} lead={t("why.lead")} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY.map(([k, Art]) => (
+              <article key={k} className="card flex flex-col p-0 overflow-hidden">
+                <div className="border-b border-line bg-bg px-6 pt-5">
+                  <Art className="mx-auto max-w-[200px] sm:max-w-none" />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-xl font-extrabold">{t(`why.${k}.title`)}</h3>
+                  <p className="mt-1.5 text-pretty text-muted">{t(`why.${k}.body`, limits)}</p>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
+        </Section>
+
+        {/* Main selling point: the QR ordering flow */}
+        <Section>
+          <SectionHead title={t("flow.title")} lead={t("flow.lead")} />
+          <ol className="grid gap-8 md:grid-cols-3">
+            {FLOW.map(([k, Art], i) => (
+              <li key={k} className="relative text-center">
+                <div className="mx-auto max-w-[240px] md:max-w-[300px]">
+                  <Art />
+                </div>
+                <span className="mx-auto mt-2 grid size-9 place-items-center rounded-full border-2 border-ink text-base font-extrabold">
+                  {i + 1}
+                </span>
+                <h3 className="mt-3 text-lg font-bold">{t(`flow.${k}.title`)}</h3>
+                <p className="mx-auto mt-1.5 max-w-[34ch] text-pretty text-muted">{t(`flow.${k}.body`)}</p>
+                {i < FLOW.length - 1 && (
+                  <span aria-hidden="true" className="absolute top-[30%] -right-6 hidden text-3xl font-bold text-brand md:block">
+                    →
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </Section>
 
         {/* Features */}
-        <Section id="features">
+        <Section id="features" className="bg-soft">
           <SectionHead title={t("features.title")} lead={t("features.lead")} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((k) => (
@@ -261,16 +326,21 @@ export default async function Home() {
         </Section>
 
         {/* How it works */}
-        <Section id="how" className="bg-soft">
+        <Section id="how">
           <SectionHead title={t("steps.title")} lead={t("steps.lead")} />
           <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((k, i) => (
-              <li key={k} className="card relative">
-                <span className="mb-3 grid size-10 place-items-center rounded-full bg-brand text-lg font-extrabold text-brand-ink">
-                  {i + 1}
-                </span>
-                <h3 className="text-lg font-bold">{t(`steps.${k}.title`)}</h3>
-                <p className="mt-1.5 text-pretty text-muted">{t(`steps.${k}.body`)}</p>
+            {STEPS.map(([k, Art], i) => (
+              <li key={k} className="card relative flex flex-col p-0 overflow-hidden">
+                <div className="border-b border-line bg-soft px-5 pt-4">
+                  <Art className="mx-auto max-w-[200px] sm:max-w-none" />
+                </div>
+                <div className="p-5">
+                  <span className="mb-2 grid size-9 place-items-center rounded-full bg-brand text-base font-extrabold text-brand-ink">
+                    {i + 1}
+                  </span>
+                  <h3 className="text-lg font-bold">{t(`steps.${k}.title`)}</h3>
+                  <p className="mt-1.5 text-pretty text-muted">{t(`steps.${k}.body`)}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -284,70 +354,7 @@ export default async function Home() {
         {/* Pricing */}
         <Section id="pricing">
           <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: TRIAL_DAYS })} />
-          <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
-            <div className="card flex flex-col p-7">
-              <h3 className="text-xl font-bold">{t("pricing.freeName")}</h3>
-              <p className="mt-1 text-sm text-muted">{t("pricing.freeSub")}</p>
-              <p className="my-5 text-5xl font-extrabold">{t("pricing.freePrice")}</p>
-              <ul className="grid gap-2.5">
-                {FREE_LIST.map((k) => (
-                  <li key={k} className="flex gap-2">
-                    <Check />
-                    {t(`pricing.freeList.${k}`, limits)}
-                  </li>
-                ))}
-              </ul>
-              <div className="grow" />
-              <Link href="/signup" className="btn btn-sec mt-7 min-h-12 w-full rounded-[14px]">
-                {t("pricing.freeCta")}
-              </Link>
-            </div>
-
-            <div className="card relative flex flex-col border-2 border-brand p-7 shadow-lg">
-              <span className="absolute -top-3 right-6 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">
-                {t("pricing.proBadge")}
-              </span>
-              <h3 className="text-xl font-bold">{t("pricing.proName")}</h3>
-              <p className="mt-1 text-sm text-muted">{t("pricing.proSub")}</p>
-              <p className="mt-5 text-5xl font-extrabold">
-                {price(ALL_IN_PRO.monthly.MYR, "MYR")}
-                <span className="text-lg font-bold text-muted">{t("pricing.perMonth")}</span>
-              </p>
-              <p className="mt-1 mb-5 text-sm text-muted">
-                {t("pricing.proYear", {
-                  year: price(ALL_IN_PRO.yearly.MYR, "MYR"),
-                  usd: price(ALL_IN_PRO.monthly.USD, "USD"),
-                })}
-              </p>
-              <ul className="grid gap-2.5">
-                {ALL_IN_PRO.includes.map((id) => (
-                  <li key={id} className="flex gap-2">
-                    <Check />
-                    {tAddons(id)}
-                  </li>
-                ))}
-              </ul>
-              <div className="grow" />
-              <Link href="/signup" className="btn mt-7 min-h-12 w-full rounded-[14px]">
-                {t("pricing.proCta", { days: TRIAL_DAYS })}
-              </Link>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-10 max-w-4xl">
-            <h3 className="mb-3 text-center font-bold">{t("pricing.addonsTitle")}</h3>
-            <ul className="overflow-hidden rounded-[14px] border border-line bg-card">
-              {(Object.keys(ADDONS) as AddonId[]).map((id) => (
-                <li key={id} className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 last:border-b-0">
-                  <span>{tAddons(id)}</span>
-                  <span className="shrink-0 font-bold">
-                    {t("pricing.addonPrice", { price: price(ADDONS[id].monthly.MYR, "MYR") })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-center text-sm text-pretty text-muted">{t("pricing.note")}</p>
-          </div>
+          <Pricing />
         </Section>
 
         {/* FAQ */}
@@ -386,7 +393,8 @@ export default async function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-[max(5vw,16px)] py-8 text-sm text-muted md:flex-row md:items-center">
           <div className="grow">
-            <b className="text-ink">AOMI Eats</b> · {t("footer.tagline")}
+            <AomiWordmark product="Eats" className="mb-1 text-base text-ink" />
+            <p>{t("footer.tagline")}</p>
           </div>
           <nav className="flex flex-wrap gap-4 font-bold">
             <Link href="/help" className="hover:text-ink">

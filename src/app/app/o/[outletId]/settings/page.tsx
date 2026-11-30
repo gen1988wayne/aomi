@@ -10,10 +10,10 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
 import { PrinterSetup } from "./PrinterSetup";
 import { SETTINGS_HELP } from "@/modules/help/topics";
-import { readFeatures } from "@/modules/features/features";
+import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
 
 const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
@@ -123,7 +123,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             initial={{ brandColor: o.brand_color, logoPath: o.logo_path, coverPath: o.cover_path, voucherPaths: o.voucher_paths }}
           />
         ) : null}
-        {section === "display" ? <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} /> : null}
+        {section === "display" ? (
+          <div className="flex flex-col gap-4">
+            <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} />
+            <CustomerLanguagesForm outletId={outletId} initial={readCustomerLanguages(o.features)} />
+          </div>
+        ) : null}
         {section === "plan" ? (
           <section className="card flex flex-col gap-3">
             <div className="flex items-center justify-between">

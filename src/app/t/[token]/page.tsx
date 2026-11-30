@@ -1,4 +1,8 @@
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { NextIntlClientProvider } from "next-intl";
+import { customerLocale } from "@/modules/features/features";
+import { LOCALE_COOKIE } from "@/modules/i18n/config";
 import type { Metadata } from "next";
 import { loadPublicTable } from "@/modules/ordering/public";
 import { CustomerMenu } from "./CustomerMenu";
@@ -12,5 +16,12 @@ export default async function TablePage({ params }: PageProps<"/t/[token]">) {
   const { token } = await params;
   const pub = await loadPublicTable(token);
   if (!pub) notFound();
-  return <CustomerMenu token={token} data={pub} />;
+  // Only the languages the cafe offers: the customer's own choice if allowed, else the cafe's default.
+  const locale = customerLocale(pub.outlet.languages, (await cookies()).get(LOCALE_COOKIE)?.value);
+  const messages = (await import(`../../../../messages/${locale}.json`)).default;
+  return (
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <CustomerMenu token={token} data={pub} />
+    </NextIntlClientProvider>
+  );
 }

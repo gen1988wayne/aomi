@@ -1,3 +1,5 @@
+import { isLocale, LOCALES, type Locale } from "@/modules/i18n/config";
+
 /**
  * Optional features each outlet can switch on or off (Settings → Features),
  * so a simple shop isn't shown buttons it doesn't use. Everything is on
@@ -24,4 +26,23 @@ export function readFeatures(raw: unknown): Features {
 export function cleanFeatures(input: unknown): Features {
   const obj = input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
   return Object.fromEntries(FEATURES.map((f) => [f, obj[f] !== false])) as Features;
+}
+
+// ---------------------------------------------------------------- languages
+
+/** Languages offered on the customer QR page (stored with the features). */
+export type CustomerLanguages = { locales: Locale[]; defaultLocale: Locale };
+
+/** Stored value → languages to offer (all three if nothing valid is stored); default is always one of them. */
+export function readCustomerLanguages(raw: unknown): CustomerLanguages {
+  const obj = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const wanted = Array.isArray(obj.locales) ? obj.locales.filter(isLocale) : [];
+  const locales = wanted.length ? LOCALES.filter((l) => wanted.includes(l)) : [...LOCALES];
+  const defaultLocale = isLocale(obj.defaultLocale) && locales.includes(obj.defaultLocale) ? obj.defaultLocale : locales[0];
+  return { locales, defaultLocale };
+}
+
+/** The language a customer sees: their own choice if offered, otherwise the outlet's default. */
+export function customerLocale(langs: CustomerLanguages, chosen: unknown): Locale {
+  return isLocale(chosen) && langs.locales.includes(chosen) ? chosen : langs.defaultLocale;
 }

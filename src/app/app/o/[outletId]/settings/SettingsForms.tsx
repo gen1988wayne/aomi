@@ -9,8 +9,9 @@ import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
 import { useCashierText } from "../cashier/Cashier";
-import { saveBranding, saveBusiness, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
-import { FEATURE_GROUPS, type FeatureId, type Features } from "@/modules/features/features";
+import { saveBranding, saveBusiness, saveCustomerLanguages, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
+import { FEATURE_GROUPS, type CustomerLanguages, type FeatureId, type Features } from "@/modules/features/features";
+import { LOCALES, type Locale } from "@/modules/i18n/config";
 
 function useSaver() {
   const t = useTranslations("settings");
@@ -436,6 +437,49 @@ export function FeaturesForm({ outletId, initial }: { outletId: string; initial:
           ))}
         </div>
       ))}
+      {s.status}
+    </Card>
+  );
+}
+
+// ------------------------------------------------------- customer languages
+export function CustomerLanguagesForm({ outletId, initial }: { outletId: string; initial: CustomerLanguages }) {
+  const t = useTranslations("settings.languages");
+  const [v, setV] = useState(initial);
+  const s = useSaver();
+  function save(next: CustomerLanguages) {
+    setV(next);
+    s.run(() => saveCustomerLanguages(outletId, next));
+  }
+  function toggle(l: Locale, on: boolean) {
+    const locales = LOCALES.filter((x) => (x === l ? on : v.locales.includes(x)));
+    if (!locales.length) return; // at least one language
+    save({ locales, defaultLocale: locales.includes(v.defaultLocale) ? v.defaultLocale : locales[0] });
+  }
+  return (
+    <Card title={t("title")} hint={t("hint")}>
+      <div className="flex flex-col gap-1">
+        {LOCALES.map((l) => {
+          const on = v.locales.includes(l);
+          return (
+            <div key={l} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
+              <span>
+                <b className="block">{t(`name.${l}`)}</b>
+                {on && v.defaultLocale === l ? <span className="text-[13px] font-semibold text-ok">{t("isDefault")}</span> : null}
+              </span>
+              <span className="flex items-center gap-3">
+                {on && v.defaultLocale !== l ? (
+                  <button className="text-sm font-bold text-brand" disabled={s.pending} onClick={() => save({ ...v, defaultLocale: l })}>
+                    {t("makeDefault")}
+                  </button>
+                ) : null}
+                <Switch on={on} label={t(`name.${l}`)} disabled={s.pending || (on && v.locales.length === 1)} onChange={(x) => toggle(l, x)} />
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <p className="m-0 text-sm text-muted">{v.locales.length === 1 ? t("oneOnly") : t("customersChoose")}</p>
       {s.status}
     </Card>
   );

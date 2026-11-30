@@ -206,7 +206,7 @@
         "title": "What customers see on the QR page",
         "summary": "Menu, cart, live order status, call waiter.",
         "s1": "Customers scan the table's QR code with their phone camera. No app needed.",
-        "s2": "They can switch language (EN / BM / 中文), browse, choose options and place the order.",
+        "s2": "They can switch language (EN / BM / 中文: choose which ones in Settings → Display), browse, choose options and place the order.",
         "s3": "They see their order status live: Received → Preparing → Ready → Served.",
         "s4": "Call waiter and Request bill alert the cashier with a chime. Turn them off in Settings → Features if you don't need them."
       },
@@ -1151,6 +1151,19 @@
         "name": "Shift close",
         "hint": "Opening cash, cash in/out and the end-of-day cash count."
       }
+    },
+    "languages": {
+      "title": "Customer page languages",
+      "hint": "Choose which languages customers can pick on the QR order page, and which one it opens in.",
+      "name": {
+        "en": "English",
+        "ms": "Bahasa Melayu",
+        "zh": "中文 (Chinese)"
+      },
+      "isDefault": "Opens in this language",
+      "makeDefault": "Open in this",
+      "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
+      "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
     }
   },
   "reports": {

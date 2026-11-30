@@ -206,7 +206,7 @@
         "title": "Apa yang pelanggan lihat pada halaman QR",
         "summary": "Menu, troli, status pesanan, panggil pelayan.",
         "s1": "Pelanggan imbas kod QR meja dengan kamera telefon. Tiada aplikasi diperlukan.",
-        "s2": "Mereka boleh tukar bahasa (EN / BM / 中文), lihat menu, pilih pilihan dan membuat pesanan.",
+        "s2": "Mereka boleh tukar bahasa (EN / BM / 中文: pilih yang mana dalam Tetapan → Paparan), lihat menu, pilih pilihan dan membuat pesanan.",
         "s3": "Mereka nampak status pesanan secara langsung: Diterima → Sedang disediakan → Siap → Dihidang.",
         "s4": "Panggil pelayan dan Minta bil memberi amaran kepada juruwang dengan bunyi. Matikan dalam Tetapan → Ciri jika tidak perlu."
       },
@@ -1151,6 +1151,19 @@
         "name": "Tutup syif",
         "hint": "Tunai pembukaan, tunai masuk/keluar dan kiraan tunai akhir hari."
       }
+    },
+    "languages": {
+      "title": "Bahasa halaman pelanggan",
+      "hint": "Pilih bahasa yang boleh dipilih pelanggan pada halaman pesanan QR, dan bahasa ia dibuka.",
+      "name": {
+        "en": "English",
+        "ms": "Bahasa Melayu",
+        "zh": "中文 (Cina)"
+      },
+      "isDefault": "Dibuka dalam bahasa ini",
+      "makeDefault": "Buka dalam ini",
+      "oneOnly": "Hanya satu bahasa dihidupkan, jadi butang bahasa disembunyikan pada halaman pelanggan.",
+      "customersChoose": "Pelanggan boleh tukar antara bahasa yang dihidupkan. Item menu menunjukkan nama dalam bahasa itu jika anda sudah menambahnya."
     }
   },
   "reports": {

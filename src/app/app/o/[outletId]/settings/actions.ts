@@ -4,7 +4,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
-import { cleanFeatures } from "@/modules/features/features";
+import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
+import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
@@ -139,6 +140,22 @@ export async function setMyPin(outletId: string, pin: string): Promise<SettingsR
 export async function saveFeatures(outletId: string, features: Record<string, boolean>): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
-  const { error } = await g.db.from("outlets").update({ features: cleanFeatures(features) }).eq("id", outletId);
+  return saveOutletOptions(g.db, outletId, cleanFeatures(features));
+}
+
+/** Languages customers can choose on the QR page, and the one it opens in. */
+export async function saveCustomerLanguages(outletId: string, input: { locales: string[]; defaultLocale: string }): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const locales = Array.isArray(input?.locales) ? input.locales.filter(isLocale) : [];
+  if (!locales.length || !isLocale(input.defaultLocale)) return { ok: false, error: "invalid" };
+  return saveOutletOptions(g.db, outletId, readCustomerLanguages({ locales, defaultLocale: input.defaultLocale }));
+}
+
+/** Features and customer languages share one stored value: change only the given keys. */
+async function saveOutletOptions(db: NonNullable<Awaited<ReturnType<typeof createClient>>>, outletId: string, patch: Record<string, unknown>): Promise<SettingsResult> {
+  const { data: cur } = await db.from("outlets").select("features").eq("id", outletId).single();
+  const base = cur?.features && typeof cur.features === "object" && !Array.isArray(cur.features) ? (cur.features as Record<string, unknown>) : {};
+  const { error } = await db.from("outlets").update({ features: { ...base, ...patch } }).eq("id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }

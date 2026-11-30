@@ -19,3 +19,22 @@ describe("features", () => {
     expect([...FEATURE_GROUPS.customer, ...FEATURE_GROUPS.cashier].sort()).toEqual([...FEATURES].sort());
   });
 });
+
+import { customerLocale, readCustomerLanguages } from "./features";
+
+describe("customer page languages", () => {
+  it("offers all three when nothing is set", () => {
+    expect(readCustomerLanguages({})).toEqual({ locales: ["en", "ms", "zh"], defaultLocale: "en" });
+    expect(readCustomerLanguages({ locales: [] })).toEqual({ locales: ["en", "ms", "zh"], defaultLocale: "en" });
+  });
+  it("keeps only known languages in a fixed order, with a valid default", () => {
+    expect(readCustomerLanguages({ locales: ["zh", "xx", "en"], defaultLocale: "zh" })).toEqual({ locales: ["en", "zh"], defaultLocale: "zh" });
+    expect(readCustomerLanguages({ locales: ["ms"], defaultLocale: "en" })).toEqual({ locales: ["ms"], defaultLocale: "ms" });
+  });
+  it("uses the customer's choice only if the cafe offers it", () => {
+    const langs = readCustomerLanguages({ locales: ["en", "zh"], defaultLocale: "zh" });
+    expect(customerLocale(langs, "en")).toBe("en");
+    expect(customerLocale(langs, "ms")).toBe("zh");
+    expect(customerLocale(langs, undefined)).toBe("zh");
+  });
+});

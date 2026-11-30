@@ -2006,5 +2006,181 @@
       "rate": "Too many scans. Wait a moment.",
       "failed": "Couldn't send. Check the Wi-Fi and try again."
     }
+  },
+  "admin": {
+    "title": "AOMI Admin",
+    "nav": {
+      "overview": "Overview",
+      "businesses": "Businesses",
+      "audit": "Audit log",
+      "team": "AOMI team"
+    },
+    "roles": {
+      "super": "Super admin",
+      "support": "Support",
+      "viewer": "Viewer"
+    },
+    "overview": {
+      "title": "Overview",
+      "businesses": "Businesses",
+      "newThisWeek": "{n} new this week",
+      "outlets": "Outlets",
+      "active7d": "{n} took orders in the last 7 days",
+      "ordersToday": "Orders today",
+      "salesToday": "Sales today (RM)",
+      "sales30d": "Sales, 30 days (RM)",
+      "gmvHint": "Through AOMI, all cafes",
+      "members": "Members",
+      "pro": "All-in Pro outlets",
+      "paidAddons": "Paid add-ons",
+      "adminAddons": "+ {n} given by AOMI",
+      "trialsEnding": "Trials ending in 7 days",
+      "suspended": "Suspended",
+      "note": "The demo cafe is left out. Sales count paid bills in RM, without voids."
+    },
+    "businesses": {
+      "title": "Businesses",
+      "search": "Business name or owner email",
+      "find": "Find",
+      "none": "No businesses found.",
+      "suspended": "Suspended",
+      "demo": "Demo",
+      "trial": "trial",
+      "planPro": "All-in Pro",
+      "planAddons": "{n, plural, one {# add-on} other {# add-ons}}",
+      "planFree": "Free",
+      "filters": {
+        "all": "All",
+        "pro": "All-in Pro",
+        "paid": "Paying / given",
+        "free": "Free",
+        "suspended": "Suspended",
+        "demo": "Demo"
+      },
+      "col": {
+        "name": "Business",
+        "owner": "Owner",
+        "plan": "Plan",
+        "outlets": "Outlets",
+        "orders30d": "Orders 30d",
+        "sales30d": "Sales 30d",
+        "lastOrder": "Last order",
+        "joined": "Joined"
+      }
+    },
+    "business": {
+      "back": "All businesses",
+      "demo": "Demo",
+      "suspended": "Suspended",
+      "owner": "Owner",
+      "joined": "Joined",
+      "orders30d": "Orders (30 days)",
+      "sales30d": "Sales (30 days)",
+      "lastOrder": "Last order",
+      "members": "Members",
+      "tables": "Tables",
+      "menuItems": "Menu items",
+      "staff": "Staff logins",
+      "history": "AOMI history",
+      "since": "since {date}",
+      "plan": "Plan & add-ons",
+      "on": "On",
+      "off": "Off",
+      "stateOn": "On",
+      "stateTrial": "Free trial",
+      "stateEnded": "Ended",
+      "stateOff": "Not on",
+      "until": "until {date}",
+      "noEnd": "no end date",
+      "byAomi": "given by AOMI",
+      "byBilling": "paid",
+      "change": "Change",
+      "states": {
+        "active": "Turn on",
+        "trialing": "Free trial",
+        "off": "Turn off"
+      },
+      "for": "For",
+      "days": "{n} days",
+      "forever": "No end",
+      "notePh": "Note (e.g. Pilot cafe, founding offer, refund)",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "features": "Feature switches",
+      "featuresHint": "The same switches the owner sees in Settings → Features. Changes apply right away.",
+      "saveFeatures": "Save switches",
+      "featureNames": {
+        "members": "Members & points",
+        "callWaiter": "Call waiter",
+        "requestBill": "Request bill",
+        "splitByItem": "Split by item",
+        "splitEqual": "Split equally",
+        "moveTable": "Move table",
+        "shifts": "Shift close",
+        "phoneScanner": "Phone scanner"
+      },
+      "account": "Account",
+      "activeHint": "Active. The owner and staff can use AOMI normally.",
+      "suspend": "Suspend this business…",
+      "suspendWhy": "Reason (e.g. unpaid, abuse, owner asked)",
+      "suspendHint": "The owner app shows a notice, and customer QR and pickup pages stop taking orders. Nothing is deleted.",
+      "suspendConfirm": "Suspend",
+      "suspendedDone": "Business suspended.",
+      "suspendedSince": "Suspended since {date}",
+      "reactivate": "Reactivate",
+      "reactivated": "Business reactivated.",
+      "notes": "Internal notes",
+      "notePlaceholder": "Only the AOMI team sees these notes",
+      "addNote": "Add note",
+      "noteAdded": "Note added.",
+      "noNotes": "No notes yet.",
+      "viaPro": "Included in All-in Pro"
+    },
+    "audit": {
+      "title": "Audit log",
+      "hint": "Every change made by the AOMI team, newest first.",
+      "none": "Nothing yet.",
+      "actions": {
+        "addon_set": "Plan / add-on changed",
+        "addon_off": "Plan / add-on turned off",
+        "features_set": "Feature switches changed",
+        "business_suspend": "Business suspended",
+        "business_reactivate": "Business reactivated",
+        "team_set": "AOMI team member added / changed",
+        "team_remove": "AOMI team member removed"
+      }
+    },
+    "team": {
+      "title": "AOMI team",
+      "hint": "People who can open AOMI Admin. Give each person the smallest role they need.",
+      "roleHint": {
+        "super": "everything, including this team list",
+        "support": "manage businesses: plans, switches, suspend, notes",
+        "viewer": "look only, can't change anything"
+      },
+      "you": "you",
+      "role": "Role",
+      "remove": "Remove",
+      "email": "Email of their AOMI login",
+      "add": "Add to team",
+      "addHint": "They need an AOMI login first: ask them to sign up at the AOMI website with this email.",
+      "added": "Added to the AOMI team.",
+      "saved": "Role changed.",
+      "removed": "Removed from the AOMI team."
+    },
+    "errors": {
+      "notAllowed": "Your role can't do this.",
+      "invalid": "Some details are not valid.",
+      "notFound": "Not found. Refresh the page.",
+      "noAccount": "No AOMI login with that email. Ask them to sign up first.",
+      "self": "You can't remove yourself.",
+      "lastSuper": "Keep at least one super admin.",
+      "failed": "Couldn't save. Please try again."
+    }
+  },
+  "suspended": {
+    "title": "This business is paused",
+    "text": "The AOMI team has paused this account, so the cashier and customer ordering are off for now. Nothing has been deleted. Please contact AOMI support to turn it back on."
   }
 }

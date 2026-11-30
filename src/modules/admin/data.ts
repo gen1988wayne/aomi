@@ -1,0 +1,380 @@
+import "server-only";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { readFeatures, type Features } from "@/modules/features/features";
+import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
+import { addonInForce } from "./roles";
+
+const db = () => createAdminClient()!;
+
+export type Overview = {
+  businesses: number;
+  suspended: number;
+  newThisWeek: number;
+  outlets: number;
+  activeOutlets7d: number;
+  ordersToday: number;
+  salesToday: number;
+  sales30d: number;
+  members: number;
+  paidAddons: number;
+  adminAddons: number;
+  proOutlets: number;
+  trialsEnding7d: number;
+};
+
+export async function loadOverview(): Promise<Overview> {
+  const { data, error } = await db().rpc("admin_overview", {
+    p_tz: "Asia/Kuala_Lumpur",
+  });
+  if (error) throw error;
+  return data as Overview;
+}
+
+export type Addon = {
+  addon: string;
+  status: string;
+  currentPeriodEnd: string | null;
+  source: string;
+  note: string | null;
+  updatedAt: string;
+};
+
+export type Stats = {
+  outlets: number;
+  orders30d: number;
+  sales30d: number;
+  lastOrderAt: string | null;
+  members: number;
+  tables: number;
+  menuItems: number;
+};
+
+export type BusinessRow = {
+  id: string;
+  name: string;
+  createdAt: string;
+  isDemo: boolean;
+  suspended: boolean;
+  ownerEmail: string;
+  /** "all_in_pro" | number of single add-ons in force | 0 (free). */
+  plan: { pro: boolean; addons: number; trial: boolean };
+  stats: Stats;
+};
+
+const emptyStats: Stats = {
+  outlets: 0,
+  orders30d: 0,
+  sales30d: 0,
+  lastOrderAt: null,
+  members: 0,
+  tables: 0,
+  menuItems: 0,
+};
+
+async function statsFor(ids: string[]): Promise<Map<string, Stats>> {
+  if (!ids.length) return new Map();
+  const { data } = await db().rpc("admin_business_stats", {
+    p_businesses: ids,
+  });
+  type R = {
+    business_id: string;
+    outlets: number;
+    orders30d: number;
+    sales30d: number;
+    last_order_at: string | null;
+    members: number;
+    tables: number;
+    menu_items: number;
+  };
+  return new Map(
+    ((data ?? []) as R[]).map((r) => [
+      r.business_id,
+      {
+        outlets: r.outlets,
+        orders30d: r.orders30d,
+        sales30d: Number(r.sales30d),
+        lastOrderAt: r.last_order_at,
+        members: r.members,
+        tables: r.tables,
+        menuItems: r.menu_items,
+      },
+    ]),
+  );
+}
+
+/** Login emails for user ids (auth admin API; a handful per page). */
+async function emailsFor(ids: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  await Promise.all(
+    [...new Set(ids)].map(async (id) => {
+      const { data } = await db().auth.admin.getUserById(id);
+      if (data.user?.email) out.set(id, data.user.email);
+    }),
+  );
+  return out;
+}
+
+/** Find a login by email (scans pages of users; fine while AOMI has thousands, not millions). */
+export async function findUserByEmail(
+  email: string,
+): Promise<{ id: string; email: string } | null> {
+  const want = email.trim().toLowerCase();
+  for (let page = 1; page <= 50; page++) {
+    const { data } = await db().auth.admin.listUsers({ page, perPage: 200 });
+    const u = data.users.find((x) => (x.email ?? "").toLowerCase() === want);
+    if (u) return { id: u.id, email: u.email ?? want };
+    if (data.users.length < 200) break;
+  }
+  return null;
+}
+
+export type BusinessFilter =
+  | "all"
+  | "pro"
+  | "paid"
+  | "free"
+  | "suspended"
+  | "demo";
+
+/** Businesses for the list: search by business name or owner email, newest first. */
+export async function listBusinesses(
+  q: string,
+  filter: BusinessFilter,
+): Promise<BusinessRow[]> {
+  let query = db()
+    .from("businesses")
+    .select("id, name, created_at, created_by, is_demo, suspended_at")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  const term = q.trim();
+  if (term.includes("@")) {
+    const u = await findUserByEmail(term);
+    if (!u) return [];
+    const { data: m } = await db()
+      .from("business_members")
+      .select("business_id")
+      .eq("user_id", u.id);
+    const ids = (m ?? []).map((x) => x.business_id);
+    if (!ids.length) return [];
+    query = query.in("id", ids);
+  } else if (term) {
+    query = query.ilike("name", `%${term.replace(/[%,()]/g, "")}%`);
+  }
+  if (filter === "demo") query = query.eq("is_demo", true);
+  else query = query.eq("is_demo", false);
+  if (filter === "suspended") query = query.not("suspended_at", "is", null);
+  const { data: rows, error } = await query;
+  if (error) throw error;
+  const ids = (rows ?? []).map((r) => r.id);
+  const [stats, addons, emails] = await Promise.all([
+    statsFor(ids),
+    ids.length
+      ? db()
+          .from("outlet_addons")
+          .select("business_id, addon, status, current_period_end")
+          .in("business_id", ids)
+      : Promise.resolve({ data: [] }),
+    emailsFor(
+      (rows ?? []).map((r) => r.created_by).filter(Boolean) as string[],
+    ),
+  ]);
+  const list: BusinessRow[] = (rows ?? []).map((r) => {
+    const mine = (
+      (addons.data ?? []) as {
+        business_id: string;
+        addon: string;
+        status: string;
+        current_period_end: string | null;
+      }[]
+    ).filter(
+      (a) =>
+        a.business_id === r.id &&
+        addonInForce({
+          status: a.status,
+          currentPeriodEnd: a.current_period_end,
+        }),
+    );
+    return {
+      id: r.id,
+      name: r.name,
+      createdAt: r.created_at,
+      isDemo: r.is_demo,
+      suspended: !!r.suspended_at,
+      ownerEmail: (r.created_by && emails.get(r.created_by)) || "",
+      plan: {
+        pro: mine.some((a) => a.addon === "all_in_pro"),
+        addons: mine.filter((a) => a.addon !== "all_in_pro").length,
+        trial: mine.some((a) => a.status === "trialing"),
+      },
+      stats: stats.get(r.id) ?? emptyStats,
+    };
+  });
+  if (filter === "pro") return list.filter((b) => b.plan.pro);
+  if (filter === "paid")
+    return list.filter((b) => b.plan.pro || b.plan.addons > 0);
+  if (filter === "free")
+    return list.filter((b) => !b.plan.pro && b.plan.addons === 0);
+  return list;
+}
+
+export type BusinessDetail = {
+  id: string;
+  name: string;
+  createdAt: string;
+  isDemo: boolean;
+  suspendedAt: string | null;
+  suspendedReason: string | null;
+  ownerEmail: string;
+  staff: { userId: string; email: string; role: string }[];
+  outlets: {
+    id: string;
+    name: string;
+    currency: CurrencyCode;
+    createdAt: string;
+    features: Features;
+    addons: Addon[];
+  }[];
+  stats: Stats;
+  notes: { id: string; body: string; adminEmail: string; createdAt: string }[];
+  audit: AuditRow[];
+};
+
+export type AuditRow = {
+  id: number;
+  adminEmail: string;
+  action: string;
+  businessId: string | null;
+  businessName: string | null;
+  outletId: string | null;
+  detail: Record<string, unknown>;
+  createdAt: string;
+};
+
+export async function loadBusiness(id: string): Promise<BusinessDetail | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const { data: b } = await db()
+    .from("businesses")
+    .select(
+      "id, name, created_at, created_by, is_demo, suspended_at, suspended_reason",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (!b) return null;
+  const [outlets, addons, members, notes, auditRows, stats] = await Promise.all(
+    [
+      db()
+        .from("outlets")
+        .select("id, name, currency, created_at, features")
+        .eq("business_id", id)
+        .order("created_at"),
+      db()
+        .from("outlet_addons")
+        .select(
+          "outlet_id, addon, status, current_period_end, source, note, updated_at",
+        )
+        .eq("business_id", id),
+      db()
+        .from("business_members")
+        .select("user_id, role")
+        .eq("business_id", id)
+        .order("created_at"),
+      db()
+        .from("admin_notes")
+        .select("id, body, admin_email, created_at")
+        .eq("business_id", id)
+        .order("created_at", { ascending: false })
+        .limit(50),
+      loadAudit({ businessId: id, limit: 30 }),
+      statsFor([id]),
+    ],
+  );
+  const emails = await emailsFor([
+    ...(members.data ?? []).map((m) => m.user_id),
+    ...(b.created_by ? [b.created_by] : []),
+  ]);
+  return {
+    id: b.id,
+    name: b.name,
+    createdAt: b.created_at,
+    isDemo: b.is_demo,
+    suspendedAt: b.suspended_at,
+    suspendedReason: b.suspended_reason,
+    ownerEmail: (b.created_by && emails.get(b.created_by)) || "",
+    staff: (members.data ?? []).map((m) => ({
+      userId: m.user_id,
+      email: emails.get(m.user_id) ?? "",
+      role: m.role,
+    })),
+    outlets: (outlets.data ?? []).map((o) => ({
+      id: o.id,
+      name: o.name,
+      currency: isCurrencyCode(o.currency) ? o.currency : "MYR",
+      createdAt: o.created_at,
+      features: readFeatures(o.features),
+      addons: (addons.data ?? [])
+        .filter((a) => a.outlet_id === o.id)
+        .map((a) => ({
+          addon: a.addon,
+          status: a.status,
+          currentPeriodEnd: a.current_period_end,
+          source: a.source,
+          note: a.note,
+          updatedAt: a.updated_at,
+        })),
+    })),
+    stats: stats.get(id) ?? emptyStats,
+    notes: (notes.data ?? []).map((n) => ({
+      id: n.id,
+      body: n.body,
+      adminEmail: n.admin_email,
+      createdAt: n.created_at,
+    })),
+    audit: auditRows,
+  };
+}
+
+export async function loadAudit(
+  opts: { businessId?: string; limit?: number } = {},
+): Promise<AuditRow[]> {
+  let q = db()
+    .from("admin_audit")
+    .select(
+      "id, admin_email, action, business_id, outlet_id, detail, created_at, businesses ( name )",
+    )
+    .order("created_at", { ascending: false })
+    .limit(opts.limit ?? 200);
+  if (opts.businessId) q = q.eq("business_id", opts.businessId);
+  const { data } = await q;
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    adminEmail: r.admin_email,
+    action: r.action,
+    businessId: r.business_id,
+    businessName:
+      (r.businesses as unknown as { name: string } | null)?.name ?? null,
+    outletId: r.outlet_id,
+    detail: (r.detail as Record<string, unknown>) ?? {},
+    createdAt: r.created_at,
+  }));
+}
+
+export type TeamMember = {
+  userId: string;
+  email: string;
+  role: string;
+  createdAt: string;
+};
+
+export async function loadTeam(): Promise<TeamMember[]> {
+  const { data } = await db()
+    .from("platform_admins")
+    .select("user_id, role, created_at")
+    .order("created_at");
+  const emails = await emailsFor((data ?? []).map((r) => r.user_id));
+  return (data ?? []).map((r) => ({
+    userId: r.user_id,
+    email: emails.get(r.user_id) ?? "",
+    role: r.role,
+    createdAt: r.created_at,
+  }));
+}

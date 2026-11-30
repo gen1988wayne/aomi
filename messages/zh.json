@@ -2006,5 +2006,181 @@
       "rate": "扫描太频繁，请稍等。",
       "failed": "发送失败，请检查 Wi-Fi 再试。"
     }
+  },
+  "admin": {
+    "title": "AOMI 后台",
+    "nav": {
+      "overview": "总览",
+      "businesses": "商家",
+      "audit": "操作记录",
+      "team": "AOMI 团队"
+    },
+    "roles": {
+      "super": "超级管理员",
+      "support": "客服",
+      "viewer": "只读"
+    },
+    "overview": {
+      "title": "总览",
+      "businesses": "商家",
+      "newThisWeek": "本周新增 {n}",
+      "outlets": "分店",
+      "active7d": "{n} 家在 7 天内有订单",
+      "ordersToday": "今日订单",
+      "salesToday": "今日销售 (RM)",
+      "sales30d": "30 天销售 (RM)",
+      "gmvHint": "所有店家通过 AOMI",
+      "members": "会员",
+      "pro": "All-in Pro 分店",
+      "paidAddons": "付费附加功能",
+      "adminAddons": "+ {n} 由 AOMI 赠送",
+      "trialsEnding": "7 天内试用到期",
+      "suspended": "已停用",
+      "note": "不包括示范店。销售额只计算以 RM 付款的账单，不含作废。"
+    },
+    "businesses": {
+      "title": "商家",
+      "search": "商家名称或店主邮箱",
+      "find": "搜索",
+      "none": "找不到商家。",
+      "suspended": "已停用",
+      "demo": "示范",
+      "trial": "试用",
+      "planPro": "All-in Pro",
+      "planAddons": "{n} 个附加功能",
+      "planFree": "免费",
+      "filters": {
+        "all": "全部",
+        "pro": "All-in Pro",
+        "paid": "付费 / 赠送",
+        "free": "免费",
+        "suspended": "已停用",
+        "demo": "示范"
+      },
+      "col": {
+        "name": "商家",
+        "owner": "店主",
+        "plan": "方案",
+        "outlets": "分店",
+        "orders30d": "30 天订单",
+        "sales30d": "30 天销售",
+        "lastOrder": "最后订单",
+        "joined": "加入日期"
+      }
+    },
+    "business": {
+      "back": "全部商家",
+      "demo": "示范",
+      "suspended": "已停用",
+      "owner": "店主",
+      "joined": "加入日期",
+      "orders30d": "订单（30 天）",
+      "sales30d": "销售（30 天）",
+      "lastOrder": "最后订单",
+      "members": "会员",
+      "tables": "桌子",
+      "menuItems": "菜单品项",
+      "staff": "员工登录",
+      "history": "AOMI 记录",
+      "since": "自 {date}",
+      "plan": "方案与附加功能",
+      "on": "开启",
+      "off": "关闭",
+      "stateOn": "开启",
+      "stateTrial": "免费试用",
+      "stateEnded": "已结束",
+      "stateOff": "未开启",
+      "until": "到 {date}",
+      "noEnd": "没有到期日",
+      "byAomi": "AOMI 赠送",
+      "byBilling": "已付费",
+      "change": "更改",
+      "states": {
+        "active": "开启",
+        "trialing": "免费试用",
+        "off": "关闭"
+      },
+      "for": "期限",
+      "days": "{n} 天",
+      "forever": "不限期",
+      "notePh": "备注（例如：试点店、创始优惠、退款）",
+      "save": "保存",
+      "cancel": "取消",
+      "saved": "已保存。",
+      "features": "功能开关",
+      "featuresHint": "和店主在 设置 → 功能 看到的开关一样，更改立即生效。",
+      "saveFeatures": "保存开关",
+      "featureNames": {
+        "members": "会员与积分",
+        "callWaiter": "呼叫服务员",
+        "requestBill": "请求结账",
+        "splitByItem": "按品项分单",
+        "splitEqual": "平均分单",
+        "moveTable": "换桌",
+        "shifts": "交班",
+        "phoneScanner": "手机扫描器"
+      },
+      "account": "账户",
+      "activeHint": "正常使用中，店主和员工可以照常使用 AOMI。",
+      "suspend": "停用这个商家…",
+      "suspendWhy": "原因（例如：未付款、滥用、店主要求）",
+      "suspendHint": "店主后台会显示通知，顾客二维码和自取页面会停止接单。不会删除任何资料。",
+      "suspendConfirm": "停用",
+      "suspendedDone": "商家已停用。",
+      "suspendedSince": "自 {date} 起停用",
+      "reactivate": "重新启用",
+      "reactivated": "商家已重新启用。",
+      "notes": "内部备注",
+      "notePlaceholder": "只有 AOMI 团队看得到这些备注",
+      "addNote": "添加备注",
+      "noteAdded": "已添加备注。",
+      "noNotes": "还没有备注。",
+      "viaPro": "已包含在 All-in Pro"
+    },
+    "audit": {
+      "title": "操作记录",
+      "hint": "AOMI 团队做过的每一项更改，最新的在前。",
+      "none": "暂无记录。",
+      "actions": {
+        "addon_set": "方案 / 附加功能已更改",
+        "addon_off": "方案 / 附加功能已关闭",
+        "features_set": "功能开关已更改",
+        "business_suspend": "商家已停用",
+        "business_reactivate": "商家已重新启用",
+        "team_set": "已添加 / 更改 AOMI 团队成员",
+        "team_remove": "已移除 AOMI 团队成员"
+      }
+    },
+    "team": {
+      "title": "AOMI 团队",
+      "hint": "可以进入 AOMI 后台的人。每个人只给需要的最小权限。",
+      "roleHint": {
+        "super": "全部功能，包括这个团队名单",
+        "support": "管理商家：方案、开关、停用、备注",
+        "viewer": "只能查看，不能更改"
+      },
+      "you": "你",
+      "role": "角色",
+      "remove": "移除",
+      "email": "对方 AOMI 登录邮箱",
+      "add": "加入团队",
+      "addHint": "对方需要先有 AOMI 账号：请他们用这个邮箱在 AOMI 网站注册。",
+      "added": "已加入 AOMI 团队。",
+      "saved": "角色已更改。",
+      "removed": "已从 AOMI 团队移除。"
+    },
+    "errors": {
+      "notAllowed": "你的角色不能做这个操作。",
+      "invalid": "有些资料不正确。",
+      "notFound": "找不到，请刷新页面。",
+      "noAccount": "没有这个邮箱的 AOMI 账号，请对方先注册。",
+      "self": "不能移除自己。",
+      "lastSuper": "至少要保留一位超级管理员。",
+      "failed": "保存失败，请再试一次。"
+    }
+  },
+  "suspended": {
+    "title": "这个商家已暂停",
+    "text": "AOMI 团队已暂停这个账户，收银和顾客点单暂时关闭。资料没有被删除。请联系 AOMI 客服重新启用。"
   }
 }

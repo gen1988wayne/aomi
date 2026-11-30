@@ -44,9 +44,9 @@ export type PublicMenu = Omit<PublicTable, "table">;
 
 type OutletRow = {
   id: string; name: string; currency: string; brand_color: string; theme: string;
-  logo_path: string | null; cover_path: string | null; voucher_paths: string[]; features: unknown; businesses: { name: string };
+  logo_path: string | null; cover_path: string | null; voucher_paths: string[]; features: unknown; businesses: { name: string; suspended_at: string | null };
 };
-const OUTLET_COLUMNS = "id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, features, businesses ( name )";
+const OUTLET_COLUMNS = "id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, features, businesses ( name, suspended_at )";
 
 /** Everything the public QR page shows, looked up by the table's secret token. */
 export async function loadPublicTable(token: string): Promise<PublicTable | null> {
@@ -55,7 +55,10 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
   if (!db) return null;
   const { data: t } = await db.from("dining_tables").select(`id, label, outlets ( ${OUTLET_COLUMNS} )`).eq("qr_token", token).maybeSingle();
   if (!t) return null;
-  const menu = await menuFor(t.outlets as unknown as OutletRow);
+  const o = t.outlets as unknown as OutletRow;
+  // Suspended businesses don't take orders.
+  if (o.businesses.suspended_at) return null;
+  const menu = await menuFor(o);
   return { table: { id: t.id, label: t.label }, ...menu };
 }
 
@@ -67,7 +70,8 @@ export async function loadPublicMenu(outletId: string): Promise<PublicMenu | nul
   const db = createAdminClient();
   if (!db) return null;
   const { data: o } = await db.from("outlets").select(OUTLET_COLUMNS).eq("id", outletId).maybeSingle();
-  return o ? menuFor(o as unknown as OutletRow) : null;
+  if (!o || (o as unknown as OutletRow).businesses.suspended_at) return null;
+  return menuFor(o as unknown as OutletRow);
 }
 
 async function menuFor(o: OutletRow): Promise<PublicMenu> {

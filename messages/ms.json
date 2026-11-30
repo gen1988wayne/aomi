@@ -2006,5 +2006,181 @@
       "rate": "Terlalu banyak imbasan. Tunggu sebentar.",
       "failed": "Gagal dihantar. Semak Wi-Fi dan cuba lagi."
     }
+  },
+  "admin": {
+    "title": "AOMI Admin",
+    "nav": {
+      "overview": "Ringkasan",
+      "businesses": "Perniagaan",
+      "audit": "Log audit",
+      "team": "Pasukan AOMI"
+    },
+    "roles": {
+      "super": "Super admin",
+      "support": "Sokongan",
+      "viewer": "Pemerhati"
+    },
+    "overview": {
+      "title": "Ringkasan",
+      "businesses": "Perniagaan",
+      "newThisWeek": "{n} baharu minggu ini",
+      "outlets": "Cawangan",
+      "active7d": "{n} ada pesanan dalam 7 hari",
+      "ordersToday": "Pesanan hari ini",
+      "salesToday": "Jualan hari ini (RM)",
+      "sales30d": "Jualan 30 hari (RM)",
+      "gmvHint": "Melalui AOMI, semua kafe",
+      "members": "Ahli",
+      "pro": "Cawangan All-in Pro",
+      "paidAddons": "Tambahan berbayar",
+      "adminAddons": "+ {n} diberi oleh AOMI",
+      "trialsEnding": "Percubaan tamat dalam 7 hari",
+      "suspended": "Digantung",
+      "note": "Kafe demo tidak dikira. Jualan mengira bil dibayar dalam RM, tanpa batal."
+    },
+    "businesses": {
+      "title": "Perniagaan",
+      "search": "Nama perniagaan atau e-mel pemilik",
+      "find": "Cari",
+      "none": "Tiada perniagaan dijumpai.",
+      "suspended": "Digantung",
+      "demo": "Demo",
+      "trial": "percubaan",
+      "planPro": "All-in Pro",
+      "planAddons": "{n} tambahan",
+      "planFree": "Percuma",
+      "filters": {
+        "all": "Semua",
+        "pro": "All-in Pro",
+        "paid": "Berbayar / diberi",
+        "free": "Percuma",
+        "suspended": "Digantung",
+        "demo": "Demo"
+      },
+      "col": {
+        "name": "Perniagaan",
+        "owner": "Pemilik",
+        "plan": "Pelan",
+        "outlets": "Cawangan",
+        "orders30d": "Pesanan 30h",
+        "sales30d": "Jualan 30h",
+        "lastOrder": "Pesanan terakhir",
+        "joined": "Sertai"
+      }
+    },
+    "business": {
+      "back": "Semua perniagaan",
+      "demo": "Demo",
+      "suspended": "Digantung",
+      "owner": "Pemilik",
+      "joined": "Sertai",
+      "orders30d": "Pesanan (30 hari)",
+      "sales30d": "Jualan (30 hari)",
+      "lastOrder": "Pesanan terakhir",
+      "members": "Ahli",
+      "tables": "Meja",
+      "menuItems": "Item menu",
+      "staff": "Log masuk staf",
+      "history": "Sejarah AOMI",
+      "since": "sejak {date}",
+      "plan": "Pelan & tambahan",
+      "on": "Hidup",
+      "off": "Mati",
+      "stateOn": "Hidup",
+      "stateTrial": "Percubaan percuma",
+      "stateEnded": "Tamat",
+      "stateOff": "Tidak aktif",
+      "until": "hingga {date}",
+      "noEnd": "tiada tarikh tamat",
+      "byAomi": "diberi oleh AOMI",
+      "byBilling": "berbayar",
+      "change": "Ubah",
+      "states": {
+        "active": "Hidupkan",
+        "trialing": "Percubaan percuma",
+        "off": "Matikan"
+      },
+      "for": "Untuk",
+      "days": "{n} hari",
+      "forever": "Tiada had",
+      "notePh": "Nota (cth. Kafe perintis, tawaran pengasas, bayaran balik)",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "saved": "Disimpan.",
+      "features": "Suis ciri",
+      "featuresHint": "Suis yang sama pemilik lihat di Tetapan → Ciri. Perubahan berkuat kuasa serta-merta.",
+      "saveFeatures": "Simpan suis",
+      "featureNames": {
+        "members": "Ahli & mata",
+        "callWaiter": "Panggil pelayan",
+        "requestBill": "Minta bil",
+        "splitByItem": "Bahagi ikut item",
+        "splitEqual": "Bahagi sama rata",
+        "moveTable": "Pindah meja",
+        "shifts": "Tutup syif",
+        "phoneScanner": "Pengimbas telefon"
+      },
+      "account": "Akaun",
+      "activeHint": "Aktif. Pemilik dan staf boleh guna AOMI seperti biasa.",
+      "suspend": "Gantung perniagaan ini…",
+      "suspendWhy": "Sebab (cth. tidak bayar, salah guna, permintaan pemilik)",
+      "suspendHint": "Aplikasi pemilik papar notis, dan halaman QR pelanggan serta ambil sendiri berhenti menerima pesanan. Tiada apa dipadam.",
+      "suspendConfirm": "Gantung",
+      "suspendedDone": "Perniagaan digantung.",
+      "suspendedSince": "Digantung sejak {date}",
+      "reactivate": "Aktifkan semula",
+      "reactivated": "Perniagaan diaktifkan semula.",
+      "notes": "Nota dalaman",
+      "notePlaceholder": "Hanya pasukan AOMI nampak nota ini",
+      "addNote": "Tambah nota",
+      "noteAdded": "Nota ditambah.",
+      "noNotes": "Belum ada nota.",
+      "viaPro": "Termasuk dalam All-in Pro"
+    },
+    "audit": {
+      "title": "Log audit",
+      "hint": "Setiap perubahan oleh pasukan AOMI, terbaru dahulu.",
+      "none": "Belum ada.",
+      "actions": {
+        "addon_set": "Pelan / tambahan diubah",
+        "addon_off": "Pelan / tambahan dimatikan",
+        "features_set": "Suis ciri diubah",
+        "business_suspend": "Perniagaan digantung",
+        "business_reactivate": "Perniagaan diaktifkan semula",
+        "team_set": "Ahli pasukan AOMI ditambah / diubah",
+        "team_remove": "Ahli pasukan AOMI dibuang"
+      }
+    },
+    "team": {
+      "title": "Pasukan AOMI",
+      "hint": "Orang yang boleh buka AOMI Admin. Beri setiap orang peranan paling kecil yang diperlukan.",
+      "roleHint": {
+        "super": "semua, termasuk senarai pasukan ini",
+        "support": "urus perniagaan: pelan, suis, gantung, nota",
+        "viewer": "lihat sahaja, tidak boleh ubah"
+      },
+      "you": "anda",
+      "role": "Peranan",
+      "remove": "Buang",
+      "email": "E-mel log masuk AOMI mereka",
+      "add": "Tambah ke pasukan",
+      "addHint": "Mereka perlu ada log masuk AOMI dahulu: minta mereka daftar di laman AOMI dengan e-mel ini.",
+      "added": "Ditambah ke pasukan AOMI.",
+      "saved": "Peranan diubah.",
+      "removed": "Dibuang dari pasukan AOMI."
+    },
+    "errors": {
+      "notAllowed": "Peranan anda tidak boleh buat ini.",
+      "invalid": "Ada butiran tidak sah.",
+      "notFound": "Tidak dijumpai. Muat semula halaman.",
+      "noAccount": "Tiada log masuk AOMI dengan e-mel itu. Minta mereka daftar dahulu.",
+      "self": "Anda tidak boleh buang diri sendiri.",
+      "lastSuper": "Kekalkan sekurang-kurangnya seorang super admin.",
+      "failed": "Gagal disimpan. Sila cuba lagi."
+    }
+  },
+  "suspended": {
+    "title": "Perniagaan ini digantung sementara",
+    "text": "Pasukan AOMI telah menggantung akaun ini, jadi juruwang dan pesanan pelanggan dimatikan buat sementara. Tiada apa dipadam. Sila hubungi sokongan AOMI untuk aktifkan semula."
   }
 }

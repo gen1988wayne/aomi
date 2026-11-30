@@ -76,6 +76,9 @@ export function billToDoc(b: BillRow, tableName: string, methodName: string): Re
     cashReceived: b.cashReceived,
     split: b.split,
     share: b.shareNo && b.shareCount ? { no: b.shareNo, count: b.shareCount } : null,
+    discount: b.discount,
+    voucherName: b.voucherName,
+    pointsEarned: b.pointsEarned,
     voided: !!b.voidedAt,
   };
 }
@@ -692,6 +695,7 @@ export function Cashier({
         <aside ref={billColumn} className="card flex flex-col gap-3 lg:sticky lg:top-3 lg:gap-2 lg:overflow-y-auto lg:p-3.5">
           {bill ? (
             <BillPanel
+              outletId={outletId}
               top={cartBlock}
               unsent={cart.length > 0}
               key={sel.label}

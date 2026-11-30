@@ -2,7 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { optionGroupsSchema, type OptionGroup } from "@/modules/menu/menu";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
-import { readFeatures, type Features } from "@/modules/features/features";
+import { readCustomerLanguages, readFeatures, type CustomerLanguages, type Features } from "@/modules/features/features";
 
 export type PublicItem = {
   id: string;
@@ -28,6 +28,7 @@ export type PublicTable = {
     coverPath: string | null;
     voucherPaths: string[];
     features: Features;
+    languages: CustomerLanguages;
   };
   businessName: string;
   showPoweredBy: boolean;
@@ -75,6 +76,7 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
       coverPath: o.cover_path,
       voucherPaths: o.voucher_paths ?? [],
       features: readFeatures(o.features),
+      languages: readCustomerLanguages(o.features),
     },
     businessName: o.businesses.name,
     showPoweredBy: addon.data !== true,

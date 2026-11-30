@@ -46,7 +46,7 @@ export function ReportsView({
 
   const exportSales = () => {
     const h = Object.fromEntries(
-      ["date", "time", "receipt", "table", "orders", "items", "subtotal", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, t(`csv.${k}` as "csv.date")]),
+      ["date", "time", "receipt", "table", "orders", "items", "subtotal", "discount", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, t(`csv.${k}` as "csv.date")]),
     ) as Parameters<typeof salesRows>[2];
     const named = bills.map((b) => ({ ...b, methodName: text.methodName(b.methodId, b.methodName) }));
     download(`${fileBase}-sales.csv`, toCsv(salesRows(named, timezone, h, text.tableName)));

@@ -1,11 +1,12 @@
 "use client";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition, type CSSProperties } from "react";
 import { browserSessionId, useLocalStore } from "@/lib/local-store";
 import { setLocale } from "@/app/actions";
 import { Sheet } from "@/components/Sheet";
-import { LOCALES, LOCALE_LABELS, pickLocalized, type Locale } from "@/modules/i18n/config";
+import { LOCALE_LABELS, pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
 import { priceSelection } from "@/modules/menu/menu";
 import { formatMoney } from "@/modules/money";
@@ -133,8 +134,9 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
               : "linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #000))",
           }}
         >
+          {data.outlet.languages.locales.length > 1 ? (
           <div className="absolute top-3 right-3 flex gap-1 rounded-xl bg-black/45 p-1">
-            {LOCALES.map((l) => (
+            {data.outlet.languages.locales.map((l) => (
               <button
                 key={l}
                 className={`min-h-[34px] rounded-[9px] px-2.5 py-1.5 text-[13px] font-bold ${l === locale ? "bg-white text-[#1f1a17]" : "text-white"}`}
@@ -149,6 +151,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
               </button>
             ))}
           </div>
+          ) : null}
         </div>
         <div className="relative -mt-[34px] flex items-center gap-3.5 px-[18px]">
           <div
@@ -161,6 +164,11 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
             <h1 className="text-[17px] font-bold">{data.businessName}</h1>
             <div className="text-[13px] text-muted">{tableName}</div>
           </div>
+          {data.outlet.features.members ? (
+            <Link href={`/member/${data.outlet.id}?t=${encodeURIComponent(token)}`} className="ml-auto mt-[34px] rounded-full border border-brand px-3 py-1.5 text-sm font-bold whitespace-nowrap text-brand">
+              {t("memberButton")}
+            </Link>
+          ) : null}
         </div>
 
         {callKinds.length ? (

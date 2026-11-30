@@ -8,6 +8,8 @@ import { cleanCounterName } from "@/modules/cashier/view";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { optionGroupsSchema } from "@/modules/menu/menu";
 import { MAX_EQUAL_SHARES } from "@/modules/money";
+import { normalizePhone } from "@/modules/members/phone";
+import { MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
@@ -33,7 +35,7 @@ async function guard(outletId: string, permission: Permission) {
 function fail(error: { code?: string; hint?: string | null } | null): CashierResult<never> {
   if (error?.code === "42501") return { ok: false, error: "notAllowed" };
   const hint = error?.hint ?? "";
-  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount", "shares"].includes(hint)) return { ok: false, error: hint };
+  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount", "shares", "voucherUnknown", "voucherUsed", "voucherExpired", "voucherOther", "memberUnknown", "minSpend"].includes(hint)) return { ok: false, error: hint };
   return { ok: false, error: "failed" };
 }
 
@@ -204,4 +206,109 @@ export async function finishCall(outletId: string, callId: string): Promise<Cash
   if (!uuid.safeParse(callId).success) return { ok: false, error: "invalid" };
   const { error } = await g.db.rpc("finish_table_call", { p_call: callId });
   return error ? fail(error) : done(outletId);
+}
+
+// ----------------------------------------------------------------- members
+export type MemberHit = {
+  id: string;
+  name: string;
+  phone: string;
+  points: number;
+  stamps: number;
+  /** Code of a scanned voucher, to apply straight away. */
+  scannedCode: string | null;
+  vouchers: { code: string; name: string; kind: "percent" | "amount"; value: number; minSpend: number; expiresAt: string }[];
+  loyalty: { pointsOn: boolean; pointsPerUnit: number; stampsOn: boolean; stampsNeeded: number };
+};
+
+/** Find a member by phone number, or by a scanned member card / voucher QR (or typed voucher code). */
+export async function findMember(outletId: string, query: string): Promise<CashierResult<MemberHit>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  const q = String(query ?? "").trim();
+  const biz = g.ctx.business.id;
+  let memberId: string | null = null;
+  let scannedCode: string | null = null;
+  const voucherCode = q.startsWith(VOUCHER_QR_PREFIX) ? q.slice(VOUCHER_QR_PREFIX.length) : /^[A-HJ-NP-Z2-9]{8}$/i.test(q) ? q : null;
+  if (voucherCode) {
+    const { data } = await g.db.from("member_vouchers").select("member_id, code").eq("business_id", biz).eq("code", voucherCode.toUpperCase()).maybeSingle();
+    if (!data) return { ok: false, error: "voucherUnknown" };
+    memberId = data.member_id;
+    scannedCode = data.code;
+  } else {
+    const phone = normalizePhone(q.startsWith(MEMBER_QR_PREFIX) ? q.slice(MEMBER_QR_PREFIX.length) : q);
+    if (!phone) return { ok: false, error: "memberUnknown" };
+    const { data } = await g.db.from("members").select("id").eq("business_id", biz).eq("phone", phone).maybeSingle();
+    if (!data) return { ok: false, error: "memberUnknown" };
+    memberId = data.id;
+  }
+  // Birthday vouchers are given the first time the member shows up in their birthday month.
+  await createAdminClient()?.rpc("ensure_birthday_vouchers", { p_member: memberId });
+  const [m, vouchers, loyalty] = await Promise.all([
+    g.db.from("members").select("id, name, phone, points, stamps").eq("id", memberId!).single(),
+    g.db
+      .from("member_vouchers")
+      .select("code, expires_at, vouchers ( name, kind, value, min_spend )")
+      .eq("member_id", memberId!)
+      .is("used_at", null)
+      .gt("expires_at", new Date().toISOString())
+      .order("expires_at"),
+    g.db.from("loyalty_settings").select("points_on, points_per_unit, stamps_on, stamps_needed").eq("business_id", biz).maybeSingle(),
+  ]);
+  if (!m.data) return { ok: false, error: "memberUnknown" };
+  type V = { name: string; kind: string; value: number; min_spend: number };
+  const l = loyalty.data;
+  return {
+    ok: true,
+    data: {
+      ...m.data,
+      scannedCode,
+      vouchers: (vouchers.data ?? []).map((v) => {
+        const x = v.vouchers as unknown as V;
+        return { code: v.code, name: x.name, kind: x.kind === "percent" ? "percent" : "amount", value: x.value, minSpend: x.min_spend, expiresAt: v.expires_at };
+      }),
+      loyalty: l ? { pointsOn: l.points_on, pointsPerUnit: l.points_per_unit, stampsOn: l.stamps_on, stampsNeeded: l.stamps_needed } : { pointsOn: true, pointsPerUnit: 1, stampsOn: false, stampsNeeded: 10 },
+    },
+  };
+}
+
+/** Pay the whole table with a member (points, stamps) and/or a voucher. Needs the internet. */
+export async function payWithMember(
+  outletId: string,
+  tableLabel: string,
+  picks: { lineId: string; qty: number }[],
+  methodId: string,
+  cashReceived: number | null,
+  clientRef: string,
+  memberId: string | null,
+  voucherCode: string | null,
+): Promise<CashierResult<BillRow>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = picksSchema.safeParse(picks);
+  if (
+    !p.success ||
+    !uuid.safeParse(clientRef).success ||
+    !/^[a-z0-9_-]{1,40}$/.test(methodId) ||
+    (memberId !== null && !uuid.safeParse(memberId).success) ||
+    (voucherCode !== null && !/^[A-HJ-NP-Z2-9]{8}$/i.test(voucherCode)) ||
+    (!memberId && !voucherCode) ||
+    (cashReceived !== null && (!Number.isSafeInteger(cashReceived) || cashReceived < 0))
+  ) {
+    return { ok: false, error: "invalid" };
+  }
+  const { data: billId, error } = await g.db.rpc("pay_bill_member", {
+    p_client_ref: clientRef,
+    p_outlet: outletId,
+    p_table_label: tableLabel,
+    p_picks: p.data,
+    p_split: false,
+    p_method: methodId,
+    p_cash_received: cashReceived,
+    p_member: memberId,
+    p_voucher_code: voucherCode,
+  });
+  if (error) return fail(error);
+  const { data: bill } = await g.db.from("bills").select(BILL_COLUMNS).eq("id", billId as string).single();
+  return done(outletId, toBillRow(bill as Record<string, unknown>));
 }

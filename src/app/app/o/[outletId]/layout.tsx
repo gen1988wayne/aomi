@@ -7,6 +7,7 @@ import { OwnerTabs } from "@/components/OwnerTabs";
 import { OWNER_TABS } from "@/components/owner-tabs";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
+import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
 
 export default async function OutletLayout({ children, params }: LayoutProps<"/app/o/[outletId]">) {
   const { outletId } = await params;
@@ -20,7 +21,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
         ? can(ctx.role, "orders.take")
         : k === "reports"
           ? can(ctx.role, "reports.view")
-          : k === "settings"
+          : k === "settings" || k === "members"
             ? can(ctx.role, "outlet.settings")
             : can(ctx.role, "menu.edit") || k === "menu",
   );
@@ -47,6 +48,14 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </form>
         </div>
         <OwnerTabs outletId={outletId} tabs={tabs} />
+        {ctx.business.isDemo ? (
+          <div className="bg-[#1f1a17] px-[max(3vw,14px)] py-2 text-center text-[13px] text-[#f3eee9]">
+            {tc("demoBanner", { pin: DEMO_MEMBER_PIN })}{" "}
+            <Link href="/signup" className="font-bold text-[#fdba74] underline">
+              {tc("demoSignup")}
+            </Link>
+          </div>
+        ) : null}
       </header>
       <main className="mx-auto w-full max-w-[1320px] px-[max(3vw,14px)] pt-5 pb-16">{children}</main>
     </div>

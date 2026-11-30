@@ -108,6 +108,8 @@ export type BillTotals = {
   /** Cash rounding adjustment, may be negative. 0 unless paid in cash. */
   rounding: Minor;
   total: Minor;
+  /** Voucher discount (only present when there is one). */
+  discount?: Minor;
 };
 
 /**
@@ -119,16 +121,40 @@ export function calcTotals(
   settings: TaxSettings,
   currency: CurrencyCode,
   isCash: boolean,
+  /** Voucher discount, taken off the subtotal before service charge and SST. */
+  discount: Minor = 0,
 ): BillTotals {
   assertMinor(subtotal, "subtotal");
-  const serviceCharge = applyRate(subtotal, settings.serviceChargeBp);
-  const sst = applyRate(subtotal + serviceCharge, settings.sstBp);
-  const beforeRounding = subtotal + serviceCharge + sst;
+  assertMinor(discount, "discount");
+  if (discount < 0 || discount > subtotal) throw new RangeError(`Discount must be 0..subtotal, got ${discount}`);
+  const net = subtotal - discount;
+  const serviceCharge = applyRate(net, settings.serviceChargeBp);
+  const sst = applyRate(net + serviceCharge, settings.sstBp);
+  const beforeRounding = net + serviceCharge + sst;
   const total =
     isCash && settings.cashRounding
       ? roundToCashUnit(beforeRounding, CURRENCIES[currency].cashRoundingUnit)
       : beforeRounding;
-  return { subtotal, serviceCharge, sst, rounding: total - beforeRounding, total };
+  return { subtotal, serviceCharge, sst, rounding: total - beforeRounding, total, ...(discount ? { discount } : {}) };
+}
+
+export type VoucherRule = { kind: "percent" | "amount"; /** basis points for percent, minor units for amount */ value: number; minSpend: number };
+
+/**
+ * A voucher's discount on a subtotal: % off (rounded half up) or a fixed
+ * amount, never more than the subtotal. null when the minimum spend isn't met.
+ * Mirrored in SQL by public.voucher_discount.
+ */
+export function discountFor(subtotal: Minor, v: VoucherRule): Minor | null {
+  assertMinor(subtotal, "subtotal");
+  if (subtotal < v.minSpend) return null;
+  const raw = v.kind === "percent" ? divRoundHalfUp(subtotal * v.value, 10000) : v.value;
+  return Math.min(subtotal, raw);
+}
+
+/** Points for a payment: whole points per currency unit paid. */
+export function pointsFor(total: Minor, perUnit: number): number {
+  return Math.max(0, Math.floor((total * perUnit) / 100));
 }
 
 /** Unit price of a line = item price + sum of chosen option prices. */

@@ -4,7 +4,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
-import { cleanFeatures } from "@/modules/features/features";
+import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
+import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
@@ -139,6 +140,89 @@ export async function setMyPin(outletId: string, pin: string): Promise<SettingsR
 export async function saveFeatures(outletId: string, features: Record<string, boolean>): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
-  const { error } = await g.db.from("outlets").update({ features: cleanFeatures(features) }).eq("id", outletId);
+  return saveOutletOptions(g.db, outletId, cleanFeatures(features));
+}
+
+/** Languages customers can choose on the QR page, and the one it opens in. */
+export async function saveCustomerLanguages(outletId: string, input: { locales: string[]; defaultLocale: string }): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const locales = Array.isArray(input?.locales) ? input.locales.filter(isLocale) : [];
+  if (!locales.length || !isLocale(input.defaultLocale)) return { ok: false, error: "invalid" };
+  return saveOutletOptions(g.db, outletId, readCustomerLanguages({ locales, defaultLocale: input.defaultLocale }));
+}
+
+/** Features and customer languages share one stored value: change only the given keys. */
+async function saveOutletOptions(db: NonNullable<Awaited<ReturnType<typeof createClient>>>, outletId: string, patch: Record<string, unknown>): Promise<SettingsResult> {
+  const { data: cur } = await db.from("outlets").select("features").eq("id", outletId).single();
+  const base = cur?.features && typeof cur.features === "object" && !Array.isArray(cur.features) ? (cur.features as Record<string, unknown>) : {};
+  const { error } = await db.from("outlets").update({ features: { ...base, ...patch } }).eq("id", outletId);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+// ----------------------------------------------------------------- loyalty
+const loyaltySchema = z.object({
+  pointsOn: z.boolean(),
+  pointsPerUnit: z.number().int().min(1).max(100),
+  stampsOn: z.boolean(),
+  stampsNeeded: z.number().int().min(2).max(50),
+});
+
+export async function saveLoyalty(outletId: string, input: z.input<typeof loyaltySchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = loyaltySchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("loyalty_settings").upsert({
+    business_id: g.ctx.business.id,
+    points_on: p.data.pointsOn,
+    points_per_unit: p.data.pointsPerUnit,
+    stamps_on: p.data.stampsOn,
+    stamps_needed: p.data.stampsNeeded,
+    updated_at: new Date().toISOString(),
+  });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+const voucherSchema = z
+  .object({
+    name: z.string().trim().min(1).max(60),
+    kind: z.enum(["percent", "amount"]),
+    /** basis points for percent, sen/cents for amount */
+    value: z.number().int().min(1),
+    minSpend: z.number().int().min(0).max(100_000_000),
+    source: z.enum(["points", "birthday", "welcome", "stamps", "manual"]),
+    pointsCost: z.number().int().min(1).max(1_000_000).nullable(),
+    validDays: z.number().int().min(1).max(366),
+  })
+  .refine((v) => v.kind !== "percent" || v.value <= 10000)
+  .refine((v) => v.source !== "points" || v.pointsCost !== null);
+
+/** Create or edit a voucher type. Vouchers are never deleted (members may hold them): switch them off instead. */
+export async function saveVoucher(outletId: string, id: string | null, input: z.input<typeof voucherSchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = voucherSchema.safeParse(input);
+  if (!p.success || (id !== null && !z.uuid().safeParse(id).success)) return { ok: false, error: "invalid" };
+  const row = {
+    name: p.data.name,
+    kind: p.data.kind,
+    value: p.data.value,
+    min_spend: p.data.minSpend,
+    source: p.data.source,
+    points_cost: p.data.source === "points" ? p.data.pointsCost : null,
+    valid_days: p.data.validDays,
+  };
+  const { error } = id
+    ? await g.db.from("vouchers").update(row).eq("id", id).eq("business_id", g.ctx.business.id)
+    : await g.db.from("vouchers").insert({ ...row, business_id: g.ctx.business.id });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+export async function setVoucherActive(outletId: string, id: string, active: boolean): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("vouchers").update({ active: !!active }).eq("id", id).eq("business_id", g.ctx.business.id);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }

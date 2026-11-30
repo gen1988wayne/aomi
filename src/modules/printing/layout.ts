@@ -23,6 +23,11 @@ export type ReceiptDocLike = {
   split?: boolean;
   /** Equal split: this receipt is share `no` of `count`; `lines` are the whole table's items. */
   share?: { no: number; count: number } | null;
+  /** Voucher discount (off the subtotal) and the voucher's name. */
+  discount?: number;
+  voucherName?: string | null;
+  /** Points the member earned on this receipt. */
+  pointsEarned?: number;
   voided?: boolean;
   /** Paid while offline: receiptNo is a temporary reference. */
   offline?: boolean;
@@ -64,6 +69,8 @@ export type ReceiptLabels = {
   tel: (phone: string) => string;
   billSubtotal: string;
   shareOf: (no: number, count: number) => string;
+  voucher: (name: string) => string;
+  pointsEarned: string;
 };
 
 export type Line =
@@ -102,6 +109,7 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     out.push({ kind: "center", text: L.shareOf(doc.share.no, doc.share.count), bold: true });
   }
   out.push({ kind: "pair", left: L.subtotal, right: m(doc.subtotal) });
+  if (doc.discount) out.push({ kind: "pair", left: L.voucher(doc.voucherName ?? ""), right: m(-doc.discount) });
   if (doc.serviceCharge) out.push({ kind: "pair", left: L.service(pct(doc.serviceBp)), right: m(doc.serviceCharge) });
   if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp)), right: m(doc.sst) });
   if (doc.rounding) out.push({ kind: "pair", left: L.rounding, right: m(doc.rounding) });
@@ -111,6 +119,7 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     out.push({ kind: "pair", left: L.cashReceived, right: m(doc.cashReceived) });
     out.push({ kind: "pair", left: L.change, right: m(doc.cashReceived - doc.total) });
   }
+  if (doc.kind === "receipt" && doc.pointsEarned) out.push({ kind: "pair", left: L.pointsEarned, right: `+${doc.pointsEarned}` });
   out.push({ kind: "rule" });
   if (doc.offline) out.push({ kind: "note", text: L.offlineNote });
   out.push({ kind: "center", text: info.footer || L.thanks });

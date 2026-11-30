@@ -10,12 +10,13 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
 import { PrinterSetup } from "./PrinterSetup";
+import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
-import { readFeatures } from "@/modules/features/features";
+import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
 
-const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -36,7 +37,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   if (error) throw error;
   const t = await getTranslations("settings");
   const isOwner = can(ctx.role, "staff.manage");
-  const sections = SECTIONS.filter((x) => x !== "staff" || isOwner);
+  const sections = SECTIONS.filter((x) => x !== "staff" || (isOwner && !ctx.business.isDemo));
 
   // Staff list (owners only): members + names (profiles) + login emails (admin).
   let staff: StaffRow[] = [];
@@ -64,6 +65,27 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         };
       }),
     );
+  }
+  // Loyalty (members): points, stamp card and voucher types.
+  let loyalty = { pointsOn: true, pointsPerUnit: 1, stampsOn: false, stampsNeeded: 10 };
+  let voucherTypes: VoucherType[] = [];
+  if (section === "loyalty") {
+    const [ls, vs] = await Promise.all([
+      db.from("loyalty_settings").select("points_on, points_per_unit, stamps_on, stamps_needed").eq("business_id", ctx.business.id).maybeSingle(),
+      db.from("vouchers").select("id, name, kind, value, min_spend, source, points_cost, valid_days, active").eq("business_id", ctx.business.id).order("created_at"),
+    ]);
+    if (ls.data) loyalty = { pointsOn: ls.data.points_on, pointsPerUnit: ls.data.points_per_unit, stampsOn: ls.data.stamps_on, stampsNeeded: ls.data.stamps_needed };
+    voucherTypes = (vs.data ?? []).map((v) => ({
+      id: v.id,
+      name: v.name,
+      kind: v.kind === "percent" ? "percent" : "amount",
+      value: v.value,
+      minSpend: v.min_spend,
+      source: v.source as VoucherType["source"],
+      pointsCost: v.points_cost,
+      validDays: v.valid_days,
+      active: v.active,
+    }));
   }
   const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const receiptInfo = {
@@ -113,7 +135,10 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
         {section === "features" ? <FeaturesForm outletId={outletId} initial={readFeatures(o.features)} /> : null}
-        {section === "staff" && isOwner ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
+        {section === "loyalty" ? (
+          <LoyaltySection outletId={outletId} currency={o.currency === "USD" ? "USD" : "MYR"} initial={loyalty} vouchers={voucherTypes} />
+        ) : null}
+        {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm
@@ -123,7 +148,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             initial={{ brandColor: o.brand_color, logoPath: o.logo_path, coverPath: o.cover_path, voucherPaths: o.voucher_paths }}
           />
         ) : null}
-        {section === "display" ? <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} /> : null}
+        {section === "display" ? (
+          <div className="flex flex-col gap-4">
+            <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} />
+            <CustomerLanguagesForm outletId={outletId} initial={readCustomerLanguages(o.features)} />
+          </div>
+        ) : null}
         {section === "plan" ? (
           <section className="card flex flex-col gap-3">
             <div className="flex items-center justify-between">

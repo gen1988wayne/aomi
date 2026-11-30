@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createBusinessSchema } from "@/modules/tenancy/schemas";
+import { isDemoEmail } from "@/modules/demo/account";
 
 export type OnboardingState = { error?: string };
 
@@ -15,6 +16,9 @@ export async function createBusiness(_prev: OnboardingState, formData: FormData)
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const supabase = await createClient();
   if (!supabase) return { error: "generic" };
+  // The shared demo login can't create businesses.
+  const { data: who } = await supabase.auth.getClaims();
+  if (isDemoEmail(typeof who?.claims?.email === "string" ? who.claims.email : null)) return { error: "generic" };
   const { error } = await supabase.rpc("create_business", {
     p_name: parsed.data.name,
     p_outlet_name: parsed.data.outletName,

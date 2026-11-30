@@ -8,7 +8,9 @@
     "close": "Close",
     "cancel": "Cancel",
     "save": "Save",
-    "helpCentre": "Help"
+    "helpCentre": "Help",
+    "demoBanner": "Demo cafe: shared and reset every day. Sample members use PIN {pin}.",
+    "demoSignup": "Create your own free cafe →"
   },
   "home": {
     "title": "QR ordering and POS for your F&B business",
@@ -20,7 +22,8 @@
     "shopSub": "AOMI Shop, coming later",
     "getStarted": "Get started free",
     "haveAccount": "Already using AOMI?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "tryDemo": "Try the demo"
   },
   "landing": {
     "nav": {
@@ -269,7 +272,8 @@
       "tables": "Tables & QR",
       "kitchen": "Kitchen",
       "reports": "Reports",
-      "settings": "Settings"
+      "settings": "Settings",
+      "members": "Members"
     },
     "comingSoonTitle": "Coming soon",
     "comingSoonBody": "This screen is being built next. Set up your menu in the meantime."
@@ -382,7 +386,7 @@
         "title": "What customers see on the QR page",
         "summary": "Menu, cart, live order status, call waiter.",
         "s1": "Customers scan the table's QR code with their phone camera. No app needed.",
-        "s2": "They can switch language (EN / BM / 中文), browse, choose options and place the order.",
+        "s2": "They can switch language (EN / BM / 中文: choose which ones in Settings → Display), browse, choose options and place the order.",
         "s3": "They see their order status live: Received → Preparing → Ready → Served.",
         "s4": "Call waiter and Request bill alert the cashier with a chime. Turn them off in Settings → Features if you don't need them."
       },
@@ -458,6 +462,15 @@
         "s1": "Business: company name, registration no., address, phone and receipt footer.",
         "s2": "Taxes and Payments: SST, service charge, rounding and payment methods.",
         "s3": "Also: Features, Staff, Manager PIN, Branding, Display, Plan & add-ons and Printer. Tap ? on any section for help with it."
+      },
+      "members": {
+        "title": "Members, points and vouchers",
+        "summary": "Customers join with their phone, collect points and stamps, and use vouchers.",
+        "s1": "Settings → Features: switch on Members & points. Settings → Loyalty: set points per RM1, the stamp card, and add vouchers (welcome gift, birthday treat, swap for points…).",
+        "s2": "Customers join from the ⭐ Members button on the table QR menu, or the join QR in the Members tab: phone number, name, birthday (optional) and their own PIN.",
+        "s3": "At payment, tap Pay, type the member's phone number or tap Scan QR for their member card. Points and stamps are added when the payment is done.",
+        "s4": "To use a voucher, the customer shows the voucher QR: tap Scan QR (or type the code). The discount comes off before service charge and SST.",
+        "s5": "In the Members tab you can search members, add or take away points with a reason, give vouchers and set a new PIN if someone forgets theirs."
       }
     }
   },
@@ -658,7 +671,8 @@
     "waiterOnTheWay": "✓ Waiter called",
     "billOnTheWay": "✓ Bill requested",
     "waiterCalled": "We've told the staff. Someone will come to your table soon.",
-    "billRequested": "We've told the staff. Your bill is on the way."
+    "billRequested": "We've told the staff. Your bill is on the way.",
+    "memberButton": "⭐ Members"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -880,7 +894,9 @@
       "offline": "OFFLINE",
       "offlineNote": "Temporary number. The receipt number is given when back online.",
       "billSubtotal": "Bill subtotal",
-      "shareOf": "Share {no} of {count}"
+      "shareOf": "Share {no} of {count}",
+      "voucher": "Voucher: {name}",
+      "pointsEarned": "Points earned"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -904,7 +920,13 @@
       "shiftOpen": "A shift is already open on this outlet.",
       "shiftClosed": "This shift is already closed.",
       "amount": "Please enter a valid amount.",
-      "shares": "Split between 2 and 20 people."
+      "shares": "Split between 2 and 20 people.",
+      "voucherUnknown": "Voucher code not found.",
+      "voucherUsed": "This voucher was already used.",
+      "voucherExpired": "This voucher has expired.",
+      "voucherOther": "This voucher belongs to another member.",
+      "memberUnknown": "No member with this phone number. They can join from the QR menu.",
+      "minSpend": "The bill doesn't reach the voucher's minimum spend."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -959,7 +981,21 @@
       "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
     },
     "dialogInstead": "Opened the print dialog instead.",
-    "newItemsCount": "{count, plural, =1 {1 new item} other {# new items}}"
+    "newItemsCount": "{count, plural, =1 {1 new item} other {# new items}}",
+    "member": {
+      "title": "Member",
+      "placeholder": "Phone number or voucher code",
+      "find": "Find",
+      "scan": "Scan QR",
+      "remove": "Remove",
+      "points": "{n} points",
+      "stamps": "{n}/{total} stamps",
+      "vouchers": "Member's vouchers",
+      "noVouchers": "No vouchers to use.",
+      "off": "{amount} off",
+      "minSpendNotMet": "Min. spend {amount}",
+      "willEarn": "{name} earns {n} points"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -975,7 +1011,8 @@
       "printer": "Printer",
       "pin": "Manager PIN",
       "staff": "Staff",
-      "features": "Features"
+      "features": "Features",
+      "loyalty": "Loyalty"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1327,7 +1364,74 @@
       "shifts": {
         "name": "Shift close",
         "hint": "Opening cash, cash in/out and the end-of-day cash count."
+      },
+      "members": {
+        "name": "Members & points",
+        "hint": "Customers join with their phone number, collect points and stamps, and use vouchers."
       }
+    },
+    "languages": {
+      "title": "Customer page languages",
+      "hint": "Choose which languages customers can pick on the QR order page, and which one it opens in.",
+      "name": {
+        "en": "English",
+        "ms": "Bahasa Melayu",
+        "zh": "中文 (Chinese)"
+      },
+      "isDefault": "Opens in this language",
+      "makeDefault": "Open in this",
+      "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
+      "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
+    },
+    "loyalty": {
+      "title": "Points and stamp card",
+      "hint": "Members earn these when the cashier adds them to a payment (phone number or member card QR).",
+      "points": "Points",
+      "pointsHint": "Members get {n} point(s) for every RM1 paid.",
+      "perRm": "Points per RM1",
+      "stamps": "Stamp card",
+      "stampsHint": "1 stamp per paid visit. A full card ({n} stamps) gives the Stamp card reward voucher.",
+      "stampsNeeded": "Stamps per card",
+      "needStampVoucher": "Add a voucher with \"Stamp card reward\" as how members get it, so full cards have a reward.",
+      "saved": "Saved",
+      "failed": "Could not save. Please try again.",
+      "vouchersTitle": "Vouchers",
+      "vouchersHint": "Members see their vouchers as a QR code. The cashier scans it (or types the code) when they pay. Switch a voucher off to stop giving it; members keep the ones they have.",
+      "addVoucher": "Add voucher",
+      "editVoucher": "Edit voucher",
+      "noVouchers": "No vouchers yet. Tip: start with a welcome gift and a birthday treat.",
+      "percentOff": "{pct}% off",
+      "amountOff": "{amount} off",
+      "costN": "{n} points",
+      "minN": "min. {amount}",
+      "validN": "valid {n} days",
+      "source": {
+        "points": "Swap for points",
+        "welcome": "Welcome gift (when joining)",
+        "birthday": "Birthday treat (birthday month)",
+        "stamps": "Stamp card reward",
+        "manual": "Given by you"
+      },
+      "sourceHint": {
+        "points": "Members swap points for it in their member page.",
+        "welcome": "Every new member gets it once, right after joining.",
+        "birthday": "Given once a year in the member's birthday month.",
+        "stamps": "Given automatically when a stamp card is full.",
+        "manual": "You give it to chosen members in the Members tab."
+      },
+      "vName": "Name",
+      "vNamePh": "e.g. RM5 off, Free drink, 10% off",
+      "vType": "Discount",
+      "kindAmount": "RM off",
+      "kindPercent": "% off",
+      "vPercent": "Percent off",
+      "vAmount": "Amount off ({symbol})",
+      "vMin": "Minimum spend (optional)",
+      "vSource": "How members get it",
+      "vCost": "Points needed",
+      "vDays": "Valid for (days)",
+      "errValue": "Please enter a valid amount or percent.",
+      "errCost": "Please enter how many points it costs."
     }
   },
   "reports": {
@@ -1384,7 +1488,8 @@
       "method": "Payment method",
       "status": "Status",
       "voided": "Voided",
-      "split": "Split"
+      "split": "Split",
+      "discount": "Discount"
     }
   },
   "shift": {
@@ -1491,5 +1596,159 @@
     },
     "showAll": "Show all {total} steps",
     "showLess": "Show less"
+  },
+  "member": {
+    "title": "Members",
+    "backToMenu": "Back to menu",
+    "join": "Join",
+    "login": "Log in",
+    "joinHint": "Join free: collect points every time you pay, get a welcome gift and a birthday treat.",
+    "loginHint": "Log in with your phone number and PIN.",
+    "name": "Your name",
+    "phone": "Phone number",
+    "birthday": "Birthday (optional, for your birthday treat)",
+    "newPin": "Create a PIN (4–6 digits)",
+    "pin": "PIN",
+    "pinAgain": "Type the PIN again",
+    "marketing": "Send me promotions and birthday offers by WhatsApp or SMS.",
+    "forgotPin": "Forgot your PIN? Ask our staff at the counter.",
+    "joinButton": "Join now",
+    "loginButton": "Log in",
+    "hello": "Hi {name}",
+    "points": "points",
+    "memberCard": "Member card",
+    "showCashier": "Show this to the cashier when you pay to collect points.",
+    "stampCard": "Stamp card",
+    "stampsOf": "{n} of {total} stamps",
+    "stampsLeft": "{n, plural, =0 {Card full! Your reward is in My vouchers.} =1 {1 more visit to your reward.} other {# more visits to your reward.}}",
+    "myVouchers": "My vouchers",
+    "noVouchers": "No vouchers yet.",
+    "useVoucher": "Use",
+    "validUntil": "Valid until {date}",
+    "swapPoints": "Swap points for vouchers",
+    "costPoints": "{n} points",
+    "swap": "Swap",
+    "swapped": "Done! {name} is in My vouchers.",
+    "logout": "Log out",
+    "scanHint": "Show this to the cashier to scan, or read out the code.",
+    "percentOff": "{pct}% off",
+    "amountOff": "{amount} off",
+    "minSpend": "Min. spend {amount}",
+    "errors": {
+      "invalid": "Something is missing. Please check and try again.",
+      "phone": "Please enter a valid phone number.",
+      "pin": "The PIN must be 4 to 6 digits.",
+      "pinMismatch": "The two PINs are different.",
+      "name": "Please enter your name.",
+      "phoneTaken": "This number is already a member. Log in instead.",
+      "wrong": "Phone number or PIN is wrong.",
+      "locked": "Too many wrong tries. Please wait 15 minutes, or ask our staff.",
+      "points": "Not enough points yet.",
+      "off": "Membership is not available here.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "scanner": {
+    "hint": "Point the camera at the member card or voucher QR.",
+    "stop": "Stop",
+    "noCamera": "Can't open the camera. Allow camera access, or type the code."
+  },
+  "members": {
+    "title": "Members",
+    "featureOff": "Members & points is switched off, so customers can't join yet.",
+    "turnOn": "Turn it on in Settings → Features",
+    "count": "{count, plural, =1 {1 member} other {# members}}",
+    "loyaltySettings": "Points, stamps & vouchers",
+    "search": "Search by name or phone",
+    "find": "Search",
+    "noMatch": "No member matches.",
+    "empty": "No members yet. Put the join QR on your counter and tables.",
+    "col": {
+      "name": "Name",
+      "phone": "Phone",
+      "points": "Points",
+      "stamps": "Stamps",
+      "visits": "Visits",
+      "lastVisit": "Last visit"
+    },
+    "joinTitle": "Join QR code",
+    "joinHint": "Print this for your counter, or share the link. Customers can also join from the table QR menu.",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "openLink": "Open",
+    "pointsN": "{n} points",
+    "stampsN": "{n}/{total} stamps",
+    "visitsN": "{n, plural, =1 {1 visit} other {# visits}}",
+    "joined": "Joined {date}",
+    "marketingYes": "OK to send promotions",
+    "marketingNo": "No promotions",
+    "adjustTitle": "Add or take away points",
+    "adjustPoints": "Points (+ or −)",
+    "reason": "Reason",
+    "reasonPh": "Reason, e.g. sorry for the wait",
+    "save": "Save",
+    "pointsSaved": "Points updated.",
+    "giveTitle": "Give a voucher",
+    "give": "Give",
+    "voucherGiven": "Voucher given. It's now in the member's page.",
+    "resetTitle": "Forgot PIN",
+    "resetHint": "Let the customer type their new PIN here.",
+    "newPin": "New PIN",
+    "setPin": "Set new PIN",
+    "pinReset": "New PIN saved.",
+    "vouchersTitle": "Vouchers",
+    "noVouchers": "No vouchers.",
+    "used": "Used",
+    "expired": "Expired",
+    "until": "until {date}",
+    "historyTitle": "History",
+    "noHistory": "No history yet.",
+    "reason_earn": "Visit",
+    "reason_redeem": "Swapped points",
+    "reason_void": "Receipt voided",
+    "reason_adjust": "Changed by staff",
+    "reason_stamp_reward": "Stamp card full",
+    "errors": {
+      "notAllowed": "Only owners and managers can do this.",
+      "invalid": "Please check the numbers.",
+      "points": "Not enough points to take away.",
+      "reason": "Please give a reason.",
+      "failed": "Could not save. Please try again."
+    }
+  },
+  "demo": {
+    "title": "Try AOMI Eats",
+    "lead": "Open a ready-made cafe with menu, tables and sample sales. No sign-up. Tap around: nothing you do here affects anyone else's real shop.",
+    "open": "Open the demo cafe",
+    "opening": "Opening…",
+    "failed": "The demo couldn't open. Please try again in a moment.",
+    "signedInWarning": "You're signed in to your own account on this device. Opening the demo signs you out first; sign back in afterwards.",
+    "resetNote": "The demo is shared and starts fresh every day, so anything you change is cleared by tomorrow.",
+    "try": {
+      "cashier": {
+        "title": "Cashier",
+        "text": "Open a table, add items, take payment, split the bill, print a receipt."
+      },
+      "qr": {
+        "title": "QR ordering",
+        "text": "Tables & QR: scan a table's code with your phone and order like a customer."
+      },
+      "kitchen": {
+        "title": "Kitchen & bar screens",
+        "text": "Open a screen on a tablet and watch orders arrive with a sound."
+      },
+      "members": {
+        "title": "Members & vouchers",
+        "text": "Find member 012-345 6701 at payment and use their voucher."
+      },
+      "split": {
+        "title": "Split, move, void",
+        "text": "Split by item or equally, move tables, void with a reason."
+      },
+      "reports": {
+        "title": "Reports",
+        "text": "A week of sample sales, best sellers and busy hours."
+      }
+    }
   }
 }

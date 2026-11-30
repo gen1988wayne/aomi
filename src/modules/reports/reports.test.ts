@@ -64,12 +64,12 @@ describe("summarize", () => {
 });
 
 describe("exports", () => {
-  const H = Object.fromEntries(["date", "time", "receipt", "table", "orders", "items", "subtotal", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, k])) as SalesHeaders;
+  const H = Object.fromEntries(["date", "time", "receipt", "table", "orders", "items", "subtotal", "discount", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, k])) as SalesHeaders;
   it("sales rows: one per receipt, voided kept and marked", () => {
     const rows = salesRows([bill({}), bill({ receiptNo: "261128-002", voided: true })], TZ, H, (l) => `Table ${l}`);
     expect(rows[0][0]).toBe("date");
-    expect(rows[1]).toEqual(["2026-11-28", "12:30", "261128-001", "Table 1", "Q001", "2x Latte; 1x Toast", "23.40", "2.34", "1.54", "0.02", "27.30", "Cash", ""]);
-    expect(rows[2][12]).toBe("voided");
+    expect(rows[1]).toEqual(["2026-11-28", "12:30", "261128-001", "Table 1", "Q001", "2x Latte; 1x Toast", "23.40", "0.00", "2.34", "1.54", "0.02", "27.30", "Cash", ""]);
+    expect(rows[2][13]).toBe("voided");
   });
   it("accounting rows add up to the receipt total and skip voided", () => {
     for (const rows of [sqlAccountingRows([bill({}), bill({ voided: true })], TZ), bukkuRows([bill({})], TZ)]) {
@@ -81,5 +81,14 @@ describe("exports", () => {
   it("CSV quotes and neutralises formulas", () => {
     const csv = toCsv([["a,b", 'say "hi"', "=HYPERLINK(1)", "-0.02", "+60123"]]);
     expect(csv).toBe('﻿"a,b","say ""hi""",\'=HYPERLINK(1),-0.02,\'+60123\r\n');
+  });
+});
+
+describe("vouchers in exports", () => {
+  it("accounting lines add up to the receipt total with the voucher as a minus line", () => {
+    const b = { receiptNo: "261130-001", paidAt: "2026-11-30T04:00:00Z", tableLabel: "1", split: false, methodId: "cash", methodName: "Cash", subtotal: 10000, discount: 1000, voucherName: "10% off", serviceCharge: 900, sst: 594, rounding: 1, total: 10495, orderNos: ["Q001"], items: [{ name: "Platter", qty: 2, unitPrice: 5000 }], voided: false };
+    const rows = bukkuRows([b], "Asia/Kuala_Lumpur").slice(1);
+    expect(rows.map((r) => r[3])).toEqual(["Platter", "Voucher: 10% off", "Service charge", "SST", "Rounding"]);
+    expect(rows.reduce((s, r) => s + Math.round(Number(r[6]) * 100), 0)).toBe(10495);
   });
 });

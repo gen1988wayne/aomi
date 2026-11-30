@@ -42,6 +42,10 @@ export type BillRow = {
   /** Equal split: share number and number of people, else null. */
   shareNo: number | null;
   shareCount: number | null;
+  /** Voucher discount (0 if none), its name, and points the member earned. */
+  discount: number;
+  voucherName: string | null;
+  pointsEarned: number;
 };
 
 export type CancelledOrder = { id: string; orderNo: string; tableLabel: string; createdAt: string; reason: string; note: string; subtotal: number };
@@ -72,7 +76,7 @@ export type CashierData = {
 };
 
 export const BILL_COLUMNS =
-  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at, share_no, share_count";
+  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at, share_no, share_count, discount, voucher_name, points_earned";
 
 export function toBillRow(b: Record<string, unknown>): BillRow {
   return {
@@ -97,6 +101,9 @@ export function toBillRow(b: Record<string, unknown>): BillRow {
     voidedAt: b.voided_at as string | null,
     shareNo: (b.share_no as number | null) ?? null,
     shareCount: (b.share_count as number | null) ?? null,
+    discount: (b.discount as number | undefined) ?? 0,
+    voucherName: (b.voucher_name as string | null | undefined) ?? null,
+    pointsEarned: (b.points_earned as number | undefined) ?? 0,
   };
 }
 

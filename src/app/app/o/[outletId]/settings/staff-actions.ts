@@ -12,7 +12,8 @@ export type StaffResult = { ok: true } | { ok: false; error: string };
 /** Only owners manage staff. Returns clients and context, or null. */
 async function ownerGuard(outletId: string) {
   const ctx = await getOutletContext(outletId);
-  if (!can(ctx.role, "staff.manage")) return null;
+  // No real staff logins in the shared demo cafe.
+  if (!can(ctx.role, "staff.manage") || ctx.business.isDemo) return null;
   const admin = createAdminClient();
   if (!admin) return null;
   return { ctx, db: (await createClient())!, admin };

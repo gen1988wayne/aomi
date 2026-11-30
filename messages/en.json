@@ -471,6 +471,15 @@
         "s3": "At payment, tap Pay, type the member's phone number or tap Scan QR for their member card. Points and stamps are added when the payment is done.",
         "s4": "To use a voucher, the customer shows the voucher QR: tap Scan QR (or type the code). The discount comes off before service charge and SST.",
         "s5": "In the Members tab you can search members, add or take away points with a reason, give vouchers and set a new PIN if someone forgets theirs."
+      },
+      "pickup": {
+        "title": "Self pickup (members)",
+        "summary": "Members order ahead, pay your e-wallet QR and upload the screenshot; you check it, then the kitchen makes it.",
+        "s1": "Settings → Self pickup: upload a clear picture of your Touch 'n Go / DuitNow QR, switch on Self pickup and tap Save. Members must be on (Settings → Features).",
+        "s2": "Copy the pickup link or print its QR code. Customers join (or log in) with their phone number and PIN: only members can order for pickup.",
+        "s3": "The customer orders, sees the exact amount, pays your QR in their e-wallet app and uploads the payment screenshot.",
+        "s4": "The cashier hears a chime: tap Check payment, compare the amount, date and your account name, then tap Payment OK. The order goes to the kitchen and the receipt is in Paid today.",
+        "s5": "Something wrong? Tap Reject and pick a reason; the customer sees it on their phone. If they did pay, refund them from your e-wallet app."
       }
     }
   },
@@ -926,7 +935,9 @@
       "voucherExpired": "This voucher has expired.",
       "voucherOther": "This voucher belongs to another member.",
       "memberUnknown": "No member with this phone number. They can join from the QR menu.",
-      "minSpend": "The bill doesn't reach the voucher's minimum spend."
+      "minSpend": "The bill doesn't reach the voucher's minimum spend.",
+      "pickupSoldOut": "An item in this order is sold out. Reject it with the reason \"item sold out\", or switch the item back on.",
+      "pickupDecided": "Someone already handled this pickup."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -995,6 +1006,31 @@
       "off": "{amount} off",
       "minSpendNotMet": "Min. spend {amount}",
       "willEarn": "{name} earns {n} points"
+    },
+    "pickup": {
+      "screenshotIn": "Payment screenshot ✓ · check it",
+      "waitingPay": "waiting for payment",
+      "check": "Check payment",
+      "view": "View",
+      "title": "Self pickup {no}",
+      "shouldPay": "Customer should pay",
+      "screenshot": "Payment screenshot",
+      "checkHint": "Check the amount ({amount}), the date and time, and that it was paid to your account. Tap the picture to zoom.",
+      "noScreenshot": "No screenshot yet. The customer still has to pay and upload it.",
+      "paidWith": "Paid with",
+      "noMethod": "Switch on an e-wallet or card method in Settings → Payments.",
+      "acceptHint": "Accept sends the order to the kitchen and records it as paid (with member points).",
+      "accept": "Payment OK · send to kitchen",
+      "working": "Working…",
+      "reject": "Reject",
+      "whyReject": "Why? The customer sees this on their phone.",
+      "otherReason": "Other…",
+      "otherPh": "Type the reason",
+      "rejectHint": "If they did pay, refund them from your e-wallet app.",
+      "rejectConfirm": "Reject order",
+      "back": "Back",
+      "accepted": "Pickup accepted and sent to the kitchen. The receipt is in Paid today.",
+      "rejected": "Pickup rejected. The customer has been told."
     }
   },
   "settings": {
@@ -1012,7 +1048,8 @@
       "pin": "Manager PIN",
       "staff": "Staff",
       "features": "Features",
-      "loyalty": "Loyalty"
+      "loyalty": "Loyalty",
+      "pickup": "Self pickup"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1020,7 +1057,8 @@
       "percent": "Enter a percentage like 6 or 6.5 (up to 30).",
       "failed": "Could not save. Please try again.",
       "duplicate": "Two payment methods have the same name.",
-      "needCash": "Cash must stay in the list."
+      "needCash": "Cash must stay in the list.",
+      "needQr": "Upload your payment QR first, then switch Self pickup on."
     },
     "business": {
       "title": "Business and receipt details",
@@ -1449,6 +1487,29 @@
       "vDays": "Valid for (days)",
       "errValue": "Please enter a valid amount or percent.",
       "errCost": "Please enter how many points it costs."
+    },
+    "pickup": {
+      "title": "Self pickup for members",
+      "hint": "Members order from their phone, pay your e-wallet QR and upload the payment screenshot. You check it at the cashier.",
+      "how1": "Upload your Touch 'n Go / DuitNow QR below and switch on Self pickup.",
+      "how2": "Share the pickup link or print its QR code (counter, Instagram, WhatsApp).",
+      "how3": "A member orders and pays; the cashier hears a chime and taps Check payment.",
+      "how4": "Payment OK → the order goes to the kitchen, the member gets points. The customer's phone shows Ready to collect when the kitchen marks it ready.",
+      "membersOff": "Members are switched off (Settings → Features). Self pickup only works for members.",
+      "enabled": "Self pickup on",
+      "qrTitle": "Your payment QR",
+      "qrHint": "A clear picture of your shop's Touch 'n Go or DuitNow QR. Customers scan or save it to pay.",
+      "noQr": "No QR yet",
+      "uploadQr": "Upload QR picture",
+      "changeQr": "Change picture",
+      "note": "Text under the QR (optional)",
+      "notePh": "e.g. Touch 'n Go · Leafy Lane Cafe Sdn Bhd",
+      "linkTitle": "Pickup link",
+      "linkHint": "Share this link or print the QR code. Customers log in with their phone number and PIN.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "open": "Open",
+      "linkOff": "Customers see \"not available\" until you switch Self pickup on and save."
     }
   },
   "reports": {
@@ -1663,7 +1724,8 @@
       "points": "Not enough points yet.",
       "off": "Membership is not available here.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "orderPickup": "Order ahead for self pickup"
   },
   "scanner": {
     "hint": "Point the camera at the member card or voucher QR.",
@@ -1766,6 +1828,82 @@
         "title": "Reports",
         "text": "A week of sample sales, best sellers and busy hours."
       }
+    }
+  },
+  "pickup": {
+    "title": "Self pickup",
+    "closed": "Self pickup isn't available at the moment. Please order at the counter.",
+    "membersOnly": "Self pickup is for members",
+    "membersOnlyHint": "Join free (or log in) to order ahead, pay by e-wallet and collect your points.",
+    "hello": "Self pickup · Hi, {name}",
+    "myCard": "My card",
+    "howItWorks": "Order, pay with the cafe's QR, upload your payment screenshot. We start making it once your payment is checked.",
+    "yourPickups": "Your pickup orders",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "state": {
+      "waiting": "Waiting for payment",
+      "checking": "Checking payment",
+      "preparing": "Paid · preparing",
+      "ready": "Ready to collect!",
+      "collected": "Collected",
+      "rejected": "Not accepted",
+      "cancelled": "Cancelled"
+    },
+    "stateHint": {
+      "waiting": "Pay and upload your screenshot to send it to the cafe.",
+      "checking": "The cafe is checking your payment.",
+      "preparing": "Your order is being made.",
+      "ready": "Come to the counter and show your order number.",
+      "collected": "Thank you!",
+      "cancelled": "This order was cancelled."
+    },
+    "rejectedWhy": "Reason: {reason}. Please contact the cafe.",
+    "reasons": {
+      "notReceived": "payment not received",
+      "wrongAmount": "wrong amount paid",
+      "unclear": "screenshot unclear",
+      "soldOut": "item sold out",
+      "closed": "we're closing soon"
+    },
+    "payNow": "Pay & upload screenshot",
+    "changeScreenshot": "Change screenshot",
+    "cartTitle": "Your pickup order",
+    "placeOrder": "Place order & pay",
+    "subtotal": "Subtotal",
+    "totalNote": "Service charge and SST (if any) are added. You'll see the exact amount to pay next.",
+    "when": "Pickup time",
+    "times": {
+      "asap": "As soon as possible",
+      "15": "In 15 min",
+      "30": "In 30 min",
+      "45": "In 45 min",
+      "60": "In 1 hour"
+    },
+    "note": "Note for the cafe (optional)",
+    "notePh": "e.g. Less sugar, no straw",
+    "payTitle": "Pay for {no}",
+    "amountToPay": "Amount to pay",
+    "step1": "Save or screenshot this QR",
+    "qrAlt": "Cafe's payment QR code",
+    "saveQr": "Open QR to save",
+    "saveQrHint": "Tip: in Touch 'n Go, tap Scan → the photo icon and pick the saved QR.",
+    "step2": "Pay exactly {amount} in your e-wallet app",
+    "step2Hint": "Touch 'n Go, DuitNow or your bank app.",
+    "step3": "Upload the payment screenshot",
+    "uploadScreenshot": "Upload screenshot",
+    "uploading": "Uploading…",
+    "cancelOrder": "Cancel this order",
+    "cancelConfirm": "Cancel this order? If you already paid, please contact the cafe.",
+    "keep": "Keep order",
+    "errors": {
+      "invalid": "Something was wrong with that. Please try again.",
+      "off": "Self pickup is not available right now.",
+      "login": "Please log in again.",
+      "tooMany": "You have 3 orders waiting. Pay or cancel one first.",
+      "failed": "Couldn't send. Check your internet and try again.",
+      "tooBig": "That picture is too big. Try a screenshot instead.",
+      "decided": "The cafe has already handled this order.",
+      "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG)."
     }
   }
 }

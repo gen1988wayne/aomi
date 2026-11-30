@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { optionGroupsSchema, type OptionGroup } from "@/modules/menu/menu";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
+import { priceCart, type CartLine, type PricedLine } from "./ordering";
 import { readCustomerLanguages, readFeatures, type CustomerLanguages, type Features } from "@/modules/features/features";
 
 export type PublicItem = {
@@ -39,21 +40,38 @@ export type PublicTable = {
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,40}$/;
 
+export type PublicMenu = Omit<PublicTable, "table">;
+
+type OutletRow = {
+  id: string; name: string; currency: string; brand_color: string; theme: string;
+  logo_path: string | null; cover_path: string | null; voucher_paths: string[]; features: unknown; businesses: { name: string };
+};
+const OUTLET_COLUMNS = "id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, features, businesses ( name )";
+
 /** Everything the public QR page shows, looked up by the table's secret token. */
 export async function loadPublicTable(token: string): Promise<PublicTable | null> {
   if (!TOKEN_RE.test(token)) return null;
   const db = createAdminClient();
   if (!db) return null;
-  const { data: t } = await db
-    .from("dining_tables")
-    .select("id, label, outlet_id, outlets ( id, name, currency, brand_color, theme, logo_path, cover_path, voucher_paths, features, businesses ( name ) )")
-    .eq("qr_token", token)
-    .maybeSingle();
+  const { data: t } = await db.from("dining_tables").select(`id, label, outlets ( ${OUTLET_COLUMNS} )`).eq("qr_token", token).maybeSingle();
   if (!t) return null;
-  const o = t.outlets as unknown as {
-    id: string; name: string; currency: string; brand_color: string; theme: string;
-    logo_path: string | null; cover_path: string | null; voucher_paths: string[]; features: unknown; businesses: { name: string };
-  };
+  const menu = await menuFor(t.outlets as unknown as OutletRow);
+  return { table: { id: t.id, label: t.label }, ...menu };
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The outlet's public menu and branding, by outlet id (self-pickup page). */
+export async function loadPublicMenu(outletId: string): Promise<PublicMenu | null> {
+  if (!UUID_RE.test(outletId)) return null;
+  const db = createAdminClient();
+  if (!db) return null;
+  const { data: o } = await db.from("outlets").select(OUTLET_COLUMNS).eq("id", outletId).maybeSingle();
+  return o ? menuFor(o as unknown as OutletRow) : null;
+}
+
+async function menuFor(o: OutletRow): Promise<PublicMenu> {
+  const db = createAdminClient()!;
   const [cats, items, addon] = await Promise.all([
     db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
     db
@@ -65,7 +83,6 @@ export async function loadPublicTable(token: string): Promise<PublicTable | null
     db.rpc("has_addon", { p_outlet: o.id, p_addon: "remove_branding" }),
   ]);
   return {
-    table: { id: t.id, label: t.label },
     outlet: {
       id: o.id,
       name: o.name,
@@ -128,4 +145,23 @@ export async function loadCustomerStatus(token: string, session: string): Promis
     itemCount: (o.order_lines as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
   }));
   return { orders, calls };
+}
+
+export type ServerPriced =
+  | { ok: true; lines: PricedLine[] }
+  | { ok: false; error: "soldOut" | "changed"; itemId?: string };
+
+/** Price a customer's cart from the server's menu (never trust the phone's prices). */
+export async function priceCustomerCart(menu: PublicMenu, cart: CartLine[]): Promise<ServerPriced> {
+  const db = createAdminClient()!;
+  // Sold-out items are not in menu.items; look them up so the message can say "sold out".
+  const ids = [...new Set(cart.map((l) => l.itemId))];
+  const { data: rows } = await db.from("menu_items").select("id, sold_out").eq("outlet_id", menu.outlet.id).in("id", ids);
+  const soldOut = new Set((rows ?? []).filter((r) => r.sold_out).map((r) => r.id));
+  const priced = priceCart(cart, [
+    ...menu.items.map((i) => ({ id: i.id, price: i.price, soldOut: false, optionGroups: i.optionGroups })),
+    ...[...soldOut].map((id) => ({ id, price: 0, soldOut: true, optionGroups: [] })),
+  ]);
+  if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed", itemId: priced.itemId };
+  return { ok: true, lines: priced.lines };
 }

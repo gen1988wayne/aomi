@@ -1,8 +1,8 @@
 "use server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
-import { loadPublicTable } from "@/modules/ordering/public";
+import { cartSchema, type CartLine } from "@/modules/ordering/ordering";
+import { loadPublicTable, priceCustomerCart } from "@/modules/ordering/public";
 
 export type PlaceOrderResult =
   | { ok: true; orderNo: string }
@@ -17,18 +17,8 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
   const db = createAdminClient();
   if (!pub || !db) return { ok: false, error: "notFound" };
 
-  // Sold-out items are not in pub.items; look them up so the message can say "sold out".
-  const ids = [...new Set(parsedCart.data.map((l) => l.itemId))];
-  const { data: rows } = await db.from("menu_items").select("id, sold_out").eq("outlet_id", pub.outlet.id).in("id", ids);
-  const soldOut = new Set((rows ?? []).filter((r) => r.sold_out).map((r) => r.id));
-  const menu = [
-    ...pub.items.map((i) => ({ id: i.id, price: i.price, soldOut: false, optionGroups: i.optionGroups })),
-    ...[...soldOut].map((id) => ({ id, price: 0, soldOut: true, optionGroups: [] })),
-  ];
-  const priced = priceCart(parsedCart.data, menu);
-  if (!priced.ok) {
-    return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed", itemId: priced.itemId };
-  }
+  const priced = await priceCustomerCart(pub, parsedCart.data);
+  if (!priced.ok) return { ok: false, error: priced.error, itemId: priced.itemId };
   const { data, error } = await db.rpc("create_order", {
     p_outlet: pub.outlet.id,
     p_table: pub.table.id,

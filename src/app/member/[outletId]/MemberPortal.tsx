@@ -26,11 +26,13 @@ export function MemberPortal({
   account,
   codes,
   backHref,
+  pickupHref = null,
 }: {
   outlet: MemberOutlet;
   account: MemberAccount | null;
   codes: { member: string; vouchers: Record<string, string> } | null;
   backHref: string | null;
+  pickupHref?: string | null;
 }) {
   const t = useTranslations("member");
   const locale = useLocale() as Locale;
@@ -74,6 +76,11 @@ export function MemberPortal({
             ← {t("backToMenu")}
           </Link>
         ) : null}
+        {pickupHref && account ? (
+          <Link href={pickupHref} className="btn min-h-12 w-full" data-testid="pickup-link">
+            🛍 {t("orderPickup")}
+          </Link>
+        ) : null}
         {account && codes ? <Account outlet={outlet} account={account} codes={codes} /> : <JoinOrLogin outletId={outlet.outletId} />}
       </div>
     </div>
@@ -84,7 +91,7 @@ function errorText(t: ReturnType<typeof useTranslations>, r: MemberResult) {
   return r.ok ? null : t(`errors.${r.error}`);
 }
 
-function JoinOrLogin({ outletId }: { outletId: string }) {
+export function JoinOrLogin({ outletId }: { outletId: string }) {
   const t = useTranslations("member");
   const router = useRouter();
   const [mode, setMode] = useState<"join" | "login">("join");

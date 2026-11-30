@@ -9,7 +9,7 @@ import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
 import { useCashierText } from "../cashier/Cashier";
-import { saveBranding, saveBusiness, saveCustomerLanguages, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, setMyPin, type SettingsResult } from "./actions";
+import { saveBranding, saveBusiness, saveCustomerLanguages, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, savePickup, setMyPin, type SettingsResult } from "./actions";
 import { FEATURE_GROUPS, type CustomerLanguages, type FeatureId, type Features } from "@/modules/features/features";
 import { LOCALES, type Locale } from "@/modules/i18n/config";
 
@@ -482,5 +482,107 @@ export function CustomerLanguagesForm({ outletId, initial }: { outletId: string;
       <p className="m-0 text-sm text-muted">{v.locales.length === 1 ? t("oneOnly") : t("customersChoose")}</p>
       {s.status}
     </Card>
+  );
+}
+
+// ------------------------------------------------------------------ self pickup
+type PickupInput = { enabled: boolean; payQrPath: string | null; payNote: string };
+
+export function PickupForm({ outletId, businessId, initial, link, linkSvg, membersOn }: { outletId: string; businessId: string; initial: PickupInput; link: string; linkSvg: string; membersOn: boolean }) {
+  const t = useTranslations("settings.pickup");
+  const tb = useTranslations("settings.branding");
+  const tc = useTranslations("common");
+  const [f, setF] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const s = useSaver();
+  const qr = mediaUrl(f.payQrPath);
+
+  async function upload(file: File | undefined) {
+    if (!file) return;
+    setErr(null);
+    setBusy(true);
+    try {
+      // QR codes must stay sharp: keep them larger and PNG-like quality.
+      const img = await resizeImage(file, 1000, 0.92);
+      const path = newMediaPath(businessId, outletId, "payqr", img.ext);
+      const { error } = await createClient().storage.from(MEDIA_BUCKET).upload(path, img.blob, { contentType: img.type });
+      if (error) throw new Error("upload");
+      setF((x) => ({ ...x, payQrPath: path }));
+      s.clear();
+    } catch (e) {
+      setErr(tb((e as Error).message === "upload" ? "uploadFailed" : "readFailed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-3.5">
+      <Card title={t("title")} hint={t("hint")}>
+        <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-sm">
+          <li>{t("how1")}</li>
+          <li>{t("how2")}</li>
+          <li>{t("how3")}</li>
+          <li>{t("how4")}</li>
+        </ol>
+        {!membersOn ? <p className="m-0 rounded-xl bg-[color-mix(in_srgb,var(--warn)_14%,transparent)] p-3 text-sm font-semibold">{t("membersOff")}</p> : null}
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+          <span className="font-semibold">{t("enabled")}</span>
+          <Switch on={f.enabled} label={t("enabled")} onChange={(v) => setF({ ...f, enabled: v })} />
+        </div>
+      </Card>
+      <Card title={t("qrTitle")} hint={t("qrHint")}>
+        <div className="flex flex-wrap items-center gap-4">
+          {qr ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={qr} alt={t("qrTitle")} className="w-[160px] rounded-xl border border-line bg-white p-1.5" />
+          ) : (
+            <div className="grid size-[160px] place-items-center rounded-xl border border-dashed border-line p-3 text-center text-sm text-muted">{t("noQr")}</div>
+          )}
+          <div className="flex flex-col gap-2">
+            <label className="btn btn-sec cursor-pointer">
+              {busy ? tb("uploading") : qr ? t("changeQr") : t("uploadQr")}
+              <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => upload(e.target.files?.[0])} />
+            </label>
+            {err ? <span className="text-sm font-semibold text-bad">{err}</span> : null}
+          </div>
+        </div>
+        <label className="field">
+          {t("note")}
+          <input className="inp" maxLength={120} value={f.payNote} placeholder={t("notePh")} onChange={(e) => setF({ ...f, payNote: e.target.value })} />
+        </label>
+      </Card>
+      <div className="flex flex-wrap items-center gap-3">
+        <button className="btn" disabled={s.pending || busy} onClick={() => s.run(() => savePickup(outletId, f))}>
+          {tc("save")}
+        </button>
+      </div>
+      {s.status}
+      <Card title={t("linkTitle")} hint={t("linkHint")}>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="w-[150px] rounded-xl bg-white p-2 leading-none [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={t("linkTitle")} dangerouslySetInnerHTML={{ __html: linkSvg }} />
+          <div className="flex min-w-0 flex-col gap-2">
+            <code className="rounded-lg bg-soft px-2 py-1 text-xs break-all">{link}</code>
+            <div className="flex flex-wrap gap-2">
+              <button
+                className="btn btn-sec min-h-9 px-3 py-1 text-sm"
+                onClick={async () => {
+                  await navigator.clipboard?.writeText(link).catch(() => {});
+                  setCopied(true);
+                }}
+              >
+                {copied ? t("copied") : t("copy")}
+              </button>
+              <a className="btn btn-sec min-h-9 px-3 py-1 text-sm" href={link} target="_blank" rel="noreferrer">
+                {t("open")}
+              </a>
+            </div>
+            {!initial.enabled ? <span className="text-[13px] text-muted">{t("linkOff")}</span> : null}
+          </div>
+        </div>
+      </Card>
+    </div>
   );
 }

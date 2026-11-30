@@ -25,6 +25,7 @@ import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type Re
 import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
+import { PickupSheet } from "./PickupSheet";
 import { useFitToScreen } from "@/lib/use-fit-to-screen";
 import { SetupChecklist } from "@/components/SetupChecklist";
 import type { SetupFacts } from "@/modules/setup/checklist";
@@ -39,7 +40,8 @@ export type Sheet =
   | { kind: "receipt"; doc: ReceiptDoc; more?: ReceiptDoc[]; autoPrint: boolean }
   | { kind: "openShift" }
   | { kind: "shift" }
-  | { kind: "shiftReport"; shift: ShiftSummary };
+  | { kind: "shiftReport"; shift: ShiftSummary }
+  | { kind: "pickup"; id: string };
 
 /** Shared display helpers for the cashier. */
 export function useCashierText(methods: PaymentMethod[]) {
@@ -212,6 +214,43 @@ export function Cashier({
         ))}
       </div>
     ) : null;
+
+  // Self-pickup orders: ring when a customer uploads a payment screenshot.
+  const pickups = useMemo(() => data.pickups ?? [], [data.pickups]);
+  const [donePickups, setDonePickups] = useState<string[]>([]);
+  const waitingPickups = pickups.filter((p) => !donePickups.includes(p.id));
+  const heardPickups = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const keys = pickups.filter((p) => p.status === "checking").map((p) => p.id + (p.receiptAt ?? ""));
+    if (heardPickups.current === null) {
+      heardPickups.current = new Set(keys);
+      return;
+    }
+    const fresh = keys.filter((k) => !heardPickups.current!.has(k));
+    fresh.forEach((k) => heardPickups.current!.add(k));
+    if (fresh.length) {
+      try {
+        playSound("chime");
+      } catch {}
+    }
+  }, [pickups]);
+  const pickupList = waitingPickups.length ? (
+    <div role="alert" className="flex flex-col gap-1.5 rounded-xl border-2 border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3" data-testid="pickup-alerts">
+      {waitingPickups.map((p) => (
+        <div key={p.id} className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-bold">
+            🛍 {p.pickupNo} · {p.customerName} · <span className="tabular-nums">{formatMoney(p.total, cur)}</span>
+            <span className={`ml-1.5 text-[13px] ${p.status === "checking" ? "text-ok" : "font-normal text-muted"}`}>
+              {t(p.status === "checking" ? "pickup.screenshotIn" : "pickup.waitingPay")}
+            </span>
+          </span>
+          <button className={`btn min-h-9 px-3 py-1.5 text-sm ${p.status === "checking" ? "" : "btn-sec"}`} onClick={() => setSheet({ kind: "pickup", id: p.id })}>
+            {t(p.status === "checking" ? "pickup.check" : "pickup.view")}
+          </button>
+        </div>
+      ))}
+    </div>
+  ) : null;
 
   const openOrders = useMemo(() => applyOutbox(data.open, outbox.ops), [data.open, outbox.ops]);
   const bills = useMemo(() => billsByTable(openOrders), [openOrders]);
@@ -405,6 +444,29 @@ export function Cashier({
           }}
         />
       ) : null}
+      {sheet?.kind === "pickup" && pickups.some((p) => p.id === sheet.id) ? (
+        <PickupSheet
+          outletId={outletId}
+          pickup={pickups.find((p) => p.id === sheet.id)!}
+          methods={data.methods}
+          currency={cur}
+          online={online}
+          onClose={() => setSheet(null)}
+          onAccepted={(b) => {
+            setDonePickups((d) => [...d, sheet.id]);
+            setMsg({ text: t("pickup.accepted") });
+            router.refresh();
+            if (b) setSheet({ kind: "receipt", doc: billToDoc(b, text.tableName(b.tableLabel), text.methodName(b.methodId, b.methodName)), autoPrint: false });
+            else setSheet(null);
+          }}
+          onRejected={() => {
+            setDonePickups((d) => [...d, sheet.id]);
+            setSheet(null);
+            setMsg({ text: t("pickup.rejected") });
+            router.refresh();
+          }}
+        />
+      ) : null}
       {sheet?.kind === "shiftReport" ? (
         <ShiftReportSheet shift={sheet.shift} outletName={data.receipt.outletName} currency={cur} methods={data.methods} onClose={() => setSheet(null)} />
       ) : null}
@@ -442,6 +504,7 @@ export function Cashier({
           </div>
         </div>
         {banner}
+        {pickupList}
         {callList(waitingCalls)}
         {feat.shifts && !data.shift && online ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">

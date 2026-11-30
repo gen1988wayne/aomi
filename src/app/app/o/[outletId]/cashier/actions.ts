@@ -312,3 +312,33 @@ export async function payWithMember(
   const { data: bill } = await g.db.from("bills").select(BILL_COLUMNS).eq("id", billId as string).single();
   return done(outletId, toBillRow(bill as Record<string, unknown>));
 }
+
+// ------------------------------------------------------------------ self pickup
+
+/** Payment screenshot checked: the order goes to the kitchen and the bill is recorded as paid. */
+export async function acceptPickup(outletId: string, pickupId: string, methodId: string): Promise<CashierResult<BillRow>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(pickupId).success || !/^[a-z0-9_-]{1,40}$/.test(methodId)) return { ok: false, error: "invalid" };
+  const { data: billId, error } = await g.db.rpc("accept_pickup", { p_pickup: pickupId, p_method: methodId });
+  if (error) {
+    if (error.hint?.startsWith("soldout:")) return { ok: false, error: "pickupSoldOut" };
+    if (error.hint === "decided") return { ok: false, error: "pickupDecided" };
+    return fail(error);
+  }
+  const { data: bill } = await g.db.from("bills").select(BILL_COLUMNS).eq("id", billId as string).single();
+  revalidatePath(`/app/o/${outletId}/cashier`);
+  return bill ? { ok: true, data: toBillRow(bill) } : { ok: true };
+}
+
+/** Payment not OK: the customer sees the reason on their phone. */
+export async function rejectPickup(outletId: string, pickupId: string, reason: string): Promise<CashierResult> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  const r = z.string().trim().min(1).max(120).safeParse(reason);
+  if (!uuid.safeParse(pickupId).success || !r.success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.rpc("reject_pickup", { p_pickup: pickupId, p_reason: r.data });
+  if (error) return error.hint === "decided" ? { ok: false, error: "pickupDecided" } : fail(error);
+  revalidatePath(`/app/o/${outletId}/cashier`);
+  return { ok: true };
+}

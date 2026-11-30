@@ -82,3 +82,6 @@ export function demoMenuPayload() {
     ),
   };
 }
+
+/** The demo cafe's sample payment QR (marked "demo, do not pay"). */
+export const DEMO_PAY_QR = "/demo/pay-qr.png";

@@ -8,6 +8,7 @@ import { LOCALE_COOKIE } from "@/modules/i18n/config";
 import { memberCookieName, readMemberSession } from "@/modules/members/auth";
 import { loadMemberAccount, loadMemberOutlet, MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { MemberPortal } from "./MemberPortal";
+import { loadPickupConfig, pickupOpen } from "@/modules/pickup/data";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -21,7 +22,8 @@ export default async function MemberPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { outletId } = await params;
-  const t = (await searchParams).t;
+  const sp = await searchParams;
+  const t = sp.t;
   const backToken = typeof t === "string" && /^[A-Za-z0-9_-]{16,40}$/.test(t) ? t : null;
   const outlet = await loadMemberOutlet(outletId);
   if (!outlet || !outlet.features.members) notFound();
@@ -34,11 +36,12 @@ export default async function MemberPage({
         vouchers: Object.fromEntries(await Promise.all(account.vouchers.map(async (v) => [v.code, await qr(VOUCHER_QR_PREFIX + v.code)] as const))),
       }
     : null;
+  const pickupHref = pickupOpen(await loadPickupConfig(outlet.outletId)) ? `/p/${outlet.outletId}` : null;
   const locale = customerLocale(outlet.languages, jar.get(LOCALE_COOKIE)?.value);
   const messages = (await import(`../../../../messages/${locale}.json`)).default;
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <MemberPortal outlet={outlet} account={account} codes={codes} backHref={backToken ? `/t/${backToken}` : null} />
+      <MemberPortal outlet={outlet} account={account} codes={codes} pickupHref={pickupHref} backHref={backToken ? `/t/${backToken}` : sp.p === "1" ? `/p/${outlet.outletId}` : null} />
     </NextIntlClientProvider>
   );
 }

@@ -471,6 +471,15 @@
         "s3": "Semasa bayaran, tekan Bayar, taip nombor telefon ahli atau tekan Imbas QR untuk kad ahli. Mata dan setem ditambah apabila bayaran selesai.",
         "s4": "Untuk guna baucar, pelanggan tunjukkan QR baucar: tekan Imbas QR (atau taip kod). Diskaun ditolak sebelum caj perkhidmatan dan SST.",
         "s5": "Dalam tab Ahli anda boleh cari ahli, tambah atau tolak mata dengan sebab, beri baucar dan tetapkan PIN baharu jika ada yang lupa."
+      },
+      "pickup": {
+        "title": "Ambil sendiri (ahli)",
+        "summary": "Ahli pesan awal, bayar QR e-dompet anda dan muat naik tangkapan skrin; anda semak, kemudian dapur sediakan.",
+        "s1": "Tetapan → Ambil sendiri: muat naik gambar jelas QR Touch 'n Go / DuitNow, hidupkan Ambil sendiri dan tekan Simpan. Ahli mesti dihidupkan (Tetapan → Ciri).",
+        "s2": "Salin pautan ambil sendiri atau cetak kod QR. Pelanggan sertai (atau log masuk) dengan nombor telefon dan PIN: hanya ahli boleh pesan ambil sendiri.",
+        "s3": "Pelanggan pesan, nampak jumlah tepat, bayar QR anda dalam aplikasi e-dompet dan muat naik tangkapan skrin bayaran.",
+        "s4": "Juruwang dengar bunyi: tekan Semak bayaran, bandingkan jumlah, tarikh dan nama akaun anda, kemudian tekan Bayaran OK. Pesanan ke dapur dan resit ada dalam Dibayar hari ini.",
+        "s5": "Ada masalah? Tekan Tolak dan pilih sebab; pelanggan nampak di telefon. Jika sudah bayar, pulangkan wang melalui aplikasi e-dompet anda."
       }
     }
   },
@@ -926,7 +935,9 @@
       "voucherExpired": "Baucar ini sudah tamat tempoh.",
       "voucherOther": "Baucar ini milik ahli lain.",
       "memberUnknown": "Tiada ahli dengan nombor ini. Mereka boleh menyertai dari menu QR.",
-      "minSpend": "Bil belum mencapai belanja minimum baucar."
+      "minSpend": "Bil belum mencapai belanja minimum baucar.",
+      "pickupSoldOut": "Satu item dalam pesanan ini habis dijual. Tolak dengan sebab \"item habis dijual\", atau hidupkan semula item itu.",
+      "pickupDecided": "Pesanan ambil sendiri ini sudah diuruskan."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -995,6 +1006,31 @@
       "off": "Diskaun {amount}",
       "minSpendNotMet": "Belanja min. {amount}",
       "willEarn": "{name} dapat {n} mata"
+    },
+    "pickup": {
+      "screenshotIn": "Tangkapan skrin bayaran ✓ · semak",
+      "waitingPay": "menunggu bayaran",
+      "check": "Semak bayaran",
+      "view": "Lihat",
+      "title": "Ambil sendiri {no}",
+      "shouldPay": "Pelanggan perlu bayar",
+      "screenshot": "Tangkapan skrin bayaran",
+      "checkHint": "Semak jumlah ({amount}), tarikh dan masa, dan dibayar ke akaun anda. Tekan gambar untuk zum.",
+      "noScreenshot": "Belum ada tangkapan skrin. Pelanggan masih perlu bayar dan muat naik.",
+      "paidWith": "Dibayar dengan",
+      "noMethod": "Hidupkan kaedah e-dompet atau kad di Tetapan → Bayaran.",
+      "acceptHint": "Terima akan hantar pesanan ke dapur dan rekod sebagai dibayar (dengan mata ahli).",
+      "accept": "Bayaran OK · hantar ke dapur",
+      "working": "Sedang diproses…",
+      "reject": "Tolak",
+      "whyReject": "Kenapa? Pelanggan akan nampak di telefon mereka.",
+      "otherReason": "Lain…",
+      "otherPh": "Taip sebab",
+      "rejectHint": "Jika mereka sudah bayar, pulangkan wang melalui aplikasi e-dompet anda.",
+      "rejectConfirm": "Tolak pesanan",
+      "back": "Kembali",
+      "accepted": "Ambil sendiri diterima dan dihantar ke dapur. Resit ada dalam Dibayar hari ini.",
+      "rejected": "Ambil sendiri ditolak. Pelanggan sudah dimaklumkan."
     }
   },
   "settings": {
@@ -1012,7 +1048,8 @@
       "pin": "PIN pengurus",
       "staff": "Kakitangan",
       "features": "Ciri",
-      "loyalty": "Kesetiaan"
+      "loyalty": "Kesetiaan",
+      "pickup": "Ambil sendiri"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1020,7 +1057,8 @@
       "percent": "Masukkan peratus seperti 6 atau 6.5 (sehingga 30).",
       "failed": "Tidak dapat simpan. Sila cuba lagi.",
       "duplicate": "Dua cara bayaran mempunyai nama yang sama.",
-      "needCash": "Tunai mesti kekal dalam senarai."
+      "needCash": "Tunai mesti kekal dalam senarai.",
+      "needQr": "Muat naik QR bayaran dahulu, kemudian hidupkan Ambil sendiri."
     },
     "business": {
       "title": "Butiran perniagaan dan resit",
@@ -1449,6 +1487,29 @@
       "vDays": "Sah selama (hari)",
       "errValue": "Sila masukkan jumlah atau peratus yang sah.",
       "errCost": "Sila masukkan berapa mata diperlukan."
+    },
+    "pickup": {
+      "title": "Ambil sendiri untuk ahli",
+      "hint": "Ahli pesan dari telefon, bayar QR e-dompet anda dan muat naik tangkapan skrin bayaran. Anda semak di kaunter.",
+      "how1": "Muat naik QR Touch 'n Go / DuitNow di bawah dan hidupkan Ambil sendiri.",
+      "how2": "Kongsi pautan ambil sendiri atau cetak kod QR (kaunter, Instagram, WhatsApp).",
+      "how3": "Ahli pesan dan bayar; juruwang dengar bunyi dan tekan Semak bayaran.",
+      "how4": "Bayaran OK → pesanan ke dapur, ahli dapat mata. Telefon pelanggan papar Sedia untuk diambil bila dapur tandakan siap.",
+      "membersOff": "Ahli dimatikan (Tetapan → Ciri). Ambil sendiri hanya untuk ahli.",
+      "enabled": "Ambil sendiri hidup",
+      "qrTitle": "QR bayaran anda",
+      "qrHint": "Gambar jelas QR Touch 'n Go atau DuitNow kedai anda. Pelanggan imbas atau simpan untuk bayar.",
+      "noQr": "Belum ada QR",
+      "uploadQr": "Muat naik gambar QR",
+      "changeQr": "Tukar gambar",
+      "note": "Teks di bawah QR (pilihan)",
+      "notePh": "cth. Touch 'n Go · Leafy Lane Cafe Sdn Bhd",
+      "linkTitle": "Pautan ambil sendiri",
+      "linkHint": "Kongsi pautan ini atau cetak kod QR. Pelanggan log masuk dengan nombor telefon dan PIN.",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "open": "Buka",
+      "linkOff": "Pelanggan nampak \"tidak tersedia\" sehingga anda hidupkan Ambil sendiri dan simpan."
     }
   },
   "reports": {
@@ -1663,7 +1724,8 @@
       "points": "Mata belum cukup.",
       "off": "Keahlian tidak tersedia di sini.",
       "failed": "Ada masalah. Sila cuba lagi."
-    }
+    },
+    "orderPickup": "Pesan awal untuk ambil sendiri"
   },
   "scanner": {
     "hint": "Halakan kamera ke QR kad ahli atau baucar.",
@@ -1766,6 +1828,82 @@
         "title": "Laporan",
         "text": "Seminggu contoh jualan, item terlaris dan waktu sibuk."
       }
+    }
+  },
+  "pickup": {
+    "title": "Ambil sendiri",
+    "closed": "Ambil sendiri tidak tersedia buat masa ini. Sila pesan di kaunter.",
+    "membersOnly": "Ambil sendiri untuk ahli",
+    "membersOnlyHint": "Sertai percuma (atau log masuk) untuk pesan awal, bayar dengan e-dompet dan kumpul mata.",
+    "hello": "Ambil sendiri · Hai, {name}",
+    "myCard": "Kad saya",
+    "howItWorks": "Pesan, bayar dengan QR kafe, muat naik tangkapan skrin bayaran. Kami mula sediakan selepas bayaran disemak.",
+    "yourPickups": "Pesanan ambil sendiri anda",
+    "items": "{count, plural, other {# item}}",
+    "state": {
+      "waiting": "Menunggu bayaran",
+      "checking": "Menyemak bayaran",
+      "preparing": "Dibayar · sedang disediakan",
+      "ready": "Sedia untuk diambil!",
+      "collected": "Sudah diambil",
+      "rejected": "Tidak diterima",
+      "cancelled": "Dibatalkan"
+    },
+    "stateHint": {
+      "waiting": "Bayar dan muat naik tangkapan skrin untuk hantar ke kafe.",
+      "checking": "Kafe sedang menyemak bayaran anda.",
+      "preparing": "Pesanan anda sedang disediakan.",
+      "ready": "Datang ke kaunter dan tunjukkan nombor pesanan.",
+      "collected": "Terima kasih!",
+      "cancelled": "Pesanan ini dibatalkan."
+    },
+    "rejectedWhy": "Sebab: {reason}. Sila hubungi kafe.",
+    "reasons": {
+      "notReceived": "bayaran tidak diterima",
+      "wrongAmount": "jumlah bayaran salah",
+      "unclear": "tangkapan skrin tidak jelas",
+      "soldOut": "item habis dijual",
+      "closed": "kami akan tutup"
+    },
+    "payNow": "Bayar & muat naik tangkapan skrin",
+    "changeScreenshot": "Tukar tangkapan skrin",
+    "cartTitle": "Pesanan ambil sendiri",
+    "placeOrder": "Buat pesanan & bayar",
+    "subtotal": "Jumlah kecil",
+    "totalNote": "Caj perkhidmatan dan SST (jika ada) akan ditambah. Jumlah sebenar dipaparkan selepas ini.",
+    "when": "Masa ambil",
+    "times": {
+      "asap": "Secepat mungkin",
+      "15": "Dalam 15 min",
+      "30": "Dalam 30 min",
+      "45": "Dalam 45 min",
+      "60": "Dalam 1 jam"
+    },
+    "note": "Nota untuk kafe (pilihan)",
+    "notePh": "cth. Kurang manis, tanpa straw",
+    "payTitle": "Bayar untuk {no}",
+    "amountToPay": "Jumlah perlu dibayar",
+    "step1": "Simpan atau tangkap skrin QR ini",
+    "qrAlt": "Kod QR bayaran kafe",
+    "saveQr": "Buka QR untuk simpan",
+    "saveQrHint": "Tip: dalam Touch 'n Go, tekan Scan → ikon gambar dan pilih QR yang disimpan.",
+    "step2": "Bayar tepat {amount} dalam aplikasi e-dompet",
+    "step2Hint": "Touch 'n Go, DuitNow atau aplikasi bank anda.",
+    "step3": "Muat naik tangkapan skrin bayaran",
+    "uploadScreenshot": "Muat naik tangkapan skrin",
+    "uploading": "Memuat naik…",
+    "cancelOrder": "Batalkan pesanan ini",
+    "cancelConfirm": "Batalkan pesanan ini? Jika sudah bayar, sila hubungi kafe.",
+    "keep": "Simpan pesanan",
+    "errors": {
+      "invalid": "Ada masalah. Sila cuba lagi.",
+      "off": "Ambil sendiri tidak tersedia sekarang.",
+      "login": "Sila log masuk semula.",
+      "tooMany": "Anda ada 3 pesanan menunggu. Bayar atau batalkan satu dahulu.",
+      "failed": "Gagal dihantar. Semak internet dan cuba lagi.",
+      "tooBig": "Gambar terlalu besar. Cuba tangkapan skrin.",
+      "decided": "Kafe sudah menguruskan pesanan ini.",
+      "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG)."
     }
   }
 }

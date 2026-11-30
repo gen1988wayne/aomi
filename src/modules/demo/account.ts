@@ -2,7 +2,7 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
-import { demoMenuPayload } from "./menu";
+import { DEMO_PAY_QR, demoMenuPayload } from "./menu";
 
 /** The shared demo login. Its password is derived from a server secret and never shown. */
 export const DEMO_EMAIL = "demo@aomi-demo.my";
@@ -46,5 +46,13 @@ export async function prepareDemo(): Promise<string> {
   const owner = await ensureDemoUser();
   const { data, error } = await admin.rpc("reset_demo", { p_owner: owner, p_menu: demoMenuPayload(), p_pin_hash: hashPin(DEMO_MEMBER_PIN) });
   if (error || !data) throw new Error(`Demo not ready: ${error?.message ?? "no outlet"}`);
-  return data as string;
+  const outletId = data as string;
+  // Self pickup is on in the demo, with a sample QR (rebuilt with the cafe each day).
+  const { data: biz } = await admin.from("outlets").select("business_id").eq("id", outletId).single();
+  if (biz) {
+    await admin
+      .from("pickup_settings")
+      .upsert({ outlet_id: outletId, business_id: biz.business_id, enabled: true, pay_qr_path: DEMO_PAY_QR, pay_note: "Demo only · do not pay" }, { onConflict: "outlet_id", ignoreDuplicates: true });
+  }
+  return outletId;
 }

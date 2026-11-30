@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin("./src/modules/i18n/request.ts");
 
 // Cache Components is off: POS screens are live, per-user data on every request.
 const nextConfig: NextConfig = {
+  // Pickup payment screenshots are uploaded through a server action (shrunk in the browser first).
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   // The service worker must always be re-checked so updates reach tablets.
   async headers() {
     return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];

@@ -145,7 +145,7 @@
     },
     "pricing": {
       "title": "简单的价格，按分店计算",
-      "lead": "免费开始，永久免费。只添加您需要的功能。每个附加功能都有 {days} 天免费试用，可随时取消。",
+      "lead": "免费开始，永久免费。All-in Pro 可免费试用 {proDays} 天，单项附加功能可免费试用 {days} 天。可随时取消。",
       "freeName": "永久免费",
       "freeSub": "适合每家咖啡馆，永久免费",
       "freeList": {
@@ -167,7 +167,10 @@
       "addonsTitle": "或单独选择附加功能",
       "addonPrice": "{price}/月",
       "note": "价格按分店计算。所有方案对您的销售额都是 0% 佣金。支付网关手续费由您的网关收取。",
-      "currency": "价格显示币种"
+      "currency": "价格显示币种",
+      "proOnly": "仅限 Pro",
+      "proTrial": "免费 {days} 天",
+      "proOnlyNote": "{names}仅包含在 All-in Pro 中。"
     },
     "faq": {
       "title": "常见问题",
@@ -1055,7 +1058,7 @@
       "on": "已开启",
       "off": "未开启",
       "allInPrice": "All-in Pro 方案：以下全部功能，每月 {month} 或每年 {year}（每月 {usd}）。",
-      "trial": "每个附加功能都有 {days} 天免费试用，可随时取消。",
+      "trial": "All-in Pro 可免费试用 {proDays} 天。每个单项附加功能可免费试用 {days} 天。可随时取消。",
       "soon": "在线订阅即将推出。试用期间，请联系 AOMI 开启附加功能。",
       "addons": {
         "unlimited_tables": "无限桌号二维码",
@@ -1065,7 +1068,8 @@
         "staff_management": "员工管理",
         "remove_branding": "移除“由 AOMI 提供”",
         "custom_domain": "自定义域名"
-      }
+      },
+      "proOnly": "仅包含在 All-in Pro 中"
     },
     "printer": {
       "title": "这台平板的打印机",

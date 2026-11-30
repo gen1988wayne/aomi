@@ -37,7 +37,7 @@ export default async function TablesPage({ params }: PageProps<"/app/o/[outletId
         limit={(limit as number | null) ?? FREE_PLAN.maxTables}
         freeLimit={FREE_PLAN.maxTables}
         canEdit={can(ctx.role, "outlet.settings")}
-        addonPrice={ADDONS.unlimited_tables.monthly.MYR ?? 0}
+        addonPrice={ADDONS.unlimited_tables.monthly?.MYR ?? 0}
         allInPrice={ALL_IN_PRO.monthly.MYR}
       />
     </>

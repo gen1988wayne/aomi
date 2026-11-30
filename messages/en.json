@@ -145,7 +145,7 @@
     },
     "pricing": {
       "title": "Simple pricing, per outlet",
-      "lead": "Start free and keep it free. Add only what you need. Each add-on has a {days}-day free trial. Cancel anytime.",
+      "lead": "Start free and keep it free. Try All-in Pro free for {proDays} days, or add single add-ons with a {days}-day free trial. Cancel anytime.",
       "freeName": "Free forever",
       "freeSub": "For every cafe, forever",
       "freeList": {
@@ -167,7 +167,10 @@
       "addonsTitle": "Or pick single add-ons",
       "addonPrice": "{price}/month",
       "note": "Prices per outlet. 0% commission on your sales on every plan. Payment gateway fees are charged by your gateway.",
-      "currency": "Show prices in"
+      "currency": "Show prices in",
+      "proOnly": "Pro only",
+      "proTrial": "{days} days free",
+      "proOnlyNote": "{names} comes only with All-in Pro."
     },
     "faq": {
       "title": "Questions",
@@ -1055,7 +1058,7 @@
       "on": "On",
       "off": "Off",
       "allInPrice": "All-in Pro Plan: everything below for {month}/month or {year}/year ({usd}/month).",
-      "trial": "Each add-on has a {days}-day free trial. Cancel anytime.",
+      "trial": "All-in Pro has a {proDays}-day free trial. Each single add-on has a {days}-day free trial. Cancel anytime.",
       "soon": "Online subscription is coming soon. During the pilot, contact AOMI to turn on an add-on.",
       "addons": {
         "unlimited_tables": "Unlimited QR tables",
@@ -1065,7 +1068,8 @@
         "staff_management": "Staff management",
         "remove_branding": "Remove \"Powered by AOMI\"",
         "custom_domain": "Custom domain"
-      }
+      },
+      "proOnly": "Included in All-in Pro only"
     },
     "printer": {
       "title": "Printer on this tablet",

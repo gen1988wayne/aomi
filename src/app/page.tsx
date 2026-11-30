@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
-import { FREE_PLAN, TRIAL_DAYS } from "@/config/pricing";
+import { FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
 import { AomiWordmark } from "@/components/AomiLogo";
 import {
   CashierScene,
@@ -353,7 +353,7 @@ export default async function Home() {
 
         {/* Pricing */}
         <Section id="pricing">
-          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: TRIAL_DAYS })} />
+          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS })} />
           <Pricing />
         </Section>
 

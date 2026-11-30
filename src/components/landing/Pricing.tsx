@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ADDONS, ALL_IN_PRO, FREE_PLAN, PRICING_CURRENCIES, TRIAL_DAYS, type AddonId } from "@/config/pricing";
+import { ADDONS, ALL_IN_PRO, FREE_PLAN, PRICING_CURRENCIES, PRO_ONLY_ADDONS, PRO_TRIAL_DAYS, SINGLE_ADDONS } from "@/config/pricing";
 import { CURRENCIES, formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 
 /** Marketing price: "RM 59" rather than "RM 59.00"; keeps sen when there are any. */
@@ -68,7 +68,9 @@ export function Pricing() {
         </div>
 
         <div className="card relative flex flex-col border-2 border-brand p-7 shadow-lg">
-          <span className="absolute -top-3 right-6 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">{t("proBadge")}</span>
+          <span className="absolute -top-3 right-6 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">
+            {t("proBadge")} · {t("proTrial", { days: PRO_TRIAL_DAYS })}
+          </span>
           <h3 className="text-xl font-bold">{t("proName")}</h3>
           <p className="mt-1 text-sm text-muted">{t("proSub")}</p>
           <p className="mt-5 text-5xl font-extrabold">
@@ -78,15 +80,20 @@ export function Pricing() {
           <p className="mt-1 mb-5 text-sm text-muted">{t("proYear", { year: price(ALL_IN_PRO.yearly[cur], cur) })}</p>
           <ul className="grid gap-2.5">
             {ALL_IN_PRO.includes.map((id) => (
-              <li key={id} className="flex gap-2">
+              <li key={id} className="flex flex-wrap items-center gap-x-2">
                 <Check />
                 {tAddons(id)}
+                {PRO_ONLY_ADDONS.includes(id) && (
+                  <span className="rounded-full bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] px-2 py-0.5 text-xs font-bold text-brand">
+                    {t("proOnly")}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
           <div className="grow" />
           <Link href="/signup" className="btn mt-7 min-h-12 w-full rounded-[14px]">
-            {t("proCta", { days: TRIAL_DAYS })}
+            {t("proCta", { days: PRO_TRIAL_DAYS })}
           </Link>
         </div>
       </div>
@@ -94,14 +101,19 @@ export function Pricing() {
       <div className="mx-auto mt-10 max-w-4xl">
         <h3 className="mb-3 text-center font-bold">{t("addonsTitle")}</h3>
         <ul className="overflow-hidden rounded-[14px] border border-line bg-card">
-          {(Object.keys(ADDONS) as AddonId[]).map((id) => (
+          {SINGLE_ADDONS.map((id) => (
             <li key={id} className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 last:border-b-0">
               <span>{tAddons(id)}</span>
-              <span className="shrink-0 font-bold">{t("addonPrice", { price: price(ADDONS[id].monthly[cur], cur) })}</span>
+              <span className="shrink-0 font-bold">{t("addonPrice", { price: price(ADDONS[id].monthly?.[cur], cur) })}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-center text-sm text-pretty text-muted">{t("note")}</p>
+        {PRO_ONLY_ADDONS.length > 0 && (
+          <p className="mt-4 text-center text-sm font-semibold text-pretty">
+            {t("proOnlyNote", { names: PRO_ONLY_ADDONS.map((id) => tAddons(id)).join(", ") })}
+          </p>
+        )}
+        <p className="mt-2 text-center text-sm text-pretty text-muted">{t("note")}</p>
       </div>
     </>
   );

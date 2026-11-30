@@ -145,7 +145,7 @@
     },
     "pricing": {
       "title": "Harga mudah, setiap cawangan",
-      "lead": "Mula percuma dan kekal percuma. Tambah hanya apa yang anda perlukan. Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
+      "lead": "Mula percuma dan kekal percuma. Cuba All-in Pro percuma selama {proDays} hari, atau tambah ciri tambahan dengan percubaan percuma {days} hari. Batal bila-bila masa.",
       "freeName": "Percuma selamanya",
       "freeSub": "Untuk setiap kafe, selamanya",
       "freeList": {
@@ -167,7 +167,10 @@
       "addonsTitle": "Atau pilih tambahan satu per satu",
       "addonPrice": "{price}/bulan",
       "note": "Harga setiap cawangan. 0% komisen atas jualan anda dalam setiap pelan. Caj gerbang pembayaran dikenakan oleh gerbang anda.",
-      "currency": "Papar harga dalam"
+      "currency": "Papar harga dalam",
+      "proOnly": "Pro sahaja",
+      "proTrial": "{days} hari percuma",
+      "proOnlyNote": "{names} hanya didapati dalam All-in Pro."
     },
     "faq": {
       "title": "Soalan lazim",
@@ -1055,7 +1058,7 @@
       "on": "Hidup",
       "off": "Mati",
       "allInPrice": "Pelan All-in Pro: semua di bawah dengan {month}/bulan atau {year}/tahun ({usd}/bulan).",
-      "trial": "Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
+      "trial": "All-in Pro ada percubaan percuma {proDays} hari. Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
       "soon": "Langganan dalam talian akan datang. Semasa perintis, hubungi AOMI untuk menghidupkan tambahan.",
       "addons": {
         "unlimited_tables": "Meja QR tanpa had",
@@ -1065,7 +1068,8 @@
         "staff_management": "Pengurusan kakitangan",
         "remove_branding": "Buang \"Dikuasakan oleh AOMI\"",
         "custom_domain": "Domain sendiri"
-      }
+      },
+      "proOnly": "Hanya dalam All-in Pro"
     },
     "printer": {
       "title": "Pencetak pada tablet ini",

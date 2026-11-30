@@ -93,7 +93,8 @@
       "tables": "Meja & QR",
       "kitchen": "Dapur",
       "reports": "Laporan",
-      "settings": "Tetapan"
+      "settings": "Tetapan",
+      "members": "Ahli"
     },
     "comingSoonTitle": "Akan datang",
     "comingSoonBody": "Skrin ini sedang dibina. Sementara itu, sediakan menu anda."
@@ -282,6 +283,15 @@
         "s1": "Perniagaan: nama syarikat, no. pendaftaran, alamat, telefon dan nota kaki resit.",
         "s2": "Cukai dan Bayaran: SST, caj perkhidmatan, pembundaran dan cara bayaran.",
         "s3": "Juga: Ciri, Staf, PIN Pengurus, Penjenamaan, Paparan, Pelan & tambahan dan Pencetak. Tekan ? pada mana-mana bahagian untuk bantuan."
+      },
+      "members": {
+        "title": "Ahli, mata dan baucar",
+        "summary": "Pelanggan menyertai dengan telefon, kumpul mata dan setem, dan guna baucar.",
+        "s1": "Tetapan → Ciri: hidupkan Ahli & mata. Tetapan → Kesetiaan: tetapkan mata setiap RM1, kad setem, dan tambah baucar (hadiah selamat datang, hari jadi, tukar mata…).",
+        "s2": "Pelanggan menyertai dari butang ⭐ Ahli pada menu QR meja, atau QR penyertaan dalam tab Ahli: nombor telefon, nama, hari jadi (pilihan) dan PIN sendiri.",
+        "s3": "Semasa bayaran, tekan Bayar, taip nombor telefon ahli atau tekan Imbas QR untuk kad ahli. Mata dan setem ditambah apabila bayaran selesai.",
+        "s4": "Untuk guna baucar, pelanggan tunjukkan QR baucar: tekan Imbas QR (atau taip kod). Diskaun ditolak sebelum caj perkhidmatan dan SST.",
+        "s5": "Dalam tab Ahli anda boleh cari ahli, tambah atau tolak mata dengan sebab, beri baucar dan tetapkan PIN baharu jika ada yang lupa."
       }
     }
   },
@@ -822,7 +832,8 @@
       "printer": "Pencetak",
       "pin": "PIN pengurus",
       "staff": "Kakitangan",
-      "features": "Ciri"
+      "features": "Ciri",
+      "loyalty": "Kesetiaan"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1191,6 +1202,56 @@
       "makeDefault": "Buka dalam ini",
       "oneOnly": "Hanya satu bahasa dihidupkan, jadi butang bahasa disembunyikan pada halaman pelanggan.",
       "customersChoose": "Pelanggan boleh tukar antara bahasa yang dihidupkan. Item menu menunjukkan nama dalam bahasa itu jika anda sudah menambahnya."
+    },
+    "loyalty": {
+      "title": "Mata dan kad setem",
+      "hint": "Ahli mendapatnya apabila juruwang menambah mereka pada bayaran (nombor telefon atau QR kad ahli).",
+      "points": "Mata",
+      "pointsHint": "Ahli dapat {n} mata untuk setiap RM1 dibayar.",
+      "perRm": "Mata setiap RM1",
+      "stamps": "Kad setem",
+      "stampsHint": "1 setem setiap lawatan berbayar. Kad penuh ({n} setem) memberi baucar Ganjaran kad setem.",
+      "stampsNeeded": "Setem setiap kad",
+      "needStampVoucher": "Tambah baucar dengan \"Ganjaran kad setem\" sebagai cara ahli mendapatnya, supaya kad penuh ada ganjaran.",
+      "saved": "Disimpan",
+      "failed": "Tidak dapat disimpan. Sila cuba lagi.",
+      "vouchersTitle": "Baucar",
+      "vouchersHint": "Ahli melihat baucar sebagai kod QR. Juruwang mengimbasnya (atau menaip kod) semasa bayaran. Matikan baucar untuk berhenti memberinya; ahli kekalkan yang sudah ada.",
+      "addVoucher": "Tambah baucar",
+      "editVoucher": "Sunting baucar",
+      "noVouchers": "Belum ada baucar. Tip: mula dengan hadiah selamat datang dan hadiah hari jadi.",
+      "percentOff": "Diskaun {pct}%",
+      "amountOff": "Diskaun {amount}",
+      "costN": "{n} mata",
+      "minN": "min. {amount}",
+      "validN": "sah {n} hari",
+      "source": {
+        "points": "Tukar dengan mata",
+        "welcome": "Hadiah selamat datang (semasa menyertai)",
+        "birthday": "Hadiah hari jadi (bulan hari jadi)",
+        "stamps": "Ganjaran kad setem",
+        "manual": "Diberi oleh anda"
+      },
+      "sourceHint": {
+        "points": "Ahli menukar mata untuknya di halaman ahli.",
+        "welcome": "Setiap ahli baharu mendapatnya sekali, sejurus selepas menyertai.",
+        "birthday": "Diberi sekali setahun pada bulan hari jadi ahli.",
+        "stamps": "Diberi secara automatik apabila kad setem penuh.",
+        "manual": "Anda memberinya kepada ahli pilihan dalam tab Ahli."
+      },
+      "vName": "Nama",
+      "vNamePh": "cth. Diskaun RM5, Minuman percuma, Diskaun 10%",
+      "vType": "Diskaun",
+      "kindAmount": "Diskaun RM",
+      "kindPercent": "Diskaun %",
+      "vPercent": "Peratus diskaun",
+      "vAmount": "Jumlah diskaun ({symbol})",
+      "vMin": "Belanja minimum (pilihan)",
+      "vSource": "Cara ahli mendapatnya",
+      "vCost": "Mata diperlukan",
+      "vDays": "Sah selama (hari)",
+      "errValue": "Sila masukkan jumlah atau peratus yang sah.",
+      "errCost": "Sila masukkan berapa mata diperlukan."
     }
   },
   "reports": {
@@ -1247,7 +1308,8 @@
       "method": "Cara bayaran",
       "status": "Status",
       "voided": "Dibatalkan",
-      "split": "Pecah"
+      "split": "Pecah",
+      "discount": "Diskaun"
     }
   },
   "shift": {
@@ -1410,5 +1472,68 @@
     "hint": "Halakan kamera ke QR kad ahli atau baucar.",
     "stop": "Henti",
     "noCamera": "Tidak dapat membuka kamera. Benarkan akses kamera, atau taip kodnya."
+  },
+  "members": {
+    "title": "Ahli",
+    "featureOff": "Ahli & mata dimatikan, jadi pelanggan belum boleh menyertai.",
+    "turnOn": "Hidupkan dalam Tetapan → Ciri",
+    "count": "{count} ahli",
+    "loyaltySettings": "Mata, setem & baucar",
+    "search": "Cari ikut nama atau telefon",
+    "find": "Cari",
+    "noMatch": "Tiada ahli sepadan.",
+    "empty": "Belum ada ahli. Letakkan QR penyertaan di kaunter dan meja.",
+    "col": {
+      "name": "Nama",
+      "phone": "Telefon",
+      "points": "Mata",
+      "stamps": "Setem",
+      "visits": "Lawatan",
+      "lastVisit": "Lawatan terakhir"
+    },
+    "joinTitle": "Kod QR penyertaan",
+    "joinHint": "Cetak untuk kaunter, atau kongsi pautan. Pelanggan juga boleh menyertai dari menu QR meja.",
+    "copyLink": "Salin pautan",
+    "copied": "Disalin!",
+    "openLink": "Buka",
+    "pointsN": "{n} mata",
+    "stampsN": "{n}/{total} setem",
+    "visitsN": "{n} lawatan",
+    "joined": "Menyertai {date}",
+    "marketingYes": "Boleh hantar promosi",
+    "marketingNo": "Tiada promosi",
+    "adjustTitle": "Tambah atau tolak mata",
+    "adjustPoints": "Mata (+ atau −)",
+    "reason": "Sebab",
+    "reasonPh": "Sebab, cth. maaf kerana menunggu",
+    "save": "Simpan",
+    "pointsSaved": "Mata dikemas kini.",
+    "giveTitle": "Beri baucar",
+    "give": "Beri",
+    "voucherGiven": "Baucar diberi. Kini ada di halaman ahli.",
+    "resetTitle": "Lupa PIN",
+    "resetHint": "Biar pelanggan menaip PIN baharu di sini.",
+    "newPin": "PIN baharu",
+    "setPin": "Tetapkan PIN baharu",
+    "pinReset": "PIN baharu disimpan.",
+    "vouchersTitle": "Baucar",
+    "noVouchers": "Tiada baucar.",
+    "used": "Digunakan",
+    "expired": "Tamat tempoh",
+    "until": "hingga {date}",
+    "historyTitle": "Sejarah",
+    "noHistory": "Belum ada sejarah.",
+    "reason_earn": "Lawatan",
+    "reason_redeem": "Tukar mata",
+    "reason_void": "Resit dibatalkan",
+    "reason_adjust": "Diubah oleh staf",
+    "reason_stamp_reward": "Kad setem penuh",
+    "errors": {
+      "notAllowed": "Hanya pemilik dan pengurus boleh melakukan ini.",
+      "invalid": "Sila semak nombor.",
+      "points": "Mata tidak cukup untuk ditolak.",
+      "reason": "Sila beri sebab.",
+      "failed": "Tidak dapat disimpan. Sila cuba lagi."
+    }
   }
 }

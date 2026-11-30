@@ -12,10 +12,11 @@ import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
 import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, PaymentsForm, PinForm, TaxesForm } from "./SettingsForms";
 import { PrinterSetup } from "./PrinterSetup";
+import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
 import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
 
-const SECTIONS = ["business", "taxes", "payments", "features", "staff", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -65,6 +66,27 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       }),
     );
   }
+  // Loyalty (members): points, stamp card and voucher types.
+  let loyalty = { pointsOn: true, pointsPerUnit: 1, stampsOn: false, stampsNeeded: 10 };
+  let voucherTypes: VoucherType[] = [];
+  if (section === "loyalty") {
+    const [ls, vs] = await Promise.all([
+      db.from("loyalty_settings").select("points_on, points_per_unit, stamps_on, stamps_needed").eq("business_id", ctx.business.id).maybeSingle(),
+      db.from("vouchers").select("id, name, kind, value, min_spend, source, points_cost, valid_days, active").eq("business_id", ctx.business.id).order("created_at"),
+    ]);
+    if (ls.data) loyalty = { pointsOn: ls.data.points_on, pointsPerUnit: ls.data.points_per_unit, stampsOn: ls.data.stamps_on, stampsNeeded: ls.data.stamps_needed };
+    voucherTypes = (vs.data ?? []).map((v) => ({
+      id: v.id,
+      name: v.name,
+      kind: v.kind === "percent" ? "percent" : "amount",
+      value: v.value,
+      minSpend: v.min_spend,
+      source: v.source as VoucherType["source"],
+      pointsCost: v.points_cost,
+      validDays: v.valid_days,
+      active: v.active,
+    }));
+  }
   const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const receiptInfo = {
     businessName: ctx.business.name,
@@ -113,6 +135,9 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
         {section === "features" ? <FeaturesForm outletId={outletId} initial={readFeatures(o.features)} /> : null}
+        {section === "loyalty" ? (
+          <LoyaltySection outletId={outletId} currency={o.currency === "USD" ? "USD" : "MYR"} initial={loyalty} vouchers={voucherTypes} />
+        ) : null}
         {section === "staff" && isOwner ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (

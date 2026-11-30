@@ -16,6 +16,9 @@ export type ReportBill = {
   methodId: string;
   methodName: string;
   subtotal: number;
+  /** Voucher discount off the subtotal (0 if none). */
+  discount?: number;
+  voucherName?: string | null;
   serviceCharge: number;
   sst: number;
   rounding: number;
@@ -107,14 +110,14 @@ const cell = (v: string | number) => {
 export const toCsv = (rows: readonly (readonly (string | number)[])[]) => "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 
 export type SalesHeaders = Record<
-  "date" | "time" | "receipt" | "table" | "orders" | "items" | "subtotal" | "service" | "sst" | "rounding" | "total" | "method" | "status",
+  "date" | "time" | "receipt" | "table" | "orders" | "items" | "subtotal" | "discount" | "service" | "sst" | "rounding" | "total" | "method" | "status",
   string
 > & { voided: string; split: string };
 
 /** One row per receipt (voided ones included and marked, so the export reconciles with the till). */
 export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHeaders, tableName: (l: string) => string): (string | number)[][] {
   return [
-    [h.date, h.time, h.receipt, h.table, h.orders, h.items, h.subtotal, h.service, h.sst, h.rounding, h.total, h.method, h.status],
+    [h.date, h.time, h.receipt, h.table, h.orders, h.items, h.subtotal, h.discount, h.service, h.sst, h.rounding, h.total, h.method, h.status],
     ...[...bills]
       .sort((a, b) => a.paidAt.localeCompare(b.paidAt))
       .map((b) => [
@@ -125,6 +128,7 @@ export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHead
         b.orderNos.join(" "),
         b.items.map((i) => `${i.qty}x ${i.name}`).join("; "),
         toDecimalString(b.subtotal),
+        toDecimalString(-(b.discount ?? 0)),
         toDecimalString(b.serviceCharge),
         toDecimalString(b.sst),
         toDecimalString(b.rounding),
@@ -143,6 +147,7 @@ export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHead
  */
 function accountingLines(b: ReportBill) {
   const lines = b.items.map((i) => ({ desc: i.name, qty: i.qty, unit: i.unitPrice, amount: i.qty * i.unitPrice }));
+  if (b.discount) lines.push({ desc: `Voucher${b.voucherName ? `: ${b.voucherName}` : ""}`, qty: 1, unit: -b.discount, amount: -b.discount });
   if (b.serviceCharge) lines.push({ desc: "Service charge", qty: 1, unit: b.serviceCharge, amount: b.serviceCharge });
   if (b.sst) lines.push({ desc: "SST", qty: 1, unit: b.sst, amount: b.sst });
   if (b.rounding) lines.push({ desc: "Rounding", qty: 1, unit: b.rounding, amount: b.rounding });

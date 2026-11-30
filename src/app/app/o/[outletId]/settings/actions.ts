@@ -159,3 +159,70 @@ async function saveOutletOptions(db: NonNullable<Awaited<ReturnType<typeof creat
   const { error } = await db.from("outlets").update({ features: { ...base, ...patch } }).eq("id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
+
+// ----------------------------------------------------------------- loyalty
+const loyaltySchema = z.object({
+  pointsOn: z.boolean(),
+  pointsPerUnit: z.number().int().min(1).max(100),
+  stampsOn: z.boolean(),
+  stampsNeeded: z.number().int().min(2).max(50),
+});
+
+export async function saveLoyalty(outletId: string, input: z.input<typeof loyaltySchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = loyaltySchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("loyalty_settings").upsert({
+    business_id: g.ctx.business.id,
+    points_on: p.data.pointsOn,
+    points_per_unit: p.data.pointsPerUnit,
+    stamps_on: p.data.stampsOn,
+    stamps_needed: p.data.stampsNeeded,
+    updated_at: new Date().toISOString(),
+  });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+const voucherSchema = z
+  .object({
+    name: z.string().trim().min(1).max(60),
+    kind: z.enum(["percent", "amount"]),
+    /** basis points for percent, sen/cents for amount */
+    value: z.number().int().min(1),
+    minSpend: z.number().int().min(0).max(100_000_000),
+    source: z.enum(["points", "birthday", "welcome", "stamps", "manual"]),
+    pointsCost: z.number().int().min(1).max(1_000_000).nullable(),
+    validDays: z.number().int().min(1).max(366),
+  })
+  .refine((v) => v.kind !== "percent" || v.value <= 10000)
+  .refine((v) => v.source !== "points" || v.pointsCost !== null);
+
+/** Create or edit a voucher type. Vouchers are never deleted (members may hold them): switch them off instead. */
+export async function saveVoucher(outletId: string, id: string | null, input: z.input<typeof voucherSchema>): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = voucherSchema.safeParse(input);
+  if (!p.success || (id !== null && !z.uuid().safeParse(id).success)) return { ok: false, error: "invalid" };
+  const row = {
+    name: p.data.name,
+    kind: p.data.kind,
+    value: p.data.value,
+    min_spend: p.data.minSpend,
+    source: p.data.source,
+    points_cost: p.data.source === "points" ? p.data.pointsCost : null,
+    valid_days: p.data.validDays,
+  };
+  const { error } = id
+    ? await g.db.from("vouchers").update(row).eq("id", id).eq("business_id", g.ctx.business.id)
+    : await g.db.from("vouchers").insert({ ...row, business_id: g.ctx.business.id });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+export async function setVoucherActive(outletId: string, id: string, active: boolean): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("vouchers").update({ active: !!active }).eq("id", id).eq("business_id", g.ctx.business.id);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}

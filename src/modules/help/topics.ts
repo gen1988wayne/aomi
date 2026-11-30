@@ -7,7 +7,7 @@ export const HELP_GROUPS = ["start", "daily", "setup"] as const;
 export type HelpGroup = (typeof HELP_GROUPS)[number];
 
 /** Where "Open this screen" goes, relative to /app/o/<outlet>. */
-type Screen = "cashier" | "menu" | "tables" | "kitchen" | "reports" | `settings?s=${string}`;
+type Screen = "cashier" | "menu" | "tables" | "kitchen" | "members" | "reports" | `settings?s=${string}`;
 
 export type HelpTopic = {
   id: string;
@@ -33,6 +33,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "kitchen", group: "daily", steps: 6, screen: "kitchen", related: ["customer-qr", "cashier"] },
   { id: "reports", group: "daily", steps: 4, screen: "reports", related: ["shift"] },
   { id: "offline", group: "daily", steps: 3, screen: "cashier", related: ["printer"] },
+  { id: "members", group: "setup", steps: 5, screen: "members", related: ["payment", "customer-qr"] },
   { id: "printer", group: "setup", steps: 6, screen: "settings?s=printer", related: ["payment", "offline"] },
   { id: "payments-taxes", group: "setup", steps: 4, screen: "settings?s=payments", related: ["payment"] },
   { id: "staff", group: "setup", steps: 4, screen: "settings?s=staff", related: ["cancel-void"] },
@@ -48,6 +49,7 @@ export const SETTINGS_HELP: Record<string, string> = {
   taxes: "payments-taxes",
   payments: "payments-taxes",
   features: "features",
+  loyalty: "members",
   staff: "staff",
   pin: "staff",
   branding: "branding",

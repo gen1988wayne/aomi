@@ -93,7 +93,8 @@
       "tables": "桌号与二维码",
       "kitchen": "厨房",
       "reports": "报表",
-      "settings": "设置"
+      "settings": "设置",
+      "members": "会员"
     },
     "comingSoonTitle": "即将推出",
     "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。"
@@ -282,6 +283,15 @@
         "s1": "商家：公司名称、注册号、地址、电话和收据页脚。",
         "s2": "税务和付款：SST、服务费、四舍五入和付款方式。",
         "s3": "还有：功能、员工、经理密码、品牌、显示、方案与附加功能和打印机。在任何部分点「?」即可查看相关帮助。"
+      },
+      "members": {
+        "title": "会员、积分和优惠券",
+        "summary": "顾客用手机号码加入，累积积分和印章，并使用优惠券。",
+        "s1": "设置 → 功能：打开「会员与积分」。设置 → 会员奖励：设置每 RM1 积分、集印章卡，并添加优惠券（入会礼、生日礼、积分兑换…）。",
+        "s2": "顾客可从桌上扫码菜单的 ⭐ 会员按钮，或「会员」页面的入会二维码加入：手机号码、名字、生日（可选）和自己的 PIN。",
+        "s3": "付款时点「付款」，输入会员手机号码，或点「扫描二维码」扫会员卡。付款完成后会加上积分和印章。",
+        "s4": "使用优惠券时，顾客出示优惠券二维码：点「扫描二维码」（或输入代码）。折扣在服务费和 SST 之前扣除。",
+        "s5": "在「会员」页面可以搜索会员、按原因增减积分、发放优惠券，以及为忘记 PIN 的会员设置新 PIN。"
       }
     }
   },
@@ -822,7 +832,8 @@
       "printer": "打印机",
       "pin": "经理密码",
       "staff": "员工",
-      "features": "功能"
+      "features": "功能",
+      "loyalty": "会员奖励"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -1191,6 +1202,56 @@
       "makeDefault": "设为默认",
       "oneOnly": "只开了一种语言，所以顾客页面不会显示语言按钮。",
       "customersChoose": "顾客可以在已开启的语言之间切换。如果你已添加菜品的该语言名称，就会显示出来。"
+    },
+    "loyalty": {
+      "title": "积分和集印章卡",
+      "hint": "收银员在付款时加入会员（手机号码或会员卡二维码），会员就能获得这些。",
+      "points": "积分",
+      "pointsHint": "会员每付 RM1 获得 {n} 积分。",
+      "perRm": "每 RM1 积分",
+      "stamps": "集印章卡",
+      "stampsHint": "每次付款消费得 1 个印章。集满（{n} 个）可获得「集印章奖励」优惠券。",
+      "stampsNeeded": "每张卡印章数",
+      "needStampVoucher": "请添加一张获得方式为「集印章奖励」的优惠券，集满的卡才有奖励。",
+      "saved": "已保存",
+      "failed": "无法保存，请再试一次。",
+      "vouchersTitle": "优惠券",
+      "vouchersHint": "会员会看到优惠券的二维码。付款时收银员扫描（或输入代码）即可使用。关闭优惠券就不再发放；会员已有的仍可使用。",
+      "addVoucher": "添加优惠券",
+      "editVoucher": "编辑优惠券",
+      "noVouchers": "还没有优惠券。建议先设入会礼和生日礼。",
+      "percentOff": "{pct}% 折扣",
+      "amountOff": "减 {amount}",
+      "costN": "{n} 积分",
+      "minN": "最低 {amount}",
+      "validN": "有效 {n} 天",
+      "source": {
+        "points": "用积分兑换",
+        "welcome": "入会礼（加入时）",
+        "birthday": "生日礼（生日月份）",
+        "stamps": "集印章奖励",
+        "manual": "由你发放"
+      },
+      "sourceHint": {
+        "points": "会员在会员页面用积分兑换。",
+        "welcome": "每位新会员加入后立即获得一次。",
+        "birthday": "每年在会员生日月份发放一次。",
+        "stamps": "集满印章卡时自动发放。",
+        "manual": "你在「会员」页面发给指定会员。"
+      },
+      "vName": "名称",
+      "vNamePh": "例如：减 RM5、免费饮料、9 折",
+      "vType": "优惠方式",
+      "kindAmount": "减 RM",
+      "kindPercent": "打折 %",
+      "vPercent": "折扣百分比",
+      "vAmount": "减免金额（{symbol}）",
+      "vMin": "最低消费（可选）",
+      "vSource": "会员怎样获得",
+      "vCost": "所需积分",
+      "vDays": "有效天数",
+      "errValue": "请输入正确的金额或百分比。",
+      "errCost": "请输入所需积分。"
     }
   },
   "reports": {
@@ -1247,7 +1308,8 @@
       "method": "付款方式",
       "status": "状态",
       "voided": "已作废",
-      "split": "分单"
+      "split": "分单",
+      "discount": "折扣"
     }
   },
   "shift": {
@@ -1410,5 +1472,68 @@
     "hint": "把相机对准会员卡或优惠券的二维码。",
     "stop": "停止",
     "noCamera": "无法打开相机。请允许相机权限，或输入代码。"
+  },
+  "members": {
+    "title": "会员",
+    "featureOff": "「会员与积分」已关闭，顾客暂时无法加入。",
+    "turnOn": "在 设置 → 功能 中开启",
+    "count": "{count} 位会员",
+    "loyaltySettings": "积分、印章与优惠券",
+    "search": "按名字或电话搜索",
+    "find": "搜索",
+    "noMatch": "没有符合的会员。",
+    "empty": "还没有会员。把入会二维码放在柜台和桌上吧。",
+    "col": {
+      "name": "名字",
+      "phone": "电话",
+      "points": "积分",
+      "stamps": "印章",
+      "visits": "到访次数",
+      "lastVisit": "最近到访"
+    },
+    "joinTitle": "入会二维码",
+    "joinHint": "打印放在柜台，或分享链接。顾客也可以从桌上的扫码菜单加入。",
+    "copyLink": "复制链接",
+    "copied": "已复制！",
+    "openLink": "打开",
+    "pointsN": "{n} 积分",
+    "stampsN": "{n}/{total} 印章",
+    "visitsN": "到访 {n} 次",
+    "joined": "{date} 加入",
+    "marketingYes": "同意接收优惠",
+    "marketingNo": "不接收优惠",
+    "adjustTitle": "增加或扣除积分",
+    "adjustPoints": "积分（+ 或 −）",
+    "reason": "原因",
+    "reasonPh": "原因，例如：让您久等了",
+    "save": "保存",
+    "pointsSaved": "积分已更新。",
+    "giveTitle": "发放优惠券",
+    "give": "发放",
+    "voucherGiven": "优惠券已发放，会员页面里可以看到。",
+    "resetTitle": "忘记 PIN",
+    "resetHint": "请顾客在这里输入新的 PIN。",
+    "newPin": "新 PIN",
+    "setPin": "设置新 PIN",
+    "pinReset": "新 PIN 已保存。",
+    "vouchersTitle": "优惠券",
+    "noVouchers": "没有优惠券。",
+    "used": "已使用",
+    "expired": "已过期",
+    "until": "至 {date}",
+    "historyTitle": "记录",
+    "noHistory": "还没有记录。",
+    "reason_earn": "消费",
+    "reason_redeem": "积分兑换",
+    "reason_void": "收据作废",
+    "reason_adjust": "店员调整",
+    "reason_stamp_reward": "集满印章",
+    "errors": {
+      "notAllowed": "只有老板和经理可以操作。",
+      "invalid": "请检查数字。",
+      "points": "积分不够扣除。",
+      "reason": "请填写原因。",
+      "failed": "无法保存，请再试一次。"
+    }
   }
 }

@@ -20,7 +20,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
         ? can(ctx.role, "orders.take")
         : k === "reports"
           ? can(ctx.role, "reports.view")
-          : k === "settings"
+          : k === "settings" || k === "members"
             ? can(ctx.role, "outlet.settings")
             : can(ctx.role, "menu.edit") || k === "menu",
   );

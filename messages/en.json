@@ -93,7 +93,8 @@
       "tables": "Tables & QR",
       "kitchen": "Kitchen",
       "reports": "Reports",
-      "settings": "Settings"
+      "settings": "Settings",
+      "members": "Members"
     },
     "comingSoonTitle": "Coming soon",
     "comingSoonBody": "This screen is being built next. Set up your menu in the meantime."
@@ -282,6 +283,15 @@
         "s1": "Business: company name, registration no., address, phone and receipt footer.",
         "s2": "Taxes and Payments: SST, service charge, rounding and payment methods.",
         "s3": "Also: Features, Staff, Manager PIN, Branding, Display, Plan & add-ons and Printer. Tap ? on any section for help with it."
+      },
+      "members": {
+        "title": "Members, points and vouchers",
+        "summary": "Customers join with their phone, collect points and stamps, and use vouchers.",
+        "s1": "Settings → Features: switch on Members & points. Settings → Loyalty: set points per RM1, the stamp card, and add vouchers (welcome gift, birthday treat, swap for points…).",
+        "s2": "Customers join from the ⭐ Members button on the table QR menu, or the join QR in the Members tab: phone number, name, birthday (optional) and their own PIN.",
+        "s3": "At payment, tap Pay, type the member's phone number or tap Scan QR for their member card. Points and stamps are added when the payment is done.",
+        "s4": "To use a voucher, the customer shows the voucher QR: tap Scan QR (or type the code). The discount comes off before service charge and SST.",
+        "s5": "In the Members tab you can search members, add or take away points with a reason, give vouchers and set a new PIN if someone forgets theirs."
       }
     }
   },
@@ -822,7 +832,8 @@
       "printer": "Printer",
       "pin": "Manager PIN",
       "staff": "Staff",
-      "features": "Features"
+      "features": "Features",
+      "loyalty": "Loyalty"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1191,6 +1202,56 @@
       "makeDefault": "Open in this",
       "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
       "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
+    },
+    "loyalty": {
+      "title": "Points and stamp card",
+      "hint": "Members earn these when the cashier adds them to a payment (phone number or member card QR).",
+      "points": "Points",
+      "pointsHint": "Members get {n} point(s) for every RM1 paid.",
+      "perRm": "Points per RM1",
+      "stamps": "Stamp card",
+      "stampsHint": "1 stamp per paid visit. A full card ({n} stamps) gives the Stamp card reward voucher.",
+      "stampsNeeded": "Stamps per card",
+      "needStampVoucher": "Add a voucher with \"Stamp card reward\" as how members get it, so full cards have a reward.",
+      "saved": "Saved",
+      "failed": "Could not save. Please try again.",
+      "vouchersTitle": "Vouchers",
+      "vouchersHint": "Members see their vouchers as a QR code. The cashier scans it (or types the code) when they pay. Switch a voucher off to stop giving it; members keep the ones they have.",
+      "addVoucher": "Add voucher",
+      "editVoucher": "Edit voucher",
+      "noVouchers": "No vouchers yet. Tip: start with a welcome gift and a birthday treat.",
+      "percentOff": "{pct}% off",
+      "amountOff": "{amount} off",
+      "costN": "{n} points",
+      "minN": "min. {amount}",
+      "validN": "valid {n} days",
+      "source": {
+        "points": "Swap for points",
+        "welcome": "Welcome gift (when joining)",
+        "birthday": "Birthday treat (birthday month)",
+        "stamps": "Stamp card reward",
+        "manual": "Given by you"
+      },
+      "sourceHint": {
+        "points": "Members swap points for it in their member page.",
+        "welcome": "Every new member gets it once, right after joining.",
+        "birthday": "Given once a year in the member's birthday month.",
+        "stamps": "Given automatically when a stamp card is full.",
+        "manual": "You give it to chosen members in the Members tab."
+      },
+      "vName": "Name",
+      "vNamePh": "e.g. RM5 off, Free drink, 10% off",
+      "vType": "Discount",
+      "kindAmount": "RM off",
+      "kindPercent": "% off",
+      "vPercent": "Percent off",
+      "vAmount": "Amount off ({symbol})",
+      "vMin": "Minimum spend (optional)",
+      "vSource": "How members get it",
+      "vCost": "Points needed",
+      "vDays": "Valid for (days)",
+      "errValue": "Please enter a valid amount or percent.",
+      "errCost": "Please enter how many points it costs."
     }
   },
   "reports": {
@@ -1247,7 +1308,8 @@
       "method": "Payment method",
       "status": "Status",
       "voided": "Voided",
-      "split": "Split"
+      "split": "Split",
+      "discount": "Discount"
     }
   },
   "shift": {
@@ -1410,5 +1472,68 @@
     "hint": "Point the camera at the member card or voucher QR.",
     "stop": "Stop",
     "noCamera": "Can't open the camera. Allow camera access, or type the code."
+  },
+  "members": {
+    "title": "Members",
+    "featureOff": "Members & points is switched off, so customers can't join yet.",
+    "turnOn": "Turn it on in Settings → Features",
+    "count": "{count, plural, =1 {1 member} other {# members}}",
+    "loyaltySettings": "Points, stamps & vouchers",
+    "search": "Search by name or phone",
+    "find": "Search",
+    "noMatch": "No member matches.",
+    "empty": "No members yet. Put the join QR on your counter and tables.",
+    "col": {
+      "name": "Name",
+      "phone": "Phone",
+      "points": "Points",
+      "stamps": "Stamps",
+      "visits": "Visits",
+      "lastVisit": "Last visit"
+    },
+    "joinTitle": "Join QR code",
+    "joinHint": "Print this for your counter, or share the link. Customers can also join from the table QR menu.",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "openLink": "Open",
+    "pointsN": "{n} points",
+    "stampsN": "{n}/{total} stamps",
+    "visitsN": "{n, plural, =1 {1 visit} other {# visits}}",
+    "joined": "Joined {date}",
+    "marketingYes": "OK to send promotions",
+    "marketingNo": "No promotions",
+    "adjustTitle": "Add or take away points",
+    "adjustPoints": "Points (+ or −)",
+    "reason": "Reason",
+    "reasonPh": "Reason, e.g. sorry for the wait",
+    "save": "Save",
+    "pointsSaved": "Points updated.",
+    "giveTitle": "Give a voucher",
+    "give": "Give",
+    "voucherGiven": "Voucher given. It's now in the member's page.",
+    "resetTitle": "Forgot PIN",
+    "resetHint": "Let the customer type their new PIN here.",
+    "newPin": "New PIN",
+    "setPin": "Set new PIN",
+    "pinReset": "New PIN saved.",
+    "vouchersTitle": "Vouchers",
+    "noVouchers": "No vouchers.",
+    "used": "Used",
+    "expired": "Expired",
+    "until": "until {date}",
+    "historyTitle": "History",
+    "noHistory": "No history yet.",
+    "reason_earn": "Visit",
+    "reason_redeem": "Swapped points",
+    "reason_void": "Receipt voided",
+    "reason_adjust": "Changed by staff",
+    "reason_stamp_reward": "Stamp card full",
+    "errors": {
+      "notAllowed": "Only owners and managers can do this.",
+      "invalid": "Please check the numbers.",
+      "points": "Not enough points to take away.",
+      "reason": "Please give a reason.",
+      "failed": "Could not save. Please try again."
+    }
   }
 }

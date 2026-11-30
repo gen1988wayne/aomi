@@ -244,7 +244,7 @@ export function BillPanel({
           </div>
         </div>
         {notServed ? <div className="text-[13px] font-bold text-warn">⚠ {t("notServed", { count: notServed })}</div> : null}
-        {error && !paying ? (
+        {error && !paying && !(error === t("sendFirst") && !unsent) ? (
           <p role="alert" className="m-0 text-sm font-semibold text-bad">
             {error}
           </p>

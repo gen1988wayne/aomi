@@ -1,10 +1,11 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useCallback, useState, useSyncExternalStore, useTransition } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { QrScanner, qrScanSupported } from "@/components/QrScanner";
 import { formatPhone } from "@/modules/members/phone";
 import { discountFor, formatMoney, type CurrencyCode } from "@/modules/money";
-import { findMember, type MemberHit } from "./actions";
+import { SCAN_POLL_MS } from "@/modules/scanner/scanner";
+import { findMember, takeScan, type MemberHit } from "./actions";
 
 const noSubscribe = () => () => {};
 
@@ -20,6 +21,7 @@ export function MemberBox({
   member,
   voucherCode,
   disabled,
+  phoneScanner = false,
   onMember,
   onVoucher,
 }: {
@@ -29,6 +31,8 @@ export function MemberBox({
   member: MemberHit | null;
   voucherCode: string | null;
   disabled: boolean;
+  /** Listen for scans from the cafe's paired phone while this payment screen is open. */
+  phoneScanner?: boolean;
   onMember: (m: MemberHit | null) => void;
   onVoucher: (code: string | null) => void;
 }) {
@@ -58,6 +62,24 @@ export function MemberBox({
     },
     [outletId, onMember, onVoucher, subtotal, currency, t, tc],
   );
+  // Cafe phone scans arrive here (member card or voucher) while the payment screen is open.
+  useEffect(() => {
+    if (!phoneScanner || disabled) return;
+    let busy = false;
+    const id = setInterval(async () => {
+      if (busy || document.visibilityState !== "visible") return;
+      busy = true;
+      try {
+        const code = await takeScan(outletId);
+        if (code) lookup(code);
+      } catch {
+      } finally {
+        busy = false;
+      }
+    }, SCAN_POLL_MS);
+    return () => clearInterval(id);
+  }, [phoneScanner, disabled, outletId, lookup]);
+
   const onCode = useCallback(
     (text: string) => {
       setScan(false);
@@ -144,6 +166,11 @@ export function MemberBox({
           ) : null}
         </form>
       )}
+      {phoneScanner && !disabled ? (
+        <span className="text-xs font-semibold text-muted" data-testid="phone-scanner-hint">
+          📱 {t("phoneHint")}
+        </span>
+      ) : null}
       {disabled ? <span className="text-xs text-muted">{tc("needsInternet")}</span> : null}
       {error ? <p role="alert" className="m-0 text-sm font-semibold text-bad">{error}</p> : null}
     </div>

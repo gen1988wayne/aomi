@@ -342,3 +342,13 @@ export async function rejectPickup(outletId: string, pickupId: string, reason: s
   revalidatePath(`/app/o/${outletId}/cashier`);
   return { ok: true };
 }
+
+// ------------------------------------------------------------------ scanner phones
+
+/** Payment screen open: pick up a member card / voucher the cafe phone just scanned (or null). */
+export async function takeScan(outletId: string): Promise<string | null> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return null;
+  const { data } = await g.db.rpc("take_scan", { p_outlet: outletId });
+  return typeof data === "string" ? data : null;
+}

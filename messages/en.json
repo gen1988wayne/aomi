@@ -480,6 +480,14 @@
         "s3": "The customer orders, sees the exact amount, pays your QR in their e-wallet app and uploads the payment screenshot.",
         "s4": "The cashier hears a chime: tap Check payment, compare the amount, date and your account name, then tap Payment OK. The order goes to the kitchen and the receipt is in Paid today.",
         "s5": "Something wrong? Tap Reject and pick a reason; the customer sees it on their phone. If they did pay, refund them from your e-wallet app."
+      },
+      "phone-scanner": {
+        "title": "Phone scanner",
+        "summary": "Scan member cards and vouchers with the cafe's phone; they appear on the cashier's payment screen.",
+        "s1": "Settings → Phone scanner: make sure it's on, type a name (e.g. Counter phone) and tap Add phone.",
+        "s2": "On the cafe phone, scan the QR code that appears (or open the link). Allow the camera and add the page to the home screen.",
+        "s3": "At payment, tap Pay on the cashier tablet. Then on the phone tap Scan customer QR and scan the customer's member card or voucher.",
+        "s4": "The member (and voucher) appears on the payment screen by itself. Lost a phone? Tap Remove: its link stops working at once."
       }
     }
   },
@@ -1005,7 +1013,8 @@
       "noVouchers": "No vouchers to use.",
       "off": "{amount} off",
       "minSpendNotMet": "Min. spend {amount}",
-      "willEarn": "{name} earns {n} points"
+      "willEarn": "{name} earns {n} points",
+      "phoneHint": "Or scan it with the cafe phone: it appears here by itself."
     },
     "pickup": {
       "screenshotIn": "Payment screenshot ✓ · check it",
@@ -1049,7 +1058,8 @@
       "staff": "Staff",
       "features": "Features",
       "loyalty": "Loyalty",
-      "pickup": "Self pickup"
+      "pickup": "Self pickup",
+      "scanner": "Phone scanner"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1423,6 +1433,10 @@
       "members": {
         "name": "Members & points",
         "hint": "Customers join with their phone number, collect points and stamps, and use vouchers."
+      },
+      "phoneScanner": {
+        "name": "Phone scanner",
+        "hint": "Use the cafe's phone to scan member cards and vouchers for the cashier."
       }
     },
     "languages": {
@@ -1510,6 +1524,30 @@
       "copied": "Copied",
       "open": "Open",
       "linkOff": "Customers see \"not available\" until you switch Self pickup on and save."
+    },
+    "scanner": {
+      "title": "Phone scanner",
+      "hint": "Use the cafe's own phone to scan customers' member cards and vouchers. Handy when the cashier tablet's camera is hard to reach.",
+      "how1": "Add a phone below and scan its QR code with that phone (or open the link on it). Add it to the home screen.",
+      "how2": "At payment, open Pay on the cashier tablet.",
+      "how3": "Scan the customer's member card or voucher QR with the phone: it appears on the cashier by itself.",
+      "enabled": "Phone scanner on",
+      "phones": "Paired phones",
+      "none": "No phones yet. Add one below.",
+      "name": "Phone name",
+      "namePh": "e.g. Counter phone",
+      "add": "Add phone",
+      "pairQr": "Pairing QR for {name}",
+      "pairHint": "Scan this QR with the cafe phone to set it up. Anyone with this link can send scans, so keep it on cafe phones only.",
+      "lastUsed": "Last used {when}",
+      "notUsed": "Not used yet",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "open": "Open",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "added": "Phone added. Scan its QR with the phone.",
+      "removed": "Phone removed. Its link no longer works."
     }
   },
   "reports": {
@@ -1904,6 +1942,35 @@
       "tooBig": "That picture is too big. Try a screenshot instead.",
       "decided": "The cafe has already handled this order.",
       "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG)."
+    }
+  },
+  "scannerPhone": {
+    "off": "The phone scanner is switched off. Ask the owner to turn it on in Settings → Phone scanner.",
+    "hint": "Open Pay on the cashier, then scan the customer's member card or voucher QR here. It appears on the cashier by itself.",
+    "scan": "Scan customer QR",
+    "scanNext": "Scan next",
+    "tryAgain": "Try again",
+    "sending": "Sending to the cashier…",
+    "what": {
+      "member": "Member card",
+      "voucher": "Voucher"
+    },
+    "state": {
+      "waiting": "{what} sent",
+      "taken": "{what} received by the cashier",
+      "expired": "{what} not picked up"
+    },
+    "stateHint": {
+      "waiting": "Waiting for the cashier's payment screen…",
+      "taken": "You can scan the next one.",
+      "expired": "Open Pay on the cashier and scan again."
+    },
+    "errors": {
+      "notMember": "That's not a member card or voucher QR. Ask the customer to open their member page.",
+      "unpaired": "This phone was removed. Pair it again in Settings → Phone scanner.",
+      "off": "The phone scanner is switched off in Settings.",
+      "rate": "Too many scans. Wait a moment.",
+      "failed": "Couldn't send. Check the Wi-Fi and try again."
     }
   }
 }

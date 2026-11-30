@@ -97,5 +97,4 @@ export async function loadMemberAccount(memberId: string, businessId: string): P
 }
 
 /** What the cashier scans: a member card or a voucher. */
-export const MEMBER_QR_PREFIX = "AOMI-M:";
-export const VOUCHER_QR_PREFIX = "AOMI-V:";
+export { MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "./codes";

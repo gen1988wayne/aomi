@@ -15,12 +15,14 @@ import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
 import { loadPickupConfig } from "@/modules/pickup/data";
 import { pickupPath } from "@/modules/pickup/pickup";
+import { scannerPath } from "@/modules/scanner/scanner";
+import { ScannerSection, type ScannerRow } from "./ScannerSection";
 import { PrinterSetup } from "./PrinterSetup";
 import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
 import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
 
-const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "pickup", "staff", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "pickup", "scanner", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -97,6 +99,18 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
     const link = `${await siteOrigin()}${pickupPath(outletId)}`;
     pickup = { config: await loadPickupConfig(outletId, db), link, svg: await QRCode.toString(link, { type: "svg", margin: 1 }) };
   }
+  // Scanner phones: each with its pairing link and QR code.
+  let phones: ScannerRow[] = [];
+  if (section === "scanner") {
+    const origin = await siteOrigin();
+    const { data: rows } = await db.from("scanner_devices").select("id, name, token, last_seen_at").eq("outlet_id", outletId).order("created_at");
+    phones = await Promise.all(
+      (rows ?? []).map(async (r) => {
+        const link = `${origin}${scannerPath(r.token)}`;
+        return { id: r.id, name: r.name, link, svg: await QRCode.toString(link, { type: "svg", margin: 1 }), lastSeenAt: r.last_seen_at };
+      }),
+    );
+  }
   const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const receiptInfo = {
     businessName: ctx.business.name,
@@ -158,6 +172,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             membersOn={readFeatures(o.features).members}
           />
         ) : null}
+        {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} /> : null}
         {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (

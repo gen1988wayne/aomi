@@ -249,3 +249,31 @@ export async function savePickup(outletId: string, input: z.input<typeof pickupS
   if (cur?.pay_qr_path && cur.pay_qr_path !== d.payQrPath && !cur.pay_qr_path.startsWith("/")) await g.db.storage.from(MEDIA_BUCKET).remove([cur.pay_qr_path]);
   return done(outletId);
 }
+
+// ------------------------------------------------------------------ scanner phones
+export async function setPhoneScanner(outletId: string, on: boolean): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  return saveOutletOptions(g.db, outletId, { phoneScanner: !!on });
+}
+
+/** Pair a new cafe phone: returns nothing; the page shows its link and QR. */
+export async function addScannerPhone(outletId: string, name: string): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const n = z.string().trim().min(1).max(40).safeParse(name);
+  if (!n.success) return { ok: false, error: "invalid" };
+  const { count } = await g.db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId);
+  if ((count ?? 0) >= 10) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("scanner_devices").insert({ business_id: g.ctx.business.id, outlet_id: outletId, name: n.data });
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+/** Unpair a phone: its link stops working at once. */
+export async function removeScannerPhone(outletId: string, id: string): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("scanner_devices").delete().eq("id", id).eq("outlet_id", outletId);
+  return error ? { ok: false, error: "failed" } : done(outletId);
+}

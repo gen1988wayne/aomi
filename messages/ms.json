@@ -480,6 +480,14 @@
         "s3": "Pelanggan pesan, nampak jumlah tepat, bayar QR anda dalam aplikasi e-dompet dan muat naik tangkapan skrin bayaran.",
         "s4": "Juruwang dengar bunyi: tekan Semak bayaran, bandingkan jumlah, tarikh dan nama akaun anda, kemudian tekan Bayaran OK. Pesanan ke dapur dan resit ada dalam Dibayar hari ini.",
         "s5": "Ada masalah? Tekan Tolak dan pilih sebab; pelanggan nampak di telefon. Jika sudah bayar, pulangkan wang melalui aplikasi e-dompet anda."
+      },
+      "phone-scanner": {
+        "title": "Pengimbas telefon",
+        "summary": "Imbas kad ahli dan baucar dengan telefon kafe; ia muncul di skrin bayaran juruwang.",
+        "s1": "Tetapan → Pengimbas telefon: pastikan ia hidup, taip nama (cth. Telefon kaunter) dan tekan Tambah telefon.",
+        "s2": "Pada telefon kafe, imbas kod QR yang muncul (atau buka pautan). Benarkan kamera dan tambah halaman ke skrin utama.",
+        "s3": "Semasa bayaran, tekan Bayar pada tablet juruwang. Kemudian pada telefon tekan Imbas QR pelanggan dan imbas kad ahli atau baucar.",
+        "s4": "Ahli (dan baucar) muncul di skrin bayaran dengan sendirinya. Telefon hilang? Tekan Buang: pautannya berhenti berfungsi serta-merta."
       }
     }
   },
@@ -1005,7 +1013,8 @@
       "noVouchers": "Tiada baucar untuk digunakan.",
       "off": "Diskaun {amount}",
       "minSpendNotMet": "Belanja min. {amount}",
-      "willEarn": "{name} dapat {n} mata"
+      "willEarn": "{name} dapat {n} mata",
+      "phoneHint": "Atau imbas dengan telefon kafe: ia muncul di sini dengan sendirinya."
     },
     "pickup": {
       "screenshotIn": "Tangkapan skrin bayaran ✓ · semak",
@@ -1049,7 +1058,8 @@
       "staff": "Kakitangan",
       "features": "Ciri",
       "loyalty": "Kesetiaan",
-      "pickup": "Ambil sendiri"
+      "pickup": "Ambil sendiri",
+      "scanner": "Pengimbas telefon"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1423,6 +1433,10 @@
       "members": {
         "name": "Ahli & mata",
         "hint": "Pelanggan menyertai dengan nombor telefon, kumpul mata dan setem, dan guna baucar."
+      },
+      "phoneScanner": {
+        "name": "Pengimbas telefon",
+        "hint": "Guna telefon kafe untuk imbas kad ahli dan baucar untuk juruwang."
       }
     },
     "languages": {
@@ -1510,6 +1524,30 @@
       "copied": "Disalin",
       "open": "Buka",
       "linkOff": "Pelanggan nampak \"tidak tersedia\" sehingga anda hidupkan Ambil sendiri dan simpan."
+    },
+    "scanner": {
+      "title": "Pengimbas telefon",
+      "hint": "Guna telefon kafe sendiri untuk imbas kad ahli dan baucar pelanggan. Berguna bila kamera tablet juruwang susah dicapai.",
+      "how1": "Tambah telefon di bawah dan imbas kod QR dengan telefon itu (atau buka pautan padanya). Tambah ke skrin utama.",
+      "how2": "Semasa bayaran, buka Bayar pada tablet juruwang.",
+      "how3": "Imbas kad ahli atau QR baucar pelanggan dengan telefon: ia muncul di juruwang dengan sendirinya.",
+      "enabled": "Pengimbas telefon hidup",
+      "phones": "Telefon dipasangkan",
+      "none": "Belum ada telefon. Tambah di bawah.",
+      "name": "Nama telefon",
+      "namePh": "cth. Telefon kaunter",
+      "add": "Tambah telefon",
+      "pairQr": "QR pasangan untuk {name}",
+      "pairHint": "Imbas QR ini dengan telefon kafe untuk sediakannya. Sesiapa yang ada pautan ini boleh hantar imbasan, jadi simpan di telefon kafe sahaja.",
+      "lastUsed": "Terakhir digunakan {when}",
+      "notUsed": "Belum digunakan",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "open": "Buka",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "added": "Telefon ditambah. Imbas QR dengan telefon itu.",
+      "removed": "Telefon dibuang. Pautannya tidak berfungsi lagi."
     }
   },
   "reports": {
@@ -1904,6 +1942,35 @@
       "tooBig": "Gambar terlalu besar. Cuba tangkapan skrin.",
       "decided": "Kafe sudah menguruskan pesanan ini.",
       "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG)."
+    }
+  },
+  "scannerPhone": {
+    "off": "Pengimbas telefon dimatikan. Minta pemilik hidupkan di Tetapan → Pengimbas telefon.",
+    "hint": "Buka Bayar pada juruwang, kemudian imbas kad ahli atau QR baucar pelanggan di sini. Ia akan muncul di juruwang dengan sendirinya.",
+    "scan": "Imbas QR pelanggan",
+    "scanNext": "Imbas seterusnya",
+    "tryAgain": "Cuba lagi",
+    "sending": "Menghantar ke juruwang…",
+    "what": {
+      "member": "Kad ahli",
+      "voucher": "Baucar"
+    },
+    "state": {
+      "waiting": "{what} dihantar",
+      "taken": "{what} diterima juruwang",
+      "expired": "{what} tidak diambil"
+    },
+    "stateHint": {
+      "waiting": "Menunggu skrin bayaran juruwang…",
+      "taken": "Anda boleh imbas yang seterusnya.",
+      "expired": "Buka Bayar pada juruwang dan imbas semula."
+    },
+    "errors": {
+      "notMember": "Itu bukan kad ahli atau QR baucar. Minta pelanggan buka halaman ahli mereka.",
+      "unpaired": "Telefon ini telah dibuang. Pasangkan semula di Tetapan → Pengimbas telefon.",
+      "off": "Pengimbas telefon dimatikan dalam Tetapan.",
+      "rate": "Terlalu banyak imbasan. Tunggu sebentar.",
+      "failed": "Gagal dihantar. Semak Wi-Fi dan cuba lagi."
     }
   }
 }

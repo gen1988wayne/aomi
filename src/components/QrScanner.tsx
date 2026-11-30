@@ -5,9 +5,36 @@ import { useEffect, useRef, useState } from "react";
 type Detector = { detect: (source: CanvasImageSource) => Promise<{ rawValue: string }[]> };
 type DetectorCtor = new (opts: { formats: string[] }) => Detector;
 
-/** Can this browser read QR codes from the camera? (Chrome on Android and desktop: yes.) */
+/**
+ * Can this browser read QR codes from the camera? Any browser with a camera:
+ * the built-in BarcodeDetector where it exists (Chrome on Android), otherwise
+ * the jsQR library (iPhone, iPad, Firefox).
+ */
 export function qrScanSupported(): boolean {
-  return typeof window !== "undefined" && "BarcodeDetector" in window && !!navigator.mediaDevices?.getUserMedia;
+  return typeof window !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
+}
+
+type Reader = (v: HTMLVideoElement) => Promise<string | null>;
+
+async function makeReader(): Promise<Reader> {
+  if ("BarcodeDetector" in window) {
+    const Ctor = (window as unknown as { BarcodeDetector: DetectorCtor }).BarcodeDetector;
+    const detector = new Ctor({ formats: ["qr_code"] });
+    return async (v) => (await detector.detect(v))[0]?.rawValue || null;
+  }
+  const jsQR = (await import("jsqr")).default;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  return async (v) => {
+    if (!v.videoWidth) return null;
+    // A smaller frame is plenty for a QR held near the camera and keeps phones cool.
+    const scale = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+    canvas.width = Math.round(v.videoWidth * scale);
+    canvas.height = Math.round(v.videoHeight * scale);
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    return jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" })?.data || null;
+  };
 }
 
 /** Live camera view that calls onCode with the first QR code it reads. */
@@ -22,26 +49,29 @@ export function QrScanner({ onCode, onClose }: { onCode: (text: string) => void;
     let stopped = false;
     (async () => {
       try {
-        const Ctor = (window as unknown as { BarcodeDetector: DetectorCtor }).BarcodeDetector;
-        const detector = new Ctor({ formats: ["qr_code"] });
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        const read = await makeReader();
+        // Back camera where there is one; otherwise any camera (laptops, some tablets).
+        stream = await navigator.mediaDevices
+          .getUserMedia({ video: { facingMode: "environment" }, audio: false })
+          .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }));
         if (stopped || !video.current) return;
         video.current.srcObject = stream;
         await video.current.play();
         const tick = async () => {
           if (stopped || !video.current) return;
           try {
-            const found = await detector.detect(video.current);
-            if (found[0]?.rawValue) {
+            const code = await read(video.current);
+            if (code) {
               stopped = true;
-              onCode(found[0].rawValue);
+              onCode(code);
               return;
             }
           } catch {}
           timer = window.setTimeout(tick, 250);
         };
         void tick();
-      } catch {
+      } catch (e) {
+        console.warn("QR scanner:", e);
         setError(t("noCamera"));
       }
     })();

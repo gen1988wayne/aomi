@@ -324,6 +324,7 @@ export function BillPanel({
                   member={member}
                   voucherCode={voucherCode}
                   disabled={!memberOk}
+                  phoneScanner={feat.phoneScanner && (data.scannerPhones ?? 0) > 0}
                   onMember={setMember}
                   onVoucher={setVoucherCode}
                 />

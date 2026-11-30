@@ -482,7 +482,8 @@
     "waiterOnTheWay": "✓ Waiter called",
     "billOnTheWay": "✓ Bill requested",
     "waiterCalled": "We've told the staff. Someone will come to your table soon.",
-    "billRequested": "We've told the staff. Your bill is on the way."
+    "billRequested": "We've told the staff. Your bill is on the way.",
+    "memberButton": "⭐ Members"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1150,6 +1151,10 @@
       "shifts": {
         "name": "Shift close",
         "hint": "Opening cash, cash in/out and the end-of-day cash count."
+      },
+      "members": {
+        "name": "Members & points",
+        "hint": "Customers join with their phone number, collect points and stamps, and use vouchers."
       }
     },
     "languages": {
@@ -1327,5 +1332,56 @@
     },
     "showAll": "Show all {total} steps",
     "showLess": "Show less"
+  },
+  "member": {
+    "title": "Members",
+    "backToMenu": "Back to menu",
+    "join": "Join",
+    "login": "Log in",
+    "joinHint": "Join free: collect points every time you pay, get a welcome gift and a birthday treat.",
+    "loginHint": "Log in with your phone number and PIN.",
+    "name": "Your name",
+    "phone": "Phone number",
+    "birthday": "Birthday (optional, for your birthday treat)",
+    "newPin": "Create a PIN (4–6 digits)",
+    "pin": "PIN",
+    "pinAgain": "Type the PIN again",
+    "marketing": "Send me promotions and birthday offers by WhatsApp or SMS.",
+    "forgotPin": "Forgot your PIN? Ask our staff at the counter.",
+    "joinButton": "Join now",
+    "loginButton": "Log in",
+    "hello": "Hi {name}",
+    "points": "points",
+    "memberCard": "Member card",
+    "showCashier": "Show this to the cashier when you pay to collect points.",
+    "stampCard": "Stamp card",
+    "stampsOf": "{n} of {total} stamps",
+    "stampsLeft": "{n, plural, =0 {Card full! Your reward is in My vouchers.} =1 {1 more visit to your reward.} other {# more visits to your reward.}}",
+    "myVouchers": "My vouchers",
+    "noVouchers": "No vouchers yet.",
+    "useVoucher": "Use",
+    "validUntil": "Valid until {date}",
+    "swapPoints": "Swap points for vouchers",
+    "costPoints": "{n} points",
+    "swap": "Swap",
+    "swapped": "Done! {name} is in My vouchers.",
+    "logout": "Log out",
+    "scanHint": "Show this to the cashier to scan, or read out the code.",
+    "percentOff": "{pct}% off",
+    "amountOff": "{amount} off",
+    "minSpend": "Min. spend {amount}",
+    "errors": {
+      "invalid": "Something is missing. Please check and try again.",
+      "phone": "Please enter a valid phone number.",
+      "pin": "The PIN must be 4 to 6 digits.",
+      "pinMismatch": "The two PINs are different.",
+      "name": "Please enter your name.",
+      "phoneTaken": "This number is already a member. Log in instead.",
+      "wrong": "Phone number or PIN is wrong.",
+      "locked": "Too many wrong tries. Please wait 15 minutes, or ask our staff.",
+      "points": "Not enough points yet.",
+      "off": "Membership is not available here.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }

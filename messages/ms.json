@@ -482,7 +482,8 @@
     "waiterOnTheWay": "✓ Pelayan dipanggil",
     "billOnTheWay": "✓ Bil diminta",
     "waiterCalled": "Kami sudah beritahu staf. Seseorang akan datang ke meja anda sebentar lagi.",
-    "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa."
+    "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa.",
+    "memberButton": "⭐ Ahli"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1150,6 +1151,10 @@
       "shifts": {
         "name": "Tutup syif",
         "hint": "Tunai pembukaan, tunai masuk/keluar dan kiraan tunai akhir hari."
+      },
+      "members": {
+        "name": "Ahli & mata",
+        "hint": "Pelanggan menyertai dengan nombor telefon, kumpul mata dan setem, dan guna baucar."
       }
     },
     "languages": {
@@ -1327,5 +1332,56 @@
     },
     "showAll": "Tunjuk semua {total} langkah",
     "showLess": "Tunjuk kurang"
+  },
+  "member": {
+    "title": "Ahli",
+    "backToMenu": "Kembali ke menu",
+    "join": "Sertai",
+    "login": "Log masuk",
+    "joinHint": "Sertai percuma: kumpul mata setiap kali membayar, dapat hadiah selamat datang dan hadiah hari jadi.",
+    "loginHint": "Log masuk dengan nombor telefon dan PIN anda.",
+    "name": "Nama anda",
+    "phone": "Nombor telefon",
+    "birthday": "Hari jadi (pilihan, untuk hadiah hari jadi)",
+    "newPin": "Cipta PIN (4–6 digit)",
+    "pin": "PIN",
+    "pinAgain": "Taip PIN sekali lagi",
+    "marketing": "Hantar promosi dan tawaran hari jadi kepada saya melalui WhatsApp atau SMS.",
+    "forgotPin": "Lupa PIN? Tanya staf kami di kaunter.",
+    "joinButton": "Sertai sekarang",
+    "loginButton": "Log masuk",
+    "hello": "Hai {name}",
+    "points": "mata",
+    "memberCard": "Kad ahli",
+    "showCashier": "Tunjukkan ini kepada juruwang semasa membayar untuk kumpul mata.",
+    "stampCard": "Kad setem",
+    "stampsOf": "{n} daripada {total} setem",
+    "stampsLeft": "{n, plural, =0 {Kad penuh! Ganjaran anda ada dalam Baucar saya.} other {# lagi lawatan untuk ganjaran.}}",
+    "myVouchers": "Baucar saya",
+    "noVouchers": "Belum ada baucar.",
+    "useVoucher": "Guna",
+    "validUntil": "Sah hingga {date}",
+    "swapPoints": "Tukar mata dengan baucar",
+    "costPoints": "{n} mata",
+    "swap": "Tukar",
+    "swapped": "Siap! {name} ada dalam Baucar saya.",
+    "logout": "Log keluar",
+    "scanHint": "Tunjukkan ini kepada juruwang untuk diimbas, atau sebut kodnya.",
+    "percentOff": "Diskaun {pct}%",
+    "amountOff": "Diskaun {amount}",
+    "minSpend": "Belanja min. {amount}",
+    "errors": {
+      "invalid": "Ada yang tertinggal. Sila semak dan cuba lagi.",
+      "phone": "Sila masukkan nombor telefon yang sah.",
+      "pin": "PIN mesti 4 hingga 6 digit.",
+      "pinMismatch": "Dua PIN itu berbeza.",
+      "name": "Sila masukkan nama anda.",
+      "phoneTaken": "Nombor ini sudah menjadi ahli. Log masuk sahaja.",
+      "wrong": "Nombor telefon atau PIN salah.",
+      "locked": "Terlalu banyak cubaan salah. Sila tunggu 15 minit, atau tanya staf kami.",
+      "points": "Mata belum cukup.",
+      "off": "Keahlian tidak tersedia di sini.",
+      "failed": "Ada masalah. Sila cuba lagi."
+    }
   }
 }

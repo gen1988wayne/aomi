@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition, type CSSProperties } from "react";
@@ -163,6 +164,11 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
             <h1 className="text-[17px] font-bold">{data.businessName}</h1>
             <div className="text-[13px] text-muted">{tableName}</div>
           </div>
+          {data.outlet.features.members ? (
+            <Link href={`/member/${data.outlet.id}?t=${encodeURIComponent(token)}`} className="ml-auto mt-[34px] rounded-full border border-brand px-3 py-1.5 text-sm font-bold whitespace-nowrap text-brand">
+              {t("memberButton")}
+            </Link>
+          ) : null}
         </div>
 
         {callKinds.length ? (

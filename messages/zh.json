@@ -482,7 +482,8 @@
     "waiterOnTheWay": "✓ 已呼叫服务员",
     "billOnTheWay": "✓ 已请求结账",
     "waiterCalled": "已通知店员，很快会有人到您的桌前。",
-    "billRequested": "已通知店员，账单马上送到。"
+    "billRequested": "已通知店员，账单马上送到。",
+    "memberButton": "⭐ 会员"
   },
   "kitchen": {
     "title": "厨房",
@@ -1150,6 +1151,10 @@
       "shifts": {
         "name": "交班",
         "hint": "开班现金、放入/取出现金和每日现金点算。"
+      },
+      "members": {
+        "name": "会员与积分",
+        "hint": "顾客用手机号码加入会员，累积积分和印章，并使用优惠券。"
       }
     },
     "languages": {
@@ -1327,5 +1332,56 @@
     },
     "showAll": "显示全部 {total} 个步骤",
     "showLess": "收起"
+  },
+  "member": {
+    "title": "会员",
+    "backToMenu": "返回菜单",
+    "join": "加入",
+    "login": "登录",
+    "joinHint": "免费加入：每次付款都能累积积分，还有入会礼和生日礼。",
+    "loginHint": "用手机号码和 PIN 登录。",
+    "name": "你的名字",
+    "phone": "手机号码",
+    "birthday": "生日（可选，用于生日礼）",
+    "newPin": "设置 PIN（4–6 位数字）",
+    "pin": "PIN",
+    "pinAgain": "再输入一次 PIN",
+    "marketing": "通过 WhatsApp 或短信给我发送优惠和生日礼遇。",
+    "forgotPin": "忘记 PIN？请向柜台店员询问。",
+    "joinButton": "立即加入",
+    "loginButton": "登录",
+    "hello": "{name}，你好",
+    "points": "积分",
+    "memberCard": "会员卡",
+    "showCashier": "付款时出示给收银员即可累积积分。",
+    "stampCard": "集印章卡",
+    "stampsOf": "{n} / {total} 个印章",
+    "stampsLeft": "{n, plural, =0 {集满了！奖励已放进「我的优惠券」。} other {再来 # 次就有奖励。}}",
+    "myVouchers": "我的优惠券",
+    "noVouchers": "还没有优惠券。",
+    "useVoucher": "使用",
+    "validUntil": "有效期至 {date}",
+    "swapPoints": "用积分换优惠券",
+    "costPoints": "{n} 积分",
+    "swap": "兑换",
+    "swapped": "成功！{name} 已放进「我的优惠券」。",
+    "logout": "退出登录",
+    "scanHint": "出示给收银员扫描，或读出代码。",
+    "percentOff": "{pct}% 折扣",
+    "amountOff": "减 {amount}",
+    "minSpend": "最低消费 {amount}",
+    "errors": {
+      "invalid": "有资料没填好，请检查后再试。",
+      "phone": "请输入正确的手机号码。",
+      "pin": "PIN 必须是 4 到 6 位数字。",
+      "pinMismatch": "两次输入的 PIN 不一样。",
+      "name": "请输入你的名字。",
+      "phoneTaken": "这个号码已经是会员，请直接登录。",
+      "wrong": "手机号码或 PIN 不正确。",
+      "locked": "错误次数太多，请等 15 分钟，或询问店员。",
+      "points": "积分还不够。",
+      "off": "这里暂时没有会员功能。",
+      "failed": "出了点问题，请再试一次。"
+    }
   }
 }

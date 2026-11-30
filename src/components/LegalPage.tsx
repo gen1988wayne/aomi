@@ -4,6 +4,7 @@ import { TopBar } from "@/components/TopBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LEGAL } from "@/config/legal";
 import { PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
+import { getPlans } from "@/modules/plans/server";
 
 type Section = { h: string; p: string[] };
 export type LegalDoc = "privacy" | "terms";
@@ -56,6 +57,10 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
     new Date(`${LEGAL.updated}T00:00:00+08:00`),
   );
   const other: LegalDoc = doc === "privacy" ? "terms" : "privacy";
+  // Trial lengths follow AOMI Admin → Plans & prices (the same for every visitor).
+  const { trials } = await getPlans();
+  values.proDays = String(trials.proDays);
+  values.days = String(trials.addonDays);
   return (
     <>
       <TopBar />

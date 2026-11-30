@@ -7,6 +7,7 @@ import { adminFor, audit } from "@/modules/admin/access";
 import { findUserByEmail } from "@/modules/admin/data";
 import { ADDON_STATES, ADMIN_ROLES } from "@/modules/admin/roles";
 import { FEATURES } from "@/modules/features/features";
+import { planSettingsSchema } from "@/modules/plans/plans";
 
 export type AdminResult =
   | { ok: true }
@@ -249,5 +250,32 @@ export async function removeTeamMember(userId: string): Promise<AdminResult> {
   if (error) return { ok: false, error: "failed" };
   await audit(admin, "team.remove", {}, { userId });
   revalidatePath("/admin/team");
+  return { ok: true };
+}
+
+// ------------------------------------------------------------------ plans & prices (super only)
+
+/** Save prices, free-plan limits, trials and the "Enforce plans" switch. */
+export async function savePlans(input: unknown, enforced: boolean): Promise<AdminResult> {
+  const admin = await adminFor("team");
+  if (!admin) return { ok: false, error: "notAllowed" };
+  const p = planSettingsSchema.safeParse(input);
+  if (!p.success || typeof enforced !== "boolean") return { ok: false, error: "invalid" };
+  const db = createAdminClient()!;
+  const { data: before } = await db.from("platform_settings").select("key, value").in("key", ["plans", "enforce_plans"]);
+  const wasEnforced = (before ?? []).find((r) => r.key === "enforce_plans")?.value === true;
+  const now = new Date().toISOString();
+  const { error } = await db.from("platform_settings").upsert([
+    { key: "plans", value: p.data, updated_at: now, updated_by: admin.userId },
+    { key: "enforce_plans", value: enforced, updated_at: now, updated_by: admin.userId },
+  ]);
+  if (error) return { ok: false, error: "failed" };
+  await audit(admin, "plans.set", {}, {
+    enforce: enforced !== wasEnforced ? (enforced ? "on" : "off") : undefined,
+    proMonthly: p.data.pro.monthly.MYR / 100,
+    freeTables: p.data.limits.freeTables,
+  });
+  // Prices show on the homepage and every owner's Plan page.
+  revalidatePath("/", "layout");
   return { ok: true };
 }

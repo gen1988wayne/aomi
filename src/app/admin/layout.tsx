@@ -25,6 +25,7 @@ export default async function AdminLayout({
   const items = [
     { href: "/admin", label: t("nav.overview") },
     { href: "/admin/businesses", label: t("nav.businesses") },
+    { href: "/admin/plans", label: t("nav.plans") },
     { href: "/admin/audit", label: t("nav.audit") },
     ...(adminCan(admin.role, "team")
       ? [{ href: "/admin/team", label: t("nav.team") }]

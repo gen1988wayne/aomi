@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
-import { FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
 import { SiteFooter } from "@/components/SiteFooter";
+import { getPlans } from "@/modules/plans/server";
 import {
   CashierScene,
   CoinsScene,
@@ -28,7 +28,7 @@ function price(amount: Minor | undefined, currency: CurrencyCode): string {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");
   const title = t("title");
-  const description = t("description", { tables: FREE_PLAN.maxTables });
+  const description = t("description", { tables: (await getPlans()).limits.freeTables });
   return {
     title,
     description,
@@ -209,7 +209,8 @@ async function HeroPreview() {
 
 export default async function Home() {
   const [tHome, t] = await Promise.all([getTranslations("home"), getTranslations("landing")]);
-  const limits = { tables: FREE_PLAN.maxTables, days: FREE_PLAN.reportHistoryDays };
+  const plans = await getPlans();
+  const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays };
 
   return (
     <>
@@ -247,7 +248,7 @@ export default async function Home() {
             <h1 className="mt-4 text-[clamp(32px,5.5vw,56px)] leading-[1.08] font-extrabold tracking-tight text-balance">
               {tHome("title")}
             </h1>
-            <p className="mt-4 max-w-[52ch] text-lg text-pretty text-muted">{tHome("lead", { tables: FREE_PLAN.maxTables })}</p>
+            <p className="mt-4 max-w-[52ch] text-lg text-pretty text-muted">{tHome("lead", { tables: plans.limits.freeTables })}</p>
 
             <h2 className="mt-7 mb-2 text-sm font-semibold text-muted">{tHome("chooseLabel")}</h2>
             <div className="grid max-w-xl gap-3 sm:grid-cols-2">
@@ -367,8 +368,8 @@ export default async function Home() {
 
         {/* Pricing */}
         <Section id="pricing">
-          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS })} />
-          <Pricing />
+          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: plans.trials.addonDays, proDays: plans.trials.proDays })} />
+          <Pricing plans={plans} />
         </Section>
 
         {/* FAQ */}

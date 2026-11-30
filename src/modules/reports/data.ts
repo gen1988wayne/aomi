@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { FREE_PLAN } from "@/config/pricing";
+import { getPlans } from "@/modules/plans/server";
 import type { ReportBill } from "./reports";
 
 /**
@@ -10,7 +10,8 @@ import type { ReportBill } from "./reports";
 export async function loadReportBills(outletId: string, sinceIso: string): Promise<{ bills: ReportBill[]; historyLimited: boolean }> {
   const db = (await createClient())!;
   const { data: unlimited } = await db.rpc("has_addon", { p_outlet: outletId, p_addon: "unlimited_history" });
-  const floor = new Date(Date.now() - FREE_PLAN.reportHistoryDays * 24 * 3600 * 1000).toISOString();
+  const { limits } = await getPlans();
+  const floor = new Date(Date.now() - limits.freeHistoryDays * 24 * 3600 * 1000).toISOString();
   const since = unlimited ? sinceIso : sinceIso > floor ? sinceIso : floor;
   const { data, error } = await db
     .from("bills")

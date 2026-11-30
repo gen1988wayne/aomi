@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { businessHas } from "@/modules/plans/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -38,6 +39,8 @@ async function findUserByEmail(admin: NonNullable<ReturnType<typeof createAdminC
 export async function addStaff(outletId: string, input: AddStaffInput): Promise<StaffResult> {
   const g = await ownerGuard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  // More staff logins than the owner = Staff management add-on (free while AOMI runs in pilot mode).
+  if (!(await businessHas(g.ctx.business.id, "staff_management"))) return { ok: false, error: "plan" };
   const p = addStaffSchema.safeParse(input);
   if (!p.success) return { ok: false, error: p.error.issues[0].message.match(/^[a-zA-Z]+$/) ? p.error.issues[0].message : "invalid" };
   const d = p.data;

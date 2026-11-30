@@ -1080,7 +1080,8 @@
       "failed": "Could not save. Please try again.",
       "duplicate": "Two payment methods have the same name.",
       "needCash": "Cash must stay in the list.",
-      "needQr": "Upload your payment QR first, then switch Self pickup on."
+      "needQr": "Upload your payment QR first, then switch Self pickup on.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
     },
     "business": {
       "title": "Business and receipt details",
@@ -1166,7 +1167,8 @@
         "remove_branding": "Remove \"Powered by AOMI\"",
         "custom_domain": "Custom domain"
       },
-      "proOnly": "Included in All-in Pro only"
+      "proOnly": "Included in All-in Pro only",
+      "pilot": "Pilot: all features are on for free for now (except \"Remove Powered by AOMI\" and custom domain)."
     },
     "printer": {
       "title": "Printer on this tablet",
@@ -1408,7 +1410,8 @@
         "emailInvalid": "Please enter an email like ali@leafylane.my.",
         "nameRequired": "Please enter a name.",
         "pickOutlet": "Choose at least one outlet.",
-        "ownAccount": "This person signs in with their own account, so only they can change its password."
+        "ownAccount": "This person signs in with their own account, so only they can change its password.",
+        "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
       }
     },
     "features": {
@@ -1773,7 +1776,8 @@
       "locked": "Too many wrong tries. Please wait 15 minutes, or ask our staff.",
       "points": "Not enough points yet.",
       "off": "Membership is not available here.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
     },
     "orderPickup": "Order ahead for self pickup"
   },
@@ -1842,7 +1846,8 @@
       "invalid": "Please check the numbers.",
       "points": "Not enough points to take away.",
       "reason": "Please give a reason.",
-      "failed": "Could not save. Please try again."
+      "failed": "Could not save. Please try again.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
     },
     "views": "Member views",
     "allMembers": "All members",
@@ -2017,7 +2022,8 @@
       "overview": "Overview",
       "businesses": "Businesses",
       "audit": "Audit log",
-      "team": "AOMI team"
+      "team": "AOMI team",
+      "plans": "Plans & prices"
     },
     "roles": {
       "super": "Super admin",
@@ -2152,7 +2158,8 @@
         "business_suspend": "Business suspended",
         "business_reactivate": "Business reactivated",
         "team_set": "AOMI team member added / changed",
-        "team_remove": "AOMI team member removed"
+        "team_remove": "AOMI team member removed",
+        "plans_set": "Plans & prices changed"
       }
     },
     "team": {
@@ -2181,6 +2188,39 @@
       "self": "You can't remove yourself.",
       "lastSuper": "Keep at least one super admin.",
       "failed": "Couldn't save. Please try again."
+    },
+    "plans": {
+      "title": "Plans & prices",
+      "readOnly": "Only a super admin can change these.",
+      "enforce": "Enforce plans",
+      "enforcedOff": "Off: pilot mode, every cafe gets every feature",
+      "enforcedOn": "On: features need their plan or add-on",
+      "enforceHint": "While this is off, all add-ons are free for every cafe except {paid}, which stay paid. Turn it on before the public launch.",
+      "gate": {
+        "pickup": "Self pickup → Takeaway / self-pickup ordering",
+        "crm": "Vouchers, points swaps and birthday messages → CRM & vouchers (points and membership stay free)",
+        "staff": "More staff logins than the owner → Staff management",
+        "tables": "More tables than the free limit → Unlimited QR tables",
+        "history": "Reports older than the free history → Unlimited sales history"
+      },
+      "enforceWarn": "After you save, cafes without these add-ons lose them at once. Give your pilot cafes All-in Pro first (Businesses → cafe → Plan & add-ons).",
+      "proTitle": "All-in Pro Plan",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "addonsTitle": "Add-ons (per outlet, per month)",
+      "addonsHint": "Untick \"Sold alone\" to offer an add-on only inside All-in Pro.",
+      "soldAlone": "Sold alone",
+      "limitsTitle": "Free plan, trials and founding offer",
+      "limitsHint": "Shown on the homepage and every owner's Plan page.",
+      "freeTables": "Free tables",
+      "freeHistoryDays": "Free report history (days)",
+      "addonTrial": "Add-on free trial (days)",
+      "proTrial": "All-in Pro free trial (days)",
+      "foundingSlots": "Founding offer: first N cafes",
+      "foundingDiscount": "Founding offer: % off for life",
+      "save": "Save plans & prices",
+      "saved": "Saved. The homepage and owners' Plan pages now show these.",
+      "checkNumbers": "Check the numbers: prices like 59 or 59.90, days and counts as whole numbers."
     }
   },
   "suspended": {
@@ -2385,5 +2425,11 @@
         }
       ]
     }
+  },
+  "planLock": {
+    "title": "{name} is not in this outlet's plan",
+    "addonOrPro": "Add it for {price}/month, or get everything with All-in Pro ({pro}/month).",
+    "proOnly": "It is part of the All-in Pro Plan ({pro}/month).",
+    "trial": "Free trial: {days} days. Contact AOMI to turn it on."
   }
 }

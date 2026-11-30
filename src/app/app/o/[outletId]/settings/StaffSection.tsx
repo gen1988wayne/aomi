@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { Sheet } from "@/components/Sheet";
 import { STAFF_ROLES, type StaffRole } from "@/modules/staff/staff";
 import { addStaff, changeStaffRole, removeStaff, resetStaffPassword, type StaffResult } from "./staff-actions";
@@ -15,7 +15,7 @@ export type StaffRow = {
   createdHere: boolean;
 };
 
-export function StaffSection({ outletId, staff, outlets }: { outletId: string; staff: StaffRow[]; outlets: { id: string; name: string }[] }) {
+export function StaffSection({ outletId, staff, outlets, lock = null }: { outletId: string; staff: StaffRow[]; outlets: { id: string; name: string }[]; lock?: ReactNode }) {
   const t = useTranslations("settings.staff");
   const tr = useTranslations("roles");
   const [open, setOpen] = useState<null | { kind: "add" } | { kind: "password"; row: StaffRow } | { kind: "remove"; row: StaffRow }>(null);
@@ -28,10 +28,13 @@ export function StaffSection({ outletId, staff, outlets }: { outletId: string; s
     <section className="card flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("title")}</h2>
-        <button className="btn" onClick={() => setOpen({ kind: "add" })}>
-          + {t("add")}
-        </button>
+        {lock ? null : (
+          <button className="btn" onClick={() => setOpen({ kind: "add" })}>
+            + {t("add")}
+          </button>
+        )}
       </div>
+      {lock}
       <p className="m-0 text-sm text-muted">{t("hint")}</p>
       {msg ? (
         <p role={msg.bad ? "alert" : "status"} className={`m-0 rounded-xl bg-soft p-3 text-sm font-semibold ${msg.bad ? "text-bad" : ""}`}>

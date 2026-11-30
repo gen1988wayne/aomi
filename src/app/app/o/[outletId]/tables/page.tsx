@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
 import { siteOrigin } from "@/lib/site";
-import { ADDONS, ALL_IN_PRO, FREE_PLAN } from "@/config/pricing";
+import { getPlans } from "@/modules/plans/server";
 import { tableLink } from "@/modules/tables/tables";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
@@ -13,9 +13,10 @@ export default async function TablesPage({ params }: PageProps<"/app/o/[outletId
   const { outletId } = await params;
   const ctx = await getOutletContext(outletId);
   const supabase = (await createClient())!;
-  const [{ data: rows, error }, { data: limit }] = await Promise.all([
+  const [{ data: rows, error }, { data: limit }, plans] = await Promise.all([
     supabase.from("dining_tables").select("id, label, sort, qr_token").eq("outlet_id", outletId).order("sort"),
     supabase.rpc("table_limit", { p_outlet: outletId }),
+    getPlans(),
   ]);
   if (error) throw error;
   const origin = await siteOrigin();
@@ -34,11 +35,11 @@ export default async function TablesPage({ params }: PageProps<"/app/o/[outletId
         outletId={outletId}
         businessName={ctx.business.name}
         tables={tables}
-        limit={(limit as number | null) ?? FREE_PLAN.maxTables}
-        freeLimit={FREE_PLAN.maxTables}
+        limit={(limit as number | null) ?? plans.limits.freeTables}
+        freeLimit={plans.limits.freeTables}
         canEdit={can(ctx.role, "outlet.settings")}
-        addonPrice={ADDONS.unlimited_tables.monthly?.MYR ?? 0}
-        allInPrice={ALL_IN_PRO.monthly.MYR}
+        addonPrice={plans.addons.unlimited_tables.monthly.MYR}
+        allInPrice={plans.pro.monthly.MYR}
       />
     </>
   );

@@ -8,10 +8,11 @@ import { DEMO_PAY_QR } from "@/modules/demo/menu";
 import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
 import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
+import { businessHas, outletHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
-export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" };
+export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" };
 
 async function guard(outletId: string, permission: Permission = "outlet.settings") {
   const ctx = await getOutletContext(outletId);
@@ -203,6 +204,7 @@ const voucherSchema = z
 export async function saveVoucher(outletId: string, id: string | null, input: z.input<typeof voucherSchema>): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const p = voucherSchema.safeParse(input);
   if (!p.success || (id !== null && !z.uuid().safeParse(id).success)) return { ok: false, error: "invalid" };
   const row = {
@@ -224,6 +226,7 @@ export async function setVoucherActive(outletId: string, id: string, active: boo
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  if (active && !(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const { error } = await g.db.from("vouchers").update({ active: !!active }).eq("id", id).eq("business_id", g.ctx.business.id);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
@@ -241,6 +244,7 @@ export async function savePickup(outletId: string, input: z.input<typeof pickupS
   const demoQr = g.ctx.business.isDemo && d.payQrPath === DEMO_PAY_QR;
   if (d.payQrPath && !demoQr && !isMediaPathFor(d.payQrPath, g.ctx.business.id, outletId)) return { ok: false, error: "invalid" };
   if (d.enabled && !d.payQrPath) return { ok: false, error: "needQr" };
+  if (d.enabled && !(await outletHas(outletId, "takeaway"))) return { ok: false, error: "plan" };
   const { data: cur } = await g.db.from("pickup_settings").select("pay_qr_path").eq("outlet_id", outletId).maybeSingle();
   const { error } = await g.db
     .from("pickup_settings")

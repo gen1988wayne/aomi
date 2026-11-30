@@ -2,7 +2,10 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
-import { ADDONS, ALL_IN_PRO, FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS, type AddonId } from "@/config/pricing";
+import { ADDONS, type AddonId } from "@/config/pricing";
+import { PlanLock } from "@/components/PlanLock";
+import { businessHas, getPlans, outletHas } from "@/modules/plans/server";
+import { ALWAYS_PAID } from "@/modules/plans/plans";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { bpToPercent } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
@@ -42,6 +45,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   ]);
   if (error) throw error;
   const t = await getTranslations("settings");
+  const plans = await getPlans();
   const isOwner = can(ctx.role, "staff.manage");
   const sections = SECTIONS.filter((x) => x !== "staff" || (isOwner && !ctx.business.isDemo));
 
@@ -111,7 +115,10 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       }),
     );
   }
-  const active = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
+  const activeRows = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
+  const active = activeRows;
+  // In pilot mode every add-on is on except the always-paid ones.
+  const planOn = (k: AddonId) => active.has(k) || active.has("all_in_pro") || (!plans.enforced && !ALWAYS_PAID.includes(k));
   const receiptInfo = {
     businessName: ctx.business.name,
     outletName: o.name,
@@ -160,9 +167,16 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
         {section === "features" ? <FeaturesForm outletId={outletId} initial={readFeatures(o.features)} /> : null}
         {section === "loyalty" ? (
-          <LoyaltySection outletId={outletId} currency={o.currency === "USD" ? "USD" : "MYR"} initial={loyalty} vouchers={voucherTypes} />
+          <LoyaltySection
+            outletId={outletId}
+            currency={o.currency === "USD" ? "USD" : "MYR"}
+            initial={loyalty}
+            vouchers={voucherTypes}
+            lock={(await businessHas(ctx.business.id, "crm_vouchers")) ? null : <PlanLock addon="crm_vouchers" plans={plans} />}
+          />
         ) : null}
-        {section === "pickup" && pickup ? (
+        {section === "pickup" && pickup && !(await outletHas(outletId, "takeaway")) ? <PlanLock addon="takeaway" plans={plans} /> : null}
+        {section === "pickup" && pickup && (await outletHas(outletId, "takeaway")) ? (
           <PickupForm
             outletId={outletId}
             businessId={ctx.business.id}
@@ -173,7 +187,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           />
         ) : null}
         {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} /> : null}
-        {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
+        {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection
+            outletId={outletId}
+            staff={staff}
+            outlets={outlets}
+            lock={(await businessHas(ctx.business.id, "staff_management")) ? null : <PlanLock addon="staff_management" plans={plans} />}
+          /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm
@@ -195,23 +214,24 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
               <h2 className="text-lg font-bold">{active.has("all_in_pro") ? t("plan.allIn") : t("plan.free")}</h2>
               <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold text-muted">{t("plan.current")}</span>
             </div>
-            <p className="m-0 text-sm text-muted">{t("plan.freeIncludes", { tables: FREE_PLAN.maxTables, days: FREE_PLAN.reportHistoryDays })}</p>
+            {!plans.enforced ? <p className="m-0 rounded-xl bg-[color-mix(in_srgb,var(--ok)_12%,transparent)] p-3 text-sm font-semibold">{t("plan.pilot")}</p> : null}
+            <p className="m-0 text-sm text-muted">{t("plan.freeIncludes", { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays })}</p>
             {(Object.keys(ADDONS) as AddonId[]).map((k) => (
               <div key={k} className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
                 <div>
                   <b>{t(`plan.addons.${k}`)}</b>
                   <div className="text-sm text-muted">
-                    {ADDONS[k].monthly ? t("plan.perMonth", { price: `RM${(ADDONS[k].monthly?.MYR ?? 0) / 100}` }) : t("plan.proOnly")}
+                    {plans.addons[k].sold ? t("plan.perMonth", { price: `RM${plans.addons[k].monthly.MYR / 100}` }) : t("plan.proOnly")}
                   </div>
                 </div>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${active.has(k) || active.has("all_in_pro") ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}>
-                  {active.has(k) || active.has("all_in_pro") ? t("plan.on") : t("plan.off")}
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${planOn(k) ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}>
+                  {planOn(k) ? t("plan.on") : t("plan.off")}
                 </span>
               </div>
             ))}
             <div className="rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
-              {t("plan.allInPrice", { month: `RM${ALL_IN_PRO.monthly.MYR / 100}`, year: `RM${ALL_IN_PRO.yearly.MYR / 100}`, usd: `USD ${(ALL_IN_PRO.monthly.USD / 100).toFixed(2)}` })}{" "}
-              {t("plan.trial", { days: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS })}
+              {t("plan.allInPrice", { month: `RM${plans.pro.monthly.MYR / 100}`, year: `RM${plans.pro.yearly.MYR / 100}`, usd: `USD ${(plans.pro.monthly.USD / 100).toFixed(2)}` })}{" "}
+              {t("plan.trial", { days: plans.trials.addonDays, proDays: plans.trials.proDays })}
             </div>
             <p className="m-0 text-sm text-muted">{t("plan.soon")}</p>
           </section>

@@ -9,6 +9,7 @@ import { memberCookieName, readMemberSession } from "@/modules/members/auth";
 import { loadMemberAccount, loadMemberOutlet, MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { MemberPortal } from "./MemberPortal";
 import { loadPickupConfig, pickupOpen } from "@/modules/pickup/data";
+import { outletHas } from "@/modules/plans/server";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -36,7 +37,7 @@ export default async function MemberPage({
         vouchers: Object.fromEntries(await Promise.all(account.vouchers.map(async (v) => [v.code, await qr(VOUCHER_QR_PREFIX + v.code)] as const))),
       }
     : null;
-  const pickupHref = pickupOpen(await loadPickupConfig(outlet.outletId)) ? `/p/${outlet.outletId}` : null;
+  const pickupHref = pickupOpen(await loadPickupConfig(outlet.outletId)) && (await outletHas(outlet.outletId, "takeaway")) ? `/p/${outlet.outletId}` : null;
   const locale = customerLocale(outlet.languages, jar.get(LOCALE_COOKIE)?.value);
   const messages = (await import(`../../../../messages/${locale}.json`)).default;
   return (

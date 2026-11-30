@@ -1080,7 +1080,8 @@
       "failed": "Tidak dapat simpan. Sila cuba lagi.",
       "duplicate": "Dua cara bayaran mempunyai nama yang sama.",
       "needCash": "Tunai mesti kekal dalam senarai.",
-      "needQr": "Muat naik QR bayaran dahulu, kemudian hidupkan Ambil sendiri."
+      "needQr": "Muat naik QR bayaran dahulu, kemudian hidupkan Ambil sendiri.",
+      "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
     },
     "business": {
       "title": "Butiran perniagaan dan resit",
@@ -1166,7 +1167,8 @@
         "remove_branding": "Buang \"Dikuasakan oleh AOMI\"",
         "custom_domain": "Domain sendiri"
       },
-      "proOnly": "Hanya dalam All-in Pro"
+      "proOnly": "Hanya dalam All-in Pro",
+      "pilot": "Perintis: semua ciri percuma buat masa ini (kecuali \"Buang Dikuasakan oleh AOMI\" dan domain sendiri)."
     },
     "printer": {
       "title": "Pencetak pada tablet ini",
@@ -1408,7 +1410,8 @@
         "emailInvalid": "Sila masukkan e-mel seperti ali@leafylane.my.",
         "nameRequired": "Sila masukkan nama.",
         "pickOutlet": "Pilih sekurang-kurangnya satu cawangan.",
-        "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya."
+        "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya.",
+        "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
       }
     },
     "features": {
@@ -1773,7 +1776,8 @@
       "locked": "Terlalu banyak cubaan salah. Sila tunggu 15 minit, atau tanya staf kami.",
       "points": "Mata belum cukup.",
       "off": "Keahlian tidak tersedia di sini.",
-      "failed": "Ada masalah. Sila cuba lagi."
+      "failed": "Ada masalah. Sila cuba lagi.",
+      "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
     },
     "orderPickup": "Pesan awal untuk ambil sendiri"
   },
@@ -1842,7 +1846,8 @@
       "invalid": "Sila semak nombor.",
       "points": "Mata tidak cukup untuk ditolak.",
       "reason": "Sila beri sebab.",
-      "failed": "Tidak dapat disimpan. Sila cuba lagi."
+      "failed": "Tidak dapat disimpan. Sila cuba lagi.",
+      "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
     },
     "views": "Paparan ahli",
     "allMembers": "Semua ahli",
@@ -2017,7 +2022,8 @@
       "overview": "Ringkasan",
       "businesses": "Perniagaan",
       "audit": "Log audit",
-      "team": "Pasukan AOMI"
+      "team": "Pasukan AOMI",
+      "plans": "Pelan & harga"
     },
     "roles": {
       "super": "Super admin",
@@ -2152,7 +2158,8 @@
         "business_suspend": "Perniagaan digantung",
         "business_reactivate": "Perniagaan diaktifkan semula",
         "team_set": "Ahli pasukan AOMI ditambah / diubah",
-        "team_remove": "Ahli pasukan AOMI dibuang"
+        "team_remove": "Ahli pasukan AOMI dibuang",
+        "plans_set": "Pelan & harga diubah"
       }
     },
     "team": {
@@ -2181,6 +2188,39 @@
       "self": "Anda tidak boleh buang diri sendiri.",
       "lastSuper": "Kekalkan sekurang-kurangnya seorang super admin.",
       "failed": "Gagal disimpan. Sila cuba lagi."
+    },
+    "plans": {
+      "title": "Pelan & harga",
+      "readOnly": "Hanya super admin boleh ubah ini.",
+      "enforce": "Kuatkuasakan pelan",
+      "enforcedOff": "Mati: mod perintis, setiap kafe dapat semua ciri",
+      "enforcedOn": "Hidup: ciri perlukan pelan atau tambahannya",
+      "enforceHint": "Semasa ini mati, semua tambahan percuma untuk setiap kafe kecuali {paid}, yang tetap berbayar. Hidupkan sebelum pelancaran awam.",
+      "gate": {
+        "pickup": "Ambil sendiri → Pesanan bungkus / ambil sendiri",
+        "crm": "Baucar, tukar mata dan mesej hari jadi → CRM & baucar (mata dan keahlian kekal percuma)",
+        "staff": "Log masuk staf selain pemilik → Pengurusan staf",
+        "tables": "Meja melebihi had percuma → Meja QR tanpa had",
+        "history": "Laporan lebih lama daripada sejarah percuma → Sejarah jualan tanpa had"
+      },
+      "enforceWarn": "Selepas simpan, kafe tanpa tambahan ini kehilangannya serta-merta. Beri kafe perintis anda All-in Pro dahulu (Perniagaan → kafe → Pelan & tambahan).",
+      "proTitle": "Pelan All-in Pro",
+      "monthly": "Bulanan",
+      "yearly": "Tahunan",
+      "addonsTitle": "Tambahan (setiap cawangan, sebulan)",
+      "addonsHint": "Nyahtanda \"Dijual sendiri\" untuk tawarkan tambahan hanya dalam All-in Pro.",
+      "soldAlone": "Dijual sendiri",
+      "limitsTitle": "Pelan percuma, percubaan dan tawaran pengasas",
+      "limitsHint": "Dipaparkan di laman utama dan halaman Pelan setiap pemilik.",
+      "freeTables": "Meja percuma",
+      "freeHistoryDays": "Sejarah laporan percuma (hari)",
+      "addonTrial": "Percubaan tambahan (hari)",
+      "proTrial": "Percubaan All-in Pro (hari)",
+      "foundingSlots": "Tawaran pengasas: N kafe pertama",
+      "foundingDiscount": "Tawaran pengasas: % diskaun seumur hidup",
+      "save": "Simpan pelan & harga",
+      "saved": "Disimpan. Laman utama dan halaman Pelan pemilik kini papar ini.",
+      "checkNumbers": "Semak nombor: harga seperti 59 atau 59.90, hari dan bilangan nombor bulat."
     }
   },
   "suspended": {
@@ -2385,5 +2425,11 @@
         }
       ]
     }
+  },
+  "planLock": {
+    "title": "{name} tiada dalam pelan cawangan ini",
+    "addonOrPro": "Tambah dengan {price}/bulan, atau dapatkan semua dengan All-in Pro ({pro}/bulan).",
+    "proOnly": "Ia sebahagian daripada Pelan All-in Pro ({pro}/bulan).",
+    "trial": "Percubaan percuma: {days} hari. Hubungi AOMI untuk hidupkan."
   }
 }

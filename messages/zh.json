@@ -1080,7 +1080,8 @@
       "failed": "无法保存，请重试。",
       "duplicate": "有两个付款方式名称相同。",
       "needCash": "现金必须保留在列表中。",
-      "needQr": "请先上传收款二维码，再打开自取。"
+      "needQr": "请先上传收款二维码，再打开自取。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
     },
     "business": {
       "title": "商家与收据资料",
@@ -1166,7 +1167,8 @@
         "remove_branding": "移除“由 AOMI 提供”",
         "custom_domain": "自定义域名"
       },
-      "proOnly": "仅包含在 All-in Pro 中"
+      "proOnly": "仅包含在 All-in Pro 中",
+      "pilot": "试点期：目前所有功能免费开放（「移除 Powered by AOMI」和自订网域除外）。"
     },
     "printer": {
       "title": "这台平板的打印机",
@@ -1408,7 +1410,8 @@
         "emailInvalid": "请输入邮箱，例如 ali@leafylane.my。",
         "nameRequired": "请输入姓名。",
         "pickOutlet": "请至少选择一个分店。",
-        "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。"
+        "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。",
+        "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
       }
     },
     "features": {
@@ -1773,7 +1776,8 @@
       "locked": "错误次数太多，请等 15 分钟，或询问店员。",
       "points": "积分还不够。",
       "off": "这里暂时没有会员功能。",
-      "failed": "出了点问题，请再试一次。"
+      "failed": "出了点问题，请再试一次。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
     },
     "orderPickup": "提前点单自取"
   },
@@ -1842,7 +1846,8 @@
       "invalid": "请检查数字。",
       "points": "积分不够扣除。",
       "reason": "请填写原因。",
-      "failed": "无法保存，请再试一次。"
+      "failed": "无法保存，请再试一次。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
     },
     "views": "会员视图",
     "allMembers": "全部会员",
@@ -2017,7 +2022,8 @@
       "overview": "总览",
       "businesses": "商家",
       "audit": "操作记录",
-      "team": "AOMI 团队"
+      "team": "AOMI 团队",
+      "plans": "方案与价格"
     },
     "roles": {
       "super": "超级管理员",
@@ -2152,7 +2158,8 @@
         "business_suspend": "商家已停用",
         "business_reactivate": "商家已重新启用",
         "team_set": "已添加 / 更改 AOMI 团队成员",
-        "team_remove": "已移除 AOMI 团队成员"
+        "team_remove": "已移除 AOMI 团队成员",
+        "plans_set": "方案与价格已更改"
       }
     },
     "team": {
@@ -2181,6 +2188,39 @@
       "self": "不能移除自己。",
       "lastSuper": "至少要保留一位超级管理员。",
       "failed": "保存失败，请再试一次。"
+    },
+    "plans": {
+      "title": "方案与价格",
+      "readOnly": "只有超级管理员可以更改。",
+      "enforce": "执行方案",
+      "enforcedOff": "关闭：试点模式，所有店家都能用全部功能",
+      "enforcedOn": "开启：功能需要对应的方案或附加功能",
+      "enforceHint": "关闭时，所有附加功能对每个店家免费，除了 {paid} 仍需付费。正式推出前请开启。",
+      "gate": {
+        "pickup": "自取 → 外带 / 自取点单",
+        "crm": "优惠券、积分兑换和生日祝福 → CRM 与优惠券（积分和会员仍然免费）",
+        "staff": "店主以外的员工登录 → 员工管理",
+        "tables": "超过免费数量的桌子 → 无限 QR 桌",
+        "history": "超过免费期限的报表 → 无限销售记录"
+      },
+      "enforceWarn": "保存后，没有这些附加功能的店家会立刻失去它们。请先给试点店家 All-in Pro（商家 → 店家 → 方案与附加功能）。",
+      "proTitle": "All-in Pro 方案",
+      "monthly": "月付",
+      "yearly": "年付",
+      "addonsTitle": "附加功能（每分店每月）",
+      "addonsHint": "取消勾选「单独出售」，该附加功能就只包含在 All-in Pro 里。",
+      "soldAlone": "单独出售",
+      "limitsTitle": "免费方案、试用和创始优惠",
+      "limitsHint": "会显示在首页和每位店主的方案页面。",
+      "freeTables": "免费桌数",
+      "freeHistoryDays": "免费报表期限（天）",
+      "addonTrial": "附加功能试用（天）",
+      "proTrial": "All-in Pro 试用（天）",
+      "foundingSlots": "创始优惠：前 N 家",
+      "foundingDiscount": "创始优惠：终身折扣 %",
+      "save": "保存方案与价格",
+      "saved": "已保存。首页和店主的方案页面会显示新的内容。",
+      "checkNumbers": "请检查数字：价格如 59 或 59.90，天数和数量用整数。"
     }
   },
   "suspended": {
@@ -2385,5 +2425,11 @@
         }
       ]
     }
+  },
+  "planLock": {
+    "title": "这个分店的方案不包含「{name}」",
+    "addonOrPro": "可单独加购 {price}/月，或用 All-in Pro（{pro}/月）获得全部功能。",
+    "proOnly": "这是 All-in Pro 方案（{pro}/月）的一部分。",
+    "trial": "免费试用 {days} 天。请联系 AOMI 开启。"
   }
 }

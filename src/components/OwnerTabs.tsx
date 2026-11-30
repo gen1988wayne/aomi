@@ -13,7 +13,7 @@ export function OwnerTabs({ outletId, tabs }: { outletId: string; tabs: readonly
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
   const pending = tapped && tapped.from === path ? tapped.href : null;
   return (
-    <nav aria-label="Sections" className="mx-auto flex max-w-[1320px] gap-1 overflow-x-auto px-[max(3vw,14px)] pb-2">
+    <nav aria-label="Sections" className="mx-auto flex max-w-[1320px] flex-wrap gap-1 px-[max(3vw,14px)] pt-0.5 pb-2">
       {tabs.map((k) => {
         const href = `/app/o/${outletId}/${k}`;
         const on = pending ? pending === href : path === href || path.startsWith(href + "/");
@@ -23,7 +23,7 @@ export function OwnerTabs({ outletId, tabs }: { outletId: string; tabs: readonly
             href={href}
             aria-current={on ? "page" : undefined}
             onClick={() => setTapped({ href, from: path })}
-            className={`min-h-10 flex-none rounded-[10px] px-3.5 py-2 text-[15px] font-bold ${
+            className={`min-h-10 flex-none rounded-[10px] px-3 py-2 text-[15px] sm:px-3.5 font-bold ${
               on ? "bg-ink text-bg" : "text-muted"
             }`}
           >

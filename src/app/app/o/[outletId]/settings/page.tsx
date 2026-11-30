@@ -103,7 +103,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   return (
     <>
       <ScreenHead title={t("title")} topic={SETTINGS_HELP[section] ?? "settings"} outlet={outletId} />
-      <nav aria-label={t("sections")} className="mb-5 flex max-w-full gap-1 overflow-x-auto rounded-xl bg-soft p-1 [scrollbar-width:none]">
+      <nav aria-label={t("sections")} className="mb-5 flex max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-xl bg-soft p-1 [scrollbar-width:none]">
         {sections.map((s) => (
           <Link
             key={s}

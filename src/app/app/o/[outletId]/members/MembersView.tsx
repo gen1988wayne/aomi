@@ -61,8 +61,8 @@ export function MembersView({
           </Link>
         </p>
       ) : null}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <section className="card flex flex-col gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <section className="card flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t("count", { count: total })}</h2>
             <Link className="text-sm font-bold text-brand" href={`/app/o/${outletId}/settings?s=loyalty`}>

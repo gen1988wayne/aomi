@@ -29,7 +29,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
     <div
       data-theme={ctx.outlet.theme}
       style={{ "--brand": ctx.outlet.brandColor } as CSSProperties}
-      className="flex min-h-full grow flex-col bg-bg text-ink"
+      className="flex min-h-full grow flex-col overflow-x-clip bg-bg text-ink"
     >
       <header className="sticky top-0 z-50 border-b border-line bg-bg print:hidden">
         <div className="mx-auto flex max-w-[1320px] items-center gap-3 px-[max(3vw,14px)] py-2.5">
@@ -48,16 +48,18 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </form>
         </div>
         <OwnerTabs outletId={outletId} tabs={tabs} />
+      </header>
+      <main className="mx-auto w-full max-w-[1320px] px-[max(3vw,14px)] pt-5 pb-16">
         {ctx.business.isDemo ? (
-          <div className="bg-[#1f1a17] px-[max(3vw,14px)] py-2 text-center text-[13px] text-[#f3eee9]">
+          <p data-testid="demo-banner" className="m-0 mb-4 rounded-xl bg-[#1f1a17] px-3.5 py-2 text-[13px] text-[#f3eee9] print:hidden">
             {tc("demoBanner", { pin: DEMO_MEMBER_PIN })}{" "}
-            <Link href="/signup" className="font-bold text-[#fdba74] underline">
+            <Link href="/signup" className="font-bold whitespace-nowrap text-[#fdba74] underline">
               {tc("demoSignup")}
             </Link>
-          </div>
+          </p>
         ) : null}
-      </header>
-      <main className="mx-auto w-full max-w-[1320px] px-[max(3vw,14px)] pt-5 pb-16">{children}</main>
+        {children}
+      </main>
     </div>
   );
 }

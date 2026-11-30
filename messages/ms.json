@@ -488,6 +488,14 @@
         "s2": "Pada telefon kafe, imbas kod QR yang muncul (atau buka pautan). Benarkan kamera dan tambah halaman ke skrin utama.",
         "s3": "Semasa bayaran, tekan Bayar pada tablet juruwang. Kemudian pada telefon tekan Imbas QR pelanggan dan imbas kad ahli atau baucar.",
         "s4": "Ahli (dan baucar) muncul di skrin bayaran dengan sendirinya. Telefon hilang? Tekan Buang: pautannya berhenti berfungsi serta-merta."
+      },
+      "birthdays": {
+        "title": "Mesej hari jadi",
+        "summary": "Lihat hari jadi ahli bulan ini dan hantar ucapan bersama baucar hari jadi melalui WhatsApp dengan satu tekan.",
+        "s1": "Tetapan → Kesetiaan: tambah baucar jenis Hari jadi (cth. 20% diskaun). Ia diberi sekali setahun.",
+        "s2": "Tab Ahli → 🎂 Hari jadi memaparkan ahli yang berhari jadi bulan ini (dan bulan depan, untuk rancang awal).",
+        "s3": "Tekan WhatsApp: perbualan dibuka dengan ucapan sedia; tekan hantar sahaja. Ahli dapat baucar hari jadi dan ditanda sudah diucap.",
+        "s4": "Tekan Ubah mesej untuk tulis ucapan sendiri; pratonton menunjukkan rupanya. Hanya ahli yang bersetuju menerima mesej ada butang WhatsApp."
       }
     }
   },
@@ -1831,6 +1839,32 @@
       "points": "Mata tidak cukup untuk ditolak.",
       "reason": "Sila beri sebab.",
       "failed": "Tidak dapat disimpan. Sila cuba lagi."
+    },
+    "views": "Paparan ahli",
+    "allMembers": "Semua ahli",
+    "birthdays": {
+      "title": "Hari jadi",
+      "editMessage": "Ubah mesej",
+      "message": "Mesej hari jadi",
+      "placeholders": "Guna {name}, {cafe}, {voucher} dan {link}: ia diisi untuk setiap ahli.",
+      "preview": "Pratonton",
+      "save": "Simpan mesej",
+      "useStandard": "Guna mesej standard",
+      "saved": "Mesej disimpan.",
+      "failed": "Gagal disimpan. Sila cuba lagi.",
+      "voucherNote": "Tekan WhatsApp juga memberi ahli baucar hari jadi \"{voucher}\" (sekali setahun).",
+      "noVoucher": "Belum ada baucar hari jadi. Tambah di Tetapan → Kesetiaan (jenis: Hari jadi) supaya ada hadiah untuk ditawarkan.",
+      "nextHint": "Hari jadi bulan depan, untuk rancang awal. Butang WhatsApp muncul pada bulan hari jadi mereka.",
+      "none": "Tiada hari jadi ahli bulan ini.",
+      "today": "hari ini",
+      "greeted": "sudah diucap",
+      "voucherGiven": "baucar diberi",
+      "whatsapp": "WhatsApp",
+      "sendAgain": "Hantar lagi",
+      "noConsent": "Tiada kebenaran",
+      "noConsentHint": "Ahli ini tidak bersetuju menerima mesej semasa menyertai.",
+      "standard": "Selamat hari jadi, {name}! 🎂 {cafe} ada hadiah hari jadi untuk anda: {voucher}. Tunjukkan QR ahli anda di kaunter bulan ini: {link}",
+      "standardNoVoucher": "Selamat hari jadi, {name}! 🎂 Semoga tahun ini indah buat anda, daripada kami semua di {cafe}. Jemput datang meraikan bersama kami! {link}"
     }
   },
   "demo": {

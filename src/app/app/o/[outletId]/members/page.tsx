@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
 import { readFeatures } from "@/modules/features/features";
@@ -8,13 +9,66 @@ import { can } from "@/modules/tenancy/roles";
 import { MembersView, type MemberRow } from "./MembersView";
 import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
+import { BirthdaysView, type BirthdayRow } from "./BirthdaysView";
 
 export default async function MembersPage({ params, searchParams }: PageProps<"/app/o/[outletId]/members">) {
   const { outletId } = await params;
-  const q = String((await searchParams).q ?? "").trim().slice(0, 40);
+  const sp = await searchParams;
+  const q = String(sp.q ?? "").trim().slice(0, 40);
+  const view = sp.v === "birthdays" ? "birthdays" : "all";
   const ctx = await getOutletContext(outletId);
   if (!can(ctx.role, "outlet.settings")) notFound();
   const db = (await createClient())!;
+  const t0 = await getTranslations("members");
+  const tabs = (
+    <nav aria-label={t0("views")} className="mb-4 flex gap-1 rounded-xl bg-soft p-1 sm:w-fit">
+      {(["all", "birthdays"] as const).map((v) => (
+        <Link
+          key={v}
+          href={v === "all" ? "?" : "?v=birthdays"}
+          aria-current={view === v ? "page" : undefined}
+          className={`min-h-10 grow rounded-[9px] px-3.5 py-2 text-center text-[15px] font-bold sm:grow-0 ${view === v ? "bg-card text-ink shadow" : "text-muted"}`}
+        >
+          {v === "all" ? t0("allMembers") : `🎂 ${t0("birthdays.title")}`}
+        </Link>
+      ))}
+    </nav>
+  );
+  if (view === "birthdays") {
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
+    const month = Number(today.slice(5, 7));
+    const next = (month % 12) + 1;
+    const year = Number(today.slice(0, 4));
+    const [a, b, ls, bv, origin] = await Promise.all([
+      db.rpc("birthday_members", { p_business: ctx.business.id, p_month: month }),
+      db.rpc("birthday_members", { p_business: ctx.business.id, p_month: next }),
+      db.from("loyalty_settings").select("birthday_message").eq("business_id", ctx.business.id).maybeSingle(),
+      db.from("vouchers").select("name").eq("business_id", ctx.business.id).eq("source", "birthday").eq("active", true).order("created_at").limit(1).maybeSingle(),
+      siteOrigin(),
+    ]);
+    type R = { id: string; name: string; phone: string; birthday: string; marketing_ok: boolean; sent_this_year: boolean; voucher_this_year: boolean };
+    const toRow = (r: R): BirthdayRow => ({ id: r.id, name: r.name, phone: r.phone, birthday: r.birthday, marketingOk: r.marketing_ok, sentThisYear: r.sent_this_year, voucherThisYear: r.voucher_this_year });
+    const fmt = await getFormatter();
+    const monthName = (m: number, y: number) => fmt.dateTime(new Date(Date.UTC(y, m - 1, 15)), { month: "long", timeZone: "UTC" });
+    return (
+      <>
+        <ScreenHead title={t0("title")} topic="birthdays" outlet={outletId} />
+        {tabs}
+        <BirthdaysView
+          outletId={outletId}
+          thisMonth={((a.data ?? []) as R[]).map(toRow)}
+          nextMonth={((b.data ?? []) as R[]).map(toRow)}
+          monthNames={[monthName(month, year), monthName(next, next === 1 ? year + 1 : year)]}
+          today={today.slice(5)}
+          savedMessage={(ls.data as { birthday_message?: string } | null)?.birthday_message ?? ""}
+          defaultMessage={t0.raw(bv.data ? "birthdays.standard" : "birthdays.standardNoVoucher") as string}
+          cafe={ctx.business.name}
+          voucherName={bv.data?.name ?? null}
+          link={`${origin}/member/${outletId}`}
+        />
+      </>
+    );
+  }
   let list = db
     .from("members")
     .select("id, name, phone, birthday, points, stamps, visits, last_visit_at, marketing_ok, created_at")
@@ -51,6 +105,7 @@ export default async function MembersPage({ params, searchParams }: PageProps<"/
   return (
     <>
       <ScreenHead title={t("title")} topic="members" outlet={outletId} />
+      {tabs}
       <MembersView
         outletId={outletId}
         rows={rows}

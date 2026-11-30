@@ -72,3 +72,30 @@ export async function resetMemberPin(outletId: string, memberId: string, pin: st
     .select("id");
   return error || !data?.length ? { ok: false, error: "failed" } : { ok: true };
 }
+
+// ------------------------------------------------------------------ birthdays
+
+/** WhatsApp tapped: mark the member as greeted this year and give the birthday voucher. */
+export async function markBirthdaySent(outletId: string, memberId: string): Promise<MembersResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(memberId).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.rpc("mark_birthday_sent", { p_member: memberId });
+  if (error) return { ok: false, error: error.code === "42501" ? "notAllowed" : "failed" };
+  revalidatePath(`/app/o/${outletId}/members`);
+  return { ok: true };
+}
+
+/** The owner's own birthday greeting ("" = use the standard one). */
+export async function saveBirthdayMessage(outletId: string, text: string): Promise<MembersResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const v = z.string().trim().max(500).safeParse(text);
+  if (!v.success) return { ok: false, error: "invalid" };
+  const { error } = await g.db
+    .from("loyalty_settings")
+    .upsert({ business_id: g.ctx.business.id, birthday_message: v.data }, { onConflict: "business_id" });
+  if (error) return { ok: false, error: "failed" };
+  revalidatePath(`/app/o/${outletId}/members`);
+  return { ok: true };
+}

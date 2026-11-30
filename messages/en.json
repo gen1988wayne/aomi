@@ -488,6 +488,14 @@
         "s2": "On the cafe phone, scan the QR code that appears (or open the link). Allow the camera and add the page to the home screen.",
         "s3": "At payment, tap Pay on the cashier tablet. Then on the phone tap Scan customer QR and scan the customer's member card or voucher.",
         "s4": "The member (and voucher) appears on the payment screen by itself. Lost a phone? Tap Remove: its link stops working at once."
+      },
+      "birthdays": {
+        "title": "Birthday messages",
+        "summary": "See this month's member birthdays and send a greeting with their birthday voucher on WhatsApp in one tap.",
+        "s1": "Settings → Loyalty: add a voucher with the type Birthday (e.g. 20% off). It is given once a year.",
+        "s2": "Members tab → 🎂 Birthdays shows members with a birthday this month (and next month, to plan ahead).",
+        "s3": "Tap WhatsApp: a chat opens with the greeting ready; just press send. The member gets the birthday voucher and is marked as greeted.",
+        "s4": "Tap Edit message to write your own greeting; the preview shows how it looks. Only members who agreed to messages get a WhatsApp button."
       }
     }
   },
@@ -1831,6 +1839,32 @@
       "points": "Not enough points to take away.",
       "reason": "Please give a reason.",
       "failed": "Could not save. Please try again."
+    },
+    "views": "Member views",
+    "allMembers": "All members",
+    "birthdays": {
+      "title": "Birthdays",
+      "editMessage": "Edit message",
+      "message": "Birthday message",
+      "placeholders": "Use {name}, {cafe}, {voucher} and {link}: they are filled in for each member.",
+      "preview": "Preview",
+      "save": "Save message",
+      "useStandard": "Use the standard message",
+      "saved": "Message saved.",
+      "failed": "Couldn't save. Please try again.",
+      "voucherNote": "Tapping WhatsApp also gives the member the \"{voucher}\" birthday voucher (once a year).",
+      "noVoucher": "No birthday voucher yet. Add one in Settings → Loyalty (type: Birthday) so you have a treat to offer.",
+      "nextHint": "Next month's birthdays, to plan ahead. WhatsApp buttons appear in their birthday month.",
+      "none": "No member birthdays this month.",
+      "today": "today",
+      "greeted": "greeted",
+      "voucherGiven": "voucher given",
+      "whatsapp": "WhatsApp",
+      "sendAgain": "Send again",
+      "noConsent": "No consent",
+      "noConsentHint": "This member didn't agree to receive messages when joining.",
+      "standard": "Happy birthday, {name}! 🎂 {cafe} has a birthday treat for you: {voucher}. Show your member QR at the counter this month: {link}",
+      "standardNoVoucher": "Happy birthday, {name}! 🎂 Wishing you a wonderful year from all of us at {cafe}. Come by and celebrate with us! {link}"
     }
   },
   "demo": {

@@ -705,7 +705,9 @@
       "offline": "离线",
       "offlineNote": "临时编号，联网后会分配正式收据号。",
       "billSubtotal": "账单小计",
-      "shareOf": "第 {no} 份，共 {count} 份"
+      "shareOf": "第 {no} 份，共 {count} 份",
+      "voucher": "优惠券：{name}",
+      "pointsEarned": "获得积分"
     },
     "errors": {
       "notAllowed": "您没有权限进行此操作。",
@@ -729,7 +731,13 @@
       "shiftOpen": "此分店已经有一个班次在进行中。",
       "shiftClosed": "此班次已经结束。",
       "amount": "请输入有效的金额。",
-      "shares": "请在 2 到 20 人之间平分。"
+      "shares": "请在 2 到 20 人之间平分。",
+      "voucherUnknown": "找不到这个优惠券代码。",
+      "voucherUsed": "这张优惠券已经用过了。",
+      "voucherExpired": "这张优惠券已过期。",
+      "voucherOther": "这张优惠券属于另一位会员。",
+      "memberUnknown": "没有这个手机号码的会员。顾客可以从扫码菜单加入。",
+      "minSpend": "账单未达到优惠券的最低消费。"
     },
     "printedUsb": "已发送到收据打印机。",
     "printerUnreachable": "USB 打印机没有响应，请检查线缆和电源。已改为打开打印窗口。",
@@ -784,7 +792,21 @@
       "noAnswer": "USB 打印机没有回应。请检查打印机已开机、有纸、盖子已盖好，然后再试。"
     },
     "dialogInstead": "已改为打开打印对话框。",
-    "newItemsCount": "{count} 个新菜品"
+    "newItemsCount": "{count} 个新菜品",
+    "member": {
+      "title": "会员",
+      "placeholder": "手机号码或优惠券代码",
+      "find": "查找",
+      "scan": "扫描二维码",
+      "remove": "移除",
+      "points": "{n} 积分",
+      "stamps": "{n}/{total} 印章",
+      "vouchers": "会员的优惠券",
+      "noVouchers": "没有可用的优惠券。",
+      "off": "减 {amount}",
+      "minSpendNotMet": "最低消费 {amount}",
+      "willEarn": "{name} 将获得 {n} 积分"
+    }
   },
   "settings": {
     "title": "设置",
@@ -1383,5 +1405,10 @@
       "off": "这里暂时没有会员功能。",
       "failed": "出了点问题，请再试一次。"
     }
+  },
+  "scanner": {
+    "hint": "把相机对准会员卡或优惠券的二维码。",
+    "stop": "停止",
+    "noCamera": "无法打开相机。请允许相机权限，或输入代码。"
   }
 }

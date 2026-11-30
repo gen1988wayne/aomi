@@ -705,7 +705,9 @@
       "offline": "LUAR TALIAN",
       "offlineNote": "Nombor sementara. Nombor resit diberi apabila kembali dalam talian.",
       "billSubtotal": "Subjumlah bil",
-      "shareOf": "Bahagian {no} daripada {count}"
+      "shareOf": "Bahagian {no} daripada {count}",
+      "voucher": "Baucar: {name}",
+      "pointsEarned": "Mata diperoleh"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -729,7 +731,13 @@
       "shiftOpen": "Syif sudah dibuka di cawangan ini.",
       "shiftClosed": "Syif ini sudah ditutup.",
       "amount": "Sila masukkan jumlah yang sah.",
-      "shares": "Bahagi antara 2 hingga 20 orang."
+      "shares": "Bahagi antara 2 hingga 20 orang.",
+      "voucherUnknown": "Kod baucar tidak dijumpai.",
+      "voucherUsed": "Baucar ini sudah digunakan.",
+      "voucherExpired": "Baucar ini sudah tamat tempoh.",
+      "voucherOther": "Baucar ini milik ahli lain.",
+      "memberUnknown": "Tiada ahli dengan nombor ini. Mereka boleh menyertai dari menu QR.",
+      "minSpend": "Bil belum mencapai belanja minimum baucar."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -784,7 +792,21 @@
       "noAnswer": "Pencetak USB tidak menjawab. Pastikan pencetak dihidupkan, ada kertas dan penutup ditutup, kemudian cuba lagi."
     },
     "dialogInstead": "Dialog cetak dibuka sebagai ganti.",
-    "newItemsCount": "{count} item baharu"
+    "newItemsCount": "{count} item baharu",
+    "member": {
+      "title": "Ahli",
+      "placeholder": "Nombor telefon atau kod baucar",
+      "find": "Cari",
+      "scan": "Imbas QR",
+      "remove": "Buang",
+      "points": "{n} mata",
+      "stamps": "{n}/{total} setem",
+      "vouchers": "Baucar ahli",
+      "noVouchers": "Tiada baucar untuk digunakan.",
+      "off": "Diskaun {amount}",
+      "minSpendNotMet": "Belanja min. {amount}",
+      "willEarn": "{name} dapat {n} mata"
+    }
   },
   "settings": {
     "title": "Tetapan",
@@ -1383,5 +1405,10 @@
       "off": "Keahlian tidak tersedia di sini.",
       "failed": "Ada masalah. Sila cuba lagi."
     }
+  },
+  "scanner": {
+    "hint": "Halakan kamera ke QR kad ahli atau baucar.",
+    "stop": "Henti",
+    "noCamera": "Tidak dapat membuka kamera. Benarkan akses kamera, atau taip kodnya."
   }
 }

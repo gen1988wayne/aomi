@@ -705,7 +705,9 @@
       "offline": "OFFLINE",
       "offlineNote": "Temporary number. The receipt number is given when back online.",
       "billSubtotal": "Bill subtotal",
-      "shareOf": "Share {no} of {count}"
+      "shareOf": "Share {no} of {count}",
+      "voucher": "Voucher: {name}",
+      "pointsEarned": "Points earned"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -729,7 +731,13 @@
       "shiftOpen": "A shift is already open on this outlet.",
       "shiftClosed": "This shift is already closed.",
       "amount": "Please enter a valid amount.",
-      "shares": "Split between 2 and 20 people."
+      "shares": "Split between 2 and 20 people.",
+      "voucherUnknown": "Voucher code not found.",
+      "voucherUsed": "This voucher was already used.",
+      "voucherExpired": "This voucher has expired.",
+      "voucherOther": "This voucher belongs to another member.",
+      "memberUnknown": "No member with this phone number. They can join from the QR menu.",
+      "minSpend": "The bill doesn't reach the voucher's minimum spend."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -784,7 +792,21 @@
       "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
     },
     "dialogInstead": "Opened the print dialog instead.",
-    "newItemsCount": "{count, plural, =1 {1 new item} other {# new items}}"
+    "newItemsCount": "{count, plural, =1 {1 new item} other {# new items}}",
+    "member": {
+      "title": "Member",
+      "placeholder": "Phone number or voucher code",
+      "find": "Find",
+      "scan": "Scan QR",
+      "remove": "Remove",
+      "points": "{n} points",
+      "stamps": "{n}/{total} stamps",
+      "vouchers": "Member's vouchers",
+      "noVouchers": "No vouchers to use.",
+      "off": "{amount} off",
+      "minSpendNotMet": "Min. spend {amount}",
+      "willEarn": "{name} earns {n} points"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -1383,5 +1405,10 @@
       "off": "Membership is not available here.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "scanner": {
+    "hint": "Point the camera at the member card or voucher QR.",
+    "stop": "Stop",
+    "noCamera": "Can't open the camera. Allow camera access, or type the code."
   }
 }

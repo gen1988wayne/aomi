@@ -4,15 +4,18 @@ import { useState, useTransition, type ReactNode } from "react";
 import { Sheet as Dialog } from "@/components/Sheet";
 import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
-import { calcTotals, cashChange, CURRENCIES, formatMoney, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
+import { calcTotals, cashChange, CURRENCIES, discountFor, formatMoney, pointsFor, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import { readFeatures } from "@/modules/features/features";
 import { offlineRef, picksFor, type PayOp } from "@/modules/offline/outbox";
 import type { Outcome } from "@/modules/offline/useOutbox";
 import type { ReceiptDoc } from "./Receipt";
 import { StatusPill, useCashierText, type Sheet } from "./Cashier";
+import { payWithMember, type MemberHit } from "./actions";
+import { MemberBox } from "./MemberBox";
 
 export function BillPanel({
+  outletId,
   data,
   bill,
   onSheet,
@@ -25,6 +28,7 @@ export function BillPanel({
 }: {
   /** New items not yet sent to the kitchen: they must be sent before paying. */
   unsent?: boolean;
+  outletId: string;
   /** Shown above the bill in the scrolling part (the new items being added). */
   top?: ReactNode;
   data: CashierData;
@@ -51,7 +55,15 @@ export function BillPanel({
   const printer = usePrinter();
   const method = methods.find((m) => m.id === methodId);
   const isCash = !!method?.cash;
-  const tot = calcTotals(bill.subtotal, data.tax, cur, isCash);
+  // Member and voucher (payment screen only).
+  const [member, setMember] = useState<MemberHit | null>(null);
+  const [voucherCode, setVoucherCode] = useState<string | null>(null);
+  const voucher = member?.vouchers.find((v) => v.code === voucherCode) ?? null;
+  const discount = voucher ? (discountFor(bill.subtotal, voucher) ?? 0) : 0;
+  const tot = calcTotals(bill.subtotal, data.tax, cur, isCash, discount);
+  const willEarn = member && member.loyalty.pointsOn ? pointsFor(tot.total, member.loyalty.pointsPerUnit) : 0;
+  // Members need the server; orders taken offline must sync first.
+  const memberOk = online && !bill.orders.some((o) => o.id.startsWith("local:"));
   const notServed = bill.orders.filter((o) => o.status !== "served").length;
 
   let cashMinor: number | null = null;
@@ -93,6 +105,26 @@ export function BillPanel({
   function doPay() {
     if (!confirm) return;
     const lines = bill.orders.flatMap((o) => o.lines);
+    if (member || voucherCode) {
+      const print = confirm.print;
+      start(async () => {
+        const r = await payWithMember(
+          outletId,
+          bill.label,
+          lines.map((l) => ({ lineId: l.id, qty: l.qty })),
+          methodId,
+          cashMinor,
+          crypto.randomUUID(),
+          member?.id ?? null,
+          voucherCode,
+        );
+        setConfirm(null);
+        if (!r.ok) return setError(t(`errors.${r.error}` as "errors.failed"));
+        if (isCash) void printer.openDrawer();
+        onPaid(r.data!, print);
+      });
+      return;
+    }
     const op: PayOp = {
       kind: "pay",
       ref: crypto.randomUUID(),
@@ -148,6 +180,8 @@ export function BillPanel({
     if (unsent) return setError(t("sendFirst"));
     setError(null);
     setCashIn("");
+    setMember(null);
+    setVoucherCode(null);
     setMethodId(methods.find((m) => m.cash)?.id ?? methods[0]?.id ?? "");
     setPaying(true);
   }
@@ -270,6 +304,7 @@ export function BillPanel({
               ))}
               <div className="mt-1 text-sm">
                 <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
+                {discount && voucher ? <Line a={t("receipt.voucher", { name: voucher.name })} b={toDecimalString(-discount)} /> : null}
                 {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
                 {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
                 {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
@@ -278,8 +313,21 @@ export function BillPanel({
                 <b>{t("total")}</b>
                 <b className="tabular-nums">{formatMoney(tot.total, cur)}</b>
               </div>
+              {willEarn ? <div className="text-sm font-semibold text-ok">⭐ {t("member.willEarn", { n: willEarn, name: member!.name })}</div> : null}
             </section>
             <section className="flex flex-col gap-3" aria-label={t("paymentMethod")}>
+              {feat.members ? (
+                <MemberBox
+                  outletId={outletId}
+                  currency={cur}
+                  subtotal={bill.subtotal}
+                  member={member}
+                  voucherCode={voucherCode}
+                  disabled={!memberOk}
+                  onMember={setMember}
+                  onVoucher={setVoucherCode}
+                />
+              ) : null}
               <b>{t("paymentMethod")}</b>
               {methods.length ? (
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label={t("paymentMethod")}>

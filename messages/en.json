@@ -8,7 +8,9 @@
     "close": "Close",
     "cancel": "Cancel",
     "save": "Save",
-    "helpCentre": "Help"
+    "helpCentre": "Help",
+    "demoBanner": "Demo cafe: shared and reset every day. Sample members use PIN {pin}.",
+    "demoSignup": "Create your own free cafe →"
   },
   "home": {
     "title": "QR ordering and POS for your F&B business",
@@ -20,7 +22,8 @@
     "shopSub": "AOMI Shop, coming later",
     "getStarted": "Get started free",
     "haveAccount": "Already using AOMI?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "tryDemo": "Try the demo"
   },
   "auth": {
     "signInTitle": "Sign in to AOMI",
@@ -1534,6 +1537,41 @@
       "points": "Not enough points to take away.",
       "reason": "Please give a reason.",
       "failed": "Could not save. Please try again."
+    }
+  },
+  "demo": {
+    "title": "Try AOMI Eats",
+    "lead": "Open a ready-made cafe with menu, tables and sample sales. No sign-up. Tap around: nothing you do here affects anyone else's real shop.",
+    "open": "Open the demo cafe",
+    "opening": "Opening…",
+    "failed": "The demo couldn't open. Please try again in a moment.",
+    "signedInWarning": "You're signed in to your own account on this device. Opening the demo signs you out first; sign back in afterwards.",
+    "resetNote": "The demo is shared and starts fresh every day, so anything you change is cleared by tomorrow.",
+    "try": {
+      "cashier": {
+        "title": "Cashier",
+        "text": "Open a table, add items, take payment, split the bill, print a receipt."
+      },
+      "qr": {
+        "title": "QR ordering",
+        "text": "Tables & QR: scan a table's code with your phone and order like a customer."
+      },
+      "kitchen": {
+        "title": "Kitchen & bar screens",
+        "text": "Open a screen on a tablet and watch orders arrive with a sound."
+      },
+      "members": {
+        "title": "Members & vouchers",
+        "text": "Find member 012-345 6701 at payment and use their voucher."
+      },
+      "split": {
+        "title": "Split, move, void",
+        "text": "Split by item or equally, move tables, void with a reason."
+      },
+      "reports": {
+        "title": "Reports",
+        "text": "A week of sample sales, best sellers and busy hours."
+      }
     }
   }
 }

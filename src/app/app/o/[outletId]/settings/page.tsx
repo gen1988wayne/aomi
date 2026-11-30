@@ -37,7 +37,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   if (error) throw error;
   const t = await getTranslations("settings");
   const isOwner = can(ctx.role, "staff.manage");
-  const sections = SECTIONS.filter((x) => x !== "staff" || isOwner);
+  const sections = SECTIONS.filter((x) => x !== "staff" || (isOwner && !ctx.business.isDemo));
 
   // Staff list (owners only): members + names (profiles) + login emails (admin).
   let staff: StaffRow[] = [];
@@ -138,7 +138,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         {section === "loyalty" ? (
           <LoyaltySection outletId={outletId} currency={o.currency === "USD" ? "USD" : "MYR"} initial={loyalty} vouchers={voucherTypes} />
         ) : null}
-        {section === "staff" && isOwner ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
+        {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection outletId={outletId} staff={staff} outlets={outlets} /> : null}
         {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm

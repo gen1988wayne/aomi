@@ -8,7 +8,8 @@ import { isRole, type Role } from "./roles";
 export type OutletContext = {
   userId: string;
   role: Role;
-  business: { id: string; name: string };
+  /** isDemo: the shared demo cafe (resets daily; staff logins and uploads are off). */
+  business: { id: string; name: string; isDemo: boolean };
   outlet: {
     id: string;
     name: string;
@@ -32,7 +33,7 @@ export const getOutletContext = cache(async (outletId: string): Promise<OutletCo
   const [{ data: outlet }, { data: member }] = await Promise.all([
     supabase
       .from("outlets")
-      .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name )")
+      .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name, is_demo )")
       .eq("id", outletId)
       .maybeSingle(),
     supabase.from("business_members").select("role, business_id").eq("user_id", user.id),
@@ -40,11 +41,11 @@ export const getOutletContext = cache(async (outletId: string): Promise<OutletCo
   if (!outlet) notFound();
   const membership = (member ?? []).find((m) => m.business_id === outlet.business_id);
   if (!membership || !isRole(membership.role)) notFound();
-  const biz = outlet.businesses as unknown as { id: string; name: string };
+  const biz = outlet.businesses as unknown as { id: string; name: string; is_demo?: boolean };
   return {
     userId: user.id,
     role: membership.role,
-    business: { id: biz.id, name: biz.name },
+    business: { id: biz.id, name: biz.name, isDemo: !!biz.is_demo },
     outlet: {
       id: outlet.id,
       name: outlet.name,

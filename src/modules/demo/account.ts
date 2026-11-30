@@ -1,0 +1,50 @@
+import "server-only";
+import { createHmac } from "node:crypto";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { hashPin } from "@/modules/members/auth";
+import { demoMenuPayload } from "./menu";
+
+/** The shared demo login. Its password is derived from a server secret and never shown. */
+export const DEMO_EMAIL = "demo@aomi-demo.my";
+/** PIN of the sample members (shown in the demo banner so visitors can try logging in). */
+export const DEMO_MEMBER_PIN = "1234";
+
+export const isDemoEmail = (email: string | null | undefined) => (email ?? "").toLowerCase() === DEMO_EMAIL;
+
+export function demoPassword(): string {
+  const s = process.env.MEMBER_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY;
+  if (!s) throw new Error("No secret for the demo account");
+  return createHmac("sha256", s).update("aomi-demo-login-v1").digest("base64url").slice(0, 32);
+}
+
+/** Make sure the demo login exists; returns its user id. */
+async function ensureDemoUser(): Promise<string> {
+  const admin = createAdminClient();
+  if (!admin) throw new Error("Server not configured");
+  // The demo business remembers its owner, so this is usually one quick lookup.
+  const { data: biz } = await admin.from("businesses").select("created_by").eq("is_demo", true).limit(1).maybeSingle();
+  if (biz?.created_by) return biz.created_by;
+  const created = await admin.auth.admin.createUser({ email: DEMO_EMAIL, password: demoPassword(), email_confirm: true, user_metadata: { display_name: "Demo" } });
+  if (created.data.user) return created.data.user.id;
+  for (let page = 1; page <= 20; page++) {
+    const { data } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+    const u = data.users.find((x) => isDemoEmail(x.email));
+    if (u) {
+      // Keep the password in step with the server secret.
+      await admin.auth.admin.updateUserById(u.id, { password: demoPassword() });
+      return u.id;
+    }
+    if (data.users.length < 200) break;
+  }
+  throw new Error("Could not create the demo account");
+}
+
+/** Today's demo cafe (built fresh the first time it's opened each day). Returns the outlet id. */
+export async function prepareDemo(): Promise<string> {
+  const admin = createAdminClient();
+  if (!admin) throw new Error("Server not configured");
+  const owner = await ensureDemoUser();
+  const { data, error } = await admin.rpc("reset_demo", { p_owner: owner, p_menu: demoMenuPayload(), p_pin_hash: hashPin(DEMO_MEMBER_PIN) });
+  if (error || !data) throw new Error(`Demo not ready: ${error?.message ?? "no outlet"}`);
+  return data as string;
+}

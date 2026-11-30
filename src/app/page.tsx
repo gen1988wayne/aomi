@@ -31,6 +31,9 @@ export default async function Home() {
             <Link href="/signup" className="btn min-h-14 rounded-[14px] text-lg">
               {t("getStarted")}
             </Link>
+            <Link href="/demo" className="btn btn-sec min-h-14 rounded-[14px] text-lg">
+              {t("tryDemo")}
+            </Link>
             <span className="text-sm text-muted">
               {t("haveAccount")}{" "}
               <Link href="/login" className="font-bold text-brand">

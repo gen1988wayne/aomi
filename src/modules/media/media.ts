@@ -20,6 +20,9 @@ export function newMediaPath(businessId: string, outletId: string, prefix: strin
 /** Public URL of a media file (null-safe). */
 export function mediaUrl(path: string | null | undefined): string | null {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!path || !base) return null;
+  if (!path) return null;
+  // Pictures shipped with the app (e.g. the demo cafe's /demo/latte.jpg).
+  if (/^\/demo\/[A-Za-z0-9_-]{1,80}\.(?:jpg|png|webp)$/.test(path)) return path;
+  if (!base) return null;
   return `${base}/storage/v1/object/public/${MEDIA_BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }

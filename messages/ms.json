@@ -8,7 +8,9 @@
     "close": "Tutup",
     "cancel": "Batal",
     "save": "Simpan",
-    "helpCentre": "Bantuan"
+    "helpCentre": "Bantuan",
+    "demoBanner": "Kafe demo: dikongsi dan diset semula setiap hari. Ahli contoh guna PIN {pin}.",
+    "demoSignup": "Cipta kafe percuma anda →"
   },
   "home": {
     "title": "Pesanan QR dan POS untuk perniagaan F&B anda",
@@ -20,7 +22,8 @@
     "shopSub": "AOMI Shop, akan datang",
     "getStarted": "Mula secara percuma",
     "haveAccount": "Sudah menggunakan AOMI?",
-    "signIn": "Log masuk"
+    "signIn": "Log masuk",
+    "tryDemo": "Cuba demo"
   },
   "auth": {
     "signInTitle": "Log masuk ke AOMI",
@@ -1534,6 +1537,41 @@
       "points": "Mata tidak cukup untuk ditolak.",
       "reason": "Sila beri sebab.",
       "failed": "Tidak dapat disimpan. Sila cuba lagi."
+    }
+  },
+  "demo": {
+    "title": "Cuba AOMI Eats",
+    "lead": "Buka kafe siap sedia dengan menu, meja dan contoh jualan. Tanpa daftar. Cuba sesuka hati: apa yang anda buat di sini tidak menjejaskan kedai sebenar sesiapa.",
+    "open": "Buka kafe demo",
+    "opening": "Membuka…",
+    "failed": "Demo tidak dapat dibuka. Sila cuba lagi sebentar.",
+    "signedInWarning": "Anda sedang log masuk ke akaun sendiri pada peranti ini. Membuka demo akan log keluar dahulu; log masuk semula selepas itu.",
+    "resetNote": "Demo ini dikongsi dan bermula semula setiap hari, jadi apa yang anda ubah akan hilang esok.",
+    "try": {
+      "cashier": {
+        "title": "Juruwang",
+        "text": "Buka meja, tambah item, terima bayaran, bahagi bil, cetak resit."
+      },
+      "qr": {
+        "title": "Pesanan QR",
+        "text": "Meja & QR: imbas kod meja dengan telefon dan pesan seperti pelanggan."
+      },
+      "kitchen": {
+        "title": "Skrin dapur & bar",
+        "text": "Buka skrin pada tablet dan lihat pesanan masuk dengan bunyi."
+      },
+      "members": {
+        "title": "Ahli & baucar",
+        "text": "Cari ahli 012-345 6701 semasa bayaran dan guna baucar mereka."
+      },
+      "split": {
+        "title": "Bahagi, pindah, batal",
+        "text": "Bahagi ikut item atau sama rata, pindah meja, batal dengan sebab."
+      },
+      "reports": {
+        "title": "Laporan",
+        "text": "Seminggu contoh jualan, item terlaris dan waktu sibuk."
+      }
     }
   }
 }

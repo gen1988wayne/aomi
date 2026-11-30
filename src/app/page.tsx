@@ -251,9 +251,9 @@ export default async function Home() {
               <Link href="/signup" className="btn min-h-14 rounded-[14px] px-6 text-lg">
                 {tHome("getStarted")}
               </Link>
-              <Link href="/demo" className="btn btn-sec min-h-14 rounded-[14px] px-6 text-lg">
-                {tHome("tryDemo")}
-              </Link>
+              <a href="#how" className="btn btn-sec min-h-14 rounded-[14px] px-6 text-lg">
+                {t("nav.howItWorks")}
+              </a>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-muted">
               {(["free", "noCard", "langs"] as const).map((k) => (
@@ -385,9 +385,6 @@ export default async function Home() {
               className="mt-7 inline-flex min-h-14 items-center rounded-[14px] bg-white px-7 text-lg font-bold text-[#1f1a17]"
             >
               {t("final.cta")}
-            </Link>
-            <Link href="/demo" className="mt-4 block font-bold underline underline-offset-4">
-              {tHome("tryDemo")} →
             </Link>
           </div>
         </Section>

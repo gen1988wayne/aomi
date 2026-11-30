@@ -1256,7 +1256,7 @@
         "kitchen": "Tiket dapur / bar",
         "mobile": "Dibawa staf, acara luar"
       },
-      "kitchenNote": "Pencetak dapur dan bar: pada skrin dapur tekan 🖨 Pencetak, sambungkan pencetak USB (tablet Android) atau Epson melalui Wi-Fi (juga iPad), dan hidupkan cetak automatik. Cetakan tanpa tablet (cetakan awan) akan datang.",
+      "kitchenNote": "Pencetak dapur dan bar: buka skrin dapur / bar pada tabletnya, tekan 🖨 Pencetak, pilih USB, Epson melalui LAN / Wi-Fi, atau RawBT (lihat jadual di atas) dan hidupkan cetak automatik. Cetakan tanpa tablet (cetakan awan) akan datang.",
       "group": {
         "shopee": "Mudah dibeli di Shopee",
         "pro": "Pencetak pro"
@@ -1269,7 +1269,24 @@
         "cloud": "Terbaik untuk dapur: akan mencetak pesanan sendiri melalui internet, tanpa tablet (cetakan awan akan datang).",
         "network": "Juga berfungsi pada iPad melalui Wi-Fi / LAN."
       },
-      "findHub": "Cari hab PD di Shopee"
+      "findHub": "Cari hab PD di Shopee",
+      "works": {
+        "title": "Pencetak mana yang berfungsi dengan tablet saya?",
+        "intro": "Juruwang dan skrin dapur / bar mencetak dengan cara yang sama: tablet yang memaparkan skrin itu menghantar tiket ke pencetaknya. Sediakan setiap tablet secara berasingan.",
+        "colHow": "Pencetak disambung melalui",
+        "colAndroid": "Tablet Android",
+        "colIpad": "iPad",
+        "usb": "Kabel USB ke tablet",
+        "epson": "Epson melalui kabel LAN atau Wi-Fi (router yang sama)",
+        "other": "Jenama lain (Xprinter, Zywell…) melalui kabel LAN atau Wi-Fi",
+        "bt": "Bluetooth",
+        "yes": "✓ Ya",
+        "viaRawbt": "✓ Dengan aplikasi percuma RawBT",
+        "no": "✗ Tidak",
+        "ipadNote": "iPad: Apple tidak membenarkan laman web menggunakan pencetak USB atau Bluetooth. Jika guna iPad, beli Epson yang ada LAN atau Wi-Fi (cth. TM-T82X, TM-m30). Xprinter belum boleh mencetak dari iPad (akan datang dengan cetakan awan).",
+        "lanNote": "Pencetak dapur atau bar dengan kabel LAN: pasang kabel ke router, bukan ke tablet. Tablet dapur hanya perlu guna Wi-Fi yang sama. Tiada kabel antara tablet dan pencetak.",
+        "awakeNote": "Untuk cetak automatik, biarkan skrin dapur / bar terbuka pada tabletnya, skrin sentiasa hidup dan tablet sedang dicas."
+      }
     },
     "pin": {
       "title": "PIN pengurus",

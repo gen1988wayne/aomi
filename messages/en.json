@@ -1256,7 +1256,7 @@
         "kitchen": "Kitchen / bar tickets",
         "mobile": "Carried by staff, outdoor events"
       },
-      "kitchenNote": "Kitchen and bar printers: on the kitchen screen tap 🖨 Printer, connect a USB printer (Android tablet) or an Epson on Wi-Fi (also iPad), and switch on auto-print. Printing without any tablet (cloud printing) is coming.",
+      "kitchenNote": "Kitchen and bar printers: open the kitchen / bar screen on its tablet, tap 🖨 Printer, choose USB, Epson on LAN / Wi-Fi, or RawBT (see the table above) and switch on auto-print. Printing without any tablet (cloud printing) is coming.",
       "group": {
         "shopee": "Easy to buy on Shopee",
         "pro": "Pro printers"
@@ -1269,7 +1269,24 @@
         "cloud": "Best for kitchens: will print orders by itself over the internet, no tablet needed (cloud printing coming soon).",
         "network": "Also works on iPad over Wi-Fi / LAN."
       },
-      "findHub": "Find a PD hub on Shopee"
+      "findHub": "Find a PD hub on Shopee",
+      "works": {
+        "title": "Which printer works with my tablet?",
+        "intro": "The cashier and the kitchen / bar screen print the same way: the tablet showing the screen sends the ticket to its printer. Set up each tablet on its own.",
+        "colHow": "Printer connects by",
+        "colAndroid": "Android tablet",
+        "colIpad": "iPad",
+        "usb": "USB cable into the tablet",
+        "epson": "Epson on LAN cable or Wi-Fi (same router)",
+        "other": "Other brands (Xprinter, Zywell…) on LAN cable or Wi-Fi",
+        "bt": "Bluetooth",
+        "yes": "✓ Yes",
+        "viaRawbt": "✓ With the free RawBT app",
+        "no": "✗ No",
+        "ipadNote": "iPad: Apple doesn't let web pages use USB or Bluetooth printers. With iPads, buy an Epson that has LAN or Wi-Fi (e.g. TM-T82X, TM-m30). An Xprinter can't print from an iPad yet (coming with cloud printing).",
+        "lanNote": "Kitchen or bar printer on a LAN cable: plug the cable into the router, not into the tablet. The kitchen tablet only needs to be on the same Wi-Fi. No cable between tablet and printer.",
+        "awakeNote": "For auto-print, keep the kitchen / bar screen open on its tablet, with the screen on and the tablet charging."
+      }
     },
     "pin": {
       "title": "Manager PIN",

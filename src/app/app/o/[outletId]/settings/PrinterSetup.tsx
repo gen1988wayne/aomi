@@ -245,6 +245,47 @@ export function PrinterSetup({ currency, info }: { currency: CurrencyCode; info:
         ) : null}
       </section>
 
+      {/* Which connection works on which tablet (cashier and kitchen alike) */}
+      <section className="card flex flex-col gap-3" data-testid="printer-works">
+        <h2 className="text-lg font-bold">{t("works.title")}</h2>
+        <p className="m-0 text-sm text-muted">{t("works.intro")}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="text-left text-[13px] text-muted">
+                <th className="border-b border-line px-2 py-2">{t("works.colHow")}</th>
+                <th className="border-b border-line px-2 py-2">{t("works.colAndroid")}</th>
+                <th className="border-b border-line px-2 py-2">{t("works.colIpad")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  ["usb", "yes", "no"],
+                  ["epson", "yes", "yes"],
+                  ["other", "viaRawbt", "no"],
+                  ["bt", "viaRawbt", "no"],
+                ] as const
+              ).map(([row, android, ipad]) => (
+                <tr key={row}>
+                  <td className="border-b border-line px-2 py-2 font-semibold">{t(`works.${row}`)}</td>
+                  {[android, ipad].map((v, i) => (
+                    <td key={i} className={`border-b border-line px-2 py-2 font-semibold ${v === "no" ? "text-bad" : "text-ok"}`}>
+                      {t(`works.${v}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm">
+          <li>{t("works.ipadNote")}</li>
+          <li>{t("works.lanNote")}</li>
+          <li>{t("works.awakeNote")}</li>
+        </ul>
+      </section>
+
       {/* Set-up wizard: pick the connection, then follow the pictures */}
       <section ref={wizard} className="card flex scroll-mt-28 flex-col gap-3">
         <h2 className="text-lg font-bold">{t("setupTitle")}</h2>

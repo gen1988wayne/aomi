@@ -1256,7 +1256,7 @@
         "kitchen": "厨房 / 吧台单",
         "mobile": "员工随身携带、户外活动"
       },
-      "kitchenNote": "厨房和吧台打印机：在厨房屏幕上点 🖨 打印机，连接 USB 打印机（安卓平板）或 Wi-Fi 的 Epson（iPad 也可以），然后打开自动打印。完全不需要平板的云打印即将推出。",
+      "kitchenNote": "厨房和吧台打印机：在平板上打开厨房 / 吧台屏幕，点 🖨 打印机，选择 USB、网线 / Wi-Fi 的 Epson 或 RawBT（见上面的表格），然后打开自动打印。完全不需要平板的云打印即将推出。",
       "group": {
         "shopee": "Shopee 容易买到",
         "pro": "专业打印机"
@@ -1269,7 +1269,24 @@
         "cloud": "最适合厨房：将能自己通过网络打印订单，不需要平板（云打印即将推出）。",
         "network": "也可在 iPad 上通过 Wi-Fi / LAN 使用。"
       },
-      "findHub": "在 Shopee 找 PD 扩展坞"
+      "findHub": "在 Shopee 找 PD 扩展坞",
+      "works": {
+        "title": "哪种打印机适合我的平板？",
+        "intro": "收银台和厨房 / 吧台屏幕的打印方式相同：显示该屏幕的平板把单子发送到它的打印机。每台平板需要分别设置。",
+        "colHow": "打印机连接方式",
+        "colAndroid": "安卓平板",
+        "colIpad": "iPad",
+        "usb": "USB 线接到平板",
+        "epson": "Epson 用网线或 Wi-Fi（同一个路由器）",
+        "other": "其他品牌（Xprinter、Zywell…）用网线或 Wi-Fi",
+        "bt": "蓝牙",
+        "yes": "✓ 可以",
+        "viaRawbt": "✓ 用免费的 RawBT 应用",
+        "no": "✗ 不行",
+        "ipadNote": "iPad：苹果不允许网页使用 USB 或蓝牙打印机。用 iPad 的话，请买带网口或 Wi-Fi 的 Epson（例如 TM-T82X、TM-m30）。Xprinter 暂时无法从 iPad 打印（云打印推出后可以）。",
+        "lanNote": "厨房或吧台打印机用网线：网线插到路由器，不是插到平板。厨房平板只要连同一个 Wi-Fi 就可以，平板和打印机之间不需要线。",
+        "awakeNote": "要自动打印，请让厨房 / 吧台屏幕一直在平板上打开，屏幕保持亮着，平板保持充电。"
+      }
     },
     "pin": {
       "title": "经理密码",

@@ -37,7 +37,7 @@ select public.member_join(:'biz', :'outlet', '+60123456789', 'Ali', null, 'x', t
 reset role;
 
 -- Server: Ali joins (gets the welcome voucher); the same phone can't join twice
-select public.member_join(:'biz', :'outlet', '+60123456789', 'Ali', (current_date - interval '30 years')::date, 'scrypt$hash', true) as ali \gset
+select public.member_join(:'biz', :'outlet', '+60123456789', 'Ali', ((now() at time zone 'Asia/Kuala_Lumpur')::date - interval '30 years')::date, 'scrypt$hash', true) as ali \gset
 \set ON_ERROR_STOP 0
 select public.member_join(:'biz', :'outlet', '+60123456789', 'Ali 2', null, 'scrypt$hash', false);
 \set ON_ERROR_STOP 1

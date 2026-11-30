@@ -27,14 +27,19 @@ export const getAdmin = cache(async (): Promise<Admin | null> => {
     : null;
 });
 
-/** For admin pages: sign in first; anyone who isn't on the AOMI team gets a 404. */
+/**
+ * For admin pages: sign in first. A signed-in login that isn't on the AOMI
+ * team goes to /admin-access (it shows which email is signed in, so a wrong
+ * login is easy to spot); a team member without the role gets a 404.
+ */
 export async function requireAdmin(
   action: AdminAction = "view",
 ): Promise<Admin> {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/admin");
   const admin = await getAdmin();
-  if (!admin || !adminCan(admin.role, action)) notFound();
+  if (!admin) redirect("/admin-access");
+  if (!adminCan(admin.role, action)) notFound();
   return admin;
 }
 

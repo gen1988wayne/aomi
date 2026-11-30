@@ -2182,5 +2182,11 @@
   "suspended": {
     "title": "Perniagaan ini digantung sementara",
     "text": "Pasukan AOMI telah menggantung akaun ini, jadi juruwang dan pesanan pelanggan dimatikan buat sementara. Tiada apa dipadam. Sila hubungi sokongan AOMI untuk aktifkan semula."
+  },
+  "adminAccess": {
+    "title": "Log masuk ini tidak boleh buka AOMI Admin",
+    "signedInAs": "Anda log masuk sebagai",
+    "text": "AOMI Admin hanya untuk pasukan AOMI. Jika anda buka kafe demo dalam pelayar ini, anda log masuk dengan akaun demo. Log keluar dan log masuk dengan akaun AOMI anda sendiri. Jika ini akaun anda sendiri, ia belum ditambah ke pasukan AOMI.",
+    "switch": "Log keluar dan log masuk dengan akaun lain"
   }
 }

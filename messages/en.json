@@ -2182,5 +2182,11 @@
   "suspended": {
     "title": "This business is paused",
     "text": "The AOMI team has paused this account, so the cashier and customer ordering are off for now. Nothing has been deleted. Please contact AOMI support to turn it back on."
+  },
+  "adminAccess": {
+    "title": "This login can't open AOMI Admin",
+    "signedInAs": "You are signed in as",
+    "text": "AOMI Admin is only for the AOMI team. If you opened the demo cafe in this browser, you are signed in with the demo login. Sign out and log in with your own AOMI account. If this is your own account, it hasn't been added to the AOMI team yet.",
+    "switch": "Sign out and log in with another account"
   }
 }

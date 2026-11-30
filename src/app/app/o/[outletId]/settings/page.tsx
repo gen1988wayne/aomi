@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
-import { ADDONS, ALL_IN_PRO, FREE_PLAN, TRIAL_DAYS, type AddonId } from "@/config/pricing";
+import { ADDONS, ALL_IN_PRO, FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS, type AddonId } from "@/config/pricing";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { bpToPercent } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
@@ -165,7 +165,9 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
               <div key={k} className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
                 <div>
                   <b>{t(`plan.addons.${k}`)}</b>
-                  <div className="text-sm text-muted">{t("plan.perMonth", { price: `RM${(ADDONS[k].monthly.MYR ?? 0) / 100}` })}</div>
+                  <div className="text-sm text-muted">
+                    {ADDONS[k].monthly ? t("plan.perMonth", { price: `RM${(ADDONS[k].monthly?.MYR ?? 0) / 100}` }) : t("plan.proOnly")}
+                  </div>
                 </div>
                 <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${active.has(k) || active.has("all_in_pro") ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}>
                   {active.has(k) || active.has("all_in_pro") ? t("plan.on") : t("plan.off")}
@@ -174,7 +176,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             ))}
             <div className="rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
               {t("plan.allInPrice", { month: `RM${ALL_IN_PRO.monthly.MYR / 100}`, year: `RM${ALL_IN_PRO.yearly.MYR / 100}`, usd: `USD ${(ALL_IN_PRO.monthly.USD / 100).toFixed(2)}` })}{" "}
-              {t("plan.trial", { days: TRIAL_DAYS })}
+              {t("plan.trial", { days: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS })}
             </div>
             <p className="m-0 text-sm text-muted">{t("plan.soon")}</p>
           </section>

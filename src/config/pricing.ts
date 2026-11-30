@@ -16,28 +16,40 @@ export type AddonId =
 
 export type Price = Partial<Record<CurrencyCode, Minor>>;
 
+/** Free trial for each single add-on. */
 export const TRIAL_DAYS = 14;
+/** Free trial for the All-in Pro Plan. */
+export const PRO_TRIAL_DAYS = 30;
 
 export const FREE_PLAN = {
   maxTables: 5,
   reportHistoryDays: 31,
 } as const;
 
-export const ADDONS: Record<AddonId, { monthly: Price }> = {
-  unlimited_tables: { monthly: { MYR: 1500 } },
-  takeaway: { monthly: { MYR: 1500 } },
-  crm_vouchers: { monthly: { MYR: 2000 } },
-  unlimited_history: { monthly: { MYR: 1000 } },
-  staff_management: { monthly: { MYR: 1000 } },
-  remove_branding: { monthly: { MYR: 1000 } },
-  custom_domain: { monthly: { MYR: 1500 } },
+/** monthly: null = not sold on its own, only inside the All-in Pro Plan. */
+export const ADDONS: Record<AddonId, { monthly: Price | null }> = {
+  unlimited_tables: { monthly: { MYR: 1500, USD: 390 } },
+  takeaway: { monthly: { MYR: 1500, USD: 390 } },
+  crm_vouchers: { monthly: null }, // All-in Pro only
+  unlimited_history: { monthly: { MYR: 1000, USD: 290 } },
+  staff_management: { monthly: { MYR: 1000, USD: 290 } },
+  remove_branding: { monthly: { MYR: 1000, USD: 290 } },
+  custom_domain: { monthly: { MYR: 1500, USD: 390 } },
 };
 
 export const ALL_IN_PRO = {
   monthly: { MYR: 5900, USD: 1490 } satisfies Price,
-  yearly: { MYR: 59000 } satisfies Price,
+  yearly: { MYR: 59000, USD: 14900 } satisfies Price,
   includes: Object.keys(ADDONS) as AddonId[],
 } as const;
+
+/** Add-ons that can be bought one by one (the rest come only with All-in Pro). */
+export const SINGLE_ADDONS = (Object.keys(ADDONS) as AddonId[]).filter((id) => ADDONS[id].monthly !== null);
+/** Add-ons that come only with All-in Pro. */
+export const PRO_ONLY_ADDONS = (Object.keys(ADDONS) as AddonId[]).filter((id) => ADDONS[id].monthly === null);
+
+/** Currencies the public price list can be shown in (USD prices are drafts). */
+export const PRICING_CURRENCIES: readonly CurrencyCode[] = ["MYR", "USD"];
 
 /** Founding offer idea: first 50 businesses, 30% off for life. */
 export const FOUNDING_OFFER = { slots: 50, discountBp: 3000 } as const;

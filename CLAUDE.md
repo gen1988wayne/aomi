@@ -151,3 +151,4 @@ Founding offer idea: first 50 cafes 30% off for life.
 - Money: integer sen/cents everywhere, rates in basis points; logic lives in `src/modules/money` with tests.
 - Shared modules live in `src/modules/*`; product screens in `src/app`.
 - Every tenant table gets RLS policies plus tests in `supabase/tests/rls_test.sql` (`npm run test:db`).
+- Pricing (30 Nov 2026): **CRM & vouchers is All-in Pro only** (not sold as a single add-on). **All-in Pro has a 30-day free trial**; single add-ons keep 14 days. Both live in `src/config/pricing.ts` (`PRO_TRIAL_DAYS`, `ADDONS[...].monthly = null`).

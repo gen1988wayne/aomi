@@ -14,6 +14,10 @@ export type MenuItem = {
   photoPath: string | null;
   soldOut: boolean;
   sort: number;
+  /** Cashier only: price before a happy-hour discount (set while one applies). */
+  basePrice?: number;
+  /** Cashier only: outside its category's menu hours (staff can still sell it). */
+  notNow?: boolean;
 };
 
 export async function loadMenu(outletId: string): Promise<{ categories: Category[]; items: MenuItem[] }> {

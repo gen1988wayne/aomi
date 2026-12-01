@@ -7,6 +7,7 @@ import { signOut } from "@/app/actions";
 import { createClient } from "@/lib/supabase/server";
 import { SetupChecklist } from "@/components/SetupChecklist";
 import { tabsFor, type OwnerTab } from "@/components/owner-tabs";
+import { isCrewOnlyEmail } from "@/modules/admin/roles";
 import { mediaUrl } from "@/modules/media/media";
 import { formatMoney } from "@/modules/money";
 import { loadSetupFacts } from "@/modules/setup/data";
@@ -19,6 +20,8 @@ const TILE_ICON: Record<OwnerTab, string> = { cashier: "🧾", menu: "📋", tab
 export default async function OwnerHome() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/app");
+  // AOMI crew logins have no café: send them to the crew console.
+  if (isCrewOnlyEmail(user.email)) redirect("/crew");
   const businesses = await listMyBusinesses(user.id);
   if (businesses.length === 0) redirect("/onboarding");
 

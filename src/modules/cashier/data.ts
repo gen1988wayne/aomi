@@ -1,5 +1,6 @@
 import "server-only";
 import { loadCashierPickups, type CashierPickup } from "@/modules/pickup/data";
+import { loadLowFeedback, type FeedbackRow } from "@/modules/feedback/data";
 import { createClient } from "@/lib/supabase/server";
 import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
 import type { OpenOrder } from "./view";
@@ -82,6 +83,8 @@ export type CashierData = {
   scannerPhones?: number;
   /** QR orders waiting for staff to accept them (Staff confirm new QR orders), oldest first. */
   qrWaiting?: QrWaiting[];
+  /** Low customer ratings (1–2 stars) from the last 2 hours, to fix while they're still here. */
+  lowFeedback?: FeedbackRow[];
 };
 
 export const BILL_COLUMNS =
@@ -138,7 +141,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
   const callsSince = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, waiting] = await Promise.all([
+  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, lowFeedback, waiting] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -155,6 +158,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("table_calls").select("id, table_label, kind, created_at").eq("outlet_id", outletId).is("done_at", null).gte("created_at", callsSince).order("created_at"),
     loadCashierPickups(db, outletId),
     db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+    loadLowFeedback(db, outletId),
     db.from("qr_pending").select("id, table_label, lines, subtotal, created_at").eq("outlet_id", outletId).is("decided_at", null).gte("created_at", callsSince).order("created_at"),
   ]);
   const qrWaiting = await toQrWaiting(db, waiting.data ?? []);
@@ -206,6 +210,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     pickups,
     scannerPhones: phones.count ?? 0,
     qrWaiting,
+    lowFeedback,
   };
 }
 

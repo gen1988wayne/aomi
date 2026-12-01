@@ -8,7 +8,7 @@ import { addScannerPhone, removeScannerPhone, setPhoneScanner } from "./actions"
 export type ScannerRow = { id: string; name: string; link: string; svg: string; lastSeenAt: string | null };
 
 /** Settings → Phone scanner: switch it on/off, pair cafe phones with a QR, remove them. */
-export function ScannerSection({ outletId, on, phones }: { outletId: string; on: boolean; phones: ScannerRow[] }) {
+export function ScannerSection({ outletId, on, phones, now }: { outletId: string; on: boolean; phones: ScannerRow[]; now: string }) {
   const t = useTranslations("settings.scanner");
   const ts = useTranslations("settings");
   const f = useFormatter();
@@ -64,7 +64,7 @@ export function ScannerSection({ outletId, on, phones }: { outletId: string; on:
               <div className="flex min-w-0 grow flex-col gap-1.5">
                 <b>📱 {p.name}</b>
                 <span className="text-[13px] text-muted">
-                  {p.lastSeenAt ? t("lastUsed", { when: f.relativeTime(new Date(p.lastSeenAt)) }) : t("notUsed")}
+                  {p.lastSeenAt ? t("lastUsed", { when: f.relativeTime(new Date(p.lastSeenAt), new Date(now)) }) : t("notUsed")}
                 </span>
                 <span className="text-[13px] text-muted">{t("pairHint")}</span>
                 <div className="flex flex-wrap gap-2">

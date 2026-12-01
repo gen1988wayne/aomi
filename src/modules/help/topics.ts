@@ -21,6 +21,7 @@ export type HelpTopic = {
 export const HELP_TOPICS: HelpTopic[] = [
   { id: "getting-started", group: "start", steps: 5, screen: "menu", related: ["menu", "tables", "printer"] },
   { id: "menu", group: "start", steps: 5, screen: "menu", related: ["bulk-upload", "customer-qr"] },
+  { id: "menu-times", group: "setup", steps: 4, screen: "menu", related: ["menu", "customer-qr"] },
   { id: "bulk-upload", group: "start", steps: 4, screen: "menu", related: ["menu"] },
   { id: "tables", group: "start", steps: 4, screen: "tables", related: ["customer-qr", "cashier"] },
   { id: "cashier", group: "daily", steps: 5, screen: "cashier", related: ["payment", "cancel-void", "move-table"] },
@@ -31,6 +32,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "shift", group: "daily", steps: 5, screen: "cashier", related: ["reports", "payment"] },
   { id: "customer-qr", group: "daily", steps: 4, screen: "tables", related: ["tables", "features"] },
   { id: "kitchen", group: "daily", steps: 6, screen: "kitchen", related: ["customer-qr", "cashier"] },
+  { id: "feedback", group: "setup", steps: 4, screen: "settings?s=feedback", related: ["reports", "customer-qr"] },
   { id: "queue-display", group: "setup", steps: 4, screen: "kitchen", related: ["kitchen", "cashier"] },
   { id: "reports", group: "daily", steps: 4, screen: "reports", related: ["shift"] },
   { id: "offline", group: "daily", steps: 3, screen: "cashier", related: ["printer"] },
@@ -55,6 +57,7 @@ export const SETTINGS_HELP: Record<string, string> = {
   features: "features",
   loyalty: "members",
   pickup: "pickup",
+  feedback: "feedback",
   scanner: "phone-scanner",
   staff: "staff",
   pin: "staff",

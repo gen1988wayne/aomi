@@ -1,7 +1,12 @@
+import { redirect } from "next/navigation";
 import { TopBar } from "@/components/TopBar";
+import { isCrewOnlyEmail } from "@/modules/admin/roles";
+import { getCurrentUser } from "@/modules/tenancy/data";
 import { OnboardingForm } from "./OnboardingForm";
 
-export default function OnboardingPage() {
+export default async function OnboardingPage() {
+  // AOMI crew logins have no café to set up.
+  if (isCrewOnlyEmail((await getCurrentUser())?.email)) redirect("/crew");
   return (
     <>
       <TopBar />

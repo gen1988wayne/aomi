@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
   // Pickup payment screenshots are uploaded through a server action (shrunk in the browser first).
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
   // The service worker must always be re-checked so updates reach tablets.
+  // The AOMI team console moved from /admin to /crew.
+  async redirects() {
+    return [
+      { source: "/admin", destination: "/crew", permanent: false },
+      { source: "/admin/:path*", destination: "/crew/:path*", permanent: false },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

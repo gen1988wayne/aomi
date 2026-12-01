@@ -11,6 +11,8 @@ import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { ReportsView } from "./ReportsView";
 import { ShiftList } from "./ShiftList";
+import { FeedbackPanel } from "./FeedbackPanel";
+import { loadFeedback } from "@/modules/feedback/data";
 
 export default async function ReportsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/reports">) {
   const { outletId } = await params;
@@ -25,7 +27,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   // Start of the first day: today's local midnight minus (days - 1) days.
   const since = new Date(Date.parse(startOfToday(ctx.outlet.timezone)) - (days.length - 1) * 24 * 3600 * 1000).toISOString();
   const db = (await createClient())!;
-  const [{ bills, historyLimited }, { data: o }, { data: shifts }] = await Promise.all([
+  const [{ bills, historyLimited }, { data: o }, { data: shifts }, feedback] = await Promise.all([
     loadReportBills(outletId, since),
     db.from("outlets").select("payment_methods").eq("id", outletId).single(),
     db
@@ -36,9 +38,12 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
       .gte("closed_at", since)
       .order("closed_at", { ascending: false })
       .limit(60),
+    loadFeedback(db, outletId, since),
   ]);
   const summary = summarize(bills, ctx.outlet.timezone, days);
   const t = await getTranslations("reports");
+  const tt = await getTranslations("tables");
+  const tableName = (l: string) => (/^\d+$/.test(l) ? tt("tableN", { n: l }) : l);
   return (
     <div style={{ "--chart": chartColor(ctx.outlet.brandColor, ctx.outlet.theme) } as CSSProperties}>
       <ScreenHead title={t("title")} topic="reports" outlet={outletId} />
@@ -53,6 +58,9 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
         methods={(o?.payment_methods as PaymentMethod[]) ?? []}
         historyLimited={historyLimited}
       />
+      <div className="mt-3.5">
+        <FeedbackPanel summary={feedback.summary} recent={feedback.recent} googleClicks={feedback.googleClicks} tableName={tableName} />
+      </div>
       <div className="mt-3.5">
         <ShiftList
           outletId={outletId}

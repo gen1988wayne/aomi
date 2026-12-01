@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
 import { DEMO_PAY_QR } from "@/modules/demo/menu";
+import { cleanReviewUrl } from "@/modules/feedback/feedback";
 import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
 import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
@@ -280,4 +281,16 @@ export async function removeScannerPhone(outletId: string, id: string): Promise<
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
   const { error } = await g.db.from("scanner_devices").delete().eq("id", id).eq("outlet_id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+// ------------------------------------------------------------------ feedback & Google reviews
+/** Feedback on/off and the cafe's Google review link. */
+export async function saveFeedbackSettings(outletId: string, input: { on: boolean; googleUrl: string }): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const url = cleanReviewUrl(String(input?.googleUrl ?? ""));
+  if (url === "invalid" || typeof input?.on !== "boolean") return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("outlets").update({ google_review_url: url }).eq("id", outletId);
+  if (error) return { ok: false, error: "failed" };
+  return saveOutletOptions(g.db, outletId, { feedback: input.on });
 }

@@ -3266,7 +3266,147 @@ grant select, delete on public.queue_displays to authenticated;
 grant insert (business_id, outlet_id, name, show) on public.queue_displays to authenticated;
 grant update (name, show) on public.queue_displays to authenticated;
 
--- ===== 20261213000024_member_pin_attempts.sql =====
+-- ===== 20261213000024_crew.sql =====
+-- AOMI Crew: the AOMI team logs in at /crew (not the café login). The founder
+-- has full access and creates crew logins (crew ID + temporary password),
+-- choosing exactly what each crew member may do. Server only (service role).
+
+alter table public.platform_admins
+  add column is_founder boolean not null default false,
+  -- Tick boxes: view, plans, features, suspend, notes, audit, pricing. The founder has everything.
+  add column permissions text[] not null default '{view}',
+  add column display_name text check (char_length(display_name) <= 60),
+  -- Short login name, e.g. "ali" (crew created by the founder). Null for logins that use an email.
+  add column crew_id text unique check (crew_id ~ '^[a-z0-9][a-z0-9._-]{2,29}$'),
+  add column disabled_at timestamptz,
+  add column must_change_password boolean not null default false,
+  add column failed_logins integer not null default 0,
+  add column locked_until timestamptz,
+  add column last_login_at timestamptz;
+
+alter table public.platform_admins add constraint platform_admins_permissions_check
+  check (permissions <@ array['view', 'plans', 'features', 'suspend', 'notes', 'audit', 'pricing']::text[]);
+
+-- Existing team: super admins become founders (full access); support and viewer keep what they could do.
+update public.platform_admins set is_founder = true, permissions = array['view', 'plans', 'features', 'suspend', 'notes', 'audit', 'pricing'] where role = 'super';
+update public.platform_admins set permissions = array['view', 'plans', 'features', 'suspend', 'notes', 'audit'] where role = 'support';
+update public.platform_admins set permissions = array['view'] where role = 'viewer';
+
+-- The old role column is kept for history but no longer decides access.
+alter table public.platform_admins alter column role set default 'viewer';
+
+-- ===== 20261214000025_feedback.sql =====
+-- Customer feedback after payment, with a link to the cafe's Google review page.
+-- Customers rate 1–5 stars from their phone (table QR page after paying, or a
+-- counter feedback link). Happy customers are invited to post on Google; anyone
+-- can leave a private note for the owner. Written by the server only.
+
+alter table public.outlets add column google_review_url text
+  check (google_review_url is null or (google_review_url ~ '^https://[^[:space:]]+$' and char_length(google_review_url) between 12 and 300));
+grant update (google_review_url) on public.outlets to authenticated;
+
+create table public.feedback (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  bill_id uuid references public.bills (id) on delete set null,
+  table_label text check (char_length(table_label) <= 40),
+  rating integer not null check (rating between 1 and 5),
+  comment text not null default '' check (char_length(comment) <= 500),
+  contact text not null default '' check (char_length(contact) <= 80),
+  -- table: from the table QR page after paying · link: the counter feedback link
+  source text not null check (source in ('table', 'link')),
+  opened_google boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index feedback_outlet_idx on public.feedback (outlet_id, created_at desc);
+create unique index feedback_bill_once on public.feedback (bill_id) where bill_id is not null;
+
+alter table public.feedback enable row level security;
+create policy feedback_select on public.feedback for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+revoke all on public.feedback from anon, authenticated;
+grant select on public.feedback to authenticated;
+
+-- Server only: save a rating (one per bill; at most 30 per outlet in 10 minutes).
+create function public.submit_feedback(p_outlet uuid, p_bill uuid, p_table_label text, p_rating integer, p_comment text, p_contact text, p_source text)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_id uuid;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  if p_bill is not null and not exists (select 1 from public.bills where id = p_bill and outlet_id = p_outlet) then
+    raise exception 'Unknown bill' using errcode = 'P0001', hint = 'invalid';
+  end if;
+  if (select count(*) from public.feedback where outlet_id = p_outlet and created_at > now() - interval '10 minutes') >= 30 then
+    raise exception 'Too many' using errcode = 'P0001', hint = 'rate';
+  end if;
+  insert into public.feedback (business_id, outlet_id, bill_id, table_label, rating, comment, contact, source)
+  values (v_business, p_outlet, p_bill, nullif(left(btrim(coalesce(p_table_label, '')), 40), ''), p_rating,
+          left(btrim(coalesce(p_comment, '')), 500), left(btrim(coalesce(p_contact, '')), 80), case when p_source = 'table' then 'table' else 'link' end)
+  on conflict (bill_id) where bill_id is not null do update set
+    rating = excluded.rating,
+    comment = case when excluded.comment <> '' then excluded.comment else public.feedback.comment end,
+    contact = case when excluded.contact <> '' then excluded.contact else public.feedback.contact end
+  returning id into v_id;
+  return v_id;
+end $$;
+revoke execute on function public.submit_feedback(uuid, uuid, text, integer, text, text, text) from public, anon, authenticated;
+grant execute on function public.submit_feedback(uuid, uuid, text, integer, text, text, text) to service_role;
+
+-- ===== 20261215000026_menu_times.sql =====
+-- Menus by time of day and happy-hour pricing.
+-- A category can be limited to some days and hours (e.g. Breakfast 07:00–11:00).
+-- A promotion takes a % off the item price in chosen categories on chosen days
+-- and hours (e.g. Happy hour: drinks 20% off, Mon–Fri 15:00–17:00).
+-- Days: 0 = Sunday … 6 = Saturday. Times are the outlet's local time;
+-- an end time earlier than the start runs past midnight.
+
+create function public.valid_days(d smallint[]) returns boolean
+language sql immutable set search_path = '' as $$
+  select d is null or (cardinality(d) between 1 and 7 and d <@ array[0, 1, 2, 3, 4, 5, 6]::smallint[]);
+$$;
+
+alter table public.menu_categories
+  add column available_days smallint[] check (public.valid_days(available_days)),
+  add column available_from time,
+  add column available_to time,
+  add constraint menu_categories_hours_check check ((available_from is null) = (available_to is null) and (available_from is null or available_from <> available_to));
+
+create table public.promotions (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  name_ms text not null default '' check (char_length(name_ms) <= 40),
+  name_zh text not null default '' check (char_length(name_zh) <= 40),
+  -- 2000 = 20% off the item price (options keep their price)
+  percent_off_bp integer not null check (percent_off_bp between 100 and 9000),
+  -- null = every category
+  category_ids uuid[],
+  days smallint[] not null default array[0, 1, 2, 3, 4, 5, 6]::smallint[] check (public.valid_days(days)),
+  start_time time not null,
+  end_time time not null check (end_time <> start_time),
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index promotions_outlet_idx on public.promotions (outlet_id);
+
+create trigger promotions_tenant before insert or update on public.promotions
+  for each row execute function public.check_menu_tenant();
+
+alter table public.promotions enable row level security;
+create policy promotions_select on public.promotions for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy promotions_write on public.promotions for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.promotions from anon;
+grant select, insert, update, delete on public.promotions to authenticated;
+
+-- ===== 20261216000027_member_pin_attempts.sql =====
 -- Member PIN sign-in: count the attempt BEFORE the PIN is checked, in one
 -- atomic UPDATE. Previously the server read pin_fails, checked the PIN and
 -- wrote pin_fails + 1 back, so many sign-ins sent at the same moment all saw
@@ -3292,7 +3432,7 @@ end $$;
 revoke execute on function public.member_pin_attempt(uuid, integer, integer) from public, anon, authenticated;
 grant execute on function public.member_pin_attempt(uuid, integer, integer) to service_role;
 
--- ===== 20261213000025_user_by_email.sql =====
+-- ===== 20261216000028_user_by_email.sql =====
 -- Find a login's id by email in one indexed lookup. The server used to page
 -- through every user (200 at a time, giving up after a few thousand), so
 -- adding an existing person as staff would start failing as AOMI grows.
@@ -3305,7 +3445,7 @@ $$;
 revoke execute on function public.auth_user_id_by_email(text) from public, anon, authenticated;
 grant execute on function public.auth_user_id_by_email(text) to service_role;
 
--- ===== 20261213000026_manual_discount.sql =====
+-- ===== 20261216000029_manual_discount.sql =====
 -- Manual discount at the till: % or amount off the subtotal (before service
 -- charge and SST, like a voucher), with a reason. Cashiers and waiters need a
 -- manager's PIN (owners and managers don't). Recorded on the bill: who
@@ -3460,7 +3600,7 @@ end $$;
 revoke execute on function public.pay_bill_member(uuid, uuid, text, jsonb, boolean, text, integer, uuid, text, text, integer, text, text) from public, anon;
 grant execute on function public.pay_bill_member(uuid, uuid, text, jsonb, boolean, text, integer, uuid, text, text, integer, text, text) to authenticated;
 
--- ===== 20261213000027_qr_confirm.sql =====
+-- ===== 20261216000030_qr_confirm.sql =====
 -- Staff confirm new QR orders (Settings → Features, off by default).
 --
 -- A table's QR link never changes, so someone who scanned it once (or has a

@@ -545,6 +545,22 @@
         "s2": "在电视或平板的浏览器打开屏幕链接（或扫描二维码），设为全屏。点一下屏幕开启声音。",
         "s3": "厨房点「完成」时，订单号码会以大大的绿色数字移到「已完成，请取餐」，并响提示音。号码印在顾客收据上，也显示在顾客手机上。",
         "s4": "顾客取餐后，在厨房屏幕点「已上菜」，号码就会从电视消失。已完成的号码 30 分钟后也会自动消失。"
+      },
+      "feedback": {
+        "title": "反馈与 Google 评价",
+        "summary": "顾客付款后评分。满意的邀请到 Google，不满意的私下告诉你。",
+        "s1": "设置 → 反馈：开启「邀请顾客反馈」，贴上你的 Google 评价链接（Google 商家资料 → 索取评价 → 复制链接）。",
+        "s2": "桌子的账单付清后，顾客手机会显示「一切都还好吗？」和 5 颗星。外带顾客可以扫描柜台反馈二维码。",
+        "s3": "4–5 星：大大的「在 Google 给我们评价」按钮。1–3 星：先私下留言给你（按 Google 规定，仍会提供 Google 选项）。",
+        "s4": "1–2 星时收银台会响提醒并显示桌号和留言，让员工及时处理。报表显示平均分、各星数量和每条留言。"
+      },
+      "menu-times": {
+        "title": "菜单时段与欢乐时光",
+        "summary": "早餐只在早上显示，欢乐时光自动降价。",
+        "s1": "菜单页面 → 菜单时段：在分类旁点「更改」，开启「只在特定时间」，选择星期和时间，然后保存。",
+        "s2": "时段外该分类会从二维码菜单和自取中消失。收银台会显示为灰色的「非供应时段」，但仍然可以卖。",
+        "s3": "菜单页面 → 欢乐时光与促销 → 添加促销：名称、折扣 %、分类（不选 = 全部）、星期和时间。",
+        "s4": "促销期间，二维码菜单、收银台、自取和收据的价格会自动降低。顾客会看到划掉的原价和显示结束时间的横幅。"
       }
     }
   },
@@ -660,7 +676,48 @@
     },
     "photo": "照片",
     "removePhoto": "移除照片",
-    "uploading": "上传中…"
+    "uploading": "上传中…",
+    "times": {
+      "hoursTitle": "菜单时段",
+      "hoursHint": "让分类只在特定时间显示，例如早餐 07:00–11:00。时段外会从二维码菜单和自取中隐藏；收银台仍然可以卖。",
+      "noCategories": "请先在菜单添加分类。",
+      "allDay": "全天，每天",
+      "change": "更改",
+      "limited": "只在特定时间",
+      "days": "星期",
+      "from": "从",
+      "to": "到",
+      "everyDay": "每天",
+      "weekdays": "周一至周五",
+      "weekends": "周六至周日",
+      "day": {
+        "0": "日",
+        "1": "一",
+        "2": "二",
+        "3": "三",
+        "4": "四",
+        "5": "五",
+        "6": "六"
+      },
+      "promoTitle": "欢乐时光与促销",
+      "promoHint": "在指定时间给品项打折，例如平日 15:00–17:00 饮料 8 折。二维码菜单、收银台和收据的价格会自动改变。",
+      "addPromo": "添加促销",
+      "noPromos": "还没有促销。",
+      "allItems": "全部品项",
+      "active": "开启",
+      "promoName": "名称",
+      "promoNamePh": "例如：欢乐时光",
+      "percent": "折扣 %",
+      "which": "哪些分类",
+      "noneMeansAll": "不选 = 全部品项。",
+      "promoRule": "折扣只算在品项价格上，加料保持原价。两个促销重叠时用折扣较大的。结束时间早于开始时间表示跨过午夜。",
+      "save": "保存",
+      "cancel": "取消",
+      "delete": "删除",
+      "saved": "已保存。",
+      "deleted": "已删除。",
+      "failed": "保存失败，请再试一次。"
+    }
   },
   "tables": {
     "title": "桌号与二维码",
@@ -747,6 +804,10 @@
     "waiterCalled": "已通知店员，很快会有人到您的桌前。",
     "billRequested": "已通知店员，账单马上送到。",
     "memberButton": "⭐ 会员",
+    "feedbackAsk": "已付款，谢谢！一切都还好吗？",
+    "feedbackStars": "{n} 星",
+    "feedbackLater": "稍后再说",
+    "promoLine": "{name}：{pct}% 折扣至 {until}",
     "held": "订单已发送，店员会马上确认。",
     "heldWaiting": "等待店员确认",
     "heldRejected": "未被接受，请询问店员"
@@ -1127,6 +1188,11 @@
       "accepted": "自取订单已接受并发送到厨房。收据在「今日已付」里。",
       "rejected": "自取订单已拒绝，顾客已收到通知。"
     },
+    "feedback": {
+      "counter": "柜台",
+      "seen": "已看到"
+    },
+    "notNow": "非供应时段",
     "discount": {
       "title": "折扣",
       "add": "添加折扣",
@@ -1175,7 +1241,8 @@
       "features": "功能",
       "loyalty": "会员奖励",
       "pickup": "自取",
-      "scanner": "手机扫描器"
+      "scanner": "手机扫描器",
+      "feedback": "反馈"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -1557,6 +1624,10 @@
         "name": "手机扫描器",
         "hint": "用店里的手机为收银台扫描会员卡和优惠券。"
       },
+      "feedback": {
+        "name": "付款后的反馈",
+        "hint": "顾客为用餐评分；满意的邀请到 Google。"
+      },
       "confirmQr": {
         "name": "店员确认新的扫码订单",
         "hint": "防止不在店里的人恶作剧下单：每部手机的第一张订单会在收银屏幕等待店员接受。之后同一部手机可直接下单到厨房，直到账单付清。"
@@ -1671,6 +1742,24 @@
       "removeConfirm": "确定移除",
       "added": "已添加手机，请用那部手机扫描二维码。",
       "removed": "已移除手机，它的链接已失效。"
+    },
+    "feedback": {
+      "title": "付款后的反馈",
+      "hint": "付款后，顾客在桌子二维码页面（或柜台反馈链接）为这次用餐评分。",
+      "on": "邀请顾客反馈",
+      "how1": "满意的顾客（4–5 ★）会看到在 Google 评价的按钮。",
+      "how2": "不满意的顾客（1–3 ★）可以先私下留言给你。1–2 ★ 时收银台会收到提醒，员工可以马上处理。",
+      "how3": "在报表里查看平均分和每条留言。",
+      "googleTitle": "你的 Google 评价链接",
+      "googleHint": "满意的顾客会去这里写评价。",
+      "googleLabel": "Google 评价链接",
+      "googleFind": "在 Google 商家资料里找：登录后在 Google 搜索你的店名 →「索取评价」→ 复制链接。看起来像 https://g.page/r/…/review。",
+      "googleRule": "Google 的规定：每位顾客都必须可以自由在 Google 评价。AOMI 会先给不满意的顾客私下留言，再显示较小的「或在 Google 评价」链接，让你符合规定。",
+      "linkTitle": "柜台反馈链接",
+      "linkHint": "给外带和柜台顾客：把这个二维码印在小卡片上，或把链接加到收据底部。",
+      "copy": "复制链接",
+      "copied": "已复制",
+      "open": "打开"
     }
   },
   "reports": {
@@ -1729,6 +1818,14 @@
       "voided": "已作废",
       "split": "分单",
       "discount": "折扣"
+    },
+    "feedback": {
+      "title": "顾客反馈",
+      "none": "这段期间还没有评分。请在 设置 → 反馈 开启。",
+      "count": "{n} 个评分",
+      "google": "{n} 人打开了 Google 评价",
+      "counterLink": "柜台链接",
+      "contact": "联系方式：{contact}"
     }
   },
   "shift": {
@@ -2125,18 +2222,17 @@
     }
   },
   "admin": {
-    "title": "AOMI 后台",
+    "title": "AOMI Crew",
     "nav": {
       "overview": "总览",
       "businesses": "商家",
       "audit": "操作记录",
-      "team": "AOMI 团队",
+      "team": "Crew",
       "plans": "方案与价格"
     },
     "roles": {
-      "super": "超级管理员",
-      "support": "客服",
-      "viewer": "只读"
+      "founder": "创始人",
+      "crew": "Crew"
     },
     "overview": {
       "title": "总览",
@@ -2237,6 +2333,7 @@
         "moveTable": "换桌",
         "shifts": "交班",
         "phoneScanner": "手机扫描器",
+        "feedback": "反馈",
         "confirmQr": "店员确认新的扫码订单"
       },
       "account": "账户",
@@ -2269,30 +2366,105 @@
         "team_set": "已添加 / 更改 AOMI 团队成员",
         "team_remove": "已移除 AOMI 团队成员",
         "plans_set": "方案与价格已更改",
-        "team_reset2fa": "两步登录已重置"
+        "team_reset2fa": "两步登录已重置",
+        "crew_login": "Crew 登录",
+        "crew_create": "已建立 crew 登录",
+        "crew_update": "已更改 crew 权限",
+        "crew_disable": "已停用 crew 登录",
+        "crew_enable": "已启用 crew 登录",
+        "crew_resetPassword": "已重置 crew 密码",
+        "crew_reset2fa": "已重置 crew 两步登录",
+        "crew_remove": "已移除 crew",
+        "crew_changePassword": "Crew 更改了自己的密码"
       }
     },
     "team": {
-      "title": "AOMI 团队",
-      "hint": "可以进入 AOMI 后台的人。每个人只给需要的最小权限。",
-      "roleHint": {
-        "super": "全部功能，包括这个团队名单",
-        "support": "管理商家：方案、开关、停用、备注",
-        "viewer": "只能查看，不能更改"
-      },
+      "title": "AOMI crew",
+      "hint": "为每位 crew 建立登录，并勾选他们可以做的事。他们在 /crew/login 用 Crew ID 登录，设置自己的密码，再设置两步登录。",
       "you": "你",
-      "role": "角色",
-      "remove": "移除",
-      "email": "对方 AOMI 登录邮箱",
-      "add": "加入团队",
-      "addHint": "对方需要先有 AOMI 账号：请他们用这个邮箱在 AOMI 网站注册。",
-      "added": "已加入 AOMI 团队。",
-      "saved": "角色已更改。",
-      "removed": "已从 AOMI 团队移除。",
+      "founder": "创始人",
+      "founderAll": "全部权限（创始人）",
+      "disabled": "已停用",
+      "locked": "锁定 15 分钟",
       "twoStepOn": "已开启两步",
       "twoStepOff": "未设置两步",
+      "crewIdIs": "Crew ID：{id}",
+      "lastLogin": "上次登录 {when}",
+      "neverLoggedIn": "从未登录",
+      "edit": "修改权限",
+      "resetPassword": "重置密码",
       "reset2fa": "重置两步登录",
-      "reset2faDone": "已重置两步登录。对方下次登录时会设置新的验证器。"
+      "disable": "停用",
+      "enable": "启用",
+      "remove": "移除",
+      "removeConfirm": "确定移除",
+      "newPasswordHint": "把这个新的临时密码交给对方，下次登录时他们会设置自己的密码。",
+      "setPassword": "设置密码",
+      "tempPassword": "临时密码",
+      "addTitle": "添加 crew",
+      "name": "名字",
+      "namePh": "例如：Ali Hassan",
+      "crewId": "Crew ID",
+      "crewIdRule": "3–30 个字符：小写字母、数字、点、短横或下划线（例如 ali、mei.ling）。",
+      "create": "建立 crew 登录",
+      "presets": "快速选择：",
+      "preset": {
+        "viewer": "只读",
+        "support": "客服",
+        "sales": "销售",
+        "manager": "经理"
+      },
+      "perm": {
+        "view": {
+          "name": "查看商家",
+          "hint": "总览、商家列表和详情（一定开启）"
+        },
+        "plans": {
+          "name": "方案与附加功能",
+          "hint": "给试用、开关附加功能"
+        },
+        "features": {
+          "name": "功能开关",
+          "hint": "帮店家更改功能开关"
+        },
+        "suspend": {
+          "name": "停用商家",
+          "hint": "暂停或重新启用店家"
+        },
+        "notes": {
+          "name": "内部备注",
+          "hint": "在商家上写备注"
+        },
+        "audit": {
+          "name": "操作记录",
+          "hint": "查看大家改了什么"
+        },
+        "pricing": {
+          "name": "方案与价格",
+          "hint": "更改价格和执行方案"
+        }
+      },
+      "handOver": "已建立 crew 登录。请当面或用 WhatsApp 交给对方：",
+      "handOverLink": "登录网址",
+      "handOverHint": "对方第一次登录时必须更改密码，然后用验证器应用设置两步登录。",
+      "created": "已建立 crew 登录。",
+      "saved": "已保存。",
+      "reset2faDone": "已重置两步登录，对方下次登录时设置新的验证器。",
+      "passwordResetDone": "新的临时密码：{password}",
+      "disabledDone": "已停用 crew 登录。",
+      "enabledDone": "已启用 crew 登录。",
+      "removed": "已从 crew 移除。",
+      "errors": {
+        "notAllowed": "只有创始人可以管理 crew。",
+        "invalid": "请检查名字和 Crew ID。",
+        "crewIdTaken": "这个 Crew ID 已被使用，请换一个。",
+        "password": "密码至少需要 10 个字符。",
+        "founder": "创始人不能在这里更改。",
+        "self": "不能更改自己的权限。",
+        "notFound": "找不到，请刷新页面。",
+        "failed": "保存失败，请再试一次。"
+      },
+      "generate": "生成密码"
     },
     "errors": {
       "notAllowed": "你的角色不能做这个操作。",
@@ -2340,12 +2512,6 @@
   "suspended": {
     "title": "这个商家已暂停",
     "text": "AOMI 团队已暂停这个账户，收银和顾客点单暂时关闭。资料没有被删除。请联系 AOMI 客服重新启用。"
-  },
-  "adminAccess": {
-    "title": "这个登录不能进入 AOMI 后台",
-    "signedInAs": "你目前登录的是",
-    "text": "AOMI 后台只限 AOMI 团队使用。如果你在这个浏览器打开过示范店，你现在登录的是示范账号。请登出，再用你自己的 AOMI 账号登录。如果这就是你自己的账号，表示它还没有被加入 AOMI 团队。",
-    "switch": "登出并用其他账号登录"
   },
   "legal": {
     "privacyLink": "隐私政策",
@@ -2550,7 +2716,7 @@
   "adminMfa": {
     "setupTitle": "设置两步登录",
     "verifyTitle": "输入 6 位数验证码",
-    "signedInAs": "AOMI 后台 ·",
+    "signedInAs": "AOMI Crew ·",
     "otherAccount": "登出并使用其他账号",
     "step1": "在手机安装验证器应用：Google Authenticator 或 Microsoft Authenticator（免费）。",
     "step2": "在应用里点 +，选择扫描二维码，扫描下面的二维码。",
@@ -2562,7 +2728,7 @@
     "turnOn": "开启并继续",
     "continue": "继续",
     "checking": "检查中…",
-    "lostPhone": "手机丢了？请另一位超级管理员重置你的两步登录（AOMI 团队页面）。",
+    "lostPhone": "手机丢了？请创始人重置你的两步登录。",
     "errors": {
       "notReady": "这个项目还没开启两步登录。在 Supabase：Authentication → Multi-Factor → 开启 Authenticator app (TOTP)，然后刷新。",
       "noFactor": "这个登录没有验证器，请刷新页面设置。",
@@ -2605,5 +2771,68 @@
     "tapForSound": "点一下屏幕开启声音",
     "removed": "这个屏幕已被移除，请在「厨房」页面重新配对。",
     "footer": "你的订单号码在收据和手机上。"
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "团队后台 · 非店家使用",
+    "staffOnly": "仅限 AOMI 团队。店家请在 AOMI 网站登录。",
+    "login": {
+      "title": "AOMI Crew 登录",
+      "login": "Crew ID",
+      "loginPh": "例如：ali（创始人可用邮箱）",
+      "password": "密码",
+      "submit": "登录",
+      "checking": "检查中…",
+      "forgot": "忘记密码？请创始人帮你重置。",
+      "notCrewSignedIn": "你目前在 AOMI 登录的是 {email}，这不是 crew 账号。请在下面用你的 Crew ID 登录。",
+      "errors": {
+        "invalid": "请输入 Crew ID（3–30 个字母或数字）和密码。",
+        "wrong": "Crew ID 或密码错误。",
+        "locked": "密码错误太多次，这个 Crew ID 被锁定 15 分钟。忘记密码请找创始人。",
+        "disabled": "这个 crew 账号已停用，请找创始人。",
+        "notCrew": "这个账号不属于 AOMI crew。",
+        "failed": "登录失败，请再试一次。"
+      }
+    },
+    "password": {
+      "title": "欢迎，{name}！请设置你自己的密码",
+      "hint": "你用了创始人给的临时密码登录。请设置只有你知道的新密码（至少 10 个字符）。",
+      "new": "新密码",
+      "again": "再输入一次",
+      "save": "保存并继续",
+      "saving": "保存中…",
+      "errors": {
+        "short": "至少需要 10 个字符。",
+        "mismatch": "两次输入的密码不一样。",
+        "failed": "保存失败，请再试一次。"
+      }
+    }
+  },
+  "feedback": {
+    "rateLabel": "你的评分",
+    "stars": "{n} 星",
+    "question": "这次用餐体验如何？",
+    "tapStar": "点星星评分",
+    "thanksHappy": "谢谢！很高兴你喜欢。",
+    "googleAsk": "如果你愿意在 Google 分享，我们会非常感激，这能帮助更多人找到我们。",
+    "googleButton": "在 Google 给我们评价",
+    "googleSmall": "或在 Google 评价",
+    "commentOptional": "想对我们说些什么吗？（可选）",
+    "send": "发送",
+    "sentHappy": "谢谢，已收到你的留言！",
+    "sorry": "很抱歉这次体验不好。",
+    "whatWrong": "哪里做得不好？只有店主会看到。",
+    "contact": "你的电话或邮箱（可选，需要回复时）",
+    "contactPh": "例如：012-345 6789",
+    "sendPrivate": "发送给店主",
+    "privateNote": "私密：这会发给店主，不会发到 Google。",
+    "sentUnhappy": "谢谢你告诉我们，店主会看到。",
+    "backToMenu": "返回菜单",
+    "errors": {
+      "invalid": "出了点问题，请再试一次。",
+      "off": "现在不提供反馈。",
+      "tooMany": "目前留言太多，请几分钟后再试。",
+      "failed": "发送失败，请检查网络再试。"
+    }
   }
 }

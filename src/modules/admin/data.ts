@@ -355,8 +355,15 @@ export async function loadAudit(
 
 export type TeamMember = {
   userId: string;
-  email: string;
-  role: string;
+  /** Login shown to the founder: the crew ID, or the email for email logins. */
+  login: string;
+  crewId: string | null;
+  name: string;
+  isFounder: boolean;
+  permissions: string[];
+  disabled: boolean;
+  lockedUntil: string | null;
+  lastLoginAt: string | null;
   createdAt: string;
   /** Has a verified authenticator app (two-step login). */
   twoStep: boolean;
@@ -365,21 +372,30 @@ export type TeamMember = {
 export async function loadTeam(): Promise<TeamMember[]> {
   const { data } = await db()
     .from("platform_admins")
-    .select("user_id, role, created_at")
+    .select("user_id, is_founder, permissions, display_name, crew_id, disabled_at, locked_until, last_login_at, created_at")
     .order("created_at");
-  const emails = await emailsFor((data ?? []).map((r) => r.user_id));
+  const rows = data ?? [];
+  const emails = await emailsFor(rows.filter((r) => !r.crew_id).map((r) => r.user_id));
   const twoStep = new Map<string, boolean>();
   await Promise.all(
-    (data ?? []).map(async (r) => {
+    rows.map(async (r) => {
       const { data: f } = await db().auth.admin.mfa.listFactors({ userId: r.user_id });
       twoStep.set(r.user_id, (f?.factors ?? []).some((x) => x.status === "verified"));
     }),
   );
-  return (data ?? []).map((r) => ({
-    userId: r.user_id,
-    email: emails.get(r.user_id) ?? "",
-    role: r.role,
-    createdAt: r.created_at,
-    twoStep: twoStep.get(r.user_id) ?? false,
-  }));
+  return rows
+    .map((r) => ({
+      userId: r.user_id,
+      login: r.crew_id ?? emails.get(r.user_id) ?? "",
+      crewId: r.crew_id,
+      name: r.display_name ?? "",
+      isFounder: r.is_founder,
+      permissions: r.permissions ?? [],
+      disabled: !!r.disabled_at,
+      lockedUntil: r.locked_until && new Date(r.locked_until) > new Date() ? r.locked_until : null,
+      lastLoginAt: r.last_login_at,
+      createdAt: r.created_at,
+      twoStep: twoStep.get(r.user_id) ?? false,
+    }))
+    .sort((x, y) => Number(y.isFounder) - Number(x.isFounder));
 }

@@ -46,7 +46,7 @@ export default async function KitchenTab({ params }: PageProps<"/app/o/[outletId
       <ScreenHead title={t("title")} topic="kitchen" outlet={outletId} />
       <div className="flex flex-col gap-5">
         <KitchenSetup outletId={outletId} screens={cards} categories={cats.data ?? []} canEdit={can(ctx.role, "outlet.settings")} />
-        <QueueSetup outletId={outletId} displays={queueCards} canEdit={can(ctx.role, "outlet.settings")} />
+        <QueueSetup outletId={outletId} displays={queueCards} canEdit={can(ctx.role, "outlet.settings")} now={new Date().toISOString()} />
       </div>
     </>
   );

@@ -545,6 +545,22 @@
         "s2": "Pada TV atau tablet, buka pautan paparan di pelayar (atau imbas kod QR) dan tetapkan skrin penuh. Tekan skrin sekali untuk hidupkan bunyi.",
         "s3": "Bila dapur tekan Sedia, nombor pesanan pindah ke \"Sedia, sila ambil\" dalam nombor hijau besar dan bunyi berbunyi. Nombor ada pada resit dan telefon pelanggan.",
         "s4": "Bila pelanggan ambil, tekan Dihidang pada skrin dapur dan nombor hilang dari TV. Nombor sedia juga hilang sendiri selepas 30 minit."
+      },
+      "feedback": {
+        "title": "Maklum balas dan ulasan Google",
+        "summary": "Pelanggan menilai lawatan selepas bayar. Yang gembira dijemput ke Google, yang tidak gembira memberitahu anda secara peribadi.",
+        "s1": "Tetapan → Maklum balas: hidupkan \"Minta maklum balas\" dan tampal pautan ulasan Google anda (Profil Perniagaan Google → Minta ulasan → Salin pautan).",
+        "s2": "Selepas bil meja dibayar, telefon pelanggan memaparkan \"Bagaimana semuanya?\" dengan 5 bintang. Pelanggan bungkus boleh imbas QR maklum balas kaunter.",
+        "s3": "4–5 bintang: butang besar \"Beri ulasan di Google\". 1–3 bintang: mesej peribadi kepada anda dahulu (Google masih ditawarkan, seperti dikehendaki Google).",
+        "s4": "1–2 bintang membunyikan amaran pada juruwang dengan meja dan komen, supaya staf boleh perbaiki. Laporan memaparkan purata, kiraan bintang dan setiap komen."
+      },
+      "menu-times": {
+        "title": "Waktu menu dan happy hour",
+        "summary": "Papar sarapan pada waktu pagi sahaja, dan turunkan harga secara automatik semasa happy hour.",
+        "s1": "Tab Menu → Waktu menu: tekan Ubah di sebelah kategori, hidupkan \"Pada waktu tertentu sahaja\", pilih hari dan waktu, dan Simpan.",
+        "s2": "Di luar waktu itu kategori hilang dari menu QR dan ambil sendiri. Juruwang melihatnya kelabu sebagai \"Bukan sekarang\" tetapi masih boleh menjualnya.",
+        "s3": "Tab Menu → Happy hour & promosi → Tambah promosi: nama, % diskaun, kategori (tiada = semua), hari dan waktu.",
+        "s4": "Semasa promosi, harga turun sendiri di menu QR, juruwang, ambil sendiri dan resit. Pelanggan melihat harga lama dipotong dan sepanduk dengan waktu tamat."
       }
     }
   },
@@ -660,7 +676,48 @@
     },
     "photo": "Gambar",
     "removePhoto": "Buang gambar",
-    "uploading": "Memuat naik…"
+    "uploading": "Memuat naik…",
+    "times": {
+      "hoursTitle": "Waktu menu",
+      "hoursHint": "Papar kategori pada waktu tertentu sahaja, cth. Sarapan 07:00–11:00. Di luar waktunya ia disembunyikan dari menu QR dan ambil sendiri; juruwang masih boleh menjualnya.",
+      "noCategories": "Tambah kategori pada menu dahulu.",
+      "allDay": "Sepanjang hari, setiap hari",
+      "change": "Ubah",
+      "limited": "Pada waktu tertentu sahaja",
+      "days": "Hari",
+      "from": "Dari",
+      "to": "Hingga",
+      "everyDay": "setiap hari",
+      "weekdays": "Isn–Jum",
+      "weekends": "Sab–Ahd",
+      "day": {
+        "0": "Ahd",
+        "1": "Isn",
+        "2": "Sel",
+        "3": "Rab",
+        "4": "Kha",
+        "5": "Jum",
+        "6": "Sab"
+      },
+      "promoTitle": "Happy hour & promosi",
+      "promoHint": "Potong % harga item pada waktu tertentu, cth. minuman 20% diskaun hari bekerja 15:00–17:00. Harga berubah sendiri di menu QR, juruwang dan resit.",
+      "addPromo": "Tambah promosi",
+      "noPromos": "Belum ada promosi.",
+      "allItems": "semua item",
+      "active": "Hidup",
+      "promoName": "Nama",
+      "promoNamePh": "cth. Happy hour",
+      "percent": "% diskaun",
+      "which": "Kategori mana",
+      "noneMeansAll": "Tiada dipilih = semua item.",
+      "promoRule": "Diskaun pada harga item; tambahan kekal harganya. Jika dua promosi bertindih, yang lebih besar digunakan. Waktu tamat lebih awal dari mula bermaksud melepasi tengah malam.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Padam",
+      "saved": "Disimpan.",
+      "deleted": "Dipadam.",
+      "failed": "Gagal disimpan. Sila cuba lagi."
+    }
   },
   "tables": {
     "title": "Meja & QR",
@@ -747,6 +804,10 @@
     "waiterCalled": "Kami sudah beritahu staf. Seseorang akan datang ke meja anda sebentar lagi.",
     "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa.",
     "memberButton": "⭐ Ahli",
+    "feedbackAsk": "Sudah dibayar, terima kasih! Bagaimana semuanya?",
+    "feedbackStars": "{n} bintang",
+    "feedbackLater": "Bukan sekarang",
+    "promoLine": "{name}: {pct}% diskaun hingga {until}",
     "held": "Pesanan dihantar. Staf kami akan mengesahkannya sebentar lagi.",
     "heldWaiting": "Menunggu staf",
     "heldRejected": "Tidak diterima, sila tanya staf kami"
@@ -1127,6 +1188,11 @@
       "accepted": "Ambil sendiri diterima dan dihantar ke dapur. Resit ada dalam Dibayar hari ini.",
       "rejected": "Ambil sendiri ditolak. Pelanggan sudah dimaklumkan."
     },
+    "feedback": {
+      "counter": "Kaunter",
+      "seen": "Dilihat"
+    },
+    "notNow": "Bukan sekarang",
     "discount": {
       "title": "Diskaun",
       "add": "Tambah diskaun",
@@ -1175,7 +1241,8 @@
       "features": "Ciri",
       "loyalty": "Kesetiaan",
       "pickup": "Ambil sendiri",
-      "scanner": "Pengimbas telefon"
+      "scanner": "Pengimbas telefon",
+      "feedback": "Maklum balas"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1557,6 +1624,10 @@
         "name": "Pengimbas telefon",
         "hint": "Guna telefon kafe untuk imbas kad ahli dan baucar untuk juruwang."
       },
+      "feedback": {
+        "name": "Maklum balas selepas bayar",
+        "hint": "Pelanggan menilai lawatan; yang gembira dijemput ke Google."
+      },
       "confirmQr": {
         "name": "Staf sahkan pesanan QR baharu",
         "hint": "Menghalang pesanan main-main daripada orang yang tiada di kafe: pesanan pertama dari sesebuah telefon menunggu di skrin juruwang sehingga staf menerimanya. Selepas itu, telefon yang sama boleh memesan terus ke dapur sehingga bil dibayar."
@@ -1671,6 +1742,24 @@
       "removeConfirm": "Ya, buang",
       "added": "Telefon ditambah. Imbas QR dengan telefon itu.",
       "removed": "Telefon dibuang. Pautannya tidak berfungsi lagi."
+    },
+    "feedback": {
+      "title": "Maklum balas selepas bayar",
+      "hint": "Selepas bayar, pelanggan menilai lawatan dari halaman QR meja (atau pautan maklum balas kaunter).",
+      "on": "Minta maklum balas",
+      "how1": "Pelanggan gembira (4–5 ★) nampak butang untuk beri ulasan di Google.",
+      "how2": "Pelanggan tidak gembira (1–3 ★) boleh hantar mesej peribadi dahulu. Juruwang dapat amaran untuk 1–2 ★ supaya staf boleh perbaiki segera.",
+      "how3": "Lihat purata dan setiap komen dalam Laporan.",
+      "googleTitle": "Pautan ulasan Google anda",
+      "googleHint": "Tempat pelanggan gembira menulis ulasan.",
+      "googleLabel": "Pautan ulasan Google",
+      "googleFind": "Cari dalam Profil Perniagaan Google: cari nama kafe di Google semasa log masuk → \"Minta ulasan\" → Salin pautan. Ia seperti https://g.page/r/…/review.",
+      "googleRule": "Peraturan Google: setiap pelanggan mesti bebas memberi ulasan di Google. AOMI menunjukkan mesej peribadi dahulu kepada pelanggan tidak gembira, dengan pautan kecil \"Atau beri ulasan di Google\", supaya anda patuh peraturan.",
+      "linkTitle": "Pautan maklum balas kaunter",
+      "linkHint": "Untuk pelanggan bungkus dan kaunter: cetak QR ini pada kad kecil atau tambah pautan pada nota kaki resit.",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "open": "Buka"
     }
   },
   "reports": {
@@ -1729,6 +1818,14 @@
       "voided": "Dibatalkan",
       "split": "Pecah",
       "discount": "Diskaun"
+    },
+    "feedback": {
+      "title": "Maklum balas pelanggan",
+      "none": "Belum ada penilaian dalam tempoh ini. Hidupkan maklum balas di Tetapan → Maklum balas.",
+      "count": "{n} penilaian",
+      "google": "{n} membuka ulasan Google",
+      "counterLink": "Pautan kaunter",
+      "contact": "Hubungi: {contact}"
     }
   },
   "shift": {
@@ -2125,18 +2222,17 @@
     }
   },
   "admin": {
-    "title": "AOMI Admin",
+    "title": "AOMI Crew",
     "nav": {
       "overview": "Ringkasan",
       "businesses": "Perniagaan",
       "audit": "Log audit",
-      "team": "Pasukan AOMI",
+      "team": "Crew",
       "plans": "Pelan & harga"
     },
     "roles": {
-      "super": "Super admin",
-      "support": "Sokongan",
-      "viewer": "Pemerhati"
+      "founder": "Pengasas",
+      "crew": "Crew"
     },
     "overview": {
       "title": "Ringkasan",
@@ -2237,6 +2333,7 @@
         "moveTable": "Pindah meja",
         "shifts": "Tutup syif",
         "phoneScanner": "Pengimbas telefon",
+        "feedback": "Maklum balas",
         "confirmQr": "Staf sahkan pesanan QR baharu"
       },
       "account": "Akaun",
@@ -2269,30 +2366,105 @@
         "team_set": "Ahli pasukan AOMI ditambah / diubah",
         "team_remove": "Ahli pasukan AOMI dibuang",
         "plans_set": "Pelan & harga diubah",
-        "team_reset2fa": "Log masuk dua langkah diset semula"
+        "team_reset2fa": "Log masuk dua langkah diset semula",
+        "crew_login": "Crew log masuk",
+        "crew_create": "Log masuk crew dibuat",
+        "crew_update": "Akses crew diubah",
+        "crew_disable": "Log masuk crew dimatikan",
+        "crew_enable": "Log masuk crew dihidupkan",
+        "crew_resetPassword": "Kata laluan crew diset semula",
+        "crew_reset2fa": "2 langkah crew diset semula",
+        "crew_remove": "Crew dibuang",
+        "crew_changePassword": "Crew tukar kata laluan sendiri"
       }
     },
     "team": {
-      "title": "Pasukan AOMI",
-      "hint": "Orang yang boleh buka AOMI Admin. Beri setiap orang peranan paling kecil yang diperlukan.",
-      "roleHint": {
-        "super": "semua, termasuk senarai pasukan ini",
-        "support": "urus perniagaan: pelan, suis, gantung, nota",
-        "viewer": "lihat sahaja, tidak boleh ubah"
-      },
+      "title": "Crew AOMI",
+      "hint": "Buat log masuk untuk setiap crew dan tanda apa yang mereka boleh buat. Mereka log masuk di /crew/login dengan ID crew, pilih kata laluan sendiri, kemudian sediakan log masuk dua langkah.",
       "you": "anda",
-      "role": "Peranan",
-      "remove": "Buang",
-      "email": "E-mel log masuk AOMI mereka",
-      "add": "Tambah ke pasukan",
-      "addHint": "Mereka perlu ada log masuk AOMI dahulu: minta mereka daftar di laman AOMI dengan e-mel ini.",
-      "added": "Ditambah ke pasukan AOMI.",
-      "saved": "Peranan diubah.",
-      "removed": "Dibuang dari pasukan AOMI.",
+      "founder": "Pengasas",
+      "founderAll": "Akses penuh (pengasas)",
+      "disabled": "Dimatikan",
+      "locked": "Disekat 15 min",
       "twoStepOn": "2 langkah aktif",
       "twoStepOff": "2 langkah belum disediakan",
+      "crewIdIs": "ID crew: {id}",
+      "lastLogin": "log masuk terakhir {when}",
+      "neverLoggedIn": "belum pernah log masuk",
+      "edit": "Ubah akses",
+      "resetPassword": "Set semula kata laluan",
       "reset2fa": "Set semula 2 langkah",
-      "reset2faDone": "Log masuk dua langkah diset semula. Mereka sediakan pengesah baharu pada log masuk seterusnya."
+      "disable": "Matikan",
+      "enable": "Hidupkan",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "newPasswordHint": "Beri mereka kata laluan sementara baharu ini. Mereka pilih sendiri pada log masuk seterusnya.",
+      "setPassword": "Tetapkan kata laluan",
+      "tempPassword": "Kata laluan sementara",
+      "addTitle": "Tambah crew",
+      "name": "Nama",
+      "namePh": "cth. Ali Hassan",
+      "crewId": "ID crew",
+      "crewIdRule": "3–30 aksara: huruf kecil, nombor, titik, sengkang atau garis bawah (cth. ali, mei.ling).",
+      "create": "Buat log masuk crew",
+      "presets": "Pilih cepat:",
+      "preset": {
+        "viewer": "Pemerhati",
+        "support": "Sokongan",
+        "sales": "Jualan",
+        "manager": "Pengurus"
+      },
+      "perm": {
+        "view": {
+          "name": "Lihat perniagaan",
+          "hint": "Ringkasan, senarai dan butiran perniagaan (sentiasa aktif)"
+        },
+        "plans": {
+          "name": "Pelan & tambahan",
+          "hint": "Beri percubaan, hidup/matikan tambahan"
+        },
+        "features": {
+          "name": "Suis ciri",
+          "hint": "Ubah suis kafe untuk membantu mereka"
+        },
+        "suspend": {
+          "name": "Gantung perniagaan",
+          "hint": "Gantung atau aktifkan semula kafe"
+        },
+        "notes": {
+          "name": "Nota dalaman",
+          "hint": "Tulis nota pada perniagaan"
+        },
+        "audit": {
+          "name": "Log audit",
+          "hint": "Lihat apa yang semua orang ubah"
+        },
+        "pricing": {
+          "name": "Pelan & harga",
+          "hint": "Ubah harga dan Kuatkuasakan pelan"
+        }
+      },
+      "handOver": "Log masuk crew dibuat. Beri ini kepada mereka secara bersemuka atau WhatsApp:",
+      "handOverLink": "Log masuk di",
+      "handOverHint": "Mereka mesti tukar kata laluan pada log masuk pertama, kemudian sediakan log masuk dua langkah dengan aplikasi pengesah.",
+      "created": "Log masuk crew dibuat.",
+      "saved": "Disimpan.",
+      "reset2faDone": "Log masuk dua langkah diset semula. Mereka sediakan pengesah baharu pada log masuk seterusnya.",
+      "passwordResetDone": "Kata laluan sementara baharu: {password}",
+      "disabledDone": "Log masuk crew dimatikan.",
+      "enabledDone": "Log masuk crew dihidupkan.",
+      "removed": "Dibuang dari crew.",
+      "errors": {
+        "notAllowed": "Hanya pengasas boleh urus crew.",
+        "invalid": "Semak nama dan ID crew.",
+        "crewIdTaken": "ID crew itu sudah digunakan. Pilih yang lain.",
+        "password": "Kata laluan perlu sekurang-kurangnya 10 aksara.",
+        "founder": "Pengasas tidak boleh diubah di sini.",
+        "self": "Anda tidak boleh ubah akses sendiri.",
+        "notFound": "Tidak dijumpai. Muat semula halaman.",
+        "failed": "Gagal disimpan. Sila cuba lagi."
+      },
+      "generate": "Jana kata laluan"
     },
     "errors": {
       "notAllowed": "Peranan anda tidak boleh buat ini.",
@@ -2340,12 +2512,6 @@
   "suspended": {
     "title": "Perniagaan ini digantung sementara",
     "text": "Pasukan AOMI telah menggantung akaun ini, jadi juruwang dan pesanan pelanggan dimatikan buat sementara. Tiada apa dipadam. Sila hubungi sokongan AOMI untuk aktifkan semula."
-  },
-  "adminAccess": {
-    "title": "Log masuk ini tidak boleh buka AOMI Admin",
-    "signedInAs": "Anda log masuk sebagai",
-    "text": "AOMI Admin hanya untuk pasukan AOMI. Jika anda buka kafe demo dalam pelayar ini, anda log masuk dengan akaun demo. Log keluar dan log masuk dengan akaun AOMI anda sendiri. Jika ini akaun anda sendiri, ia belum ditambah ke pasukan AOMI.",
-    "switch": "Log keluar dan log masuk dengan akaun lain"
   },
   "legal": {
     "privacyLink": "Dasar Privasi",
@@ -2550,7 +2716,7 @@
   "adminMfa": {
     "setupTitle": "Sediakan log masuk dua langkah",
     "verifyTitle": "Masukkan kod 6 digit anda",
-    "signedInAs": "AOMI Admin ·",
+    "signedInAs": "AOMI Crew ·",
     "otherAccount": "Log keluar dan guna akaun lain",
     "step1": "Pasang aplikasi pengesah di telefon: Google Authenticator atau Microsoft Authenticator (percuma).",
     "step2": "Dalam aplikasi tekan +, kemudian Imbas kod QR, dan imbas kod di bawah.",
@@ -2562,7 +2728,7 @@
     "turnOn": "Hidupkan dan teruskan",
     "continue": "Teruskan",
     "checking": "Menyemak…",
-    "lostPhone": "Telefon hilang? Minta super admin lain set semula log masuk dua langkah anda (halaman pasukan AOMI).",
+    "lostPhone": "Telefon hilang? Minta pengasas set semula log masuk dua langkah anda.",
     "errors": {
       "notReady": "Log masuk dua langkah belum dihidupkan untuk projek ini. Dalam Supabase: Authentication → Multi-Factor → hidupkan Authenticator app (TOTP), kemudian muat semula.",
       "noFactor": "Tiada pengesah untuk log masuk ini. Muat semula halaman untuk sediakan.",
@@ -2605,5 +2771,68 @@
     "tapForSound": "Tekan skrin untuk hidupkan bunyi",
     "removed": "Skrin ini telah dibuang. Pasangkan semula dari tab Dapur.",
     "footer": "Nombor pesanan anda ada pada resit dan telefon anda."
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "Konsol pasukan · bukan untuk pemilik kafe",
+    "staffOnly": "Untuk pasukan AOMI sahaja. Pemilik kafe log masuk di laman AOMI.",
+    "login": {
+      "title": "Log masuk AOMI Crew",
+      "login": "ID Crew",
+      "loginPh": "cth. ali (pengasas boleh guna e-mel)",
+      "password": "Kata laluan",
+      "submit": "Log masuk",
+      "checking": "Menyemak…",
+      "forgot": "Lupa kata laluan? Minta pengasas set semula.",
+      "notCrewSignedIn": "Anda log masuk ke AOMI sebagai {email}, yang bukan log masuk crew. Log masuk di bawah dengan ID crew anda.",
+      "errors": {
+        "invalid": "Taip ID crew (3–30 huruf atau nombor) dan kata laluan.",
+        "wrong": "ID crew atau kata laluan salah.",
+        "locked": "Terlalu banyak kata laluan salah. ID crew ini disekat 15 minit. Tanya pengasas jika anda lupa.",
+        "disabled": "Log masuk crew ini dimatikan. Tanya pengasas.",
+        "notCrew": "Log masuk itu bukan crew AOMI.",
+        "failed": "Gagal log masuk. Sila cuba lagi."
+      }
+    },
+    "password": {
+      "title": "Selamat datang, {name}! Pilih kata laluan sendiri",
+      "hint": "Anda log masuk dengan kata laluan sementara daripada pengasas. Pilih yang baharu yang hanya anda tahu (sekurang-kurangnya 10 aksara).",
+      "new": "Kata laluan baharu",
+      "again": "Taip sekali lagi",
+      "save": "Simpan dan teruskan",
+      "saving": "Menyimpan…",
+      "errors": {
+        "short": "Guna sekurang-kurangnya 10 aksara.",
+        "mismatch": "Dua kata laluan tidak sama.",
+        "failed": "Gagal disimpan. Sila cuba lagi."
+      }
+    }
+  },
+  "feedback": {
+    "rateLabel": "Penilaian anda",
+    "stars": "{n} bintang",
+    "question": "Bagaimana lawatan anda?",
+    "tapStar": "Tekan bintang",
+    "thanksHappy": "Terima kasih! Kami gembira anda menikmatinya.",
+    "googleAsk": "Kami amat menghargai jika anda kongsikan di Google. Ia membantu orang lain menemui kami.",
+    "googleButton": "Beri ulasan di Google",
+    "googleSmall": "Atau beri ulasan di Google",
+    "commentOptional": "Ada apa-apa untuk diberitahu? (pilihan)",
+    "send": "Hantar",
+    "sentHappy": "Terima kasih, mesej anda diterima!",
+    "sorry": "Maaf, pengalaman anda kurang baik.",
+    "whatWrong": "Apa yang tidak kena? Hanya pemilik melihat ini.",
+    "contact": "Telefon atau e-mel (pilihan, jika mahu dibalas)",
+    "contactPh": "cth. 012-345 6789",
+    "sendPrivate": "Hantar kepada pemilik",
+    "privateNote": "Peribadi: ini dihantar kepada pemilik, bukan ke Google.",
+    "sentUnhappy": "Terima kasih kerana memberitahu kami. Pemilik akan membacanya.",
+    "backToMenu": "Kembali ke menu",
+    "errors": {
+      "invalid": "Ada masalah. Sila cuba lagi.",
+      "off": "Maklum balas tidak tersedia sekarang.",
+      "tooMany": "Terlalu banyak mesej sekarang. Sila cuba lagi dalam beberapa minit.",
+      "failed": "Gagal dihantar. Semak internet dan cuba lagi."
+    }
   }
 }

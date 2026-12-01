@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { optionGroupsSchema, type OptionGroup } from "@/modules/menu/menu";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
 import { priceCart, type CartLine, type PricedLine } from "./ordering";
+import { loadTiming, priceNow, promotionsNow } from "@/modules/menu/timed";
 import { readCustomerLanguages, readFeatures, type CustomerLanguages, type Features } from "@/modules/features/features";
 
 export type PublicItem = {
@@ -15,6 +16,8 @@ export type PublicItem = {
   price: number;
   photoPath: string | null;
   optionGroups: OptionGroup[];
+  /** Price before a happy-hour discount (only set while one applies). */
+  basePrice?: number;
 };
 
 export type PublicTable = {
@@ -34,8 +37,10 @@ export type PublicTable = {
   businessName: string;
   showPoweredBy: boolean;
   categories: { id: string; name: string; name_ms: string; name_zh: string }[];
-  /** Sold-out items are left out: they disappear from the QR menu. */
+  /** Sold-out items and items outside their category's hours are left out. */
   items: PublicItem[];
+  /** Promotions running now (banner). */
+  promotions: { name: string; name_ms: string; name_zh: string; percentBp: number; to: string }[];
 };
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,40}$/;
@@ -76,7 +81,7 @@ export async function loadPublicMenu(outletId: string): Promise<PublicMenu | nul
 
 async function menuFor(o: OutletRow): Promise<PublicMenu> {
   const db = createAdminClient()!;
-  const [cats, items, addon] = await Promise.all([
+  const [cats, items, addon, timing] = await Promise.all([
     db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
     db
       .from("menu_items")
@@ -85,7 +90,10 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
       .eq("sold_out", false)
       .order("sort"),
     db.rpc("has_addon", { p_outlet: o.id, p_addon: "remove_branding" }),
+    loadTiming(db, o.id),
   ]);
+  // Menus by time of day and happy-hour prices, decided here (never on the phone).
+  const now = priceNow((items.data ?? []).map((r) => ({ id: r.id, categoryId: r.category_id, price: r.price })), timing);
   return {
     outlet: {
       id: o.id,
@@ -102,14 +110,16 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
     businessName: o.businesses.name,
     showPoweredBy: addon.data !== true,
     categories: cats.data ?? [],
-    items: (items.data ?? []).map((r) => ({
+    promotions: promotionsNow(timing).map((p) => ({ name: p.name, name_ms: p.name_ms, name_zh: p.name_zh, percentBp: p.percentBp, to: p.to })),
+    items: (items.data ?? []).filter((r) => now.get(r.id)?.available !== false).map((r) => ({
       id: r.id,
       categoryId: r.category_id,
       name: r.name,
       name_ms: r.name_ms,
       name_zh: r.name_zh,
       description: r.description,
-      price: r.price,
+      price: now.get(r.id)?.price ?? r.price,
+      ...(now.get(r.id)?.promo ? { basePrice: r.price } : {}),
       photoPath: r.photo_path,
       optionGroups: optionGroupsSchema.catch([]).parse(r.option_groups),
     })),
@@ -121,11 +131,12 @@ export type CustomerOrder = { id: string; orderNo: string; status: "new" | "prep
 export type CallKind = "waiter" | "bill";
 /** An order waiting for staff to accept it (or just rejected). */
 export type HeldOrder = { id: string; itemCount: number; createdAt: string; rejected: boolean };
-export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[]; held: HeldOrder[] };
+/** paid: every item this phone ordered has been paid (then the page asks for feedback). */
+export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[]; paid: boolean; held: HeldOrder[] };
 
 /** This browser's orders at this table today (not cancelled), and the table's waiting staff calls. */
 export async function loadCustomerStatus(token: string, session: string): Promise<CustomerStatus> {
-  const none: CustomerStatus = { orders: [], calls: [], held: [] };
+  const none: CustomerStatus = { orders: [], calls: [], paid: false, held: [] };
   if (!TOKEN_RE.test(token)) return none;
   const db = createAdminClient();
   if (!db) return none;
@@ -134,7 +145,7 @@ export async function loadCustomerStatus(token: string, session: string): Promis
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
   const { data: callRows } = await db.from("table_calls").select("kind").eq("table_id", t.id).is("done_at", null).gte("created_at", since);
   const calls = (callRows ?? []).map((c) => c.kind as CallKind);
-  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls, held: [] };
+  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls, paid: false, held: [] };
   // Waiting for staff, or rejected in the last 30 minutes (accepted ones are in orders).
   const recent = new Date(Date.now() - 30 * 60 * 1000).toISOString();
   const { data: heldRows } = await db
@@ -153,7 +164,7 @@ export async function loadCustomerStatus(token: string, session: string): Promis
   }));
   const { data } = await db
     .from("orders")
-    .select("id, order_no, status, created_at, order_lines ( qty )")
+    .select("id, order_no, status, created_at, order_lines ( qty, bill_id )")
     .eq("table_id", t.id)
     .eq("customer_session", session)
     .is("cancelled_at", null)
@@ -166,7 +177,10 @@ export async function loadCustomerStatus(token: string, session: string): Promis
     createdAt: o.created_at,
     itemCount: (o.order_lines as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
   }));
-  return { orders, calls, held };
+  const lines = (data ?? []).flatMap((o) => o.order_lines as { bill_id: string | null }[]);
+  // Not "paid" while an order still waits for staff (no feedback request yet).
+  const waiting = held.some((h) => !h.rejected);
+  return { orders, calls, paid: !waiting && lines.length > 0 && lines.every((l) => l.bill_id), held };
 }
 
 export type ServerPriced =
@@ -186,4 +200,25 @@ export async function priceCustomerCart(menu: PublicMenu, cart: CartLine[]): Pro
   ]);
   if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed", itemId: priced.itemId };
   return { ok: true, lines: priced.lines };
+}
+
+/** The bill this phone's orders at this table were paid on (latest), for feedback. */
+export async function sessionBill(token: string, session: string): Promise<{ outletId: string; tableLabel: string; billId: string | null } | null> {
+  if (!TOKEN_RE.test(token) || !/^[0-9a-f-]{36}$/i.test(session)) return null;
+  const db = createAdminClient();
+  if (!db) return null;
+  const { data: t } = await db.from("dining_tables").select("id, label, outlet_id").eq("qr_token", token).maybeSingle();
+  if (!t) return null;
+  const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  const { data } = await db
+    .from("orders")
+    .select("order_lines ( bill_id, bills ( id, paid_at, voided_at ) )")
+    .eq("table_id", t.id)
+    .eq("customer_session", session)
+    .is("cancelled_at", null)
+    .gte("created_at", since);
+  type L = { bill_id: string | null; bills: { id: string; paid_at: string; voided_at: string | null } | null };
+  const bills = (data ?? []).flatMap((o) => o.order_lines as unknown as L[]).map((l) => l.bills).filter((b): b is NonNullable<L["bills"]> => !!b && !b.voided_at);
+  bills.sort((a, b) => b.paid_at.localeCompare(a.paid_at));
+  return { outletId: t.outlet_id, tableLabel: t.label, billId: bills[0]?.id ?? null };
 }

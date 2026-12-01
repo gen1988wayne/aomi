@@ -12,6 +12,7 @@ type Props = {
 
 export function AuthForm({ mode, action, next }: Props) {
   const t = useTranslations("auth");
+  const tl = useTranslations("legal");
   const [state, formAction, pending] = useActionState(action, {});
   return (
     <form action={formAction} className="card flex flex-col gap-3">
@@ -41,6 +42,22 @@ export function AuthForm({ mode, action, next }: Props) {
       {state.info ? (
         <p role="status" className="m-0 rounded-xl bg-soft p-3 text-sm">
           {t(state.info as "checkEmail")}
+        </p>
+      ) : null}
+      {mode === "signUp" ? (
+        <p className="m-0 text-[13px] text-muted">
+          {tl.rich("agreeSignup", {
+            terms: (c) => (
+              <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-brand underline underline-offset-2">
+                {c}
+              </a>
+            ),
+            privacy: (c) => (
+              <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-brand underline underline-offset-2">
+                {c}
+              </a>
+            ),
+          })}
         </p>
       ) : null}
       <button className="btn min-h-14 text-lg" disabled={pending}>

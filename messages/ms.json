@@ -26,6 +26,10 @@
     "tryDemo": "Cuba demo"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · Pesanan QR dan POS percuma untuk kafe",
+      "description": "Pelanggan memesan dari meja dengan kod QR, dapur nampak serta-merta dan juruwang menutup bil. Percuma selamanya sehingga {tables} meja, 0% komisen. English, Bahasa Melayu dan 中文."
+    },
     "nav": {
       "why": "Kenapa AOMI",
       "features": "Ciri-ciri",
@@ -2188,5 +2192,198 @@
     "signedInAs": "Anda log masuk sebagai",
     "text": "AOMI Admin hanya untuk pasukan AOMI. Jika anda buka kafe demo dalam pelayar ini, anda log masuk dengan akaun demo. Log keluar dan log masuk dengan akaun AOMI anda sendiri. Jika ini akaun anda sendiri, ia belum ditambah ke pasukan AOMI.",
     "switch": "Log keluar dan log masuk dengan akaun lain"
+  },
+  "legal": {
+    "privacyLink": "Dasar Privasi",
+    "termsLink": "Terma Perkhidmatan",
+    "updated": "Kemas kini terakhir: {date}",
+    "onThisPage": "Dalam halaman ini",
+    "agreeSignup": "Dengan mendaftar, anda bersetuju dengan <terms>Terma Perkhidmatan</terms> dan <privacy>Dasar Privasi</privacy>.",
+    "agreeMember": "Butiran anda digunakan oleh kafe ini seperti yang diterangkan dalam <privacy>Dasar Privasi</privacy>.",
+    "privacy": {
+      "title": "Dasar Privasi",
+      "intro": "Dasar ini menerangkan data peribadi yang dikumpul oleh AOMI Eats, sebab ia dikumpul dan pilihan yang anda ada. Ia mematuhi Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia. Perkhidmatan ini dikendalikan oleh {company} (\"AOMI\", \"kami\").",
+      "sections": [
+        {
+          "h": "Siapa yang bertanggungjawab",
+          "p": [
+            "Bagi akaun pemilik dan staf kafe, AOMI menentukan cara data itu digunakan.",
+            "Bagi data pelanggan dan ahli sesebuah kafe (seperti nombor telefon, tarikh lahir, pesanan dan mata ganjaran), kafe itu yang menentukan cara ia digunakan. AOMI memproses data itu bagi pihak kafe, hanya untuk menjalankan perkhidmatan. Jika anda seorang ahli, anda boleh bertanya kepada kafe dahulu; kami akan membantu mereka menjawab."
+          ]
+        },
+        {
+          "h": "Apa yang kami kumpul",
+          "p": [
+            "Akaun pemilik dan staf: nama, alamat e-mel, kata laluan (disimpan hanya dalam bentuk tersulit, dipanggil hash), peranan, cawangan yang boleh digunakan, dan PIN pengurus jika ditetapkan (juga disimpan sebagai hash).",
+            "Butiran perniagaan: nama perniagaan dan cawangan, nombor pendaftaran syarikat dan SST, alamat, telefon, logo, foto, menu, harga, tetapan cukai dan kaedah bayaran.",
+            "Pesanan dan jualan: item, nama meja atau kaunter, masa, jumlah, kaedah bayaran, resit, pembatalan dan sebabnya, serta kiraan tunai syif.",
+            "Pesanan QR di meja: pelanggan tidak perlu akaun. Kami menyimpan pesanan, dan satu kod rawak dalam pelayar pelanggan supaya mereka boleh mengikuti status pesanan.",
+            "Ahli (jika kafe menggunakannya): nombor telefon, nama, tarikh lahir (pilihan), PIN yang dipilih oleh ahli (disimpan hanya sebagai hash), sama ada mereka bersetuju menerima promosi, serta mata, setem, baucar dan lawatan mereka.",
+            "Pesanan ambil sendiri: nama dan nombor telefon ahli, pesanan, dan tangkapan skrin bayaran yang dimuat naik, yang hanya boleh dilihat oleh staf kafe itu.",
+            "Data teknikal: kuki dan storan peranti yang disenaraikan di bawah, serta log pelayan asas (seperti alamat IP dan jenis pelayar) yang disimpan oleh penyedia hos kami untuk keselamatan."
+          ]
+        },
+        {
+          "h": "Mengapa kami menggunakannya",
+          "p": [
+            "Untuk menjalankan perkhidmatan: menerima dan memaparkan pesanan, mengira jumlah, mencetak resit, menyimpan mata dan baucar, dan memaparkan laporan.",
+            "Untuk memastikan akaun selamat, menghalang penyalahgunaan (contohnya had pesanan berulang dan PIN salah) dan membaiki masalah.",
+            "Untuk memberi sokongan. Staf AOMI boleh membuka tetapan dan rekod sesebuah perniagaan hanya untuk membantu perniagaan itu, mengurus pelannya atau memastikan perkhidmatan selamat, dan setiap tindakan itu direkodkan.",
+            "Untuk memaklumkan pemilik tentang perubahan penting pada perkhidmatan.",
+            "AOMI tidak menghantar pemasaran kepada ahli kafe. Hanya kafe boleh menghubungi ahlinya, contohnya ucapan hari lahir yang dihantar oleh kafe dari WhatsApp mereka sendiri.",
+            "Kami tidak menjual data peribadi dan tidak memaparkan iklan."
+          ]
+        },
+        {
+          "h": "Dengan siapa kami berkongsi",
+          "p": [
+            "Kafe tempat anda memesan atau menjadi ahli, dan stafnya.",
+            "Syarikat yang menjalankan sistem AOMI untuk kami: Supabase (pangkalan data, log masuk dan storan fail) dan Vercel (hos laman web). Mereka mengendalikan data hanya mengikut arahan kami. Pelayan mereka mungkin berada di luar Malaysia, contohnya di Singapura.",
+            "Pihak berkuasa kerajaan, apabila dikehendaki oleh undang-undang.",
+            "Jika AOMI digabungkan atau dijual, pemilik baharu, yang mesti terus mematuhi dasar ini."
+          ]
+        },
+        {
+          "h": "Kuki dan storan pada peranti anda",
+          "p": [
+            "aomi_locale mengingati bahasa anda sehingga 1 tahun.",
+            "Kuki log masuk memastikan pemilik dan staf kekal log masuk.",
+            "Kuki log masuk ahli memastikan ahli kekal log masuk di kafe itu sehingga 180 hari. Ia tidak mengandungi PIN.",
+            "Tablet juruwang dan dapur menyimpan pesanan dan tetapan pada peranti supaya terus berfungsi tanpa internet, kemudian menghantarnya apabila talian kembali.",
+            "Kami tidak menggunakan kuki iklan atau penjejakan."
+          ]
+        },
+        {
+          "h": "Berapa lama kami menyimpannya",
+          "p": [
+            "Data pemilik, staf dan perniagaan disimpan selagi akaun dibuka. Rekod jualan mungkin perlu disimpan lebih lama di bawah undang-undang cukai dan perakaunan; setiap kafe bertanggungjawab atas rekodnya sendiri.",
+            "Data ahli disimpan sehingga ahli meminta ia dipadam, kafe memadamnya, atau kafe menutup akaunnya.",
+            "Apabila akaun ditutup, kami memadam atau menjadikan datanya tanpa nama, kecuali yang mesti disimpan mengikut undang-undang."
+          ]
+        },
+        {
+          "h": "Cara kami melindunginya",
+          "p": [
+            "Semua data dihantar melalui sambungan tersulit (HTTPS).",
+            "Peraturan akses pangkalan data memisahkan data setiap perniagaan, supaya sebuah kafe tidak dapat melihat data kafe lain.",
+            "Kata laluan dan PIN disimpan hanya sebagai hash, dan PIN salah berulang kali akan mengunci kemasukan buat seketika.",
+            "Tiada sistem yang selamat sepenuhnya. Jika pelanggaran data mungkin menyebabkan kemudaratan, kami akan memaklumkan kafe yang terjejas dan pihak berkuasa seperti yang dikehendaki oleh PDPA."
+          ]
+        },
+        {
+          "h": "Hak anda",
+          "p": [
+            "Anda boleh meminta untuk melihat data peribadi anda yang kami simpan, meminta kami membetulkannya, atau menarik balik persetujuan dan meminta kami memadamnya.",
+            "Ahli juga boleh bertanya terus kepada kafe; pemilik boleh mengubah atau memadam rekod ahli dalam AOMI.",
+            "E-mel {email}. Kami membalas dalam masa 21 hari.",
+            "Sesetengah butiran diperlukan supaya sesuatu ciri berfungsi (contohnya nombor telefon untuk menjadi ahli). Jika anda memilih untuk tidak memberikannya, kami tidak dapat menyediakan ciri itu."
+          ]
+        },
+        {
+          "h": "Perubahan dan hubungi kami",
+          "p": [
+            "Kami akan menyiarkan sebarang perubahan di halaman ini dan mengemas kini tarikh di atas. Bagi perubahan penting, kami juga akan memaklumkan pemilik dalam aplikasi atau melalui e-mel.",
+            "{company}, {regNo}, {address}. E-mel: {email}.",
+            "Dasar ini tersedia dalam bahasa Inggeris, Bahasa Melayu dan Cina. Jika terdapat perbezaan antara versi, versi bahasa Inggeris terpakai."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terma Perkhidmatan",
+      "intro": "Terma ini ialah perjanjian antara {company} (\"AOMI\", \"kami\") dan perniagaan yang mendaftar untuk AOMI Eats (\"anda\"). Dengan membuat akaun atau menggunakan AOMI Eats, anda menerima terma ini.",
+      "sections": [
+        {
+          "h": "Perkhidmatan",
+          "p": [
+            "AOMI Eats ialah sistem jualan (POS) dengan pesanan QR di meja, skrin dapur, ahli, laporan dan alat berkaitan, digunakan dalam pelayar web.",
+            "Sesetengah ciri adalah percuma. Yang lain ialah tambahan berbayar atau sebahagian daripada Pelan All-in Pro, seperti yang ditunjukkan di halaman harga kami."
+          ]
+        },
+        {
+          "h": "Akaun anda",
+          "p": [
+            "Berikan butiran yang betul dan pastikan ia sentiasa terkini.",
+            "Rahsiakan kata laluan dan PIN. Anda bertanggungjawab atas staf yang anda tambah dan apa yang dilakukan dengan akaun anda.",
+            "Maklumkan kami dengan segera jika anda rasa seseorang menyalahgunakan akaun anda."
+          ]
+        },
+        {
+          "h": "Pelan, harga dan percubaan percuma",
+          "p": [
+            "Pelan percuma adalah percuma, dengan had yang ditunjukkan di halaman harga (contohnya bilangan meja QR dan hari sejarah jualan).",
+            "Tambahan berbayar dan Pelan All-in Pro dicaj setiap cawangan, bulanan atau tahunan, pada harga yang ditunjukkan semasa anda melanggan.",
+            "Pelan All-in Pro mempunyai percubaan percuma {proDays} hari, dan setiap tambahan mempunyai percubaan percuma {days} hari.",
+            "Anda boleh membatalkan bila-bila masa. Ciri berbayar kekal aktif sehingga akhir tempoh yang telah dibayar. Kami tidak memulangkan bayaran bagi sebahagian tempoh kecuali dikehendaki oleh undang-undang.",
+            "Kami boleh mengubah harga dengan notis sekurang-kurangnya 30 hari; harga baharu terpakai mulai tempoh anda yang seterusnya. Jika bayaran gagal, ciri berbayar dimatikan dan ciri percuma terus berfungsi."
+          ]
+        },
+        {
+          "h": "0% komisen",
+          "p": [
+            "AOMI tidak mengambil komisen atas jualan anda.",
+            "Penyedia pembayaran (e-dompet, terminal kad, gerbang pembayaran) mengenakan caj mereka sendiri di bawah terma mereka sendiri."
+          ]
+        },
+        {
+          "h": "Tanggungjawab anda sebagai perniagaan",
+          "p": [
+            "Menu, harga, maklumat alergen, keselamatan makanan dan layanan kepada pelanggan anda.",
+            "Mengenakan cukai yang betul (seperti SST dan caj perkhidmatan), mengeluarkan resit dan e-invois (LHDN MyInvois) jika diperlukan, dan menyimpan rekod anda sendiri.",
+            "Memastikan bayaran benar-benar diterima. AOMI merekodkan kaedah bayaran yang dipilih oleh staf anda; bagi pesanan ambil sendiri, semak setiap tangkapan skrin bayaran sebelum menerima pesanan.",
+            "Data pelanggan dan ahli anda: maklumkan mereka cara anda menggunakannya, minta persetujuan sebelum menghantar promosi, patuhi PDPA, dan hubungi ahli hanya dengan cara yang mereka setujui."
+          ]
+        },
+        {
+          "h": "Penggunaan yang dibenarkan",
+          "p": [
+            "Jangan gunakan AOMI untuk melanggar undang-undang, atau memuat naik kandungan yang mengelirukan, menyinggung perasaan atau yang anda tiada hak untuk gunakan.",
+            "Jangan cuba mengakses data perniagaan lain, membebankan atau menyerang perkhidmatan, menyalin atau menyahkod (reverse-engineer) ia, atau menjualnya semula tanpa persetujuan bertulis kami.",
+            "Kami boleh menggantung akaun yang melanggar terma ini atau membahayakan perkhidmatan atau orang lain. Kami akan memberitahu sebabnya, melainkan undang-undang atau keselamatan menghalangnya."
+          ]
+        },
+        {
+          "h": "Kandungan dan data anda",
+          "p": [
+            "Anda memiliki menu, foto, rekod jualan dan data pelanggan anda.",
+            "Anda membenarkan AOMI menyimpan dan menggunakannya hanya untuk menjalankan, menyokong dan menambah baik perkhidmatan.",
+            "Anda boleh mengeksport laporan anda. Apabila anda menutup akaun, kami memadam data anda seperti yang diterangkan dalam Dasar Privasi."
+          ]
+        },
+        {
+          "h": "Ketersediaan dan penggunaan luar talian",
+          "p": [
+            "Kami berusaha memastikan AOMI berjalan sepanjang masa, tetapi kami tidak dapat menjanjikan ia tidak akan terganggu.",
+            "Skrin juruwang dan dapur terus berfungsi tanpa internet dan diselaraskan kemudian. Sediakan cara sandaran untuk menerima pesanan dan bayaran.",
+            "Kami boleh mengubah atau menambah baik ciri. Kami akan memaklumkan anda lebih awal sebelum membuang ciri yang penting."
+          ]
+        },
+        {
+          "h": "Liabiliti",
+          "p": [
+            "Setakat yang dibenarkan oleh undang-undang, AOMI disediakan \"seadanya\".",
+            "AOMI tidak bertanggungjawab atas kerugian tidak langsung, seperti kehilangan keuntungan, kehilangan data atau gangguan perniagaan.",
+            "Jumlah liabiliti kami bagi sebarang tuntutan terhad kepada jumlah yang anda bayar kepada AOMI dalam 12 bulan sebelum tuntutan.",
+            "Tiada apa-apa dalam terma ini menghapuskan hak atau liabiliti yang tidak boleh dikecualikan di bawah undang-undang Malaysia."
+          ]
+        },
+        {
+          "h": "Menamatkan perjanjian",
+          "p": [
+            "Anda boleh berhenti menggunakan AOMI dan menutup akaun anda pada bila-bila masa.",
+            "Kami boleh menutup akaun selepas notis bagi pelanggaran terma yang serius atau berulang."
+          ]
+        },
+        {
+          "h": "Perubahan, undang-undang dan hubungi kami",
+          "p": [
+            "Kami akan menyiarkan perubahan di halaman ini dan mengemas kini tarikh di atas. Bagi perubahan penting, kami akan memberi notis sekurang-kurangnya 30 hari kepada pemilik dalam aplikasi atau melalui e-mel. Menggunakan AOMI selepas perubahan bermakna anda menerimanya.",
+            "Terma ini ditadbir oleh undang-undang Malaysia, dan mahkamah Malaysia mengendalikan sebarang pertikaian.",
+            "{company}, {regNo}, {address}. E-mel: {email}.",
+            "Terma ini tersedia dalam bahasa Inggeris, Bahasa Melayu dan Cina. Jika terdapat perbezaan antara versi, versi bahasa Inggeris terpakai."
+          ]
+        }
+      ]
+    }
   }
 }

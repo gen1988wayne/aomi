@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
 import { FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
-import { AomiWordmark } from "@/components/AomiLogo";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   CashierScene,
   CoinsScene,
@@ -22,6 +23,19 @@ import { formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 /** Marketing price: "RM 59" rather than "RM 59.00"; keeps sen when there are any. */
 function price(amount: Minor | undefined, currency: CurrencyCode): string {
   return formatMoney(amount ?? 0, currency).replace(/\.00$/, "");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("landing.meta");
+  const title = t("title");
+  const description = t("description", { tables: FREE_PLAN.maxTables });
+  return {
+    title,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/", siteName: "AOMI Eats", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;
@@ -390,26 +404,7 @@ export default async function Home() {
         </Section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-[max(5vw,16px)] py-8 text-sm text-muted md:flex-row md:items-center">
-          <div className="grow">
-            <AomiWordmark product="Eats" className="mb-1 text-base text-ink" />
-            <p>{t("footer.tagline")}</p>
-          </div>
-          <nav className="flex flex-wrap gap-4 font-bold">
-            <Link href="/help" className="hover:text-ink">
-              {t("footer.help")}
-            </Link>
-            <Link href="/login" className="hover:text-ink">
-              {t("footer.signIn")}
-            </Link>
-            <Link href="/signup" className="hover:text-ink">
-              {t("footer.signUp")}
-            </Link>
-          </nav>
-          <div>{t("footer.rights", { year: new Date().getFullYear() })}</div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

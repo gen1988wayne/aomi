@@ -1,7 +1,7 @@
 /**
  * Company details shown on the Privacy Policy and Terms (/privacy, /terms).
- * Fill these in before publishing: an empty value shows a visible
- * "[to be added]" placeholder on the page.
+ * Until filled in: the company shows as "AOMI", an empty registration number
+ * or address is left out, and lines that need the contact email are hidden.
  */
 export const LEGAL = {
   /** Registered company name, e.g. "AOMI Technologies Sdn Bhd". */

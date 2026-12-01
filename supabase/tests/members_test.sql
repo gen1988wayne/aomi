@@ -132,3 +132,34 @@ do $$ begin
   assert (select count(*) from public.member_ledger) = 6, 'ledger: earn, earn, stamp_reward, redeem, void, adjust';
   assert (select visits from public.members where phone = '+60123456789') = 1, 'one visit left after void';
 end $$;
+
+-- PIN sign-in attempts: counted atomically before the PIN check; 5th attempt locks
+set role anon;
+\set ON_ERROR_STOP 0
+select public.member_pin_attempt(:'ali', 5, 15);
+\set ON_ERROR_STOP 1
+reset role;
+set role authenticated;
+\set ON_ERROR_STOP 0
+select public.member_pin_attempt(:'ali', 5, 15);
+\set ON_ERROR_STOP 1
+reset role;
+update public.members set pin_fails = 0, pin_locked_until = null where id = :'ali';
+do $$
+declare
+  m uuid := (select id from public.members where phone = '+60123456789');
+  i integer;
+begin
+  for i in 1..4 loop
+    assert public.member_pin_attempt(m, 5, 15), 'attempt ' || i || ' allowed';
+  end loop;
+  assert (select pin_fails from public.members where id = m) = 4, 'four attempts counted';
+  assert public.member_pin_attempt(m, 5, 15), '5th attempt allowed (PIN still checked)';
+  assert (select pin_locked_until > now() from public.members where id = m), '5th attempt locks';
+  assert not public.member_pin_attempt(m, 5, 15), '6th attempt refused while locked';
+  assert not public.member_pin_attempt(m, 5, 15), 'still refused';
+  -- Lock expired: attempts allowed again, count restarts
+  update public.members set pin_locked_until = now() - interval '1 second' where id = m;
+  assert public.member_pin_attempt(m, 5, 15), 'allowed after lock ends';
+  assert (select pin_fails = 1 and pin_locked_until is null from public.members where id = m), 'count restarts after lock';
+end $$;

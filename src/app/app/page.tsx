@@ -31,9 +31,14 @@ export default async function OwnerHome() {
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h1 className="text-2xl font-extrabold">{t("title")}</h1>
-            <Link href="/onboarding" className="btn btn-sec">
-              + {t("createBusiness")}
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/app/today" className="btn" data-testid="today-link">
+                📱 {t("today")}
+              </Link>
+              <Link href="/onboarding" className="btn btn-sec">
+                + {t("createBusiness")}
+              </Link>
+            </div>
           </div>
           {businesses.map((b) => (
             <article key={b.id} className="card flex flex-col gap-2">

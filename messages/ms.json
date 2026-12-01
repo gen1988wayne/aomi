@@ -255,7 +255,8 @@
       "printer": "Sambung pencetak dan laci wang",
       "kitchen": "Pasangkan skrin dapur"
     },
-    "comingSoon": "Akan datang"
+    "comingSoon": "Akan datang",
+    "today": "Jualan hari ini"
   },
   "roles": {
     "owner": "Pemilik",
@@ -280,7 +281,9 @@
       "members": "Ahli"
     },
     "comingSoonTitle": "Akan datang",
-    "comingSoonBody": "Skrin ini sedang dibina. Sementara itu, sediakan menu anda."
+    "comingSoonBody": "Skrin ini sedang dibina. Sementara itu, sediakan menu anda.",
+    "today": "Jualan hari ini",
+    "todayTitle": "Jualan hari ini di telefon anda"
   },
   "help": {
     "centreTitle": "Pusat Bantuan",
@@ -2459,5 +2462,34 @@
       "sixDigits": "Taip 6 digit dari aplikasi.",
       "wrongCode": "Kod itu tidak berjaya. Kod bertukar setiap 30 saat: taip kod semasa. Pastikan juga masa telefon ditetapkan secara automatik."
     }
+  },
+  "today": {
+    "title": "Jualan hari ini",
+    "updated": "Dikemas kini {time} · muat semula setiap minit",
+    "back": "Semua perniagaan",
+    "none": "Tiada cawangan untuk dipaparkan. Hanya pemilik dan pengurus melihat jualan.",
+    "allOutlets": "Semua cawangan hari ini",
+    "sendWhatsapp": "Hantar ke WhatsApp",
+    "reports": "Laporan",
+    "noCompare": "tiada jualan pada masa sama minggu lepas",
+    "up": "▲ {pct}% berbanding minggu lepas",
+    "down": "▼ {pct}% berbanding minggu lepas",
+    "receipts": "bil",
+    "average": "purata bil",
+    "openTables": "meja terbuka",
+    "openAmount": "Belum dibayar di meja terbuka: {amount}",
+    "top": "Terlaris:",
+    "methods": "Dibayar dengan:",
+    "tip": "Tip: tambah halaman ini ke skrin utama telefon untuk semak jualan dengan satu tekan.",
+    "wa": {
+      "head": "📊 {name} · {day}, {time}",
+      "sales": "💰 Jualan: {amount} ({n} bil)",
+      "change": "📈 {text}",
+      "top": "⭐ Terlaris: {items}",
+      "methods": "💳 {list}",
+      "open": "🍽 Meja terbuka: {n} ({amount} belum dibayar)",
+      "foot": "Dihantar dari AOMI"
+    },
+    "lastWeek": "Masa sama minggu lepas: {amount}"
   }
 }

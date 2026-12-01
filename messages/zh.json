@@ -255,7 +255,8 @@
       "printer": "连接打印机和钱箱",
       "kitchen": "配对厨房屏幕"
     },
-    "comingSoon": "即将推出"
+    "comingSoon": "即将推出",
+    "today": "今日销售"
   },
   "roles": {
     "owner": "老板",
@@ -280,7 +281,9 @@
       "members": "会员"
     },
     "comingSoonTitle": "即将推出",
-    "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。"
+    "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。",
+    "today": "今日销售",
+    "todayTitle": "在手机查看今日销售"
   },
   "help": {
     "centreTitle": "帮助中心",
@@ -2459,5 +2462,34 @@
       "sixDigits": "请输入应用里的 6 位数字。",
       "wrongCode": "验证码不正确。验证码每 30 秒更换一次，请输入当前的验证码，并确认手机时间是自动设置的。"
     }
+  },
+  "today": {
+    "title": "今日销售",
+    "updated": "更新于 {time} · 每分钟刷新",
+    "back": "全部商家",
+    "none": "没有可显示的分店。只有店主和经理能看到销售。",
+    "allOutlets": "今天全部分店",
+    "sendWhatsapp": "发送到 WhatsApp",
+    "reports": "报表",
+    "noCompare": "上周同一时间没有销售",
+    "up": "▲ 比上周 +{pct}%",
+    "down": "▼ 比上周 -{pct}%",
+    "receipts": "张账单",
+    "average": "平均账单",
+    "openTables": "未结桌",
+    "openAmount": "未结桌尚未付款：{amount}",
+    "top": "热卖：",
+    "methods": "付款方式：",
+    "tip": "提示：把这个页面添加到手机主屏幕，一键查看销售。",
+    "wa": {
+      "head": "📊 {name} · {day} {time}",
+      "sales": "💰 销售：{amount}（{n} 张账单）",
+      "change": "📈 {text}",
+      "top": "⭐ 热卖：{items}",
+      "methods": "💳 {list}",
+      "open": "🍽 未结桌：{n}（{amount} 尚未付款）",
+      "foot": "由 AOMI 发送"
+    },
+    "lastWeek": "上周同一时间：{amount}"
   }
 }

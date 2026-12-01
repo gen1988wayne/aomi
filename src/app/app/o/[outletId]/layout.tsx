@@ -39,6 +39,11 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </Link>
           <span className="hidden truncate text-sm text-muted sm:inline">· {ctx.outlet.name}</span>
           <div className="grow" />
+          {can(ctx.role, "reports.view") ? (
+            <Link href="/app/today" className="px-1.5 text-sm font-bold text-muted hover:text-ink" title={t("todayTitle")}>
+              📱<span className="hidden md:inline"> {t("today")}</span>
+            </Link>
+          ) : null}
           <Link href={`/help?o=${outletId}`} target="_blank" className="px-1.5 text-sm font-bold text-muted hover:text-ink">
             {tc("helpCentre")}
           </Link>

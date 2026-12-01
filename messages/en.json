@@ -255,7 +255,8 @@
       "printer": "Connect printer and cash drawer",
       "kitchen": "Pair the kitchen screen"
     },
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "today": "Today's sales"
   },
   "roles": {
     "owner": "Owner",
@@ -280,7 +281,9 @@
       "members": "Members"
     },
     "comingSoonTitle": "Coming soon",
-    "comingSoonBody": "This screen is being built next. Set up your menu in the meantime."
+    "comingSoonBody": "This screen is being built next. Set up your menu in the meantime.",
+    "today": "Today's sales",
+    "todayTitle": "Today's sales on your phone"
   },
   "help": {
     "centreTitle": "Help Centre",
@@ -2459,5 +2462,34 @@
       "sixDigits": "Type the 6 digits from the app.",
       "wrongCode": "That code didn't work. Codes change every 30 seconds: type the current one. Also check your phone's time is set automatically."
     }
+  },
+  "today": {
+    "title": "Today's sales",
+    "updated": "Updated {time} · refreshes every minute",
+    "back": "All businesses",
+    "none": "No outlets to show. Only owners and managers see sales.",
+    "allOutlets": "All outlets today",
+    "sendWhatsapp": "Send to WhatsApp",
+    "reports": "Reports",
+    "noCompare": "no sales same time last week",
+    "up": "▲ {pct}% vs last week",
+    "down": "▼ {pct}% vs last week",
+    "receipts": "bills",
+    "average": "average bill",
+    "openTables": "open tables",
+    "openAmount": "Not paid yet on open tables: {amount}",
+    "top": "Top:",
+    "methods": "Paid by:",
+    "tip": "Tip: add this page to your phone's home screen to check sales in one tap.",
+    "wa": {
+      "head": "📊 {name} · {day}, {time}",
+      "sales": "💰 Sales: {amount} ({n} bills)",
+      "change": "📈 {text}",
+      "top": "⭐ Top: {items}",
+      "methods": "💳 {list}",
+      "open": "🍽 Open tables: {n} ({amount} not paid yet)",
+      "foot": "Sent from AOMI"
+    },
+    "lastWeek": "Same time last week: {amount}"
   }
 }

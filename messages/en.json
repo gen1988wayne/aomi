@@ -539,6 +539,14 @@
         "s2": "After a table's bill is paid, the customer's phone shows \"How was everything?\" with 5 stars. Takeaway customers can scan the counter feedback QR.",
         "s3": "4–5 stars: a big \"Review us on Google\" button. 1–3 stars: a private message to you first (Google is still offered, as Google requires).",
         "s4": "1–2 stars ring an alert on the cashier with the table and comment, so staff can make it right. Reports shows the average, star counts and every comment."
+      },
+      "menu-times": {
+        "title": "Menu hours and happy hour",
+        "summary": "Show breakfast only in the morning, and drop prices automatically during happy hour.",
+        "s1": "Menu tab → Menu hours: tap Change next to a category, switch on \"Only at certain times\", pick the days and hours, and Save.",
+        "s2": "Outside those hours the category disappears from the QR menu and self pickup. The cashier sees it greyed out as \"Not now\" but can still sell it.",
+        "s3": "Menu tab → Happy hour & promotions → Add promotion: a name, % off, which categories (none = everything), days and hours.",
+        "s4": "During the promotion, prices drop by themselves on the QR menu, cashier, self pickup and receipts. Customers see the old price crossed out and a banner with the end time."
       }
     }
   },
@@ -654,7 +662,48 @@
     },
     "photo": "Photo",
     "removePhoto": "Remove photo",
-    "uploading": "Uploading…"
+    "uploading": "Uploading…",
+    "times": {
+      "hoursTitle": "Menu hours",
+      "hoursHint": "Show a category only at certain times, e.g. Breakfast 07:00–11:00. Outside its hours it's hidden from the QR menu and self pickup; the cashier can still sell it.",
+      "noCategories": "Add categories to your menu first.",
+      "allDay": "All day, every day",
+      "change": "Change",
+      "limited": "Only at certain times",
+      "days": "Days",
+      "from": "From",
+      "to": "To",
+      "everyDay": "every day",
+      "weekdays": "Mon–Fri",
+      "weekends": "Sat–Sun",
+      "day": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      },
+      "promoTitle": "Happy hour & promotions",
+      "promoHint": "Take a % off item prices at set times, e.g. drinks 20% off on weekdays 15:00–17:00. Prices change by themselves on the QR menu, cashier and receipts.",
+      "addPromo": "Add promotion",
+      "noPromos": "No promotions yet.",
+      "allItems": "all items",
+      "active": "On",
+      "promoName": "Name",
+      "promoNamePh": "e.g. Happy hour",
+      "percent": "% off",
+      "which": "Which categories",
+      "noneMeansAll": "None picked = every item.",
+      "promoRule": "The discount is on the item price; add-ons keep their price. If two promotions overlap, the bigger one is used. An end time earlier than the start runs past midnight.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "saved": "Saved.",
+      "deleted": "Deleted.",
+      "failed": "Couldn't save. Please try again."
+    }
   },
   "tables": {
     "title": "Tables & QR",
@@ -743,7 +792,8 @@
     "memberButton": "⭐ Members",
     "feedbackAsk": "All paid, thank you! How was everything?",
     "feedbackStars": "{n, plural, one {# star} other {# stars}}",
-    "feedbackLater": "Not now"
+    "feedbackLater": "Not now",
+    "promoLine": "{name}: {pct}% off until {until}"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1122,7 +1172,8 @@
     "feedback": {
       "counter": "Counter",
       "seen": "Seen"
-    }
+    },
+    "notNow": "Not now"
   },
   "settings": {
     "title": "Settings",

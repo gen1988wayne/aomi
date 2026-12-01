@@ -71,6 +71,15 @@ export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: Pu
   const shown = cat === "all" ? data.items : cat === "none" ? loose : data.items.filter((i) => i.categoryId === cat);
   return (
     <>
+      {data.promotions.length ? (
+        <div className="mx-[18px] mt-3.5 flex flex-col gap-1 rounded-xl bg-[color-mix(in_srgb,var(--ok)_14%,transparent)] p-3" data-testid="promo-banner">
+          {data.promotions.map((p, i) => (
+            <b key={i} className="text-sm">
+              🎉 {t("promoLine", { name: pickLocalized(p, "name", locale), pct: p.percentBp / 100, until: p.to })}
+            </b>
+          ))}
+        </div>
+      ) : null}
       <div role="tablist" className="sticky top-0 z-[5] flex gap-2 overflow-x-auto bg-bg px-[18px] pt-3.5 pb-1.5 [scrollbar-width:none]">
         {[
           { id: "all", label: t("all") },
@@ -102,7 +111,10 @@ export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: Pu
                 <b>{nm}</b>
                 {nm !== i.name ? <div className="text-[13px] text-muted">{i.name}</div> : null}
                 {i.description ? <div className="text-[13px] text-muted">{i.description}</div> : null}
-                <div className="mt-1.5 font-bold tabular-nums">{formatMoney(i.price, cur)}</div>
+                <div className="mt-1.5 font-bold tabular-nums">
+                  {i.basePrice ? <s className="mr-1.5 font-normal text-muted">{formatMoney(i.basePrice, cur)}</s> : null}
+                  <span className={i.basePrice ? "text-ok" : ""}>{formatMoney(i.price, cur)}</span>
+                </div>
               </div>
               {photo ? <div className="size-24 rounded-[14px] bg-soft bg-cover bg-center" style={{ backgroundImage: `url("${photo}")` }} /> : null}
             </button>

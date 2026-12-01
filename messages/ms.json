@@ -539,6 +539,14 @@
         "s2": "Selepas bil meja dibayar, telefon pelanggan memaparkan \"Bagaimana semuanya?\" dengan 5 bintang. Pelanggan bungkus boleh imbas QR maklum balas kaunter.",
         "s3": "4–5 bintang: butang besar \"Beri ulasan di Google\". 1–3 bintang: mesej peribadi kepada anda dahulu (Google masih ditawarkan, seperti dikehendaki Google).",
         "s4": "1–2 bintang membunyikan amaran pada juruwang dengan meja dan komen, supaya staf boleh perbaiki. Laporan memaparkan purata, kiraan bintang dan setiap komen."
+      },
+      "menu-times": {
+        "title": "Waktu menu dan happy hour",
+        "summary": "Papar sarapan pada waktu pagi sahaja, dan turunkan harga secara automatik semasa happy hour.",
+        "s1": "Tab Menu → Waktu menu: tekan Ubah di sebelah kategori, hidupkan \"Pada waktu tertentu sahaja\", pilih hari dan waktu, dan Simpan.",
+        "s2": "Di luar waktu itu kategori hilang dari menu QR dan ambil sendiri. Juruwang melihatnya kelabu sebagai \"Bukan sekarang\" tetapi masih boleh menjualnya.",
+        "s3": "Tab Menu → Happy hour & promosi → Tambah promosi: nama, % diskaun, kategori (tiada = semua), hari dan waktu.",
+        "s4": "Semasa promosi, harga turun sendiri di menu QR, juruwang, ambil sendiri dan resit. Pelanggan melihat harga lama dipotong dan sepanduk dengan waktu tamat."
       }
     }
   },
@@ -654,7 +662,48 @@
     },
     "photo": "Gambar",
     "removePhoto": "Buang gambar",
-    "uploading": "Memuat naik…"
+    "uploading": "Memuat naik…",
+    "times": {
+      "hoursTitle": "Waktu menu",
+      "hoursHint": "Papar kategori pada waktu tertentu sahaja, cth. Sarapan 07:00–11:00. Di luar waktunya ia disembunyikan dari menu QR dan ambil sendiri; juruwang masih boleh menjualnya.",
+      "noCategories": "Tambah kategori pada menu dahulu.",
+      "allDay": "Sepanjang hari, setiap hari",
+      "change": "Ubah",
+      "limited": "Pada waktu tertentu sahaja",
+      "days": "Hari",
+      "from": "Dari",
+      "to": "Hingga",
+      "everyDay": "setiap hari",
+      "weekdays": "Isn–Jum",
+      "weekends": "Sab–Ahd",
+      "day": {
+        "0": "Ahd",
+        "1": "Isn",
+        "2": "Sel",
+        "3": "Rab",
+        "4": "Kha",
+        "5": "Jum",
+        "6": "Sab"
+      },
+      "promoTitle": "Happy hour & promosi",
+      "promoHint": "Potong % harga item pada waktu tertentu, cth. minuman 20% diskaun hari bekerja 15:00–17:00. Harga berubah sendiri di menu QR, juruwang dan resit.",
+      "addPromo": "Tambah promosi",
+      "noPromos": "Belum ada promosi.",
+      "allItems": "semua item",
+      "active": "Hidup",
+      "promoName": "Nama",
+      "promoNamePh": "cth. Happy hour",
+      "percent": "% diskaun",
+      "which": "Kategori mana",
+      "noneMeansAll": "Tiada dipilih = semua item.",
+      "promoRule": "Diskaun pada harga item; tambahan kekal harganya. Jika dua promosi bertindih, yang lebih besar digunakan. Waktu tamat lebih awal dari mula bermaksud melepasi tengah malam.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Padam",
+      "saved": "Disimpan.",
+      "deleted": "Dipadam.",
+      "failed": "Gagal disimpan. Sila cuba lagi."
+    }
   },
   "tables": {
     "title": "Meja & QR",
@@ -743,7 +792,8 @@
     "memberButton": "⭐ Ahli",
     "feedbackAsk": "Sudah dibayar, terima kasih! Bagaimana semuanya?",
     "feedbackStars": "{n} bintang",
-    "feedbackLater": "Bukan sekarang"
+    "feedbackLater": "Bukan sekarang",
+    "promoLine": "{name}: {pct}% diskaun hingga {until}"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1122,7 +1172,8 @@
     "feedback": {
       "counter": "Kaunter",
       "seen": "Dilihat"
-    }
+    },
+    "notNow": "Bukan sekarang"
   },
   "settings": {
     "title": "Tetapan",

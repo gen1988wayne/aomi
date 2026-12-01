@@ -145,3 +145,64 @@ export async function importItems(outletId: string, items: BulkItem[]): Promise<
 export async function loadSampleMenu(outletId: string): Promise<ActionResult> {
   return importItems(outletId, sampleMenu());
 }
+
+// ------------------------------------------------------------------ menu hours & promotions
+const timeRe = /^([01]\d|2[0-3]):[0-5]\d$/;
+const daysSchema = z.array(z.number().int().min(0).max(6)).min(1).max(7);
+const hoursSchema = z
+  .object({ days: daysSchema.nullable(), from: z.string().regex(timeRe).nullable(), to: z.string().regex(timeRe).nullable() })
+  .refine((h) => (h.from === null) === (h.to === null) && (h.from === null || h.from !== h.to));
+
+/** A category's menu hours (null days/times = all day, every day). */
+export async function saveCategoryHours(outletId: string, categoryId: string, input: z.input<typeof hoursSchema>): Promise<ActionResult> {
+  const g = await guard(outletId, "menu.edit");
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = hoursSchema.safeParse(input);
+  if (!z.uuid().safeParse(categoryId).success || !p.success) return { ok: false, error: "invalid" };
+  const days = p.data.days && p.data.days.length < 7 ? [...new Set(p.data.days)].sort() : null;
+  const { error } = await g.supabase
+    .from("menu_categories")
+    .update({ available_days: days, available_from: p.data.from, available_to: p.data.to })
+    .eq("id", categoryId)
+    .eq("outlet_id", outletId);
+  return error ? { ok: false, error: "saveFailed" } : done(outletId);
+}
+
+const promoSchema = z.object({
+  name: z.string().trim().min(1).max(40),
+  percent: z.number().min(1).max(90),
+  categoryIds: z.array(z.uuid()).max(100),
+  days: daysSchema,
+  from: z.string().regex(timeRe),
+  to: z.string().regex(timeRe),
+  active: z.boolean(),
+}).refine((x) => x.from !== x.to);
+
+/** Add or change a promotion (e.g. Happy hour: drinks 20% off, weekdays 15:00–17:00). */
+export async function savePromotion(outletId: string, id: string | null, input: z.input<typeof promoSchema>): Promise<ActionResult> {
+  const g = await guard(outletId, "menu.edit");
+  if (!g) return { ok: false, error: "notAllowed" };
+  const p = promoSchema.safeParse(input);
+  if (!p.success || (id !== null && !z.uuid().safeParse(id).success)) return { ok: false, error: "invalid" };
+  const row = {
+    name: p.data.name,
+    percent_off_bp: Math.round(p.data.percent * 100),
+    category_ids: p.data.categoryIds.length ? p.data.categoryIds : null,
+    days: [...new Set(p.data.days)].sort(),
+    start_time: p.data.from,
+    end_time: p.data.to,
+    active: p.data.active,
+  };
+  const { error } = id
+    ? await g.supabase.from("promotions").update(row).eq("id", id).eq("outlet_id", outletId)
+    : await g.supabase.from("promotions").insert({ ...row, business_id: g.ctx.business.id, outlet_id: outletId });
+  return error ? { ok: false, error: "saveFailed" } : done(outletId);
+}
+
+export async function deletePromotion(outletId: string, id: string): Promise<ActionResult> {
+  const g = await guard(outletId, "menu.edit");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const { error } = await g.supabase.from("promotions").delete().eq("id", id).eq("outlet_id", outletId);
+  return error ? { ok: false, error: "saveFailed" } : done(outletId);
+}

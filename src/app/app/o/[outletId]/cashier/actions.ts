@@ -11,6 +11,7 @@ import { MAX_EQUAL_SHARES } from "@/modules/money";
 import { normalizePhone } from "@/modules/members/phone";
 import { MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
+import { loadTiming, priceNow } from "@/modules/menu/timed";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
@@ -59,10 +60,15 @@ export async function sendToKitchen(
     return { ok: false, error: "invalid" };
   }
   const ids = [...new Set(parsed.data.map((l) => l.itemId))];
-  const { data: items } = await g.db.from("menu_items").select("id, price, sold_out, option_groups").eq("outlet_id", outletId).in("id", ids);
+  const [{ data: items }, timing] = await Promise.all([
+    g.db.from("menu_items").select("id, category_id, price, sold_out, option_groups").eq("outlet_id", outletId).in("id", ids),
+    loadTiming(g.db, outletId),
+  ]);
+  // Happy-hour prices apply at the cashier too (staff may still sell items outside their menu hours).
+  const now = priceNow((items ?? []).map((i) => ({ id: i.id, categoryId: i.category_id, price: i.price })), timing);
   const priced = priceCart(
     parsed.data,
-    (items ?? []).map((i) => ({ id: i.id, price: i.price, soldOut: i.sold_out, optionGroups: optionGroupsSchema.catch([]).parse(i.option_groups) })),
+    (items ?? []).map((i) => ({ id: i.id, price: now.get(i.id)?.price ?? i.price, soldOut: i.sold_out, optionGroups: optionGroupsSchema.catch([]).parse(i.option_groups) })),
   );
   if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed" };
   const admin = createAdminClient();

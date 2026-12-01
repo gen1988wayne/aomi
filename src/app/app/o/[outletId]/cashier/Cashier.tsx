@@ -767,16 +767,21 @@ export function Cashier({
                     key={i.id}
                     disabled={i.soldOut}
                     onClick={() => tapItem(i)}
-                    className="card flex flex-col gap-1.5 p-2.5 text-left disabled:opacity-45"
+                    className={`card flex flex-col gap-1.5 p-2.5 text-left disabled:opacity-45 ${i.notNow ? "opacity-60" : ""}`}
                   >
                     {withPhotos ? (
                       <span className="h-[84px] w-full rounded-[10px] bg-soft bg-cover bg-center" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
                     ) : null}
                     <b className="text-[15px] leading-tight">{pickLocalized(i, "name", locale)}</b>
                     <span className="flex w-full items-center justify-between">
-                      <span className="text-[13px] font-bold tabular-nums">{formatMoney(i.price, cur)}</span>
+                      <span className="text-[13px] font-bold tabular-nums">
+                        {i.basePrice ? <s className="mr-1 font-normal text-muted">{formatMoney(i.basePrice, cur)}</s> : null}
+                        <span className={i.basePrice ? "text-ok" : ""}>{formatMoney(i.price, cur)}</span>
+                      </span>
                       {i.soldOut ? (
                         <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-muted">{t("soldOut")}</span>
+                      ) : i.notNow ? (
+                        <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-muted">{t("notNow")}</span>
                       ) : i.optionGroups.length ? (
                         <span className="text-xs text-muted">{t("options")}</span>
                       ) : null}

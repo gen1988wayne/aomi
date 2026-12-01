@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { LEGAL } from "@/config/legal";
 import { PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
 import { getPlans } from "@/modules/plans/server";
@@ -101,6 +102,7 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
         </p>
       </main>
       <SiteFooter />
+      <SiteAnalytics />
     </>
   );
 }

@@ -2318,6 +2318,7 @@
             "Login cookies keep owners and staff signed in.",
             "A member sign-in cookie keeps a member signed in at that cafe for up to 180 days. It does not contain the PIN.",
             "Cashier and kitchen tablets save orders and settings on the device so they keep working without internet, then send them when back online.",
+            "On our public website pages (home, help, sign-up and these policies), Vercel Web Analytics counts page visits. It uses no cookies, does not identify you, and never sees cafe, table or member pages.",
             "We do not use advertising or tracking cookies."
           ]
         },

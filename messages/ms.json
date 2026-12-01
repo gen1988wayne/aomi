@@ -523,6 +523,14 @@
         "s2": "Tab Ahli → 🎂 Hari jadi memaparkan ahli yang berhari jadi bulan ini (dan bulan depan, untuk rancang awal).",
         "s3": "Tekan WhatsApp: perbualan dibuka dengan ucapan sedia; tekan hantar sahaja. Ahli dapat baucar hari jadi dan ditanda sudah diucap.",
         "s4": "Tekan Ubah mesej untuk tulis ucapan sendiri; pratonton menunjukkan rupanya. Hanya ahli yang bersetuju menerima mesej ada butang WhatsApp."
+      },
+      "queue-display": {
+        "title": "Paparan nombor giliran (TV)",
+        "summary": "Papar nombor pesanan di TV kaunter: sedang disediakan dan sedia diambil, dengan bunyi.",
+        "s1": "Tab Dapur → Paparan nombor giliran: taip nama (cth. TV kaunter), pilih pesanan yang dipaparkan, dan tekan Tambah paparan.",
+        "s2": "Pada TV atau tablet, buka pautan paparan di pelayar (atau imbas kod QR) dan tetapkan skrin penuh. Tekan skrin sekali untuk hidupkan bunyi.",
+        "s3": "Bila dapur tekan Sedia, nombor pesanan pindah ke \"Sedia, sila ambil\" dalam nombor hijau besar dan bunyi berbunyi. Nombor ada pada resit dan telefon pelanggan.",
+        "s4": "Bila pelanggan ambil, tekan Dihidang pada skrin dapur dan nombor hilang dari TV. Nombor sedia juga hilang sendiri selepas 30 minit."
       }
     }
   },
@@ -808,6 +816,30 @@
       "problem": "Masalah pencetak",
       "reprint": "Cetak semula",
       "reprintMark": "CETAK SEMULA"
+    },
+    "queue": {
+      "title": "Paparan nombor giliran (TV)",
+      "hint": "Papar nombor pesanan di TV atau tablet di kaunter: \"Sedang disediakan\" dan \"Sedia, sila ambil\". Bunyi berbunyi bila dapur tekan Sedia. Buka pautan di pelayar TV (atau imbas QR), kemudian tekan skrin sekali untuk hidupkan bunyi.",
+      "name": "Nama paparan",
+      "namePh": "cth. TV kaunter",
+      "add": "Tambah paparan",
+      "showLabel": "Pesanan mana",
+      "show": {
+        "counter": "Kaunter, bungkus & ambil sendiri sahaja",
+        "all": "Semua pesanan (termasuk meja)"
+      },
+      "qr": "Kod QR untuk {name}",
+      "lastSeen": "Terakhir dilihat {when}",
+      "notSeen": "Belum dibuka",
+      "open": "Buka",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "added": "Paparan ditambah. Buka pautannya di TV.",
+      "removed": "Paparan dibuang.",
+      "saved": "Disimpan.",
+      "failed": "Gagal disimpan. Sila cuba lagi."
     }
   },
   "cashier": {
@@ -2512,5 +2544,12 @@
       "foot": "Dihantar dari AOMI"
     },
     "lastWeek": "Masa sama minggu lepas: {amount}"
+  },
+  "queue": {
+    "preparing": "Sedang disediakan",
+    "ready": "Sedia, sila ambil",
+    "tapForSound": "Tekan skrin untuk hidupkan bunyi",
+    "removed": "Skrin ini telah dibuang. Pasangkan semula dari tab Dapur.",
+    "footer": "Nombor pesanan anda ada pada resit dan telefon anda."
   }
 }

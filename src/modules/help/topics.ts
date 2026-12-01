@@ -31,6 +31,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "shift", group: "daily", steps: 5, screen: "cashier", related: ["reports", "payment"] },
   { id: "customer-qr", group: "daily", steps: 4, screen: "tables", related: ["tables", "features"] },
   { id: "kitchen", group: "daily", steps: 6, screen: "kitchen", related: ["customer-qr", "cashier"] },
+  { id: "queue-display", group: "setup", steps: 4, screen: "kitchen", related: ["kitchen", "cashier"] },
   { id: "reports", group: "daily", steps: 4, screen: "reports", related: ["shift"] },
   { id: "offline", group: "daily", steps: 3, screen: "cashier", related: ["printer"] },
   { id: "members", group: "setup", steps: 5, screen: "members", related: ["payment", "customer-qr", "pickup"] },

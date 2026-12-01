@@ -523,6 +523,14 @@
         "s2": "Members tab → 🎂 Birthdays shows members with a birthday this month (and next month, to plan ahead).",
         "s3": "Tap WhatsApp: a chat opens with the greeting ready; just press send. The member gets the birthday voucher and is marked as greeted.",
         "s4": "Tap Edit message to write your own greeting; the preview shows how it looks. Only members who agreed to messages get a WhatsApp button."
+      },
+      "queue-display": {
+        "title": "Queue number display (TV)",
+        "summary": "Show order numbers on a TV at the counter: preparing and ready to collect, with a chime.",
+        "s1": "Kitchen tab → Queue number display: type a name (e.g. Counter TV), choose which orders to show, and tap Add display.",
+        "s2": "On the TV or tablet, open the display's link in the browser (or scan its QR code) and set it to full screen. Tap the screen once to turn on the sound.",
+        "s3": "When the kitchen taps Ready, the order number moves to \"Ready, please collect\" in big green numbers and a chime rings. The number is on the customer's receipt and phone.",
+        "s4": "When the customer collects, tap Served on the kitchen screen and the number leaves the TV. Ready numbers also leave by themselves after 30 minutes."
       }
     }
   },
@@ -808,6 +816,30 @@
       "problem": "Printer problem",
       "reprint": "Print again",
       "reprintMark": "REPRINT"
+    },
+    "queue": {
+      "title": "Queue number display (TV)",
+      "hint": "Show order numbers on a TV or spare tablet at the counter: \"Preparing\" and \"Ready, please collect\". A chime rings when the kitchen taps Ready. Open the link on the TV's browser (or scan the QR), then tap the screen once to turn on sound.",
+      "name": "Display name",
+      "namePh": "e.g. Counter TV",
+      "add": "Add display",
+      "showLabel": "Which orders",
+      "show": {
+        "counter": "Counter, takeaway & pickup only",
+        "all": "All orders (incl. tables)"
+      },
+      "qr": "QR code for {name}",
+      "lastSeen": "Last seen {when}",
+      "notSeen": "Not opened yet",
+      "open": "Open",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "added": "Display added. Open its link on the TV.",
+      "removed": "Display removed.",
+      "saved": "Saved.",
+      "failed": "Couldn't save. Please try again."
     }
   },
   "cashier": {
@@ -2512,5 +2544,12 @@
       "foot": "Sent from AOMI"
     },
     "lastWeek": "Same time last week: {amount}"
+  },
+  "queue": {
+    "preparing": "Preparing",
+    "ready": "Ready, please collect",
+    "tapForSound": "Tap the screen to turn on sound",
+    "removed": "This screen was removed. Pair it again from the Kitchen tab.",
+    "footer": "Your order number is on your receipt and on your phone."
   }
 }

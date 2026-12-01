@@ -7,14 +7,16 @@ import { isSound } from "@/modules/kitchen/sound-ids";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { KitchenSetup, type ScreenCard } from "./KitchenSetup";
+import { QueueSetup, type QueueCard } from "./QueueSetup";
 
 export default async function KitchenTab({ params }: PageProps<"/app/o/[outletId]/kitchen">) {
   const { outletId } = await params;
   const ctx = await getOutletContext(outletId);
   const supabase = (await createClient())!;
-  const [screens, cats] = await Promise.all([
+  const [screens, cats, queues] = await Promise.all([
     supabase.from("kitchen_screens").select("id, name, sound, category_ids, token, last_seen_at").eq("outlet_id", outletId).order("created_at"),
     supabase.from("menu_categories").select("id, name").eq("outlet_id", outletId).order("sort"),
+    supabase.from("queue_displays").select("id, name, show, token, last_seen_at").eq("outlet_id", outletId).order("created_at"),
   ]);
   if (screens.error) throw screens.error;
   const origin = await siteOrigin();
@@ -32,11 +34,20 @@ export default async function KitchenTab({ params }: PageProps<"/app/o/[outletId
       };
     }),
   );
+  const queueCards: QueueCard[] = await Promise.all(
+    (queues.data ?? []).map(async (q) => {
+      const link = `${origin}/q/${q.token}`;
+      return { id: q.id, name: q.name, show: q.show === "all" ? "all" : "counter", link, lastSeenAt: q.last_seen_at, svg: await QRCode.toString(link, { type: "svg", margin: 1 }) };
+    }),
+  );
   const t = await getTranslations("kitchen");
   return (
     <>
       <ScreenHead title={t("title")} topic="kitchen" outlet={outletId} />
-      <KitchenSetup outletId={outletId} screens={cards} categories={cats.data ?? []} canEdit={can(ctx.role, "outlet.settings")} />
+      <div className="flex flex-col gap-5">
+        <KitchenSetup outletId={outletId} screens={cards} categories={cats.data ?? []} canEdit={can(ctx.role, "outlet.settings")} />
+        <QueueSetup outletId={outletId} displays={queueCards} canEdit={can(ctx.role, "outlet.settings")} />
+      </div>
     </>
   );
 }

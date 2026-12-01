@@ -218,7 +218,8 @@
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
       "notConfigured": "Log masuk belum disediakan pada pelayan ini.",
-      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik."
+      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik.",
+      "tooMany": "Terlalu banyak cubaan. Sila tunggu 15 minit dan cuba lagi."
     }
   },
   "onboarding": {
@@ -688,7 +689,8 @@
       "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
       "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi.",
       "tooManyCalls": "Anda sudah memanggil banyak kali. Sila lambai kepada staf.",
-      "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi."
+      "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi.",
+      "busy": "Terlalu banyak pesanan dari rangkaian ini. Sila tunggu beberapa minit atau tanya staf kami."
     },
     "promotion": "Promosi {n}",
     "callWaiter": "🔔 Panggil pelayan",
@@ -1769,7 +1771,8 @@
       "locked": "Terlalu banyak cubaan salah. Sila tunggu 15 minit, atau tanya staf kami.",
       "points": "Mata belum cukup.",
       "off": "Keahlian tidak tersedia di sini.",
-      "failed": "Ada masalah. Sila cuba lagi."
+      "failed": "Ada masalah. Sila cuba lagi.",
+      "tooMany": "Terlalu banyak cubaan dari rangkaian ini. Sila tunggu 15 minit, atau tanya staf kami."
     },
     "orderPickup": "Pesan awal untuk ambil sendiri"
   },
@@ -1900,7 +1903,8 @@
         "title": "Laporan",
         "text": "Seminggu contoh jualan, item terlaris dan waktu sibuk."
       }
-    }
+    },
+    "tooMany": "Demo telah dibuka berkali-kali dari rangkaian ini. Sila cuba lagi dalam sejam."
   },
   "pickup": {
     "title": "Ambil sendiri",
@@ -1975,7 +1979,8 @@
       "failed": "Gagal dihantar. Semak internet dan cuba lagi.",
       "tooBig": "Gambar terlalu besar. Cuba tangkapan skrin.",
       "decided": "Kafe sudah menguruskan pesanan ini.",
-      "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG)."
+      "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG).",
+      "busy": "Terlalu banyak cubaan. Sila tunggu sebentar dan cuba lagi."
     }
   },
   "scannerPhone": {

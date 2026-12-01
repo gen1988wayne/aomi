@@ -6,10 +6,11 @@ import { loadPublicMenu, priceCustomerCart } from "@/modules/ordering/public";
 import { RECEIPT_BUCKET } from "@/modules/pickup/data";
 import { PICKUP_TIMES } from "@/modules/pickup/pickup";
 import { pickupContext } from "@/modules/pickup/session";
+import { allowRate, allowRateForIp } from "@/modules/security/rate-limit";
 
 export type PlacePickupResult =
   | { ok: true; pickupId: string; pickupNo: string; total: number }
-  | { ok: false; error: "invalid" | "off" | "login" | "soldOut" | "changed" | "tooMany" | "failed"; itemId?: string };
+  | { ok: false; error: "invalid" | "off" | "login" | "soldOut" | "changed" | "tooMany" | "busy" | "failed"; itemId?: string };
 
 /** Member places a pickup order; it waits for payment and the cashier's check. */
 export async function placePickup(outletId: string, cart: CartLine[], pickupAt: string, note: string): Promise<PlacePickupResult> {
@@ -18,6 +19,7 @@ export async function placePickup(outletId: string, cart: CartLine[], pickupAt: 
   const ctx = await pickupContext(outletId);
   if (!ctx) return { ok: false, error: "off" };
   if (!ctx.memberId) return { ok: false, error: "login" };
+  if (!(await allowRateForIp("pickupIp"))) return { ok: false, error: "busy" };
   const menu = await loadPublicMenu(ctx.outlet.outletId);
   const db = createAdminClient();
   if (!menu || !db) return { ok: false, error: "failed" };
@@ -42,7 +44,7 @@ export async function placePickup(outletId: string, cart: CartLine[], pickupAt: 
   return { ok: true, pickupId: row.pickup_id, pickupNo: row.pickup_no, total: row.total };
 }
 
-export type PickupActionResult = { ok: true } | { ok: false; error: "invalid" | "off" | "login" | "tooBig" | "decided" | "failed" };
+export type PickupActionResult = { ok: true } | { ok: false; error: "invalid" | "off" | "login" | "tooBig" | "decided" | "busy" | "failed" };
 
 const TYPES: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
 const MAX_BYTES = 3 * 1024 * 1024;
@@ -58,6 +60,7 @@ export async function uploadPickupReceipt(outletId: string, form: FormData): Pro
   const ctx = await pickupContext(outletId);
   if (!ctx) return { ok: false, error: "off" };
   if (!ctx.memberId) return { ok: false, error: "login" };
+  if (!(await allowRate("pickupUploadMember", ctx.memberId))) return { ok: false, error: "busy" };
   const db = createAdminClient();
   if (!db) return { ok: false, error: "failed" };
   const { data: p } = await db.from("pickup_orders").select("id, status").eq("id", id.data).eq("member_id", ctx.memberId).maybeSingle();

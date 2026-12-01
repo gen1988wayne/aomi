@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { credentialsSchema } from "@/modules/tenancy/schemas";
 import { safeNextPath } from "@/lib/safe-next";
+import { allowRate, allowRateForIp } from "@/modules/security/rate-limit";
 
 export type AuthState = { error?: string; info?: string; email?: string };
 
@@ -11,6 +12,8 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   const parsed = credentialsSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   const email = String(formData.get("email") ?? "");
   if (!parsed.success) return { error: parsed.error.issues[0].message, email };
+  // Supabase sees our server's address, not the visitor's, so limit guessing here.
+  if (!(await allowRateForIp("ownerLoginIp")) || !(await allowRate("ownerLoginEmail", parsed.data.email))) return { error: "tooMany", email };
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email };
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
@@ -22,6 +25,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   const parsed = credentialsSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   const email = String(formData.get("email") ?? "");
   if (!parsed.success) return { error: parsed.error.issues[0].message, email };
+  if (!(await allowRateForIp("ownerSignupIp"))) return { error: "tooMany", email };
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email };
   const h = await headers();

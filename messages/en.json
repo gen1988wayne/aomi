@@ -218,7 +218,8 @@
       "weakPassword": "Password must be at least 8 characters.",
       "generic": "Something went wrong. Please try again.",
       "notConfigured": "Sign-in is not set up on this server yet.",
-      "disabled": "This login has been switched off. Please ask the owner."
+      "disabled": "This login has been switched off. Please ask the owner.",
+      "tooMany": "Too many tries. Please wait 15 minutes and try again."
     }
   },
   "onboarding": {
@@ -688,7 +689,8 @@
       "notFound": "This table's QR code is no longer valid. Please ask our staff.",
       "failed": "Order not sent. Please check your connection and try again.",
       "tooManyCalls": "You've called many times. Please wave to the staff.",
-      "callFailed": "Couldn't reach the staff. Please check your internet and try again."
+      "callFailed": "Couldn't reach the staff. Please check your internet and try again.",
+      "busy": "Too many orders from this network. Please wait a few minutes or ask our staff."
     },
     "promotion": "Promotion {n}",
     "callWaiter": "🔔 Call waiter",
@@ -1769,7 +1771,8 @@
       "locked": "Too many wrong tries. Please wait 15 minutes, or ask our staff.",
       "points": "Not enough points yet.",
       "off": "Membership is not available here.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "tooMany": "Too many tries from this network. Please wait 15 minutes, or ask our staff."
     },
     "orderPickup": "Order ahead for self pickup"
   },
@@ -1900,7 +1903,8 @@
         "title": "Reports",
         "text": "A week of sample sales, best sellers and busy hours."
       }
-    }
+    },
+    "tooMany": "The demo was opened many times from this network. Please try again in an hour."
   },
   "pickup": {
     "title": "Self pickup",
@@ -1975,7 +1979,8 @@
       "failed": "Couldn't send. Check your internet and try again.",
       "tooBig": "That picture is too big. Try a screenshot instead.",
       "decided": "The cafe has already handled this order.",
-      "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG)."
+      "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG).",
+      "busy": "Too many tries. Please wait a while and try again."
     }
   },
   "scannerPhone": {

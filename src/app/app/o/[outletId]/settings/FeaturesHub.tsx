@@ -7,6 +7,7 @@ import { Switch } from "@/components/Sheet";
 import { CATALOG_GROUPS, FEATURE_CATALOG } from "@/modules/features/catalog";
 import type { Features } from "@/modules/features/features";
 import { SERVICE_STYLES, type ServiceStyle } from "@/modules/features/presets";
+import { screenHref } from "@/modules/portal/links";
 import { applyServiceStyle, saveFeatures, voteFeature } from "./actions";
 
 export type FeatureStatus = { state: "on" | "off" | "setup"; note?: string };
@@ -119,7 +120,7 @@ export function FeaturesHub({
                   {t(`state.${st}`)}
                 </span>
                 {e.setup && (st !== "off" || !e.switch) ? (
-                  <Link href={`/app/o/${outletId}/${e.setup}`} className="text-sm font-bold text-brand">
+                  <Link href={screenHref(outletId, e.setup)} className="text-sm font-bold text-brand">
                     {t("setUp")} →
                   </Link>
                 ) : null}

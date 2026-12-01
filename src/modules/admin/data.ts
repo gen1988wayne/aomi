@@ -1,4 +1,5 @@
 import "server-only";
+import { formatPhone, isPhoneOnlyEmail } from "@/modules/accounts/phone";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readFeatures, type Features } from "@/modules/features/features";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
@@ -102,13 +103,17 @@ async function statsFor(ids: string[]): Promise<Map<string, Stats>> {
   );
 }
 
-/** Login emails for user ids (auth admin API; a handful per page). */
+/** Login names for user ids: the email, or the phone number for phone-only owners (a handful per page). */
 async function emailsFor(ids: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
+  const unique = [...new Set(ids)];
+  const { data: phones } = await db().from("profiles").select("id, phone").in("id", unique.length ? unique : ["00000000-0000-0000-0000-000000000000"]);
+  const phoneOf = new Map((phones ?? []).map((p) => [p.id as string, p.phone as string | null]));
   await Promise.all(
-    [...new Set(ids)].map(async (id) => {
+    unique.map(async (id) => {
       const { data } = await db().auth.admin.getUserById(id);
-      if (data.user?.email) out.set(id, data.user.email);
+      const email = data.user?.email;
+      if (email) out.set(id, isPhoneOnlyEmail(email) ? formatPhone(phoneOf.get(id)) || "📱" : email);
     }),
   );
   return out;

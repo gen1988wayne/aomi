@@ -8,7 +8,6 @@ import { tabsFor } from "@/components/owner-tabs";
 import { createClient } from "@/lib/supabase/server";
 import { readFeatures } from "@/modules/features/features";
 import { getOutletContext } from "@/modules/tenancy/outlet";
-import { can } from "@/modules/tenancy/roles";
 import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
 
 export default async function OutletLayout({ children, params }: LayoutProps<"/app/o/[outletId]">) {
@@ -34,9 +33,9 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </Link>
           <span className="hidden truncate text-sm text-muted sm:inline">· {ctx.outlet.name}</span>
           <div className="grow" />
-          {can(ctx.role, "reports.view") ? (
-            <Link href="/app/today" className="px-1.5 text-sm font-bold text-muted hover:text-ink" title={t("todayTitle")}>
-              📱<span className="hidden md:inline"> {t("today")}</span>
+          {ctx.role === "owner" ? (
+            <Link href={`/portal/o/${outletId}/settings`} className="rounded-lg border border-line px-2.5 py-1 text-sm font-bold text-ink hover:border-brand" title={t("portalTitle")} data-testid="portal-link">
+              🔐<span className="hidden md:inline"> {t("portal")}</span>
             </Link>
           ) : null}
           <Link href={`/help?o=${outletId}`} target="_blank" className="px-1.5 text-sm font-bold text-muted hover:text-ink">

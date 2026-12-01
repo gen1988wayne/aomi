@@ -13,18 +13,26 @@ import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
 import { businessHas, outletHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
+import { hasPortalSession } from "@/modules/accounts/portal";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
 export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" };
 
-async function guard(outletId: string, permission: Permission = "outlet.settings") {
+/**
+ * Portal settings (the default) need the owner, logged in to the Backend
+ * Portal with their password on this device. Café settings (display, own PIN)
+ * follow the role's permission.
+ */
+async function guard(outletId: string, area: "portal" | "cafe" = "portal", permission: Permission = "outlet.settings") {
   const ctx = await getOutletContext(outletId);
   if (!can(ctx.role, permission)) return null;
+  if (area === "portal" && (ctx.role !== "owner" || !(await hasPortalSession(ctx.userId)))) return null;
   return { ctx, db: (await createClient())! };
 }
 
 function done(outletId: string): SettingsResult {
   revalidatePath(`/app/o/${outletId}`, "layout");
+  revalidatePath(`/portal/o/${outletId}`, "layout");
   return { ok: true };
 }
 
@@ -126,7 +134,7 @@ export async function saveBranding(outletId: string, input: z.input<typeof brand
 }
 
 export async function saveTheme(outletId: string, theme: "light" | "dark"): Promise<SettingsResult> {
-  const g = await guard(outletId);
+  const g = await guard(outletId, "cafe");
   if (!g) return { ok: false, error: "notAllowed" };
   if (theme !== "light" && theme !== "dark") return { ok: false, error: "invalid" };
   const { error } = await g.db.from("outlets").update({ theme }).eq("id", outletId);
@@ -134,7 +142,7 @@ export async function saveTheme(outletId: string, theme: "light" | "dark"): Prom
 }
 
 export async function setMyPin(outletId: string, pin: string): Promise<SettingsResult | { ok: false; error: "pinFormat" }> {
-  const g = await guard(outletId);
+  const g = await guard(outletId, "cafe");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
   const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });

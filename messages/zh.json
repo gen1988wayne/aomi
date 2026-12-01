@@ -206,8 +206,8 @@
     }
   },
   "auth": {
-    "signInTitle": "登录 AOMI",
-    "signUpTitle": "创建您的 AOMI 账户",
+    "signInTitle": "店主登录",
+    "signUpTitle": "创建 AOMI 账号",
     "email": "电子邮箱",
     "password": "密码",
     "passwordHint": "至少 8 个字符",
@@ -217,13 +217,25 @@
     "haveAccount": "已有账户？",
     "checkEmail": "请查看您的邮箱，点击链接确认账户。",
     "errors": {
-      "invalid": "邮箱或密码错误。",
+      "invalid": "手机号码或密码错误。",
       "emailInvalid": "请输入有效的邮箱。",
       "weakPassword": "密码至少需要 8 个字符。",
       "generic": "出了点问题，请重试。",
       "notConfigured": "此服务器尚未设置登录功能。",
-      "disabled": "此登录账号已被停用，请联系老板。"
-    }
+      "disabled": "此登录账号已被停用，请联系老板。",
+      "phoneInvalid": "请输入正确的手机号码，例如 012-345 6789。",
+      "phoneTaken": "这个手机号码已有 AOMI 账号，请直接登录。",
+      "emailTaken": "这个电邮已有 AOMI 账号，请直接登录。",
+      "nameRequired": "请输入你的名字。"
+    },
+    "portalName": "AOMI 后台",
+    "name": "你的名字",
+    "phone": "手机号码",
+    "phoneOrEmail": "手机号码",
+    "phoneOrEmailHint": "以前用电邮注册？也可以在这里输入电邮。",
+    "emailOptional": "电邮（可选）",
+    "emailOptionalHint": "只在忘记密码时使用。",
+    "remembered": "此设备会保持登录。"
   },
   "onboarding": {
     "title": "设置您的生意",
@@ -305,7 +317,9 @@
     "comingSoonTitle": "即将推出",
     "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。",
     "today": "今日销售",
-    "todayTitle": "在手机查看今日销售"
+    "todayTitle": "在手机查看今日销售",
+    "portal": "后台",
+    "portalTitle": "店主设置：员工、税、功能"
   },
   "help": {
     "centreTitle": "帮助中心",
@@ -1821,6 +1835,12 @@
           "hint": "在柜台显示制作中和可取餐的号码。"
         }
       }
+    },
+    "portalNote": {
+      "title": "店主设置在后台",
+      "owner": "税、付款方式、员工、功能、品牌和配套都在后台设置（用手机号码登录）。",
+      "staff": "税、付款、员工和功能由店主在 AOMI 后台设置。",
+      "open": "打开后台"
     }
   },
   "reports": {
@@ -2914,5 +2934,81 @@
     "send": "发送给 AOMI",
     "thanks": "谢谢！AOMI 团队会看到。",
     "failed": "发送失败，请再试一次。"
+  },
+  "portal": {
+    "name": "后台",
+    "lead": "在这里设置店铺怎么运作：功能、员工、税、付款方式和品牌。日常工作（点单、菜单、打印机）在店面屏幕进行。",
+    "menu": "后台菜单",
+    "outlet": "分店",
+    "switchOutlet": "切换分店",
+    "openCafe": "打开店面屏幕",
+    "nav": {
+      "home": "首页",
+      "today": "今日销售",
+      "account": "我的账号"
+    },
+    "group": {
+      "business": "店铺",
+      "features": "功能",
+      "people": "人员",
+      "brand": "外观与配套",
+      "numbers": "数据"
+    },
+    "item": {
+      "business": "店铺资料",
+      "taxes": "税与收据",
+      "payments": "付款方式",
+      "features": "功能开关",
+      "pickup": "会员自取",
+      "loyalty": "会员积分与优惠券",
+      "feedback": "顾客反馈",
+      "scanner": "手机扫描器",
+      "staff": "员工",
+      "branding": "品牌与语言",
+      "plan": "配套与附加功能",
+      "reports": "销售报表"
+    },
+    "tile": {
+      "features": "开启或关闭功能",
+      "staff": "登录、职位和 PIN",
+      "taxes": "SST、服务费、凑整",
+      "payments": "现金、电子钱包、卡",
+      "business": "名称、地址、收据",
+      "branding": "标志、颜色、语言",
+      "reports": "销售、导出、会计",
+      "plan": "你的配套和附加功能"
+    },
+    "cafe": {
+      "choose": "选择分店",
+      "portal": "后台"
+    },
+    "account": {
+      "title": "我的账号",
+      "lead": "你的后台登录。请保管好密码：员工在店面屏幕用自己的 PIN。",
+      "nameTitle": "你的名字",
+      "name": "名字",
+      "save": "保存",
+      "saved": "已保存。",
+      "phoneTitle": "登录手机号码",
+      "phoneHint": "你用这个号码登录后台。",
+      "phoneMissing": "添加手机号码，下次就能用它登录。",
+      "phone": "手机号码",
+      "currentPassword": "当前密码",
+      "savePhone": "保存手机号码",
+      "emailNote": "你仍可用 {email} 登录。",
+      "passwordTitle": "更改密码",
+      "newPassword": "新密码",
+      "passwordHint": "至少 8 个字符",
+      "savePassword": "更改密码",
+      "errors": {
+        "notAllowed": "请重新登录后台。",
+        "nameRequired": "请输入你的名字。",
+        "phoneInvalid": "请输入正确的手机号码，例如 012-345 6789。",
+        "phoneTaken": "这个手机号码已被另一个 AOMI 账号使用。",
+        "wrongPassword": "密码错误。",
+        "weakPassword": "密码至少 8 个字符（且不能与旧密码相同）。",
+        "failed": "保存失败，请再试一次。"
+      }
+    }
   }
 }

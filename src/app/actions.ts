@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { isLocale, LOCALE_COOKIE } from "@/modules/i18n/config";
 import { createClient } from "@/lib/supabase/server";
+import { endPortalSession } from "@/modules/accounts/portal";
 
 export async function setLocale(formData: FormData) {
   const locale = formData.get("locale");
@@ -13,5 +14,6 @@ export async function setLocale(formData: FormData) {
 export async function signOut() {
   const supabase = await createClient();
   await supabase?.auth.signOut();
+  await endPortalSession();
   redirect("/");
 }

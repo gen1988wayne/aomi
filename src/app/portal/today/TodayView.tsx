@@ -50,7 +50,7 @@ export function TodayView({ businesses, loadedAt }: { businesses: TodayBusiness[
           <h1 className="text-xl font-extrabold">📱 {t("title")}</h1>
           <span className="text-xs text-muted">{t("updated", { time: f.dateTime(new Date(loadedAt), { timeStyle: "short" }) })}</span>
         </div>
-        <Link href="/app" className="btn btn-sec min-h-9 px-3 py-1 text-sm">
+        <Link href="/portal" className="btn btn-sec min-h-9 px-3 py-1 text-sm">
           {t("back")}
         </Link>
       </div>

@@ -35,5 +35,5 @@ export async function createBusiness(_prev: OnboardingState, formData: FormData)
   if ((SERVICE_STYLES as readonly string[]).includes(style) && typeof businessId === "string") {
     await supabase.from("outlets").update({ features: presetFeatures(style as ServiceStyle) }).eq("business_id", businessId);
   }
-  redirect("/app");
+  redirect("/portal");
 }

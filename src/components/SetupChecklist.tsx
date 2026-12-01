@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { screenHref } from "@/modules/portal/links";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useLocalStore } from "@/lib/local-store";
@@ -60,7 +61,7 @@ export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = f
                 {!ok ? <span className="text-[13px] text-muted">{t(`steps.${s.id}.hint`)}</span> : null}
                 {!ok ? (
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5">
-                    <Link href={`/app/o/${outletId}/${s.path}`} className={`btn min-h-8 px-3 py-1 text-sm ${isNext ? "" : "btn-sec"}`}>
+                    <Link href={screenHref(outletId, s.path)} className={`btn min-h-8 px-3 py-1 text-sm ${isNext ? "" : "btn-sec"}`}>
                       {t("open")}
                     </Link>
                     <Link href={`/help/${s.help}?o=${outletId}`} target="_blank" className="text-sm font-bold text-brand">

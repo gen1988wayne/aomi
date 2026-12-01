@@ -206,8 +206,8 @@
     }
   },
   "auth": {
-    "signInTitle": "Log masuk ke AOMI",
-    "signUpTitle": "Cipta akaun AOMI anda",
+    "signInTitle": "Log masuk pemilik",
+    "signUpTitle": "Buat akaun AOMI anda",
     "email": "E-mel",
     "password": "Kata laluan",
     "passwordHint": "Sekurang-kurangnya 8 aksara",
@@ -217,13 +217,25 @@
     "haveAccount": "Sudah ada akaun?",
     "checkEmail": "Semak e-mel anda dan tekan pautan untuk mengesahkan akaun anda.",
     "errors": {
-      "invalid": "E-mel atau kata laluan salah.",
+      "invalid": "Nombor telefon atau kata laluan salah.",
       "emailInvalid": "Sila masukkan e-mel yang sah.",
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
       "notConfigured": "Log masuk belum disediakan pada pelayan ini.",
-      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik."
-    }
+      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik.",
+      "phoneInvalid": "Sila masukkan nombor telefon yang sah, cth. 012-345 6789.",
+      "phoneTaken": "Nombor telefon ini sudah ada akaun AOMI. Sila log masuk.",
+      "emailTaken": "E-mel ini sudah ada akaun AOMI. Sila log masuk.",
+      "nameRequired": "Sila masukkan nama anda."
+    },
+    "portalName": "Portal Backend AOMI",
+    "name": "Nama anda",
+    "phone": "Nombor telefon",
+    "phoneOrEmail": "Nombor telefon",
+    "phoneOrEmailHint": "Pernah daftar dengan e-mel? Anda boleh taip e-mel di sini.",
+    "emailOptional": "E-mel (pilihan)",
+    "emailOptionalHint": "Hanya digunakan jika anda lupa kata laluan.",
+    "remembered": "Anda kekal log masuk pada peranti ini."
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",
@@ -305,7 +317,9 @@
     "comingSoonTitle": "Akan datang",
     "comingSoonBody": "Skrin ini sedang dibina. Sementara itu, sediakan menu anda.",
     "today": "Jualan hari ini",
-    "todayTitle": "Jualan hari ini di telefon anda"
+    "todayTitle": "Jualan hari ini di telefon anda",
+    "portal": "Portal Backend",
+    "portalTitle": "Tetapan pemilik: staf, cukai, ciri"
   },
   "help": {
     "centreTitle": "Pusat Bantuan",
@@ -1821,6 +1835,12 @@
           "hint": "Papar nombor sedang disediakan dan sedia di kaunter."
         }
       }
+    },
+    "portalNote": {
+      "title": "Tetapan pemilik ada di Portal Backend",
+      "owner": "Cukai, kaedah bayaran, staf, ciri, jenama dan pelan anda ditetapkan di Portal Backend (log masuk dengan nombor telefon).",
+      "staff": "Cukai, bayaran, staf dan ciri ditetapkan oleh pemilik di Portal Backend AOMI.",
+      "open": "Buka Portal Backend"
     }
   },
   "reports": {
@@ -2914,5 +2934,81 @@
     "send": "Hantar kepada AOMI",
     "thanks": "Terima kasih! Pasukan AOMI akan membacanya.",
     "failed": "Gagal dihantar. Sila cuba lagi."
+  },
+  "portal": {
+    "name": "Portal Backend",
+    "lead": "Tetapkan cara perniagaan anda berjalan di sini: ciri, staf, cukai, bayaran dan jenama. Kerja harian (pesanan, menu, pencetak) dibuat di skrin kafe.",
+    "menu": "Menu portal",
+    "outlet": "Cawangan",
+    "switchOutlet": "Tukar cawangan",
+    "openCafe": "Buka skrin kafe",
+    "nav": {
+      "home": "Utama",
+      "today": "Jualan hari ini",
+      "account": "Akaun saya"
+    },
+    "group": {
+      "business": "Perniagaan",
+      "features": "Ciri",
+      "people": "Orang",
+      "brand": "Rupa & pelan",
+      "numbers": "Angka"
+    },
+    "item": {
+      "business": "Butiran perniagaan",
+      "taxes": "Cukai & resit",
+      "payments": "Kaedah bayaran",
+      "features": "Hidup/mati ciri",
+      "pickup": "Ambil sendiri",
+      "loyalty": "Kesetiaan & baucar",
+      "feedback": "Maklum balas",
+      "scanner": "Pengimbas telefon",
+      "staff": "Staf",
+      "branding": "Jenama & bahasa",
+      "plan": "Pelan & tambahan",
+      "reports": "Laporan jualan"
+    },
+    "tile": {
+      "features": "Hidupkan atau matikan ciri",
+      "staff": "Log masuk, peranan dan PIN",
+      "taxes": "SST, caj perkhidmatan, pembundaran",
+      "payments": "Tunai, e-dompet, kad",
+      "business": "Nama, alamat, resit",
+      "branding": "Logo, warna, bahasa",
+      "reports": "Jualan, eksport, perakaunan",
+      "plan": "Pelan dan tambahan anda"
+    },
+    "cafe": {
+      "choose": "Pilih cawangan",
+      "portal": "Portal Backend"
+    },
+    "account": {
+      "title": "Akaun saya",
+      "lead": "Log masuk Portal Backend anda. Rahsiakan kata laluan: staf guna PIN sendiri di skrin kafe.",
+      "nameTitle": "Nama anda",
+      "name": "Nama",
+      "save": "Simpan",
+      "saved": "Disimpan.",
+      "phoneTitle": "Nombor telefon log masuk",
+      "phoneHint": "Anda log masuk ke Portal Backend dengan nombor ini.",
+      "phoneMissing": "Tambah nombor telefon supaya boleh log masuk dengannya lain kali.",
+      "phone": "Nombor telefon",
+      "currentPassword": "Kata laluan semasa",
+      "savePhone": "Simpan nombor telefon",
+      "emailNote": "Anda masih boleh log masuk dengan {email}.",
+      "passwordTitle": "Tukar kata laluan",
+      "newPassword": "Kata laluan baharu",
+      "passwordHint": "Sekurang-kurangnya 8 aksara",
+      "savePassword": "Tukar kata laluan",
+      "errors": {
+        "notAllowed": "Sila log masuk semula ke Portal Backend.",
+        "nameRequired": "Sila masukkan nama anda.",
+        "phoneInvalid": "Sila masukkan nombor telefon yang sah, cth. 012-345 6789.",
+        "phoneTaken": "Nombor telefon ini sudah digunakan akaun AOMI lain.",
+        "wrongPassword": "Kata laluan salah.",
+        "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara (dan berbeza daripada yang lama).",
+        "failed": "Gagal disimpan. Sila cuba lagi."
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { addStaffSchema, createdByBusiness, CREATED_BY_KEY, passwordSchema, STAFF_ROLES, type AddStaffInput } from "@/modules/staff/staff";
 import { getOutletContext } from "@/modules/tenancy/outlet";
+import { hasPortalSession } from "@/modules/accounts/portal";
 import { can } from "@/modules/tenancy/roles";
 
 export type StaffResult = { ok: true } | { ok: false; error: string };
@@ -15,13 +16,15 @@ async function ownerGuard(outletId: string) {
   const ctx = await getOutletContext(outletId);
   // No real staff logins in the shared demo cafe.
   if (!can(ctx.role, "staff.manage") || ctx.business.isDemo) return null;
+  // Staff changes happen in the Backend Portal (password login), never from a PIN session.
+  if (!(await hasPortalSession(ctx.userId))) return null;
   const admin = createAdminClient();
   if (!admin) return null;
   return { ctx, db: (await createClient())!, admin };
 }
 
 const done = (outletId: string): StaffResult => {
-  revalidatePath(`/app/o/${outletId}/settings`);
+  revalidatePath(`/portal/o/${outletId}/settings`);
   return { ok: true };
 };
 

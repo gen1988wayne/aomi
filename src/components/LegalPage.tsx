@@ -31,11 +31,11 @@ function prepare(text: string): string | null {
 }
 
 /** Replaces {company}, {email}, … in policy text; the email becomes a link. */
-function fill(text: string): ReactNode[] {
+function fill(text: string, vals: Record<string, string> = values): ReactNode[] {
   return text.split(/(\{[a-zA-Z]+\})/g).map((part, i) => {
     const key = /^\{([a-zA-Z]+)\}$/.exec(part)?.[1];
-    if (!key || !(key in values)) return part;
-    const v = values[key];
+    if (!key || !(key in vals)) return part;
+    const v = vals[key];
     if (key === "email") {
       return (
         <a key={i} href={`mailto:${v}`} className="font-semibold text-brand underline underline-offset-2">
@@ -59,15 +59,14 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
   const other: LegalDoc = doc === "privacy" ? "terms" : "privacy";
   // Trial lengths follow AOMI Admin → Plans & prices (the same for every visitor).
   const { trials } = await getPlans();
-  values.proDays = String(trials.proDays);
-  values.days = String(trials.addonDays);
+  const vals = { ...values, proDays: String(trials.proDays), days: String(trials.addonDays) };
   return (
     <>
       <TopBar />
       <main className="mx-auto w-full max-w-[760px] px-[max(5vw,16px)] py-[clamp(32px,6vw,72px)]">
         <h1 className="text-[clamp(30px,5vw,44px)] leading-tight font-extrabold text-balance">{t(`${doc}.title`)}</h1>
         <p className="mt-2 text-sm text-muted">{t("updated", { date })}</p>
-        <p className="mt-6 text-lg text-pretty">{fill(prepare(t.raw(`${doc}.intro`) as string) ?? "")}</p>
+        <p className="mt-6 text-lg text-pretty">{fill(prepare(t.raw(`${doc}.intro`) as string) ?? "", vals)}</p>
 
         <nav aria-label={t("onThisPage")} className="card mt-8">
           <h2 className="mb-2 text-sm font-bold text-muted">{t("onThisPage")}</h2>
@@ -89,7 +88,7 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
             </h2>
             <ul className="mt-3 grid list-disc gap-2 pl-5 text-pretty marker:text-muted">
               {s.p.map((p, j) => (
-                <li key={j}>{fill(p)}</li>
+                <li key={j}>{fill(p, vals)}</li>
               ))}
             </ul>
           </section>

@@ -256,7 +256,27 @@
       "kitchen": "Pasangkan skrin dapur"
     },
     "comingSoon": "Akan datang",
-    "today": "Jualan hari ini"
+    "today": "Jualan hari ini",
+    "morning": "Selamat pagi, {name}",
+    "afternoon": "Selamat petang, {name}",
+    "evening": "Selamat malam, {name}",
+    "lead": "Pilih cawangan di bawah. Untuk ambil pesanan dan bayaran, tekan Buka juruwang.",
+    "todayLine": "Hari ini: {amount} · {bills} bil",
+    "openLine": "{n} meja terbuka",
+    "openCashier": "Buka juruwang",
+    "openScreen": "Buka {screen}",
+    "tileHint": {
+      "cashier": "Ambil pesanan dan bayaran",
+      "menu": "Item, harga dan gambar",
+      "tables": "Cetak kod QR meja",
+      "kitchen": "Skrin dapur dan bar",
+      "members": "Mata, baucar, hari jadi",
+      "reports": "Jualan dan eksport",
+      "settings": "Pencetak, cukai, jenama"
+    },
+    "helpTitle": "Baru guna AOMI?",
+    "helpText": "Panduan ringkas untuk setiap skrin. Tekan butang ? di mana-mana skrin untuk buka panduannya.",
+    "startGuide": "Mula di sini"
   },
   "roles": {
     "owner": "Pemilik",

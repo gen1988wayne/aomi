@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { signOut } from "@/app/actions";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { OwnerTabs } from "@/components/OwnerTabs";
-import { OWNER_TABS } from "@/components/owner-tabs";
+import { tabsFor } from "@/components/owner-tabs";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
@@ -14,17 +14,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
   const ctx = await getOutletContext(outletId);
   const t = await getTranslations("owner");
   const tc = await getTranslations("common");
-  const tabs = OWNER_TABS.filter((k) =>
-    k === "kitchen"
-      ? can(ctx.role, "kitchen.view")
-      : k === "cashier"
-        ? can(ctx.role, "orders.take")
-        : k === "reports"
-          ? can(ctx.role, "reports.view")
-          : k === "settings" || k === "members"
-            ? can(ctx.role, "outlet.settings")
-            : can(ctx.role, "menu.edit") || k === "menu",
-  );
+  const tabs = tabsFor(ctx.role);
   return (
     <div
       data-theme={ctx.outlet.theme}

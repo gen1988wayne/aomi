@@ -256,7 +256,27 @@
       "kitchen": "Pair the kitchen screen"
     },
     "comingSoon": "Coming soon",
-    "today": "Today's sales"
+    "today": "Today's sales",
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}",
+    "lead": "Choose an outlet below. To take orders and payments, tap Open cashier.",
+    "todayLine": "Today: {amount} · {bills, plural, one {# bill} other {# bills}}",
+    "openLine": "{n, plural, one {# table open} other {# tables open}}",
+    "openCashier": "Open cashier",
+    "openScreen": "Open {screen}",
+    "tileHint": {
+      "cashier": "Take orders and payments",
+      "menu": "Items, prices and photos",
+      "tables": "Print table QR codes",
+      "kitchen": "Kitchen and bar screens",
+      "members": "Points, vouchers, birthdays",
+      "reports": "Sales and exports",
+      "settings": "Printer, taxes, branding"
+    },
+    "helpTitle": "New to AOMI?",
+    "helpText": "Short how-to guides for every screen. Tap the ? button on any screen to open its guide.",
+    "startGuide": "Getting started"
   },
   "roles": {
     "owner": "Owner",

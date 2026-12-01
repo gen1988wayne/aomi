@@ -16,10 +16,13 @@ export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = f
   const [local, setLocal] = useLocalStore<Local>(`aomi:setup:${outletId}`, START);
   // On busy screens only the next step shows until the owner asks for all of them.
   const [expanded, setExpanded] = useState(alwaysShow);
+  // Finished: fold the list away (it stays one tap away).
+  const [showDone, setShowDone] = useState(false);
   const done = setupDone(facts, printer.settings.mode !== "dialog", local.ticked);
   const p = setupProgress(done);
   if (!alwaysShow && (p.complete || local.hidden)) return null;
   const next = SETUP_STEPS.find((s) => !done[s.id]);
+  const folded = alwaysShow && p.complete && !showDone;
 
   return (
     <section className="card flex flex-col gap-3" aria-label={t("title")}>
@@ -37,6 +40,12 @@ export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = f
       <div className="h-2 overflow-hidden rounded-full bg-soft" role="progressbar" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.done}>
         <div className="h-full rounded-full bg-ok transition-all" style={{ width: `${(p.done / p.total) * 100}%` }} />
       </div>
+      {alwaysShow && p.complete ? (
+        <button className="self-start text-sm font-bold text-brand" aria-expanded={!folded} onClick={() => setShowDone((v) => !v)}>
+          {folded ? t("showAll", { total: p.total }) : t("showLess")}
+        </button>
+      ) : null}
+      {folded ? null : (
       <ol className={`m-0 grid list-none gap-2 p-0 ${narrow || !expanded ? "" : "md:grid-cols-2"}`}>
         {SETUP_STEPS.map((s, i) => ({ s, i }))
           .filter(({ s }) => expanded || s.id === next?.id)
@@ -69,6 +78,7 @@ export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = f
           );
         })}
       </ol>
+      )}
       {!alwaysShow && !p.complete ? (
         <button className="self-start text-sm font-bold text-brand" aria-expanded={expanded} onClick={() => setExpanded((e) => !e)}>
           {expanded ? t("showLess") : t("showAll", { total: p.total })}

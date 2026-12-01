@@ -256,7 +256,27 @@
       "kitchen": "配对厨房屏幕"
     },
     "comingSoon": "即将推出",
-    "today": "今日销售"
+    "today": "今日销售",
+    "morning": "早安，{name}",
+    "afternoon": "午安，{name}",
+    "evening": "晚上好，{name}",
+    "lead": "在下面选择分店。要点单和收款，请点「打开收银台」。",
+    "todayLine": "今天：{amount} · {bills} 张账单",
+    "openLine": "{n} 桌未结",
+    "openCashier": "打开收银台",
+    "openScreen": "打开{screen}",
+    "tileHint": {
+      "cashier": "点单和收款",
+      "menu": "品项、价格和照片",
+      "tables": "打印桌子二维码",
+      "kitchen": "厨房和吧台屏幕",
+      "members": "积分、优惠券、生日",
+      "reports": "销售和导出",
+      "settings": "打印机、税务、品牌"
+    },
+    "helpTitle": "第一次用 AOMI？",
+    "helpText": "每个画面都有简短教学。在任何画面点 ? 按钮就能打开该画面的教学。",
+    "startGuide": "新手入门"
   },
   "roles": {
     "owner": "老板",

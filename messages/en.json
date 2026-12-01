@@ -746,7 +746,10 @@
     "billOnTheWay": "✓ Bill requested",
     "waiterCalled": "We've told the staff. Someone will come to your table soon.",
     "billRequested": "We've told the staff. Your bill is on the way.",
-    "memberButton": "⭐ Members"
+    "memberButton": "⭐ Members",
+    "held": "Order sent. A staff member will confirm it in a moment.",
+    "heldWaiting": "Waiting for staff",
+    "heldRejected": "Not accepted, please ask our staff"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1146,6 +1149,13 @@
         "complaint": "Complaint",
         "promo": "Promotion"
       }
+    },
+    "qrConfirm": {
+      "title": "New QR orders waiting for you",
+      "accept": "Accept",
+      "reject": "Reject",
+      "accepted": "Order {no} sent to the kitchen.",
+      "rejected": "Order rejected."
     }
   },
   "settings": {
@@ -1546,6 +1556,10 @@
       "phoneScanner": {
         "name": "Phone scanner",
         "hint": "Use the cafe's phone to scan member cards and vouchers for the cashier."
+      },
+      "confirmQr": {
+        "name": "Staff confirm new QR orders",
+        "hint": "Stops prank orders from people who aren't in the cafe: a phone's first order waits on the cashier screen until staff accept it. After that, the same phone orders straight to the kitchen until the bill is paid."
       }
     },
     "languages": {
@@ -2222,7 +2236,8 @@
         "splitEqual": "Split equally",
         "moveTable": "Move table",
         "shifts": "Shift close",
-        "phoneScanner": "Phone scanner"
+        "phoneScanner": "Phone scanner",
+        "confirmQr": "Staff confirm new QR orders"
       },
       "account": "Account",
       "activeHint": "Active. The owner and staff can use AOMI normally.",

@@ -80,6 +80,8 @@ export type CashierData = {
   pickups?: CashierPickup[];
   /** Cafe phones paired as QR scanners (the payment screen listens for their scans). */
   scannerPhones?: number;
+  /** QR orders waiting for staff to accept them (Staff confirm new QR orders), oldest first. */
+  qrWaiting?: QrWaiting[];
 };
 
 export const BILL_COLUMNS =
@@ -136,7 +138,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
   const callsSince = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones] = await Promise.all([
+  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, waiting] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -153,7 +155,9 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("table_calls").select("id, table_label, kind, created_at").eq("outlet_id", outletId).is("done_at", null).gte("created_at", callsSince).order("created_at"),
     loadCashierPickups(db, outletId),
     db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+    db.from("qr_pending").select("id, table_label, lines, subtotal, created_at").eq("outlet_id", outletId).is("decided_at", null).gte("created_at", callsSince).order("created_at"),
   ]);
+  const qrWaiting = await toQrWaiting(db, waiting.data ?? []);
   const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
   const open: OpenOrder[] = (orders.data ?? [])
@@ -201,5 +205,39 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
     pickups,
     scannerPhones: phones.count ?? 0,
+    qrWaiting,
   };
+}
+
+export type QrWaiting = {
+  id: string;
+  tableLabel: string;
+  subtotal: number;
+  createdAt: string;
+  lines: { name: string; qty: number; options: string[]; note: string }[];
+};
+
+/** Waiting QR orders with item names from the menu (the stored lines hold item ids). */
+async function toQrWaiting(
+  db: NonNullable<Awaited<ReturnType<typeof createClient>>>,
+  rows: { id: string; table_label: string; lines: unknown; subtotal: number; created_at: string }[],
+): Promise<QrWaiting[]> {
+  if (!rows.length) return [];
+  type Line = { itemId: string; qty: number; options?: { choice: string }[]; note?: string };
+  const all = rows.flatMap((r) => (Array.isArray(r.lines) ? (r.lines as Line[]) : []));
+  const ids = [...new Set(all.map((l) => l.itemId))];
+  const { data: items } = await db.from("menu_items").select("id, name").in("id", ids);
+  const names = new Map((items ?? []).map((i) => [i.id as string, i.name as string]));
+  return rows.map((r) => ({
+    id: r.id,
+    tableLabel: r.table_label,
+    subtotal: r.subtotal,
+    createdAt: r.created_at,
+    lines: (Array.isArray(r.lines) ? (r.lines as Line[]) : []).map((l) => ({
+      name: names.get(l.itemId) ?? "?",
+      qty: l.qty,
+      options: (l.options ?? []).map((o) => o.choice),
+      note: l.note ?? "",
+    })),
+  }));
 }

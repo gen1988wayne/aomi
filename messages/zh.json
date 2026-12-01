@@ -746,7 +746,10 @@
     "billOnTheWay": "✓ 已请求结账",
     "waiterCalled": "已通知店员，很快会有人到您的桌前。",
     "billRequested": "已通知店员，账单马上送到。",
-    "memberButton": "⭐ 会员"
+    "memberButton": "⭐ 会员",
+    "held": "订单已发送，店员会马上确认。",
+    "heldWaiting": "等待店员确认",
+    "heldRejected": "未被接受，请询问店员"
   },
   "kitchen": {
     "title": "厨房",
@@ -1146,6 +1149,13 @@
         "complaint": "投诉",
         "promo": "促销"
       }
+    },
+    "qrConfirm": {
+      "title": "有新的扫码订单等待确认",
+      "accept": "接受",
+      "reject": "拒绝",
+      "accepted": "订单 {no} 已送到厨房。",
+      "rejected": "订单已拒绝。"
     }
   },
   "settings": {
@@ -1546,6 +1556,10 @@
       "phoneScanner": {
         "name": "手机扫描器",
         "hint": "用店里的手机为收银台扫描会员卡和优惠券。"
+      },
+      "confirmQr": {
+        "name": "店员确认新的扫码订单",
+        "hint": "防止不在店里的人恶作剧下单：每部手机的第一张订单会在收银屏幕等待店员接受。之后同一部手机可直接下单到厨房，直到账单付清。"
       }
     },
     "languages": {
@@ -2222,7 +2236,8 @@
         "splitEqual": "平均分单",
         "moveTable": "换桌",
         "shifts": "交班",
-        "phoneScanner": "手机扫描器"
+        "phoneScanner": "手机扫描器",
+        "confirmQr": "店员确认新的扫码订单"
       },
       "account": "账户",
       "activeHint": "正常使用中，店主和员工可以照常使用 AOMI。",

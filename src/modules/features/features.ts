@@ -6,26 +6,33 @@ import { isLocale, LOCALES, type Locale } from "@/modules/i18n/config";
  * unless the owner switches it off; a feature added later starts on.
  * Shared across AOMI products: new products add their own ids here.
  */
-export const FEATURES = ["members", "callWaiter", "requestBill", "splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"] as const;
+export const FEATURES = ["members", "callWaiter", "requestBill", "confirmQr", "splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"] as const;
 export type FeatureId = (typeof FEATURES)[number];
+
+/**
+ * Features that start OFF (and stay off unless switched on): they add a step
+ * for staff. confirmQr: a phone's first QR order waits for staff to accept it.
+ */
+export const DEFAULT_OFF: readonly FeatureId[] = ["confirmQr"];
+const isOn = (f: FeatureId, v: unknown) => (DEFAULT_OFF.includes(f) ? v === true : v !== false);
 export type Features = Record<FeatureId, boolean>;
 
 /** Where each feature shows up (groups the switches in Settings). */
 export const FEATURE_GROUPS: Record<"customer" | "cashier", readonly FeatureId[]> = {
-  customer: ["members", "callWaiter", "requestBill"],
+  customer: ["members", "callWaiter", "requestBill", "confirmQr"],
   cashier: ["splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"],
 };
 
-/** Read the stored value (outlets.features); anything missing or unreadable counts as on. */
+/** Read the stored value (outlets.features); missing or unreadable counts as on (as off for DEFAULT_OFF). */
 export function readFeatures(raw: unknown): Features {
   const obj = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
-  return Object.fromEntries(FEATURES.map((f) => [f, obj[f] !== false])) as Features;
+  return Object.fromEntries(FEATURES.map((f) => [f, isOn(f, obj[f])])) as Features;
 }
 
 /** What to store: known features only, as true/false. */
 export function cleanFeatures(input: unknown): Features {
   const obj = input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
-  return Object.fromEntries(FEATURES.map((f) => [f, obj[f] !== false])) as Features;
+  return Object.fromEntries(FEATURES.map((f) => [f, isOn(f, obj[f])])) as Features;
 }
 
 // ---------------------------------------------------------------- languages

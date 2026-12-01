@@ -746,7 +746,10 @@
     "billOnTheWay": "✓ Bil diminta",
     "waiterCalled": "Kami sudah beritahu staf. Seseorang akan datang ke meja anda sebentar lagi.",
     "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa.",
-    "memberButton": "⭐ Ahli"
+    "memberButton": "⭐ Ahli",
+    "held": "Pesanan dihantar. Staf kami akan mengesahkannya sebentar lagi.",
+    "heldWaiting": "Menunggu staf",
+    "heldRejected": "Tidak diterima, sila tanya staf kami"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1146,6 +1149,13 @@
         "complaint": "Aduan",
         "promo": "Promosi"
       }
+    },
+    "qrConfirm": {
+      "title": "Pesanan QR baharu menunggu anda",
+      "accept": "Terima",
+      "reject": "Tolak",
+      "accepted": "Pesanan {no} dihantar ke dapur.",
+      "rejected": "Pesanan ditolak."
     }
   },
   "settings": {
@@ -1546,6 +1556,10 @@
       "phoneScanner": {
         "name": "Pengimbas telefon",
         "hint": "Guna telefon kafe untuk imbas kad ahli dan baucar untuk juruwang."
+      },
+      "confirmQr": {
+        "name": "Staf sahkan pesanan QR baharu",
+        "hint": "Menghalang pesanan main-main daripada orang yang tiada di kafe: pesanan pertama dari sesebuah telefon menunggu di skrin juruwang sehingga staf menerimanya. Selepas itu, telefon yang sama boleh memesan terus ke dapur sehingga bil dibayar."
       }
     },
     "languages": {
@@ -2222,7 +2236,8 @@
         "splitEqual": "Bahagi sama rata",
         "moveTable": "Pindah meja",
         "shifts": "Tutup syif",
-        "phoneScanner": "Pengimbas telefon"
+        "phoneScanner": "Pengimbas telefon",
+        "confirmQr": "Staf sahkan pesanan QR baharu"
       },
       "account": "Akaun",
       "activeHint": "Aktif. Pemilik dan staf boleh guna AOMI seperti biasa.",

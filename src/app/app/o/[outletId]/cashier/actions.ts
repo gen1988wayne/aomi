@@ -209,6 +209,31 @@ export async function finishCall(outletId: string, callId: string): Promise<Cash
   return error ? fail(error) : done(outletId);
 }
 
+// ------------------------------------------------------- QR orders waiting for staff
+
+/** Accept a waiting QR order: it goes to the kitchen and onto the table's bill. */
+export async function acceptQrOrder(outletId: string, pendingId: string): Promise<CashierResult<{ orderNo: string }>> {
+  const g = await guard(outletId, "orders.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(pendingId).success) return { ok: false, error: "invalid" };
+  const { data, error } = await g.db.rpc("accept_qr_order", { p_pending: pendingId });
+  if (error) {
+    if (error.hint?.startsWith("soldout:")) return { ok: false, error: "soldOut" };
+    if (error.hint === "item") return { ok: false, error: "changed" };
+    return fail(error);
+  }
+  return done(outletId, { orderNo: data as string });
+}
+
+/** Reject a waiting QR order (e.g. nobody is at that table). */
+export async function rejectQrOrder(outletId: string, pendingId: string): Promise<CashierResult> {
+  const g = await guard(outletId, "orders.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(pendingId).success) return { ok: false, error: "invalid" };
+  const { error } = await g.db.rpc("reject_qr_order", { p_pending: pendingId });
+  return error ? fail(error) : done(outletId);
+}
+
 // ----------------------------------------------------------------- members
 export type MemberHit = {
   id: string;

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cartSchema, type CartLine } from "@/modules/ordering/ordering";
 import { loadPublicMenu, priceCustomerCart } from "@/modules/ordering/public";
+import { sniffImage, SNIFF_BYTES } from "@/modules/media/sniff";
 import { RECEIPT_BUCKET } from "@/modules/pickup/data";
 import { PICKUP_TIMES } from "@/modules/pickup/pickup";
 import { pickupContext } from "@/modules/pickup/session";
@@ -46,17 +47,18 @@ export async function placePickup(outletId: string, cart: CartLine[], pickupAt: 
 
 export type PickupActionResult = { ok: true } | { ok: false; error: "invalid" | "off" | "login" | "tooBig" | "decided" | "busy" | "failed" };
 
-const TYPES: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
 const MAX_BYTES = 3 * 1024 * 1024;
 
 /** Upload (or replace) the payment screenshot; the cashier is then alerted to check it. */
 export async function uploadPickupReceipt(outletId: string, form: FormData): Promise<PickupActionResult> {
   const id = z.uuid().safeParse(form.get("pickupId"));
   const file = form.get("file");
-  if (!id.success || !(file instanceof File)) return { ok: false, error: "invalid" };
-  const ext = TYPES[file.type];
-  if (!ext) return { ok: false, error: "invalid" };
+  if (!id.success || !(file instanceof File) || file.size === 0) return { ok: false, error: "invalid" };
   if (file.size > MAX_BYTES) return { ok: false, error: "tooBig" };
+  // Check what the file really is; never trust the type the phone says it is.
+  const kind = sniffImage(new Uint8Array(await file.slice(0, SNIFF_BYTES).arrayBuffer()));
+  if (!kind) return { ok: false, error: "invalid" };
+  const ext = kind.ext;
   const ctx = await pickupContext(outletId);
   if (!ctx) return { ok: false, error: "off" };
   if (!ctx.memberId) return { ok: false, error: "login" };
@@ -67,7 +69,7 @@ export async function uploadPickupReceipt(outletId: string, form: FormData): Pro
   if (!p) return { ok: false, error: "invalid" };
   if (p.status !== "waiting" && p.status !== "checking") return { ok: false, error: "decided" };
   const path = `${ctx.outlet.businessId}/${ctx.outlet.outletId}/pay-${id.data.slice(0, 8)}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-  const up = await db.storage.from(RECEIPT_BUCKET).upload(path, file, { contentType: file.type });
+  const up = await db.storage.from(RECEIPT_BUCKET).upload(path, file, { contentType: kind.mime });
   if (up.error) return { ok: false, error: "failed" };
   const { data: old, error } = await db.rpc("attach_pickup_receipt", { p_pickup: id.data, p_member: ctx.memberId, p_path: path });
   if (error) {

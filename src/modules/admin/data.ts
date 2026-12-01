@@ -404,3 +404,33 @@ export async function loadTeam(): Promise<TeamMember[]> {
     }))
     .sort((x, y) => Number(y.isFounder) - Number(x.isFounder));
 }
+
+export type OwnerVoice = {
+  features: { id: string; outletsOn: number | null; outletsTotal: number; up: number; down: number }[];
+  messages: { id: string; businessName: string | null; email: string; rating: number | null; message: string; page: string; createdAt: string }[];
+};
+
+/** What owners think: feature switches across cafés, 👍 / 👎 per feature, and "Tell AOMI" messages (demo left out). */
+export async function loadOwnerVoice(catalogIds: readonly string[]): Promise<OwnerVoice> {
+  const [adoption, votes, msgs] = await Promise.all([
+    db().rpc("feature_adoption"),
+    db().from("feature_votes").select("feature, vote, businesses!inner ( is_demo )").eq("businesses.is_demo", false),
+    db().from("app_feedback").select("id, user_id, rating, message, page, created_at, businesses ( name, is_demo )").order("created_at", { ascending: false }).limit(200),
+  ]);
+  const ad = new Map(((adoption.data ?? []) as { feature: string; outlets_on: number; outlets_total: number }[]).map((r) => [r.feature, r]));
+  const total = ((adoption.data ?? []) as { outlets_total: number }[])[0]?.outlets_total ?? 0;
+  const tally = new Map<string, { up: number; down: number }>();
+  for (const v of (votes.data ?? []) as { feature: string; vote: number }[]) {
+    const x = tally.get(v.feature) ?? { up: 0, down: 0 };
+    if (v.vote > 0) x.up++;
+    else x.down++;
+    tally.set(v.feature, x);
+  }
+  type M = { id: string; user_id: string; rating: number | null; message: string; page: string; created_at: string; businesses: { name: string; is_demo: boolean } | null };
+  const rows = ((msgs.data ?? []) as unknown as M[]).filter((m) => !m.businesses?.is_demo);
+  const emails = await emailsFor(rows.map((m) => m.user_id));
+  return {
+    features: catalogIds.map((id) => ({ id, outletsOn: ad.get(id)?.outlets_on ?? null, outletsTotal: total, up: tally.get(id)?.up ?? 0, down: tally.get(id)?.down ?? 0 })),
+    messages: rows.map((m) => ({ id: m.id, businessName: m.businesses?.name ?? null, email: emails.get(m.user_id) ?? "", rating: m.rating, message: m.message, page: m.page, createdAt: m.created_at })),
+  };
+}

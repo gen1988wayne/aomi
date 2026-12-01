@@ -239,7 +239,9 @@
     "errors": {
       "nameRequired": "Please enter your business name (up to 80 characters).",
       "outletTooLong": "Outlet name can be up to 80 characters."
-    }
+    },
+    "styleQuestion": "How do you serve customers?",
+    "styleLater": "You can change this any time in Settings → Features."
   },
   "dashboard": {
     "title": "Your businesses",
@@ -1707,6 +1709,118 @@
       "copy": "Copy link",
       "copied": "Copied",
       "open": "Open"
+    },
+    "hub": {
+      "styleTitle": "How do you serve customers?",
+      "styleHint": "Pick the style closest to your shop. It switches the features below on or off for you. You can still change any of them.",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "Keep it simple",
+          "hint": "Just orders and payments. Turn on more later."
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "Table service",
+          "hint": "QR tables, call waiter, request bill, split and move tables."
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "Counter & takeaway",
+          "hint": "Customers order and collect at the counter. No table tools."
+        },
+        "both": {
+          "icon": "✨",
+          "name": "Both",
+          "hint": "Tables and counter: everything on."
+        }
+      },
+      "current": "Your current style",
+      "ownMix": "Your own mix: you changed some switches yourself.",
+      "confirm": "Switch to \"{style}\"? The feature switches below will change (your menu, tables and data stay the same).",
+      "apply": "Yes, switch",
+      "cancel": "Cancel",
+      "styleApplied": "Done. Features updated.",
+      "group": {
+        "ordering": "Ordering",
+        "cashier": "At the cashier",
+        "customers": "Customers & loyalty",
+        "kitchen": "Kitchen & display"
+      },
+      "state": {
+        "on": "On",
+        "off": "Off",
+        "setup": "Needs setup"
+      },
+      "setUp": "Set up",
+      "saved": "Saved.",
+      "failed": "Couldn't save. Please try again.",
+      "voteLabel": "Is this useful for you?",
+      "useful": "Useful for me",
+      "notForMe": "Not for me",
+      "voteHint": "👍 / 👎 tell the AOMI team which features you find useful, so we keep improving the right ones.",
+      "note": {
+        "pickupQr": "Upload your payment QR to finish",
+        "menuTimes": "{promos} promotion(s) on · {cats} category hour(s)",
+        "phones": "{n} phone(s) paired",
+        "noPhone": "Pair a phone to use it",
+        "noGoogle": "Add your Google review link",
+        "screens": "{n} paired"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "Call waiter button",
+          "hint": "Customers tap a button on the QR menu to call staff."
+        },
+        "requestBill": {
+          "name": "Request bill button",
+          "hint": "Customers ask for the bill from their phone."
+        },
+        "pickup": {
+          "name": "Self pickup for members",
+          "hint": "Members order ahead, pay your e-wallet QR, and collect."
+        },
+        "menuTimes": {
+          "name": "Menu hours & happy hour",
+          "hint": "Breakfast only in the morning; % off at set times."
+        },
+        "splitByItem": {
+          "name": "Split bill by item",
+          "hint": "Each customer pays for what they had."
+        },
+        "splitEqual": {
+          "name": "Split bill equally",
+          "hint": "Divide the bill between 2–20 people."
+        },
+        "moveTable": {
+          "name": "Move / merge tables",
+          "hint": "Move a bill to another table or join two."
+        },
+        "shifts": {
+          "name": "Shift close",
+          "hint": "Opening cash, cash in/out, end-of-day count."
+        },
+        "phoneScanner": {
+          "name": "Phone scanner",
+          "hint": "The cafe's phone scans member cards and vouchers."
+        },
+        "members": {
+          "name": "Members, points & vouchers",
+          "hint": "Customers join with their phone and collect points."
+        },
+        "feedback": {
+          "name": "Feedback & Google reviews",
+          "hint": "Ask for a rating after payment; happy customers go to Google."
+        },
+        "kitchenScreens": {
+          "name": "Kitchen & bar screens",
+          "hint": "Orders appear on a tablet in the kitchen or bar."
+        },
+        "queueDisplay": {
+          "name": "Queue number TV",
+          "hint": "Show numbers preparing and ready at the counter."
+        }
+      }
     }
   },
   "reports": {
@@ -2175,7 +2289,8 @@
       "businesses": "Businesses",
       "audit": "Audit log",
       "team": "Crew",
-      "plans": "Plans & prices"
+      "plans": "Plans & prices",
+      "voice": "Owner voice"
     },
     "roles": {
       "founder": "Founder",
@@ -2453,6 +2568,15 @@
       "save": "Save plans & prices",
       "saved": "Saved. The homepage and owners' Plan pages now show these.",
       "checkNumbers": "Check the numbers: prices like 59 or 59.90, days and counts as whole numbers."
+    },
+    "voice": {
+      "title": "Owner voice",
+      "hint": "What café owners actually use and like: switches across cafés (demo left out), 👍 / 👎 from Settings → Features, and messages from \"Tell AOMI\".",
+      "feature": "Feature",
+      "switchedOn": "Switched on",
+      "setupBased": "set up in its own page",
+      "messages": "Messages",
+      "noMessages": "No messages yet."
     }
   },
   "suspended": {
@@ -2780,5 +2904,15 @@
       "tooMany": "Too many messages right now. Please try again in a few minutes.",
       "failed": "Couldn't send. Check your internet and try again."
     }
+  },
+  "voice": {
+    "title": "Tell AOMI",
+    "hint": "What do you like? What's missing or confusing? The AOMI team reads every message.",
+    "rate": "Your rating of AOMI",
+    "stars": "{n} stars",
+    "placeholder": "e.g. The cashier is easy, but I can't find…",
+    "send": "Send to AOMI",
+    "thanks": "Thank you! The AOMI team will read it.",
+    "failed": "Couldn't send. Please try again."
   }
 }

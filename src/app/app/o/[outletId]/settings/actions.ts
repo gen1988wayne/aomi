@@ -6,6 +6,8 @@ import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
 import { DEMO_PAY_QR } from "@/modules/demo/menu";
 import { cleanReviewUrl } from "@/modules/feedback/feedback";
+import { presetFeatures, SERVICE_STYLES, type ServiceStyle } from "@/modules/features/presets";
+import { CATALOG_IDS } from "@/modules/features/catalog";
 import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
 import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
@@ -293,4 +295,24 @@ export async function saveFeedbackSettings(outletId: string, input: { on: boolea
   const { error } = await g.db.from("outlets").update({ google_review_url: url }).eq("id", outletId);
   if (error) return { ok: false, error: "failed" };
   return saveOutletOptions(g.db, outletId, { feedback: input.on });
+}
+
+// ------------------------------------------------------------------ features hub
+/** "How do you serve customers?": set all feature switches for that style. */
+export async function applyServiceStyle(outletId: string, style: string): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!(SERVICE_STYLES as readonly string[]).includes(style)) return { ok: false, error: "invalid" };
+  return saveOutletOptions(g.db, outletId, presetFeatures(style as ServiceStyle));
+}
+
+/** 👍 (1), 👎 (-1) or clear (0) a feature: tells the AOMI team what owners find useful. */
+export async function voteFeature(outletId: string, feature: string, vote: number): Promise<SettingsResult> {
+  const ctx = await getOutletContext(outletId);
+  const db = (await createClient())!;
+  if (!CATALOG_IDS.includes(feature) || ![1, -1, 0].includes(vote)) return { ok: false, error: "invalid" };
+  const { error } = vote === 0
+    ? await db.from("feature_votes").delete().eq("business_id", ctx.business.id).eq("user_id", ctx.userId).eq("feature", feature)
+    : await db.from("feature_votes").upsert({ business_id: ctx.business.id, user_id: ctx.userId, feature, vote, updated_at: new Date().toISOString() });
+  return error ? { ok: false, error: "failed" } : { ok: true };
 }

@@ -9,8 +9,8 @@ import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
 import { useCashierText } from "../cashier/Cashier";
-import { saveBranding, saveBusiness, saveCustomerLanguages, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, savePickup, saveFeedbackSettings, setMyPin, type SettingsResult } from "./actions";
-import { FEATURE_GROUPS, type CustomerLanguages, type FeatureId, type Features } from "@/modules/features/features";
+import { saveBranding, saveBusiness, saveCustomerLanguages, savePaymentMethods, saveTaxes, saveTheme, savePickup, saveFeedbackSettings, setMyPin, type SettingsResult } from "./actions";
+import type { CustomerLanguages } from "@/modules/features/features";
 import { LOCALES, type Locale } from "@/modules/i18n/config";
 
 function useSaver() {
@@ -412,36 +412,6 @@ export function DisplayForm({ outletId, initial }: { outletId: string; initial: 
 }
 
 // ------------------------------------------------------------------ features
-export function FeaturesForm({ outletId, initial }: { outletId: string; initial: Features }) {
-  const t = useTranslations("settings.features");
-  const [f, setF] = useState(initial);
-  const s = useSaver();
-  function toggle(id: FeatureId, on: boolean) {
-    const next = { ...f, [id]: on };
-    setF(next);
-    s.run(() => saveFeatures(outletId, next));
-  }
-  return (
-    <Card title={t("title")} hint={t("hint")}>
-      {(["customer", "cashier"] as const).map((g) => (
-        <div key={g} className="flex flex-col gap-1">
-          <h3 className="mt-1 text-sm font-bold tracking-wide text-muted uppercase">{t(`group.${g}`)}</h3>
-          {FEATURE_GROUPS[g].map((id) => (
-            <div key={id} className="flex items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
-              <div>
-                <b className="block">{t(`${id}.name`)}</b>
-                <span className="text-[13px] text-muted">{t(`${id}.hint`)}</span>
-              </div>
-              <Switch on={f[id]} label={t(`${id}.name`)} disabled={s.pending} onChange={(v) => toggle(id, v)} />
-            </div>
-          ))}
-        </div>
-      ))}
-      {s.status}
-    </Card>
-  );
-}
-
 // ------------------------------------------------------- customer languages
 export function CustomerLanguagesForm({ outletId, initial }: { outletId: string; initial: CustomerLanguages }) {
   const t = useTranslations("settings.languages");

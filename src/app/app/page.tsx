@@ -6,6 +6,7 @@ import { TopBar } from "@/components/TopBar";
 import { signOut } from "@/app/actions";
 import { createClient } from "@/lib/supabase/server";
 import { SetupChecklist } from "@/components/SetupChecklist";
+import { TellAomi } from "@/components/TellAomi";
 import { tabsFor, type OwnerTab } from "@/components/owner-tabs";
 import { isCrewOnlyEmail } from "@/modules/admin/roles";
 import { mediaUrl } from "@/modules/media/media";
@@ -154,6 +155,7 @@ export default async function OwnerHome() {
 
         <aside className="flex h-fit flex-col gap-4">
           {first && facts ? <SetupChecklist outletId={first.id} facts={facts} alwaysShow narrow /> : null}
+          <TellAomi businessId={businesses[0]?.id ?? null} page="dashboard" />
           <section className="card flex flex-col gap-2">
             <h2 className="text-lg font-bold">💡 {t("helpTitle")}</h2>
             <p className="m-0 text-sm text-muted">{t("helpText")}</p>

@@ -5,6 +5,8 @@ import { signOut } from "@/app/actions";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { OwnerTabs } from "@/components/OwnerTabs";
 import { tabsFor } from "@/components/owner-tabs";
+import { createClient } from "@/lib/supabase/server";
+import { readFeatures } from "@/modules/features/features";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
@@ -14,7 +16,10 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
   const ctx = await getOutletContext(outletId);
   const t = await getTranslations("owner");
   const tc = await getTranslations("common");
-  const tabs = tabsFor(ctx.role);
+  // Tabs for switched-off features stay out of the way (Settings → Features turns them back on).
+  const { data: fo } = await (await createClient())!.from("outlets").select("features").eq("id", outletId).maybeSingle();
+  const feat = readFeatures(fo?.features);
+  const tabs = tabsFor(ctx.role).filter((k) => k !== "members" || feat.members);
   return (
     <div
       data-theme={ctx.outlet.theme}

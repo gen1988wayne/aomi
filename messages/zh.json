@@ -239,7 +239,9 @@
     "errors": {
       "nameRequired": "请输入商家名称（最多 80 个字符）。",
       "outletTooLong": "分店名称最多 80 个字符。"
-    }
+    },
+    "styleQuestion": "你如何服务顾客？",
+    "styleLater": "之后可随时在 设置 → 功能 更改。"
   },
   "dashboard": {
     "title": "您的商家",
@@ -1707,6 +1709,118 @@
       "copy": "复制链接",
       "copied": "已复制",
       "open": "打开"
+    },
+    "hub": {
+      "styleTitle": "你如何服务顾客？",
+      "styleHint": "选择最接近你店的方式，会帮你开关下面的功能。之后仍可自行更改任何一项。",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "简单就好",
+          "hint": "只有点单和收款，之后再开更多。"
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "堂食服务",
+          "hint": "二维码桌、呼叫服务员、请求结账、分单和换桌。"
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "柜台与外带",
+          "hint": "顾客在柜台点单取餐，不需要桌子功能。"
+        },
+        "both": {
+          "icon": "✨",
+          "name": "两者都有",
+          "hint": "堂食加柜台：全部开启。"
+        }
+      },
+      "current": "你目前的方式",
+      "ownMix": "自定义组合：你自己改过一些开关。",
+      "confirm": "切换到「{style}」？下面的功能开关会改变（菜单、桌子和资料不变）。",
+      "apply": "确定切换",
+      "cancel": "取消",
+      "styleApplied": "完成，功能已更新。",
+      "group": {
+        "ordering": "点单",
+        "cashier": "收银台",
+        "customers": "顾客与会员",
+        "kitchen": "厨房与显示"
+      },
+      "state": {
+        "on": "开启",
+        "off": "关闭",
+        "setup": "需要设置"
+      },
+      "setUp": "设置",
+      "saved": "已保存。",
+      "failed": "保存失败，请再试一次。",
+      "voteLabel": "这对你有用吗？",
+      "useful": "对我有用",
+      "notForMe": "不适合我",
+      "voteHint": "👍 / 👎 让 AOMI 团队知道哪些功能有用，我们会持续改进对的功能。",
+      "note": {
+        "pickupQr": "上传收款二维码即可完成",
+        "menuTimes": "{promos} 个促销开启 · {cats} 个分类时段",
+        "phones": "已配对 {n} 部手机",
+        "noPhone": "配对手机后即可使用",
+        "noGoogle": "添加 Google 评价链接",
+        "screens": "已配对 {n} 个"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "呼叫服务员按钮",
+          "hint": "顾客在二维码菜单点按钮呼叫员工。"
+        },
+        "requestBill": {
+          "name": "请求结账按钮",
+          "hint": "顾客用手机请求结账。"
+        },
+        "pickup": {
+          "name": "会员自取",
+          "hint": "会员提前点单，扫描电子钱包付款后取餐。"
+        },
+        "menuTimes": {
+          "name": "菜单时段与欢乐时光",
+          "hint": "早餐只在早上供应；指定时间打折。"
+        },
+        "splitByItem": {
+          "name": "按品项分单",
+          "hint": "每位顾客付自己点的。"
+        },
+        "splitEqual": {
+          "name": "平均分单",
+          "hint": "把账单平分给 2–20 人。"
+        },
+        "moveTable": {
+          "name": "换桌 / 并桌",
+          "hint": "把账单移到别桌或合并两桌。"
+        },
+        "shifts": {
+          "name": "交班",
+          "hint": "开班现金、现金进出、日结点算。"
+        },
+        "phoneScanner": {
+          "name": "手机扫描器",
+          "hint": "店里的手机扫描会员卡和优惠券。"
+        },
+        "members": {
+          "name": "会员、积分与优惠券",
+          "hint": "顾客用手机号码加入并累积积分。"
+        },
+        "feedback": {
+          "name": "反馈与 Google 评价",
+          "hint": "付款后邀请评分；满意的去 Google。"
+        },
+        "kitchenScreens": {
+          "name": "厨房与吧台屏幕",
+          "hint": "订单出现在厨房或吧台的平板上。"
+        },
+        "queueDisplay": {
+          "name": "叫号电视",
+          "hint": "在柜台显示制作中和可取餐的号码。"
+        }
+      }
     }
   },
   "reports": {
@@ -2175,7 +2289,8 @@
       "businesses": "商家",
       "audit": "操作记录",
       "team": "Crew",
-      "plans": "方案与价格"
+      "plans": "方案与价格",
+      "voice": "店主心声"
     },
     "roles": {
       "founder": "创始人",
@@ -2453,6 +2568,15 @@
       "save": "保存方案与价格",
       "saved": "已保存。首页和店主的方案页面会显示新的内容。",
       "checkNumbers": "请检查数字：价格如 59 或 59.90，天数和数量用整数。"
+    },
+    "voice": {
+      "title": "店主心声",
+      "hint": "店主真正使用和喜欢的功能：各店的开关（不含示范店）、设置 → 功能里的 👍 / 👎，以及「告诉 AOMI」的留言。",
+      "feature": "功能",
+      "switchedOn": "开启比例",
+      "setupBased": "在各自页面设置",
+      "messages": "留言",
+      "noMessages": "还没有留言。"
     }
   },
   "suspended": {
@@ -2780,5 +2904,15 @@
       "tooMany": "目前留言太多，请几分钟后再试。",
       "failed": "发送失败，请检查网络再试。"
     }
+  },
+  "voice": {
+    "title": "告诉 AOMI",
+    "hint": "你喜欢什么？缺少什么或哪里让你困惑？AOMI 团队会看每一条留言。",
+    "rate": "你给 AOMI 的评分",
+    "stars": "{n} 星",
+    "placeholder": "例如：收银很好用，但我找不到…",
+    "send": "发送给 AOMI",
+    "thanks": "谢谢！AOMI 团队会看到。",
+    "failed": "发送失败，请再试一次。"
   }
 }

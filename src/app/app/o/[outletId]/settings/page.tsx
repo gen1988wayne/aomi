@@ -13,7 +13,9 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, FeedbackForm, PaymentsForm, PickupForm, PinForm, TaxesForm } from "./SettingsForms";
+import { FeaturesHub, type FeatureStatus } from "./FeaturesHub";
+import { matchStyle } from "@/modules/features/presets";
+import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeedbackForm, PaymentsForm, PickupForm, PinForm, TaxesForm } from "./SettingsForms";
 import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
 import { loadPickupConfig } from "@/modules/pickup/data";
@@ -47,7 +49,10 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   const t = await getTranslations("settings");
   const plans = await getPlans();
   const isOwner = can(ctx.role, "staff.manage");
-  const sections = SECTIONS.filter((x) => x !== "staff" || (isOwner && !ctx.business.isDemo));
+  // Settings pages for features that are switched off stay out of the way (turn them on in Features).
+  const feat = readFeatures(o.features);
+  const hiddenWhenOff: Partial<Record<Section, boolean>> = { loyalty: !feat.members, feedback: !feat.feedback, scanner: !feat.phoneScanner };
+  const sections = SECTIONS.filter((x) => (x !== "staff" || (isOwner && !ctx.business.isDemo)) && (!hiddenWhenOff[x] || x === section));
 
   // Staff list (owners only): members + names (profiles) + login emails (admin).
   let staff: StaffRow[] = [];
@@ -115,6 +120,33 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       }),
     );
   }
+  // Features hub: what each feature is doing right now, and this person's 👍 / 👎.
+  let hub: { statuses: Record<string, FeatureStatus>; votes: Record<string, number> } | null = null;
+  if (section === "features") {
+    const th = await getTranslations("settings.hub.note");
+    const [ps, phones, screens, queues, promos, timed, votes] = await Promise.all([
+      db.from("pickup_settings").select("enabled, pay_qr_path").eq("outlet_id", outletId).maybeSingle(),
+      db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+      db.from("kitchen_screens").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+      db.from("queue_displays").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+      db.from("promotions").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).eq("active", true),
+      db.from("menu_categories").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).not("available_from", "is", null),
+      db.from("feature_votes").select("feature, vote").eq("business_id", ctx.business.id).eq("user_id", ctx.userId),
+    ]);
+    const n = (r: { count: number | null }) => r.count ?? 0;
+    const googleUrl = (o as { google_review_url?: string | null }).google_review_url;
+    hub = {
+      votes: Object.fromEntries((votes.data ?? []).map((v) => [v.feature, v.vote])),
+      statuses: {
+        pickup: ps.data?.enabled ? (ps.data.pay_qr_path ? { state: "on" } : { state: "setup", note: th("pickupQr") }) : { state: "off" },
+        menuTimes: n(promos) + n(timed) ? { state: "on", note: th("menuTimes", { promos: n(promos), cats: n(timed) }) } : { state: "off" },
+        phoneScanner: n(phones) ? { state: "on", note: th("phones", { n: n(phones) }) } : { state: "setup", note: th("noPhone") },
+        feedback: googleUrl ? { state: "on" } : { state: "setup", note: th("noGoogle") },
+        kitchenScreens: n(screens) ? { state: "on", note: th("screens", { n: n(screens) }) } : { state: "off" },
+        queueDisplay: n(queues) ? { state: "on", note: th("screens", { n: n(queues) }) } : { state: "off" },
+      },
+    };
+  }
   const activeRows = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const active = activeRows;
   // In pilot mode every add-on is on except the always-paid ones.
@@ -165,7 +197,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
           <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
-        {section === "features" ? <FeaturesForm outletId={outletId} initial={readFeatures(o.features)} /> : null}
+        {section === "features" && hub ? <FeaturesHub outletId={outletId} features={feat} statuses={hub.statuses} votes={hub.votes} style={matchStyle(feat)} canEdit={can(ctx.role, "outlet.settings")} /> : null}
         {section === "loyalty" ? (
           <LoyaltySection
             outletId={outletId}

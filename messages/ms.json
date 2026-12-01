@@ -239,7 +239,9 @@
     "errors": {
       "nameRequired": "Sila masukkan nama perniagaan anda (sehingga 80 aksara).",
       "outletTooLong": "Nama cawangan boleh sehingga 80 aksara."
-    }
+    },
+    "styleQuestion": "Bagaimana anda melayan pelanggan?",
+    "styleLater": "Anda boleh ubah bila-bila masa di Tetapan → Ciri."
   },
   "dashboard": {
     "title": "Perniagaan anda",
@@ -1707,6 +1709,118 @@
       "copy": "Salin pautan",
       "copied": "Disalin",
       "open": "Buka"
+    },
+    "hub": {
+      "styleTitle": "Bagaimana anda melayan pelanggan?",
+      "styleHint": "Pilih gaya yang paling dekat dengan kedai anda. Ia menghidupkan atau mematikan ciri di bawah untuk anda. Anda masih boleh ubah mana-mana.",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "Ringkas sahaja",
+          "hint": "Pesanan dan bayaran sahaja. Hidupkan lagi kemudian."
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "Layan di meja",
+          "hint": "Meja QR, panggil pelayan, minta bil, bahagi dan pindah meja."
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "Kaunter & bungkus",
+          "hint": "Pelanggan pesan dan ambil di kaunter. Tiada alat meja."
+        },
+        "both": {
+          "icon": "✨",
+          "name": "Kedua-duanya",
+          "hint": "Meja dan kaunter: semua hidup."
+        }
+      },
+      "current": "Gaya semasa anda",
+      "ownMix": "Campuran anda sendiri: anda telah ubah beberapa suis.",
+      "confirm": "Tukar ke \"{style}\"? Suis ciri di bawah akan berubah (menu, meja dan data kekal sama).",
+      "apply": "Ya, tukar",
+      "cancel": "Batal",
+      "styleApplied": "Siap. Ciri dikemas kini.",
+      "group": {
+        "ordering": "Pesanan",
+        "cashier": "Di juruwang",
+        "customers": "Pelanggan & kesetiaan",
+        "kitchen": "Dapur & paparan"
+      },
+      "state": {
+        "on": "Hidup",
+        "off": "Mati",
+        "setup": "Perlu disediakan"
+      },
+      "setUp": "Sediakan",
+      "saved": "Disimpan.",
+      "failed": "Gagal disimpan. Sila cuba lagi.",
+      "voteLabel": "Adakah ini berguna untuk anda?",
+      "useful": "Berguna untuk saya",
+      "notForMe": "Bukan untuk saya",
+      "voteHint": "👍 / 👎 memberitahu pasukan AOMI ciri mana yang berguna, supaya kami terus memperbaiki yang betul.",
+      "note": {
+        "pickupQr": "Muat naik QR bayaran untuk selesai",
+        "menuTimes": "{promos} promosi hidup · {cats} waktu kategori",
+        "phones": "{n} telefon dipasangkan",
+        "noPhone": "Pasangkan telefon untuk guna",
+        "noGoogle": "Tambah pautan ulasan Google",
+        "screens": "{n} dipasangkan"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "Butang panggil pelayan",
+          "hint": "Pelanggan tekan butang di menu QR untuk panggil staf."
+        },
+        "requestBill": {
+          "name": "Butang minta bil",
+          "hint": "Pelanggan minta bil dari telefon."
+        },
+        "pickup": {
+          "name": "Ambil sendiri untuk ahli",
+          "hint": "Ahli pesan awal, bayar QR e-dompet, dan ambil."
+        },
+        "menuTimes": {
+          "name": "Waktu menu & happy hour",
+          "hint": "Sarapan pada waktu pagi sahaja; % diskaun pada waktu tertentu."
+        },
+        "splitByItem": {
+          "name": "Bahagi bil ikut item",
+          "hint": "Setiap pelanggan bayar apa yang dimakan."
+        },
+        "splitEqual": {
+          "name": "Bahagi bil sama rata",
+          "hint": "Bahagi bil antara 2–20 orang."
+        },
+        "moveTable": {
+          "name": "Pindah / gabung meja",
+          "hint": "Pindah bil ke meja lain atau gabung dua."
+        },
+        "shifts": {
+          "name": "Tutup syif",
+          "hint": "Tunai pembukaan, tunai masuk/keluar, kiraan akhir hari."
+        },
+        "phoneScanner": {
+          "name": "Pengimbas telefon",
+          "hint": "Telefon kafe imbas kad ahli dan baucar."
+        },
+        "members": {
+          "name": "Ahli, mata & baucar",
+          "hint": "Pelanggan sertai dengan telefon dan kumpul mata."
+        },
+        "feedback": {
+          "name": "Maklum balas & ulasan Google",
+          "hint": "Minta penilaian selepas bayar; yang gembira ke Google."
+        },
+        "kitchenScreens": {
+          "name": "Skrin dapur & bar",
+          "hint": "Pesanan muncul di tablet dapur atau bar."
+        },
+        "queueDisplay": {
+          "name": "TV nombor giliran",
+          "hint": "Papar nombor sedang disediakan dan sedia di kaunter."
+        }
+      }
     }
   },
   "reports": {
@@ -2175,7 +2289,8 @@
       "businesses": "Perniagaan",
       "audit": "Log audit",
       "team": "Crew",
-      "plans": "Pelan & harga"
+      "plans": "Pelan & harga",
+      "voice": "Suara pemilik"
     },
     "roles": {
       "founder": "Pengasas",
@@ -2453,6 +2568,15 @@
       "save": "Simpan pelan & harga",
       "saved": "Disimpan. Laman utama dan halaman Pelan pemilik kini papar ini.",
       "checkNumbers": "Semak nombor: harga seperti 59 atau 59.90, hari dan bilangan nombor bulat."
+    },
+    "voice": {
+      "title": "Suara pemilik",
+      "hint": "Apa yang pemilik kafe benar-benar guna dan suka: suis merentas kafe (demo tidak dikira), 👍 / 👎 dari Tetapan → Ciri, dan mesej dari \"Beritahu AOMI\".",
+      "feature": "Ciri",
+      "switchedOn": "Dihidupkan",
+      "setupBased": "disediakan di halamannya sendiri",
+      "messages": "Mesej",
+      "noMessages": "Belum ada mesej."
     }
   },
   "suspended": {
@@ -2780,5 +2904,15 @@
       "tooMany": "Terlalu banyak mesej sekarang. Sila cuba lagi dalam beberapa minit.",
       "failed": "Gagal dihantar. Semak internet dan cuba lagi."
     }
+  },
+  "voice": {
+    "title": "Beritahu AOMI",
+    "hint": "Apa yang anda suka? Apa yang kurang atau mengelirukan? Pasukan AOMI membaca setiap mesej.",
+    "rate": "Penilaian anda untuk AOMI",
+    "stars": "{n} bintang",
+    "placeholder": "cth. Juruwang mudah, tetapi saya tidak jumpa…",
+    "send": "Hantar kepada AOMI",
+    "thanks": "Terima kasih! Pasukan AOMI akan membacanya.",
+    "failed": "Gagal dihantar. Sila cuba lagi."
   }
 }

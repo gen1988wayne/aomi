@@ -26,6 +26,7 @@ export default async function AdminLayout({
     { href: "/crew", label: t("nav.overview") },
     { href: "/crew/businesses", label: t("nav.businesses") },
     { href: "/crew/plans", label: t("nav.plans") },
+    { href: "/crew/voice", label: t("nav.voice") },
     ...(adminCan(admin, "audit") ? [{ href: "/crew/audit", label: t("nav.audit") }] : []),
     ...(adminCan(admin, "crew") ? [{ href: "/crew/team", label: t("nav.team") }] : []),
   ];

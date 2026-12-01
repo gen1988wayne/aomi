@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { businessHas } from "@/modules/plans/server";
 import { z } from "zod";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient, userIdByEmail } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { addStaffSchema, createdByBusiness, CREATED_BY_KEY, passwordSchema, STAFF_ROLES, type AddStaffInput } from "@/modules/staff/staff";
 import { getOutletContext } from "@/modules/tenancy/outlet";
@@ -26,14 +26,10 @@ const done = (outletId: string): StaffResult => {
 };
 
 async function findUserByEmail(admin: NonNullable<ReturnType<typeof createAdminClient>>, email: string) {
-  for (let page = 1; page <= 20; page++) {
-    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
-    if (error) return null;
-    const hit = data.users.find((u) => u.email?.toLowerCase() === email);
-    if (hit) return hit;
-    if (data.users.length < 200) return null;
-  }
-  return null;
+  const id = await userIdByEmail(admin, email);
+  if (!id) return null;
+  const { data } = await admin.auth.admin.getUserById(id);
+  return data.user ?? null;
 }
 
 export async function addStaff(outletId: string, input: AddStaffInput): Promise<StaffResult> {

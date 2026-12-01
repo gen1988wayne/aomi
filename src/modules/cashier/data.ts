@@ -47,6 +47,8 @@ export type BillRow = {
   /** Voucher discount (0 if none), its name, and points the member earned. */
   discount: number;
   voucherName: string | null;
+  /** Manual discount's reason (null for a voucher or no discount). */
+  discountReason: string | null;
   pointsEarned: number;
 };
 
@@ -79,12 +81,14 @@ export type CashierData = {
   pickups?: CashierPickup[];
   /** Cafe phones paired as QR scanners (the payment screen listens for their scans). */
   scannerPhones?: number;
+  /** QR orders waiting for staff to accept them (Staff confirm new QR orders), oldest first. */
+  qrWaiting?: QrWaiting[];
   /** Low customer ratings (1–2 stars) from the last 2 hours, to fix while they're still here. */
   lowFeedback?: FeedbackRow[];
 };
 
 export const BILL_COLUMNS =
-  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at, share_no, share_count, discount, voucher_name, points_earned";
+  "id, receipt_no, table_label, split, method_id, method_name, is_cash, service_bp, sst_bp, subtotal, service_charge, sst, rounding, total, cash_received, order_nos, items, paid_at, voided_at, share_no, share_count, discount, voucher_name, discount_reason, points_earned";
 
 export function toBillRow(b: Record<string, unknown>): BillRow {
   return {
@@ -111,6 +115,7 @@ export function toBillRow(b: Record<string, unknown>): BillRow {
     shareCount: (b.share_count as number | null) ?? null,
     discount: (b.discount as number | undefined) ?? 0,
     voucherName: (b.voucher_name as string | null | undefined) ?? null,
+    discountReason: (b.discount_reason as string | null | undefined) ?? null,
     pointsEarned: (b.points_earned as number | undefined) ?? 0,
   };
 }
@@ -136,7 +141,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
   const callsSince = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, lowFeedback] = await Promise.all([
+  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, lowFeedback, waiting] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -154,7 +159,9 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     loadCashierPickups(db, outletId),
     db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
     loadLowFeedback(db, outletId),
+    db.from("qr_pending").select("id, table_label, lines, subtotal, created_at").eq("outlet_id", outletId).is("decided_at", null).gte("created_at", callsSince).order("created_at"),
   ]);
+  const qrWaiting = await toQrWaiting(db, waiting.data ?? []);
   const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
   const open: OpenOrder[] = (orders.data ?? [])
@@ -202,6 +209,40 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
     pickups,
     scannerPhones: phones.count ?? 0,
+    qrWaiting,
     lowFeedback,
   };
+}
+
+export type QrWaiting = {
+  id: string;
+  tableLabel: string;
+  subtotal: number;
+  createdAt: string;
+  lines: { name: string; qty: number; options: string[]; note: string }[];
+};
+
+/** Waiting QR orders with item names from the menu (the stored lines hold item ids). */
+async function toQrWaiting(
+  db: NonNullable<Awaited<ReturnType<typeof createClient>>>,
+  rows: { id: string; table_label: string; lines: unknown; subtotal: number; created_at: string }[],
+): Promise<QrWaiting[]> {
+  if (!rows.length) return [];
+  type Line = { itemId: string; qty: number; options?: { choice: string }[]; note?: string };
+  const all = rows.flatMap((r) => (Array.isArray(r.lines) ? (r.lines as Line[]) : []));
+  const ids = [...new Set(all.map((l) => l.itemId))];
+  const { data: items } = await db.from("menu_items").select("id, name").in("id", ids);
+  const names = new Map((items ?? []).map((i) => [i.id as string, i.name as string]));
+  return rows.map((r) => ({
+    id: r.id,
+    tableLabel: r.table_label,
+    subtotal: r.subtotal,
+    createdAt: r.created_at,
+    lines: (Array.isArray(r.lines) ? (r.lines as Line[]) : []).map((l) => ({
+      name: names.get(l.itemId) ?? "?",
+      qty: l.qty,
+      options: (l.options ?? []).map((o) => o.choice),
+      note: l.note ?? "",
+    })),
+  }));
 }

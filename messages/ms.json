@@ -222,8 +222,22 @@
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
       "notConfigured": "Log masuk belum disediakan pada pelayan ini.",
-      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik."
-    }
+      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik.",
+      "tooMany": "Terlalu banyak e-mel dihantar. Sila tunggu beberapa minit dan cuba lagi.",
+      "mismatch": "Kedua-dua kata laluan tidak sama.",
+      "linkExpired": "Pautan ini telah tamat tempoh atau sudah digunakan. Minta pautan baharu di bawah.",
+      "samePassword": "Sila pilih kata laluan yang berbeza daripada yang lama."
+    },
+    "forgotLink": "Lupa kata laluan?",
+    "forgotTitle": "Tetapkan semula kata laluan",
+    "forgotHint": "Taip e-mel yang anda guna untuk log masuk. Kami akan e-melkan pautan untuk memilih kata laluan baharu. Buka pautan itu pada peranti ini.",
+    "sendResetLink": "E-melkan pautan tetapan semula",
+    "backToSignIn": "Kembali ke log masuk",
+    "resetSent": "Jika e-mel ini mempunyai akaun AOMI, pautan tetapan semula sedang dihantar. Semak peti masuk (dan folder spam).",
+    "resetTitle": "Pilih kata laluan baharu",
+    "newPassword": "Kata laluan baharu",
+    "confirmPassword": "Taip sekali lagi",
+    "saveNewPassword": "Simpan dan log masuk"
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",
@@ -793,7 +807,10 @@
     "feedbackAsk": "Sudah dibayar, terima kasih! Bagaimana semuanya?",
     "feedbackStars": "{n} bintang",
     "feedbackLater": "Bukan sekarang",
-    "promoLine": "{name}: {pct}% diskaun hingga {until}"
+    "promoLine": "{name}: {pct}% diskaun hingga {until}",
+    "held": "Pesanan dihantar. Staf kami akan mengesahkannya sebentar lagi.",
+    "heldWaiting": "Menunggu staf",
+    "heldRejected": "Tidak diterima, sila tanya staf kami"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1041,7 +1058,8 @@
       "billSubtotal": "Subjumlah bil",
       "shareOf": "Bahagian {no} daripada {count}",
       "voucher": "Baucar: {name}",
-      "pointsEarned": "Mata diperoleh"
+      "pointsEarned": "Mata diperoleh",
+      "discount": "Diskaun: {reason}"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -1073,7 +1091,8 @@
       "memberUnknown": "Tiada ahli dengan nombor ini. Mereka boleh menyertai dari menu QR.",
       "minSpend": "Bil belum mencapai belanja minimum baucar.",
       "pickupSoldOut": "Satu item dalam pesanan ini habis dijual. Tolak dengan sebab \"item habis dijual\", atau hidupkan semula item itu.",
-      "pickupDecided": "Pesanan ambil sendiri ini sudah diuruskan."
+      "pickupDecided": "Pesanan ambil sendiri ini sudah diuruskan.",
+      "oneDiscount": "Guna sama ada baucar atau diskaun pada satu bil, bukan kedua-duanya."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -1173,7 +1192,37 @@
       "counter": "Kaunter",
       "seen": "Dilihat"
     },
-    "notNow": "Bukan sekarang"
+    "notNow": "Bukan sekarang",
+    "discount": {
+      "title": "Diskaun",
+      "add": "Tambah diskaun",
+      "applied": "Diskaun: {reason}",
+      "remove": "Buang diskaun",
+      "apply": "Guna",
+      "kind": "Jenis diskaun",
+      "percentOff": "% potongan",
+      "amountOff": "Potongan {symbol}",
+      "percentLabel": "Peratus potongan",
+      "amountLabel": "Jumlah potongan ({symbol})",
+      "reason": "Sebab",
+      "reasonPlaceholder": "Atau taip sebab",
+      "pinHint": "Pengurus atau pemilik menaip PIN mereka untuk membenarkan diskaun ini.",
+      "preview": "Potong {amount} daripada subjumlah, sebelum caj perkhidmatan dan SST.",
+      "reasons": {
+        "staff": "Staf",
+        "family": "Kawan & keluarga",
+        "regular": "Pelanggan tetap",
+        "complaint": "Aduan",
+        "promo": "Promosi"
+      }
+    },
+    "qrConfirm": {
+      "title": "Pesanan QR baharu menunggu anda",
+      "accept": "Terima",
+      "reject": "Tolak",
+      "accepted": "Pesanan {no} dihantar ke dapur.",
+      "rejected": "Pesanan ditolak."
+    }
   },
   "settings": {
     "title": "Tetapan",
@@ -1578,6 +1627,10 @@
       "feedback": {
         "name": "Maklum balas selepas bayar",
         "hint": "Pelanggan menilai lawatan; yang gembira dijemput ke Google."
+      },
+      "confirmQr": {
+        "name": "Staf sahkan pesanan QR baharu",
+        "hint": "Menghalang pesanan main-main daripada orang yang tiada di kafe: pesanan pertama dari sesebuah telefon menunggu di skrin juruwang sehingga staf menerimanya. Selepas itu, telefon yang sama boleh memesan terus ke dapur sehingga bil dibayar."
       }
     },
     "languages": {
@@ -2280,7 +2333,8 @@
         "moveTable": "Pindah meja",
         "shifts": "Tutup syif",
         "phoneScanner": "Pengimbas telefon",
-        "feedback": "Maklum balas"
+        "feedback": "Maklum balas",
+        "confirmQr": "Staf sahkan pesanan QR baharu"
       },
       "account": "Akaun",
       "activeHint": "Aktif. Pemilik dan staf boleh guna AOMI seperti biasa.",

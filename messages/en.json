@@ -222,8 +222,22 @@
       "weakPassword": "Password must be at least 8 characters.",
       "generic": "Something went wrong. Please try again.",
       "notConfigured": "Sign-in is not set up on this server yet.",
-      "disabled": "This login has been switched off. Please ask the owner."
-    }
+      "disabled": "This login has been switched off. Please ask the owner.",
+      "tooMany": "Too many emails sent. Please wait a few minutes and try again.",
+      "mismatch": "The two passwords don't match.",
+      "linkExpired": "This reset link has expired or was already used. Request a new one below.",
+      "samePassword": "Please choose a password different from your old one."
+    },
+    "forgotLink": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Type the email you sign in with. We'll email you a link to choose a new password. Open the link on this device.",
+    "sendResetLink": "Email me a reset link",
+    "backToSignIn": "Back to sign in",
+    "resetSent": "If this email has an AOMI account, a reset link is on its way. Check your inbox (and spam folder).",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "confirmPassword": "Type it again",
+    "saveNewPassword": "Save and sign in"
   },
   "onboarding": {
     "title": "Set up your business",
@@ -793,7 +807,10 @@
     "feedbackAsk": "All paid, thank you! How was everything?",
     "feedbackStars": "{n, plural, one {# star} other {# stars}}",
     "feedbackLater": "Not now",
-    "promoLine": "{name}: {pct}% off until {until}"
+    "promoLine": "{name}: {pct}% off until {until}",
+    "held": "Order sent. A staff member will confirm it in a moment.",
+    "heldWaiting": "Waiting for staff",
+    "heldRejected": "Not accepted, please ask our staff"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1041,7 +1058,8 @@
       "billSubtotal": "Bill subtotal",
       "shareOf": "Share {no} of {count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Points earned"
+      "pointsEarned": "Points earned",
+      "discount": "Discount: {reason}"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -1073,7 +1091,8 @@
       "memberUnknown": "No member with this phone number. They can join from the QR menu.",
       "minSpend": "The bill doesn't reach the voucher's minimum spend.",
       "pickupSoldOut": "An item in this order is sold out. Reject it with the reason \"item sold out\", or switch the item back on.",
-      "pickupDecided": "Someone already handled this pickup."
+      "pickupDecided": "Someone already handled this pickup.",
+      "oneDiscount": "Use either a voucher or a discount on one bill, not both."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -1173,7 +1192,37 @@
       "counter": "Counter",
       "seen": "Seen"
     },
-    "notNow": "Not now"
+    "notNow": "Not now",
+    "discount": {
+      "title": "Discount",
+      "add": "Add discount",
+      "applied": "Discount: {reason}",
+      "remove": "Remove discount",
+      "apply": "Apply",
+      "kind": "Discount type",
+      "percentOff": "% off",
+      "amountOff": "{symbol} off",
+      "percentLabel": "Percent off",
+      "amountLabel": "Amount off ({symbol})",
+      "reason": "Reason",
+      "reasonPlaceholder": "Or type a reason",
+      "pinHint": "A manager or the owner types their PIN to allow this discount.",
+      "preview": "Takes {amount} off the subtotal, before service charge and SST.",
+      "reasons": {
+        "staff": "Staff",
+        "family": "Friends & family",
+        "regular": "Regular customer",
+        "complaint": "Complaint",
+        "promo": "Promotion"
+      }
+    },
+    "qrConfirm": {
+      "title": "New QR orders waiting for you",
+      "accept": "Accept",
+      "reject": "Reject",
+      "accepted": "Order {no} sent to the kitchen.",
+      "rejected": "Order rejected."
+    }
   },
   "settings": {
     "title": "Settings",
@@ -1578,6 +1627,10 @@
       "feedback": {
         "name": "Feedback after payment",
         "hint": "Customers rate their visit; happy ones are invited to Google."
+      },
+      "confirmQr": {
+        "name": "Staff confirm new QR orders",
+        "hint": "Stops prank orders from people who aren't in the cafe: a phone's first order waits on the cashier screen until staff accept it. After that, the same phone orders straight to the kitchen until the bill is paid."
       }
     },
     "languages": {
@@ -2280,7 +2333,8 @@
         "moveTable": "Move table",
         "shifts": "Shift close",
         "phoneScanner": "Phone scanner",
-        "feedback": "Feedback"
+        "feedback": "Feedback",
+        "confirmQr": "Staff confirm new QR orders"
       },
       "account": "Account",
       "activeHint": "Active. The owner and staff can use AOMI normally.",

@@ -12,5 +12,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(next, url.origin));
   }
+  // An old or already-used reset link: offer to send a new one.
+  if (next === "/reset-password") return NextResponse.redirect(new URL("/forgot?expired=1", url.origin));
   return NextResponse.redirect(new URL("/login", url.origin));
 }

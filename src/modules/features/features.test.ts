@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { cleanFeatures, FEATURE_GROUPS, FEATURES, readFeatures } from "./features";
+import { cleanFeatures, DEFAULT_OFF, FEATURE_GROUPS, FEATURES, readFeatures } from "./features";
 
 describe("features", () => {
-  it("are all on by default", () => {
-    for (const raw of [null, undefined, {}, [], "x", 3]) expect(Object.values(readFeatures(raw)).every(Boolean)).toBe(true);
+  it("are on by default, except the ones that add a step for staff", () => {
+    for (const raw of [null, undefined, {}, [], "x", 3]) {
+      const f = readFeatures(raw);
+      for (const id of FEATURES) expect(f[id]).toBe(!DEFAULT_OFF.includes(id));
+    }
+    expect(readFeatures({}).confirmQr).toBe(false);
+  });
+  it("a default-off feature is on only when stored as true", () => {
+    expect(readFeatures({ confirmQr: true }).confirmQr).toBe(true);
+    expect(readFeatures({ confirmQr: "true" }).confirmQr).toBe(false);
+    expect(cleanFeatures({ confirmQr: true }).confirmQr).toBe(true);
+    expect(cleanFeatures({}).confirmQr).toBe(false);
   });
   it("only an explicit false switches one off", () => {
     const f = readFeatures({ callWaiter: false, splitEqual: 0, shifts: "false" });

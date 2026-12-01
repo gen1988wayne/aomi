@@ -15,7 +15,7 @@ export async function loadReportBills(outletId: string, sinceIso: string): Promi
   const since = unlimited ? sinceIso : sinceIso > floor ? sinceIso : floor;
   const { data, error } = await db
     .from("bills")
-    .select("receipt_no, paid_at, table_label, split, method_id, method_name, subtotal, service_charge, sst, rounding, total, order_nos, items, voided_at, share_no, discount, voucher_name")
+    .select("receipt_no, paid_at, table_label, split, method_id, method_name, subtotal, service_charge, sst, rounding, total, order_nos, items, voided_at, share_no, discount, voucher_name, discount_reason")
     .eq("outlet_id", outletId)
     .gte("paid_at", since)
     .order("paid_at")
@@ -33,6 +33,7 @@ export async function loadReportBills(outletId: string, sinceIso: string): Promi
       subtotal: b.subtotal,
       discount: b.discount ?? 0,
       voucherName: b.voucher_name,
+      discountReason: b.discount_reason,
       serviceCharge: b.service_charge,
       sst: b.sst,
       rounding: b.rounding,

@@ -135,14 +135,18 @@ end $$;
 
 -- PIN sign-in attempts: counted atomically before the PIN check; 5th attempt locks
 set role anon;
-\set ON_ERROR_STOP 0
-select public.member_pin_attempt(:'ali', 5, 15);
-\set ON_ERROR_STOP 1
+do $$ begin
+  perform public.member_pin_attempt('00000000-0000-0000-0000-000000000000', 5, 15);
+  raise exception 'anon must not call member_pin_attempt';
+exception when insufficient_privilege then null;
+end $$;
 reset role;
 set role authenticated;
-\set ON_ERROR_STOP 0
-select public.member_pin_attempt(:'ali', 5, 15);
-\set ON_ERROR_STOP 1
+do $$ begin
+  perform public.member_pin_attempt('00000000-0000-0000-0000-000000000000', 5, 15);
+  raise exception 'authenticated must not call member_pin_attempt';
+exception when insufficient_privilege then null;
+end $$;
 reset role;
 update public.members set pin_fails = 0, pin_locked_until = null where id = :'ali';
 do $$

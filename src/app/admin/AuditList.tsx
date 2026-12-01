@@ -11,6 +11,8 @@ const KNOWN = [
   "business.reactivate",
   "team.set",
   "team.remove",
+  "plans.set",
+  "team.reset2fa",
 ];
 
 /** Admin actions, newest first. */

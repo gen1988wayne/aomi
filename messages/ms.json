@@ -2159,7 +2159,8 @@
         "business_reactivate": "Perniagaan diaktifkan semula",
         "team_set": "Ahli pasukan AOMI ditambah / diubah",
         "team_remove": "Ahli pasukan AOMI dibuang",
-        "plans_set": "Pelan & harga diubah"
+        "plans_set": "Pelan & harga diubah",
+        "team_reset2fa": "Log masuk dua langkah diset semula"
       }
     },
     "team": {
@@ -2178,7 +2179,11 @@
       "addHint": "Mereka perlu ada log masuk AOMI dahulu: minta mereka daftar di laman AOMI dengan e-mel ini.",
       "added": "Ditambah ke pasukan AOMI.",
       "saved": "Peranan diubah.",
-      "removed": "Dibuang dari pasukan AOMI."
+      "removed": "Dibuang dari pasukan AOMI.",
+      "twoStepOn": "2 langkah aktif",
+      "twoStepOff": "2 langkah belum disediakan",
+      "reset2fa": "Set semula 2 langkah",
+      "reset2faDone": "Log masuk dua langkah diset semula. Mereka sediakan pengesah baharu pada log masuk seterusnya."
     },
     "errors": {
       "notAllowed": "Peranan anda tidak boleh buat ini.",
@@ -2431,5 +2436,28 @@
     "addonOrPro": "Tambah dengan {price}/bulan, atau dapatkan semua dengan All-in Pro ({pro}/bulan).",
     "proOnly": "Ia sebahagian daripada Pelan All-in Pro ({pro}/bulan).",
     "trial": "Percubaan percuma: {days} hari. Hubungi AOMI untuk hidupkan."
+  },
+  "adminMfa": {
+    "setupTitle": "Sediakan log masuk dua langkah",
+    "verifyTitle": "Masukkan kod 6 digit anda",
+    "signedInAs": "AOMI Admin ·",
+    "otherAccount": "Log keluar dan guna akaun lain",
+    "step1": "Pasang aplikasi pengesah di telefon: Google Authenticator atau Microsoft Authenticator (percuma).",
+    "step2": "Dalam aplikasi tekan +, kemudian Imbas kod QR, dan imbas kod di bawah.",
+    "step3": "Taip kod 6 digit yang dipaparkan aplikasi untuk hidupkan log masuk dua langkah.",
+    "verifyHint": "Buka aplikasi pengesah dan taip kod 6 digit untuk AOMI.",
+    "qrAlt": "Kod QR untuk aplikasi pengesah",
+    "cantScan": "Tidak boleh imbas? Taip kunci ini dalam aplikasi:",
+    "code": "Kod 6 digit",
+    "turnOn": "Hidupkan dan teruskan",
+    "continue": "Teruskan",
+    "checking": "Menyemak…",
+    "lostPhone": "Telefon hilang? Minta super admin lain set semula log masuk dua langkah anda (halaman pasukan AOMI).",
+    "errors": {
+      "notReady": "Log masuk dua langkah belum dihidupkan untuk projek ini. Dalam Supabase: Authentication → Multi-Factor → hidupkan Authenticator app (TOTP), kemudian muat semula.",
+      "noFactor": "Tiada pengesah untuk log masuk ini. Muat semula halaman untuk sediakan.",
+      "sixDigits": "Taip 6 digit dari aplikasi.",
+      "wrongCode": "Kod itu tidak berjaya. Kod bertukar setiap 30 saat: taip kod semasa. Pastikan juga masa telefon ditetapkan secara automatik."
+    }
   }
 }

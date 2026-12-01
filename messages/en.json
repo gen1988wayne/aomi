@@ -2159,7 +2159,8 @@
         "business_reactivate": "Business reactivated",
         "team_set": "AOMI team member added / changed",
         "team_remove": "AOMI team member removed",
-        "plans_set": "Plans & prices changed"
+        "plans_set": "Plans & prices changed",
+        "team_reset2fa": "Two-step login reset"
       }
     },
     "team": {
@@ -2178,7 +2179,11 @@
       "addHint": "They need an AOMI login first: ask them to sign up at the AOMI website with this email.",
       "added": "Added to the AOMI team.",
       "saved": "Role changed.",
-      "removed": "Removed from the AOMI team."
+      "removed": "Removed from the AOMI team.",
+      "twoStepOn": "2-step on",
+      "twoStepOff": "2-step not set up",
+      "reset2fa": "Reset 2-step",
+      "reset2faDone": "Two-step login reset. They set up a new authenticator at next login."
     },
     "errors": {
       "notAllowed": "Your role can't do this.",
@@ -2431,5 +2436,28 @@
     "addonOrPro": "Add it for {price}/month, or get everything with All-in Pro ({pro}/month).",
     "proOnly": "It is part of the All-in Pro Plan ({pro}/month).",
     "trial": "Free trial: {days} days. Contact AOMI to turn it on."
+  },
+  "adminMfa": {
+    "setupTitle": "Set up two-step login",
+    "verifyTitle": "Enter your 6-digit code",
+    "signedInAs": "AOMI Admin ·",
+    "otherAccount": "Sign out and use another account",
+    "step1": "Install an authenticator app on your phone: Google Authenticator or Microsoft Authenticator (free).",
+    "step2": "In the app tap +, then Scan a QR code, and scan the code below.",
+    "step3": "Type the 6-digit code the app shows to turn on two-step login.",
+    "verifyHint": "Open your authenticator app and type the 6-digit code for AOMI.",
+    "qrAlt": "QR code for your authenticator app",
+    "cantScan": "Can't scan? Type this key in the app instead:",
+    "code": "6-digit code",
+    "turnOn": "Turn on and continue",
+    "continue": "Continue",
+    "checking": "Checking…",
+    "lostPhone": "Lost your phone? Ask another super admin to reset your two-step login (AOMI team page).",
+    "errors": {
+      "notReady": "Two-step login isn't switched on for this project yet. In Supabase: Authentication → Multi-Factor → enable Authenticator app (TOTP), then refresh.",
+      "noFactor": "No authenticator found for this login. Refresh the page to set one up.",
+      "sixDigits": "Type the 6 digits from the app.",
+      "wrongCode": "That code didn't work. Codes change every 30 seconds: type the current one. Also check your phone's time is set automatically."
+    }
   }
 }

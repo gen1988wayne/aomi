@@ -279,3 +279,22 @@ export async function savePlans(input: unknown, enforced: boolean): Promise<Admi
   revalidatePath("/", "layout");
   return { ok: true };
 }
+
+/** A team member lost their phone: remove their authenticator so they set up a new one at next login. */
+export async function resetTeamTwoStep(userId: string): Promise<AdminResult> {
+  const admin = await adminFor("team");
+  if (!admin) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(userId).success) return { ok: false, error: "invalid" };
+  if (userId === admin.userId) return { ok: false, error: "self" };
+  const db = createAdminClient()!;
+  const { data: member } = await db.from("platform_admins").select("user_id").eq("user_id", userId).maybeSingle();
+  if (!member) return { ok: false, error: "notFound" };
+  const { data } = await db.auth.admin.mfa.listFactors({ userId });
+  for (const f of data?.factors ?? []) {
+    const { error } = await db.auth.admin.mfa.deleteFactor({ userId, id: f.id });
+    if (error) return { ok: false, error: "failed" };
+  }
+  await audit(admin, "team.reset2fa", {}, { userId });
+  revalidatePath("/admin/team");
+  return { ok: true };
+}

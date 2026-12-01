@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 
-const SIGNED_IN_ONLY = ["/app", "/onboarding", "/admin", "/admin-access"];
+const SIGNED_IN_ONLY = ["/app", "/onboarding", "/admin", "/admin-access", "/admin-mfa"];
 
 /** Refreshes the Supabase session cookie and keeps signed-out users off owner pages. */
 export async function proxy(request: NextRequest) {

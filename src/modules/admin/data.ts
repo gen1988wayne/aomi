@@ -363,6 +363,8 @@ export type TeamMember = {
   email: string;
   role: string;
   createdAt: string;
+  /** Has a verified authenticator app (two-step login). */
+  twoStep: boolean;
 };
 
 export async function loadTeam(): Promise<TeamMember[]> {
@@ -371,10 +373,18 @@ export async function loadTeam(): Promise<TeamMember[]> {
     .select("user_id, role, created_at")
     .order("created_at");
   const emails = await emailsFor((data ?? []).map((r) => r.user_id));
+  const twoStep = new Map<string, boolean>();
+  await Promise.all(
+    (data ?? []).map(async (r) => {
+      const { data: f } = await db().auth.admin.mfa.listFactors({ userId: r.user_id });
+      twoStep.set(r.user_id, (f?.factors ?? []).some((x) => x.status === "verified"));
+    }),
+  );
   return (data ?? []).map((r) => ({
     userId: r.user_id,
     email: emails.get(r.user_id) ?? "",
     role: r.role,
     createdAt: r.created_at,
+    twoStep: twoStep.get(r.user_id) ?? false,
   }));
 }

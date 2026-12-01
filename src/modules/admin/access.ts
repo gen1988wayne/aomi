@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/modules/tenancy/data";
 import {
   adminCan,
@@ -10,7 +11,21 @@ import {
   type AdminRole,
 } from "./roles";
 
-export type Admin = { userId: string; email: string; role: AdminRole };
+export type Admin = {
+  userId: string;
+  email: string;
+  role: AdminRole;
+  /** Two-step login: "done" = code entered this session; "verify" = has an authenticator, code needed; "setup" = none yet. */
+  mfa: "done" | "verify" | "setup";
+};
+
+/** How far this session got with two-step login (Supabase MFA assurance levels). */
+async function mfaState(): Promise<Admin["mfa"]> {
+  const supabase = await createClient();
+  const { data } = (await supabase?.auth.mfa.getAuthenticatorAssuranceLevel()) ?? { data: null };
+  if (data?.currentLevel === "aal2") return "done";
+  return data?.nextLevel === "aal2" ? "verify" : "setup";
+}
 
 /** The signed-in AOMI team member, or null (customers are never admins). */
 export const getAdmin = cache(async (): Promise<Admin | null> => {
@@ -23,7 +38,7 @@ export const getAdmin = cache(async (): Promise<Admin | null> => {
     .eq("user_id", user.id)
     .maybeSingle();
   return data && isAdminRole(data.role)
-    ? { userId: user.id, email: user.email ?? "", role: data.role }
+    ? { userId: user.id, email: user.email ?? "", role: data.role, mfa: await mfaState() }
     : null;
 });
 
@@ -39,6 +54,8 @@ export async function requireAdmin(
   if (!user) redirect("/login?next=/admin");
   const admin = await getAdmin();
   if (!admin) redirect("/admin-access");
+  // Every AOMI team member uses two-step login (password + authenticator code).
+  if (admin.mfa !== "done") redirect("/admin-mfa");
   if (!adminCan(admin.role, action)) notFound();
   return admin;
 }
@@ -46,7 +63,7 @@ export async function requireAdmin(
 /** For admin server actions: the admin if allowed, else null. */
 export async function adminFor(action: AdminAction): Promise<Admin | null> {
   const admin = await getAdmin();
-  return admin && adminCan(admin.role, action) ? admin : null;
+  return admin && admin.mfa === "done" && adminCan(admin.role, action) ? admin : null;
 }
 
 /** Write one line to the audit log (who, what, which business/outlet, details). */

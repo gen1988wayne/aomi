@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import type { TeamMember } from "@/modules/admin/data";
 import { ADMIN_ROLES } from "@/modules/admin/roles";
-import { addTeamMember, removeTeamMember, type AdminResult } from "../actions";
+import { addTeamMember, removeTeamMember, resetTeamTwoStep, type AdminResult } from "../actions";
 
 export function TeamView({ team, me }: { team: TeamMember[]; me: string }) {
   const t = useTranslations("admin.team");
@@ -48,6 +48,11 @@ export function TeamView({ team, me }: { team: TeamMember[]; me: string }) {
               {m.userId === me ? (
                 <span className="text-xs text-muted">({t("you")})</span>
               ) : null}
+              <span
+                className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${m.twoStep ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}
+              >
+                {m.twoStep ? t("twoStepOn") : t("twoStepOff")}
+              </span>
             </span>
             <div className="flex items-center gap-2">
               <select
@@ -65,6 +70,15 @@ export function TeamView({ team, me }: { team: TeamMember[]; me: string }) {
                   </option>
                 ))}
               </select>
+              {m.userId !== me && m.twoStep ? (
+                <button
+                  className="px-2 text-sm font-bold text-muted"
+                  disabled={pending}
+                  onClick={() => run(() => resetTeamTwoStep(m.userId), t("reset2faDone"))}
+                >
+                  {t("reset2fa")}
+                </button>
+              ) : null}
               {m.userId !== me ? (
                 <button
                   className="px-2 text-sm font-bold text-bad"

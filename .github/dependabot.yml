@@ -1,0 +1,24 @@
+# Dependabot: weekly pull requests to update packages and GitHub Actions.
+# Security fixes come as soon as a problem is published (switch on
+# "Dependabot security updates" in the repo's Settings → Code security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kuala_Lumpur
+    open-pull-requests-limit: 5
+    groups:
+      # Small updates together in one pull request; big (major) ones on their own.
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

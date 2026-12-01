@@ -1,6 +1,8 @@
 # CodeQL: GitHub's code scanner looks for security bugs (injection, unsafe
 # redirects, leaked data, ...) on every push and pull request, and weekly.
 # Results: repo → Security → Code scanning.
+# Free on public repos only; on a private repo (without GitHub's paid Code
+# Security) the job is skipped instead of failing.
 name: CodeQL
 on:
   push:
@@ -14,6 +16,7 @@ permissions:
 
 jobs:
   analyze:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -489,13 +489,13 @@ export function Cashier({
     return (
       <div className="flex flex-col gap-3.5">
         {head ? <div className="-mb-3.5">{head}</div> : null}
-        {setup ? <SetupChecklist outletId={outletId} facts={setup} /> : null}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
           <div className="flex flex-wrap gap-2.5">
-            {feat.shifts ? (
-              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
-                {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
+            {/* No shift yet: the banner below opens one (no second "Open shift" button). */}
+            {feat.shifts && data.shift ? (
+              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet({ kind: "shift" })}>
+                {t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) })}
               </button>
             ) : null}
             <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
@@ -544,6 +544,9 @@ export function Cashier({
             </button>
           ))}
         </div>
+
+        {/* Tables first: the setup checklist sits below them so the till is usable at a glance. */}
+        {setup ? <SetupChecklist outletId={outletId} facts={setup} /> : null}
 
         <section className="card">
           <h2 className="mb-2 text-[17px] font-bold">{t("paidToday")}</h2>

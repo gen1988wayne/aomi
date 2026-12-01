@@ -235,7 +235,8 @@
     "submit": "Cipta perniagaan saya",
     "errors": {
       "nameRequired": "Sila masukkan nama perniagaan anda (sehingga 80 aksara).",
-      "outletTooLong": "Nama cawangan boleh sehingga 80 aksara."
+      "outletTooLong": "Nama cawangan boleh sehingga 80 aksara.",
+      "tooMany": "Anda telah mencipta banyak perniagaan hari ini. Sila cuba lagi esok, atau hubungi sokongan AOMI."
     }
   },
   "dashboard": {

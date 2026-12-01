@@ -235,7 +235,8 @@
     "submit": "Create my business",
     "errors": {
       "nameRequired": "Please enter your business name (up to 80 characters).",
-      "outletTooLong": "Outlet name can be up to 80 characters."
+      "outletTooLong": "Outlet name can be up to 80 characters.",
+      "tooMany": "You've created many businesses today. Please try again tomorrow, or contact AOMI support."
     }
   },
   "dashboard": {

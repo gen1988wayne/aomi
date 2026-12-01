@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createBusinessSchema } from "@/modules/tenancy/schemas";
 import { isDemoEmail } from "@/modules/demo/account";
+import { allowRate } from "@/modules/security/rate-limit";
 
 export type OnboardingState = { error?: string };
 
@@ -19,6 +20,9 @@ export async function createBusiness(_prev: OnboardingState, formData: FormData)
   // The shared demo login can't create businesses.
   const { data: who } = await supabase.auth.getClaims();
   if (isDemoEmail(typeof who?.claims?.email === "string" ? who.claims.email : null)) return { error: "generic" };
+  const userId = typeof who?.claims?.sub === "string" ? who.claims.sub : null;
+  if (!userId) return { error: "generic" };
+  if (!(await allowRate("createBusinessUser", userId))) return { error: "tooMany" };
   const { error } = await supabase.rpc("create_business", {
     p_name: parsed.data.name,
     p_outlet_name: parsed.data.outletName,

@@ -37,6 +37,7 @@ export async function saveScreen(outletId: string, id: string | null, input: z.i
 export async function deleteScreen(outletId: string, id: string): Promise<ScreenResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "saveFailed" };
   const { error } = await g.supabase.from("kitchen_screens").delete().eq("id", id).eq("outlet_id", outletId);
   if (error) return { ok: false, error: "saveFailed" };
   revalidatePath(`/app/o/${outletId}/kitchen`);

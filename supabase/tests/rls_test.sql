@@ -169,3 +169,19 @@ do $$ begin
     'settings columns update; currency and business_id cannot';
   assert (select created_by from public.businesses where name = 'NUAN NUAN') = '00000000-0000-0000-0000-0000000000f1', 'created_by locked';
 end $$;
+
+-- Safety net: every table in public has row-level security switched on, and
+-- visitors who aren't signed in (anon) can't write to any of them directly.
+reset role;
+do $$
+declare t text;
+begin
+  for t in select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+           where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity loop
+    raise exception 'Table public.% has no row-level security', t;
+  end loop;
+  for t in select distinct table_name from information_schema.role_table_grants
+           where table_schema = 'public' and grantee = 'anon' and privilege_type in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE') loop
+    raise exception 'anon can write to public.%', t;
+  end loop;
+end $$;

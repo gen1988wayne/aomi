@@ -30,6 +30,8 @@ export const RATE_LIMITS = {
   pickupIp: { limit: 30, windowSeconds: 60 * 60 },
   /** Payment screenshots uploaded by one member (storage filling). */
   pickupUploadMember: { limit: 10, windowSeconds: 60 * 60 },
+  /** New businesses created by one login (fake tenants). */
+  createBusinessUser: { limit: 5, windowSeconds: 24 * 60 * 60 },
   /** Demo cafe openings from one IP. */
   demoIp: { limit: 10, windowSeconds: 60 * 60 },
 } as const satisfies Record<string, RateRule>;

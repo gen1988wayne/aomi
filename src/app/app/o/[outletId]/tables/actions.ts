@@ -1,4 +1,5 @@
 "use server";
+import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { cleanTableLabel, nextTableLabel } from "@/modules/tables/tables";
@@ -35,6 +36,7 @@ export async function addTable(outletId: string): Promise<TableResult> {
 export async function renameTable(outletId: string, tableId: string, raw: string): Promise<TableResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(tableId).success) return { ok: false, error: "invalid" };
   const label = cleanTableLabel(raw);
   if (!label) return { ok: false, error: "invalid" };
   const { error } = await g.supabase.from("dining_tables").update({ label }).eq("id", tableId).eq("outlet_id", outletId);
@@ -46,6 +48,7 @@ export async function renameTable(outletId: string, tableId: string, raw: string
 export async function deleteTable(outletId: string, tableId: string): Promise<TableResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(tableId).success) return { ok: false, error: "invalid" };
   const { error } = await g.supabase.from("dining_tables").delete().eq("id", tableId).eq("outlet_id", outletId);
   if (error) return fail(error.code);
   revalidatePath(`/app/o/${outletId}/tables`);
@@ -55,6 +58,7 @@ export async function deleteTable(outletId: string, tableId: string): Promise<Ta
 export async function resetTableQr(outletId: string, tableId: string): Promise<TableResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(tableId).success) return { ok: false, error: "invalid" };
   const { error } = await g.supabase.rpc("reset_table_qr", { p_table: tableId });
   if (error) return fail(error.code);
   revalidatePath(`/app/o/${outletId}/tables`);

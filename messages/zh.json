@@ -235,7 +235,8 @@
     "submit": "创建我的商家",
     "errors": {
       "nameRequired": "请输入商家名称（最多 80 个字符）。",
-      "outletTooLong": "分店名称最多 80 个字符。"
+      "outletTooLong": "分店名称最多 80 个字符。",
+      "tooMany": "您今天已创建了很多商家。请明天再试，或联系 AOMI 客服。"
     }
   },
   "dashboard": {

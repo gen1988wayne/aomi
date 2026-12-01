@@ -96,7 +96,7 @@ export function JoinOrLogin({ outletId }: { outletId: string }) {
   const tl = useTranslations("legal");
   const router = useRouter();
   const [mode, setMode] = useState<"join" | "login">("join");
-  const [f, setF] = useState({ name: "", phone: "", birthday: "", pin: "", pin2: "", marketing: true });
+  const [f, setF] = useState({ name: "", phone: "", birthday: "", pin: "", pin2: "", marketing: false });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 

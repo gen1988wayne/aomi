@@ -119,11 +119,12 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
 export type CustomerOrder = { id: string; orderNo: string; status: "new" | "preparing" | "ready" | "served"; itemCount: number; createdAt: string };
 
 export type CallKind = "waiter" | "bill";
-export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[] };
+/** paid: every item this phone ordered has been paid (then the page asks for feedback). */
+export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[]; paid: boolean };
 
 /** This browser's orders at this table today (not cancelled), and the table's waiting staff calls. */
 export async function loadCustomerStatus(token: string, session: string): Promise<CustomerStatus> {
-  const none: CustomerStatus = { orders: [], calls: [] };
+  const none: CustomerStatus = { orders: [], calls: [], paid: false };
   if (!TOKEN_RE.test(token)) return none;
   const db = createAdminClient();
   if (!db) return none;
@@ -132,10 +133,10 @@ export async function loadCustomerStatus(token: string, session: string): Promis
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
   const { data: callRows } = await db.from("table_calls").select("kind").eq("table_id", t.id).is("done_at", null).gte("created_at", since);
   const calls = (callRows ?? []).map((c) => c.kind as CallKind);
-  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls };
+  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls, paid: false };
   const { data } = await db
     .from("orders")
-    .select("id, order_no, status, created_at, order_lines ( qty )")
+    .select("id, order_no, status, created_at, order_lines ( qty, bill_id )")
     .eq("table_id", t.id)
     .eq("customer_session", session)
     .is("cancelled_at", null)
@@ -148,7 +149,8 @@ export async function loadCustomerStatus(token: string, session: string): Promis
     createdAt: o.created_at,
     itemCount: (o.order_lines as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
   }));
-  return { orders, calls };
+  const lines = (data ?? []).flatMap((o) => o.order_lines as { bill_id: string | null }[]);
+  return { orders, calls, paid: lines.length > 0 && lines.every((l) => l.bill_id) };
 }
 
 export type ServerPriced =
@@ -168,4 +170,25 @@ export async function priceCustomerCart(menu: PublicMenu, cart: CartLine[]): Pro
   ]);
   if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed", itemId: priced.itemId };
   return { ok: true, lines: priced.lines };
+}
+
+/** The bill this phone's orders at this table were paid on (latest), for feedback. */
+export async function sessionBill(token: string, session: string): Promise<{ outletId: string; tableLabel: string; billId: string | null } | null> {
+  if (!TOKEN_RE.test(token) || !/^[0-9a-f-]{36}$/i.test(session)) return null;
+  const db = createAdminClient();
+  if (!db) return null;
+  const { data: t } = await db.from("dining_tables").select("id, label, outlet_id").eq("qr_token", token).maybeSingle();
+  if (!t) return null;
+  const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  const { data } = await db
+    .from("orders")
+    .select("order_lines ( bill_id, bills ( id, paid_at, voided_at ) )")
+    .eq("table_id", t.id)
+    .eq("customer_session", session)
+    .is("cancelled_at", null)
+    .gte("created_at", since);
+  type L = { bill_id: string | null; bills: { id: string; paid_at: string; voided_at: string | null } | null };
+  const bills = (data ?? []).flatMap((o) => o.order_lines as unknown as L[]).map((l) => l.bills).filter((b): b is NonNullable<L["bills"]> => !!b && !b.voided_at);
+  bills.sort((a, b) => b.paid_at.localeCompare(a.paid_at));
+  return { outletId: t.outlet_id, tableLabel: t.label, billId: bills[0]?.id ?? null };
 }

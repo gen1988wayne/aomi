@@ -1,5 +1,6 @@
 import "server-only";
 import { loadCashierPickups, type CashierPickup } from "@/modules/pickup/data";
+import { loadLowFeedback, type FeedbackRow } from "@/modules/feedback/data";
 import { createClient } from "@/lib/supabase/server";
 import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
 import type { OpenOrder } from "./view";
@@ -78,6 +79,8 @@ export type CashierData = {
   pickups?: CashierPickup[];
   /** Cafe phones paired as QR scanners (the payment screen listens for their scans). */
   scannerPhones?: number;
+  /** Low customer ratings (1–2 stars) from the last 2 hours, to fix while they're still here. */
+  lowFeedback?: FeedbackRow[];
 };
 
 export const BILL_COLUMNS =
@@ -133,7 +136,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
   const callsSince = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
-  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones] = await Promise.all([
+  const [tables, orders, bills, cancelled, removed, brand, openShift, calls, pickups, phones, lowFeedback] = await Promise.all([
     db.from("dining_tables").select("id, label").eq("outlet_id", outletId).order("sort"),
     db
       .from("orders")
@@ -150,6 +153,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("table_calls").select("id, table_label, kind, created_at").eq("outlet_id", outletId).is("done_at", null).gte("created_at", callsSince).order("created_at"),
     loadCashierPickups(db, outletId),
     db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+    loadLowFeedback(db, outletId),
   ]);
   const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
@@ -198,5 +202,6 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
     pickups,
     scannerPhones: phones.count ?? 0,
+    lowFeedback,
   };
 }

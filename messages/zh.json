@@ -531,6 +531,14 @@
         "s2": "在电视或平板的浏览器打开屏幕链接（或扫描二维码），设为全屏。点一下屏幕开启声音。",
         "s3": "厨房点「完成」时，订单号码会以大大的绿色数字移到「已完成，请取餐」，并响提示音。号码印在顾客收据上，也显示在顾客手机上。",
         "s4": "顾客取餐后，在厨房屏幕点「已上菜」，号码就会从电视消失。已完成的号码 30 分钟后也会自动消失。"
+      },
+      "feedback": {
+        "title": "反馈与 Google 评价",
+        "summary": "顾客付款后评分。满意的邀请到 Google，不满意的私下告诉你。",
+        "s1": "设置 → 反馈：开启「邀请顾客反馈」，贴上你的 Google 评价链接（Google 商家资料 → 索取评价 → 复制链接）。",
+        "s2": "桌子的账单付清后，顾客手机会显示「一切都还好吗？」和 5 颗星。外带顾客可以扫描柜台反馈二维码。",
+        "s3": "4–5 星：大大的「在 Google 给我们评价」按钮。1–3 星：先私下留言给你（按 Google 规定，仍会提供 Google 选项）。",
+        "s4": "1–2 星时收银台会响提醒并显示桌号和留言，让员工及时处理。报表显示平均分、各星数量和每条留言。"
       }
     }
   },
@@ -732,7 +740,10 @@
     "billOnTheWay": "✓ 已请求结账",
     "waiterCalled": "已通知店员，很快会有人到您的桌前。",
     "billRequested": "已通知店员，账单马上送到。",
-    "memberButton": "⭐ 会员"
+    "memberButton": "⭐ 会员",
+    "feedbackAsk": "已付款，谢谢！一切都还好吗？",
+    "feedbackStars": "{n} 星",
+    "feedbackLater": "稍后再说"
   },
   "kitchen": {
     "title": "厨房",
@@ -1107,6 +1118,10 @@
       "back": "返回",
       "accepted": "自取订单已接受并发送到厨房。收据在「今日已付」里。",
       "rejected": "自取订单已拒绝，顾客已收到通知。"
+    },
+    "feedback": {
+      "counter": "柜台",
+      "seen": "已看到"
     }
   },
   "settings": {
@@ -1126,7 +1141,8 @@
       "features": "功能",
       "loyalty": "会员奖励",
       "pickup": "自取",
-      "scanner": "手机扫描器"
+      "scanner": "手机扫描器",
+      "feedback": "反馈"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -1507,6 +1523,10 @@
       "phoneScanner": {
         "name": "手机扫描器",
         "hint": "用店里的手机为收银台扫描会员卡和优惠券。"
+      },
+      "feedback": {
+        "name": "付款后的反馈",
+        "hint": "顾客为用餐评分；满意的邀请到 Google。"
       }
     },
     "languages": {
@@ -1618,6 +1638,24 @@
       "removeConfirm": "确定移除",
       "added": "已添加手机，请用那部手机扫描二维码。",
       "removed": "已移除手机，它的链接已失效。"
+    },
+    "feedback": {
+      "title": "付款后的反馈",
+      "hint": "付款后，顾客在桌子二维码页面（或柜台反馈链接）为这次用餐评分。",
+      "on": "邀请顾客反馈",
+      "how1": "满意的顾客（4–5 ★）会看到在 Google 评价的按钮。",
+      "how2": "不满意的顾客（1–3 ★）可以先私下留言给你。1–2 ★ 时收银台会收到提醒，员工可以马上处理。",
+      "how3": "在报表里查看平均分和每条留言。",
+      "googleTitle": "你的 Google 评价链接",
+      "googleHint": "满意的顾客会去这里写评价。",
+      "googleLabel": "Google 评价链接",
+      "googleFind": "在 Google 商家资料里找：登录后在 Google 搜索你的店名 →「索取评价」→ 复制链接。看起来像 https://g.page/r/…/review。",
+      "googleRule": "Google 的规定：每位顾客都必须可以自由在 Google 评价。AOMI 会先给不满意的顾客私下留言，再显示较小的「或在 Google 评价」链接，让你符合规定。",
+      "linkTitle": "柜台反馈链接",
+      "linkHint": "给外带和柜台顾客：把这个二维码印在小卡片上，或把链接加到收据底部。",
+      "copy": "复制链接",
+      "copied": "已复制",
+      "open": "打开"
     }
   },
   "reports": {
@@ -1676,6 +1714,14 @@
       "voided": "已作废",
       "split": "分单",
       "discount": "折扣"
+    },
+    "feedback": {
+      "title": "顾客反馈",
+      "none": "这段期间还没有评分。请在 设置 → 反馈 开启。",
+      "count": "{n} 个评分",
+      "google": "{n} 人打开了 Google 评价",
+      "counterLink": "柜台链接",
+      "contact": "联系方式：{contact}"
     }
   },
   "shift": {
@@ -2182,7 +2228,8 @@
         "splitEqual": "平均分单",
         "moveTable": "换桌",
         "shifts": "交班",
-        "phoneScanner": "手机扫描器"
+        "phoneScanner": "手机扫描器",
+        "feedback": "反馈"
       },
       "account": "账户",
       "activeHint": "正常使用中，店主和员工可以照常使用 AOMI。",
@@ -2654,6 +2701,33 @@
         "mismatch": "两次输入的密码不一样。",
         "failed": "保存失败，请再试一次。"
       }
+    }
+  },
+  "feedback": {
+    "rateLabel": "你的评分",
+    "stars": "{n} 星",
+    "question": "这次用餐体验如何？",
+    "tapStar": "点星星评分",
+    "thanksHappy": "谢谢！很高兴你喜欢。",
+    "googleAsk": "如果你愿意在 Google 分享，我们会非常感激，这能帮助更多人找到我们。",
+    "googleButton": "在 Google 给我们评价",
+    "googleSmall": "或在 Google 评价",
+    "commentOptional": "想对我们说些什么吗？（可选）",
+    "send": "发送",
+    "sentHappy": "谢谢，已收到你的留言！",
+    "sorry": "很抱歉这次体验不好。",
+    "whatWrong": "哪里做得不好？只有店主会看到。",
+    "contact": "你的电话或邮箱（可选，需要回复时）",
+    "contactPh": "例如：012-345 6789",
+    "sendPrivate": "发送给店主",
+    "privateNote": "私密：这会发给店主，不会发到 Google。",
+    "sentUnhappy": "谢谢你告诉我们，店主会看到。",
+    "backToMenu": "返回菜单",
+    "errors": {
+      "invalid": "出了点问题，请再试一次。",
+      "off": "现在不提供反馈。",
+      "tooMany": "目前留言太多，请几分钟后再试。",
+      "failed": "发送失败，请检查网络再试。"
     }
   }
 }

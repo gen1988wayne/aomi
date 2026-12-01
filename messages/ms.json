@@ -531,6 +531,14 @@
         "s2": "Pada TV atau tablet, buka pautan paparan di pelayar (atau imbas kod QR) dan tetapkan skrin penuh. Tekan skrin sekali untuk hidupkan bunyi.",
         "s3": "Bila dapur tekan Sedia, nombor pesanan pindah ke \"Sedia, sila ambil\" dalam nombor hijau besar dan bunyi berbunyi. Nombor ada pada resit dan telefon pelanggan.",
         "s4": "Bila pelanggan ambil, tekan Dihidang pada skrin dapur dan nombor hilang dari TV. Nombor sedia juga hilang sendiri selepas 30 minit."
+      },
+      "feedback": {
+        "title": "Maklum balas dan ulasan Google",
+        "summary": "Pelanggan menilai lawatan selepas bayar. Yang gembira dijemput ke Google, yang tidak gembira memberitahu anda secara peribadi.",
+        "s1": "Tetapan → Maklum balas: hidupkan \"Minta maklum balas\" dan tampal pautan ulasan Google anda (Profil Perniagaan Google → Minta ulasan → Salin pautan).",
+        "s2": "Selepas bil meja dibayar, telefon pelanggan memaparkan \"Bagaimana semuanya?\" dengan 5 bintang. Pelanggan bungkus boleh imbas QR maklum balas kaunter.",
+        "s3": "4–5 bintang: butang besar \"Beri ulasan di Google\". 1–3 bintang: mesej peribadi kepada anda dahulu (Google masih ditawarkan, seperti dikehendaki Google).",
+        "s4": "1–2 bintang membunyikan amaran pada juruwang dengan meja dan komen, supaya staf boleh perbaiki. Laporan memaparkan purata, kiraan bintang dan setiap komen."
       }
     }
   },
@@ -732,7 +740,10 @@
     "billOnTheWay": "✓ Bil diminta",
     "waiterCalled": "Kami sudah beritahu staf. Seseorang akan datang ke meja anda sebentar lagi.",
     "billRequested": "Kami sudah beritahu staf. Bil anda akan dibawa.",
-    "memberButton": "⭐ Ahli"
+    "memberButton": "⭐ Ahli",
+    "feedbackAsk": "Sudah dibayar, terima kasih! Bagaimana semuanya?",
+    "feedbackStars": "{n} bintang",
+    "feedbackLater": "Bukan sekarang"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1107,6 +1118,10 @@
       "back": "Kembali",
       "accepted": "Ambil sendiri diterima dan dihantar ke dapur. Resit ada dalam Dibayar hari ini.",
       "rejected": "Ambil sendiri ditolak. Pelanggan sudah dimaklumkan."
+    },
+    "feedback": {
+      "counter": "Kaunter",
+      "seen": "Dilihat"
     }
   },
   "settings": {
@@ -1126,7 +1141,8 @@
       "features": "Ciri",
       "loyalty": "Kesetiaan",
       "pickup": "Ambil sendiri",
-      "scanner": "Pengimbas telefon"
+      "scanner": "Pengimbas telefon",
+      "feedback": "Maklum balas"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1507,6 +1523,10 @@
       "phoneScanner": {
         "name": "Pengimbas telefon",
         "hint": "Guna telefon kafe untuk imbas kad ahli dan baucar untuk juruwang."
+      },
+      "feedback": {
+        "name": "Maklum balas selepas bayar",
+        "hint": "Pelanggan menilai lawatan; yang gembira dijemput ke Google."
       }
     },
     "languages": {
@@ -1618,6 +1638,24 @@
       "removeConfirm": "Ya, buang",
       "added": "Telefon ditambah. Imbas QR dengan telefon itu.",
       "removed": "Telefon dibuang. Pautannya tidak berfungsi lagi."
+    },
+    "feedback": {
+      "title": "Maklum balas selepas bayar",
+      "hint": "Selepas bayar, pelanggan menilai lawatan dari halaman QR meja (atau pautan maklum balas kaunter).",
+      "on": "Minta maklum balas",
+      "how1": "Pelanggan gembira (4–5 ★) nampak butang untuk beri ulasan di Google.",
+      "how2": "Pelanggan tidak gembira (1–3 ★) boleh hantar mesej peribadi dahulu. Juruwang dapat amaran untuk 1–2 ★ supaya staf boleh perbaiki segera.",
+      "how3": "Lihat purata dan setiap komen dalam Laporan.",
+      "googleTitle": "Pautan ulasan Google anda",
+      "googleHint": "Tempat pelanggan gembira menulis ulasan.",
+      "googleLabel": "Pautan ulasan Google",
+      "googleFind": "Cari dalam Profil Perniagaan Google: cari nama kafe di Google semasa log masuk → \"Minta ulasan\" → Salin pautan. Ia seperti https://g.page/r/…/review.",
+      "googleRule": "Peraturan Google: setiap pelanggan mesti bebas memberi ulasan di Google. AOMI menunjukkan mesej peribadi dahulu kepada pelanggan tidak gembira, dengan pautan kecil \"Atau beri ulasan di Google\", supaya anda patuh peraturan.",
+      "linkTitle": "Pautan maklum balas kaunter",
+      "linkHint": "Untuk pelanggan bungkus dan kaunter: cetak QR ini pada kad kecil atau tambah pautan pada nota kaki resit.",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "open": "Buka"
     }
   },
   "reports": {
@@ -1676,6 +1714,14 @@
       "voided": "Dibatalkan",
       "split": "Pecah",
       "discount": "Diskaun"
+    },
+    "feedback": {
+      "title": "Maklum balas pelanggan",
+      "none": "Belum ada penilaian dalam tempoh ini. Hidupkan maklum balas di Tetapan → Maklum balas.",
+      "count": "{n} penilaian",
+      "google": "{n} membuka ulasan Google",
+      "counterLink": "Pautan kaunter",
+      "contact": "Hubungi: {contact}"
     }
   },
   "shift": {
@@ -2182,7 +2228,8 @@
         "splitEqual": "Bahagi sama rata",
         "moveTable": "Pindah meja",
         "shifts": "Tutup syif",
-        "phoneScanner": "Pengimbas telefon"
+        "phoneScanner": "Pengimbas telefon",
+        "feedback": "Maklum balas"
       },
       "account": "Akaun",
       "activeHint": "Aktif. Pemilik dan staf boleh guna AOMI seperti biasa.",
@@ -2654,6 +2701,33 @@
         "mismatch": "Dua kata laluan tidak sama.",
         "failed": "Gagal disimpan. Sila cuba lagi."
       }
+    }
+  },
+  "feedback": {
+    "rateLabel": "Penilaian anda",
+    "stars": "{n} bintang",
+    "question": "Bagaimana lawatan anda?",
+    "tapStar": "Tekan bintang",
+    "thanksHappy": "Terima kasih! Kami gembira anda menikmatinya.",
+    "googleAsk": "Kami amat menghargai jika anda kongsikan di Google. Ia membantu orang lain menemui kami.",
+    "googleButton": "Beri ulasan di Google",
+    "googleSmall": "Atau beri ulasan di Google",
+    "commentOptional": "Ada apa-apa untuk diberitahu? (pilihan)",
+    "send": "Hantar",
+    "sentHappy": "Terima kasih, mesej anda diterima!",
+    "sorry": "Maaf, pengalaman anda kurang baik.",
+    "whatWrong": "Apa yang tidak kena? Hanya pemilik melihat ini.",
+    "contact": "Telefon atau e-mel (pilihan, jika mahu dibalas)",
+    "contactPh": "cth. 012-345 6789",
+    "sendPrivate": "Hantar kepada pemilik",
+    "privateNote": "Peribadi: ini dihantar kepada pemilik, bukan ke Google.",
+    "sentUnhappy": "Terima kasih kerana memberitahu kami. Pemilik akan membacanya.",
+    "backToMenu": "Kembali ke menu",
+    "errors": {
+      "invalid": "Ada masalah. Sila cuba lagi.",
+      "off": "Maklum balas tidak tersedia sekarang.",
+      "tooMany": "Terlalu banyak mesej sekarang. Sila cuba lagi dalam beberapa minit.",
+      "failed": "Gagal dihantar. Semak internet dan cuba lagi."
     }
   }
 }

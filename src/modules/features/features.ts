@@ -6,13 +6,13 @@ import { isLocale, LOCALES, type Locale } from "@/modules/i18n/config";
  * unless the owner switches it off; a feature added later starts on.
  * Shared across AOMI products: new products add their own ids here.
  */
-export const FEATURES = ["members", "callWaiter", "requestBill", "splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"] as const;
+export const FEATURES = ["members", "callWaiter", "requestBill", "feedback", "splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"] as const;
 export type FeatureId = (typeof FEATURES)[number];
 export type Features = Record<FeatureId, boolean>;
 
 /** Where each feature shows up (groups the switches in Settings). */
 export const FEATURE_GROUPS: Record<"customer" | "cashier", readonly FeatureId[]> = {
-  customer: ["members", "callWaiter", "requestBill"],
+  customer: ["members", "callWaiter", "requestBill", "feedback"],
   cashier: ["splitByItem", "splitEqual", "moveTable", "shifts", "phoneScanner"],
 };
 

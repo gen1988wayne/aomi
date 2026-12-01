@@ -13,7 +13,7 @@ import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
-import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, PaymentsForm, PickupForm, PinForm, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeaturesForm, FeedbackForm, PaymentsForm, PickupForm, PinForm, TaxesForm } from "./SettingsForms";
 import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
 import { loadPickupConfig } from "@/modules/pickup/data";
@@ -25,7 +25,7 @@ import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
 import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
 
-const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "pickup", "scanner", "staff", "pin", "branding", "display", "plan", "printer"] as const;
+const SECTIONS = ["business", "taxes", "payments", "features", "loyalty", "feedback", "pickup", "scanner", "staff", "pin", "branding", "display", "plan", "printer"] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/app/o/[outletId]/settings">) {
@@ -37,7 +37,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
   const [{ data: o, error }, { data: addons }, { data: pinStatus }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features")
+      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
@@ -173,6 +173,14 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             initial={loyalty}
             vouchers={voucherTypes}
             lock={(await businessHas(ctx.business.id, "crm_vouchers")) ? null : <PlanLock addon="crm_vouchers" plans={plans} />}
+          />
+        ) : null}
+        {section === "feedback" ? (
+          <FeedbackForm
+            outletId={outletId}
+            initial={{ on: readFeatures(o.features).feedback, googleUrl: (o as { google_review_url?: string | null }).google_review_url ?? "" }}
+            link={`${await siteOrigin()}/f/${outletId}`}
+            linkSvg={await QRCode.toString(`${await siteOrigin()}/f/${outletId}`, { type: "svg", margin: 1 })}
           />
         ) : null}
         {section === "pickup" && pickup && !(await outletHas(outletId, "takeaway")) ? <PlanLock addon="takeaway" plans={plans} /> : null}

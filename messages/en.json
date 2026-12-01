@@ -531,6 +531,14 @@
         "s2": "On the TV or tablet, open the display's link in the browser (or scan its QR code) and set it to full screen. Tap the screen once to turn on the sound.",
         "s3": "When the kitchen taps Ready, the order number moves to \"Ready, please collect\" in big green numbers and a chime rings. The number is on the customer's receipt and phone.",
         "s4": "When the customer collects, tap Served on the kitchen screen and the number leaves the TV. Ready numbers also leave by themselves after 30 minutes."
+      },
+      "feedback": {
+        "title": "Feedback and Google reviews",
+        "summary": "Customers rate their visit after paying. Happy ones are invited to Google, unhappy ones tell you privately.",
+        "s1": "Settings → Feedback: switch on \"Ask for feedback\" and paste your Google review link (Google Business Profile → Ask for reviews → Copy link).",
+        "s2": "After a table's bill is paid, the customer's phone shows \"How was everything?\" with 5 stars. Takeaway customers can scan the counter feedback QR.",
+        "s3": "4–5 stars: a big \"Review us on Google\" button. 1–3 stars: a private message to you first (Google is still offered, as Google requires).",
+        "s4": "1–2 stars ring an alert on the cashier with the table and comment, so staff can make it right. Reports shows the average, star counts and every comment."
       }
     }
   },
@@ -732,7 +740,10 @@
     "billOnTheWay": "✓ Bill requested",
     "waiterCalled": "We've told the staff. Someone will come to your table soon.",
     "billRequested": "We've told the staff. Your bill is on the way.",
-    "memberButton": "⭐ Members"
+    "memberButton": "⭐ Members",
+    "feedbackAsk": "All paid, thank you! How was everything?",
+    "feedbackStars": "{n, plural, one {# star} other {# stars}}",
+    "feedbackLater": "Not now"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1107,6 +1118,10 @@
       "back": "Back",
       "accepted": "Pickup accepted and sent to the kitchen. The receipt is in Paid today.",
       "rejected": "Pickup rejected. The customer has been told."
+    },
+    "feedback": {
+      "counter": "Counter",
+      "seen": "Seen"
     }
   },
   "settings": {
@@ -1126,7 +1141,8 @@
       "features": "Features",
       "loyalty": "Loyalty",
       "pickup": "Self pickup",
-      "scanner": "Phone scanner"
+      "scanner": "Phone scanner",
+      "feedback": "Feedback"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1507,6 +1523,10 @@
       "phoneScanner": {
         "name": "Phone scanner",
         "hint": "Use the cafe's phone to scan member cards and vouchers for the cashier."
+      },
+      "feedback": {
+        "name": "Feedback after payment",
+        "hint": "Customers rate their visit; happy ones are invited to Google."
       }
     },
     "languages": {
@@ -1618,6 +1638,24 @@
       "removeConfirm": "Yes, remove",
       "added": "Phone added. Scan its QR with the phone.",
       "removed": "Phone removed. Its link no longer works."
+    },
+    "feedback": {
+      "title": "Feedback after payment",
+      "hint": "After paying, customers rate their visit from the table QR page (or your counter feedback link).",
+      "on": "Ask for feedback",
+      "how1": "Happy customers (4–5 ★) see a button to review you on Google.",
+      "how2": "Unhappy customers (1–3 ★) can send you a private message first. The cashier gets an alert for 1–2 ★ so staff can fix it right away.",
+      "how3": "See the average and every comment in Reports.",
+      "googleTitle": "Your Google review link",
+      "googleHint": "Where happy customers go to post a review.",
+      "googleLabel": "Google review link",
+      "googleFind": "Find it in your Google Business Profile: search your cafe name on Google while logged in → \"Ask for reviews\" (or \"Get more reviews\") → Copy link. It looks like https://g.page/r/…/review.",
+      "googleRule": "Google's rules: every customer must be free to review you on Google. AOMI shows unhappy customers the private message first, with a smaller \"Or review us on Google\" link, so you stay within the rules.",
+      "linkTitle": "Counter feedback link",
+      "linkHint": "For takeaway and counter customers: print this QR on a small card or add the link to your receipt footer.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "open": "Open"
     }
   },
   "reports": {
@@ -1676,6 +1714,14 @@
       "voided": "Voided",
       "split": "Split",
       "discount": "Discount"
+    },
+    "feedback": {
+      "title": "Customer feedback",
+      "none": "No ratings in this period yet. Turn on feedback in Settings → Feedback.",
+      "count": "{n, plural, one {# rating} other {# ratings}}",
+      "google": "{n} opened Google reviews",
+      "counterLink": "Counter link",
+      "contact": "Contact: {contact}"
     }
   },
   "shift": {
@@ -2182,7 +2228,8 @@
         "splitEqual": "Split equally",
         "moveTable": "Move table",
         "shifts": "Shift close",
-        "phoneScanner": "Phone scanner"
+        "phoneScanner": "Phone scanner",
+        "feedback": "Feedback"
       },
       "account": "Account",
       "activeHint": "Active. The owner and staff can use AOMI normally.",
@@ -2654,6 +2701,33 @@
         "mismatch": "The two passwords are different.",
         "failed": "Couldn't save. Please try again."
       }
+    }
+  },
+  "feedback": {
+    "rateLabel": "Your rating",
+    "stars": "{n, plural, one {# star} other {# stars}}",
+    "question": "How was your visit?",
+    "tapStar": "Tap a star",
+    "thanksHappy": "Thank you! We're so glad you enjoyed it.",
+    "googleAsk": "It would mean a lot if you shared it on Google. It helps other people find us.",
+    "googleButton": "Review us on Google",
+    "googleSmall": "Or review us on Google",
+    "commentOptional": "Anything to tell us? (optional)",
+    "send": "Send",
+    "sentHappy": "Thanks, we got your message!",
+    "sorry": "We're sorry it wasn't great.",
+    "whatWrong": "What went wrong? Only the owner sees this.",
+    "contact": "Your phone or email (optional, if you'd like a reply)",
+    "contactPh": "e.g. 012-345 6789",
+    "sendPrivate": "Send to the owner",
+    "privateNote": "Private: this goes to the owner, not to Google.",
+    "sentUnhappy": "Thank you for telling us. The owner will read it.",
+    "backToMenu": "Back to the menu",
+    "errors": {
+      "invalid": "Something was wrong with that. Please try again.",
+      "off": "Feedback isn't available right now.",
+      "tooMany": "Too many messages right now. Please try again in a few minutes.",
+      "failed": "Couldn't send. Check your internet and try again."
     }
   }
 }

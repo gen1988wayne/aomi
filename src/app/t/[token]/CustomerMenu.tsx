@@ -30,6 +30,9 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const [cartOpen, setCartOpen] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [calls, setCalls] = useState<CallKind[]>([]);
+  // After everything is paid, ask once (per phone) how it was.
+  const [paid, setPaid] = useState(false);
+  const [rated, setRated] = useLocalStore<boolean>(`aomi:rated:${token}:${new Date().toISOString().slice(0, 10)}`, false);
   const [calling, setCalling] = useState<CallKind | null>(null);
   const [notice, setNotice] = useState<{ key: string; values?: Record<string, string>; bad?: boolean } | null>(null);
   const noticeText = notice ? t(notice.key as "placed", notice.values as { no: string }) : "";
@@ -45,6 +48,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
       if (r.ok) {
         const s = await r.json();
         setOrders(s.orders);
+        setPaid(!!s.paid);
         setCalls(s.calls);
       }
     } catch {}
@@ -166,6 +170,28 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </p>
         ) : null}
 
+        {paid && !rated && data.outlet.features.feedback ? (
+          <section className="card mx-[18px] mt-3.5 flex flex-col items-center gap-2 p-4 text-center" data-testid="ask-feedback">
+            <b className="text-[17px]">{t("feedbackAsk")}</b>
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Link
+                  key={n}
+                  href={`/f/${data.outlet.id}?t=${encodeURIComponent(token)}&r=${n}`}
+                  onClick={() => setRated(true)}
+                  aria-label={t("feedbackStars", { n })}
+                  className="text-4xl leading-none"
+                  data-testid={`ask-star-${n}`}
+                >
+                  ⭐
+                </Link>
+              ))}
+            </div>
+            <button className="text-xs text-muted underline" onClick={() => setRated(true)}>
+              {t("feedbackLater")}
+            </button>
+          </section>
+        ) : null}
         {orders.length ? (
           <section className="card mx-[18px] mt-3.5 p-3.5">
             <h2 className="mb-1.5 text-[17px] font-bold">{t("yourOrders")}</h2>

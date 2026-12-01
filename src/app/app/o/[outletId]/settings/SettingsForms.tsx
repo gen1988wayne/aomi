@@ -247,7 +247,7 @@ export function PinForm({ outletId, hasPin }: { outletId: string; hasPin: boolea
             const r = await setMyPin(outletId, pin);
             setPin("");
             setAgain("");
-            setMsg(r.ok ? { text: t("saved") } : { text: t(r.error === "pinFormat" ? "format" : "failed"), bad: true });
+            setMsg(r.ok ? { text: t("saved") } : { text: t(r.error === "pinFormat" ? "format" : r.error === "pinTaken" ? "taken" : "failed"), bad: true });
           })
         }
       >

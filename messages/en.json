@@ -319,7 +319,8 @@
     "today": "Today's sales",
     "todayTitle": "Today's sales on your phone",
     "portal": "Backend Portal",
-    "portalTitle": "Owner settings: staff, taxes, features"
+    "portalTitle": "Owner settings: staff, taxes, features",
+    "switchStaff": "Switch staff"
   },
   "help": {
     "centreTitle": "Help Centre",
@@ -477,12 +478,12 @@
         "s4": "Add your own methods (e.g. ShopeePay, Boost, Bank transfer). You can delete the ones you added."
       },
       "staff": {
-        "title": "Staff logins and Manager PIN",
-        "summary": "Give each staff member their own login.",
-        "s1": "Settings → Staff (owners only): tap + Add staff, type their name, email and a password, and choose a role.",
-        "s2": "Roles: Manager (everything except staff), Cashier, Waiter and Kitchen.",
-        "s3": "Settings → Manager PIN: owners and managers each set a 4–6 digit PIN. Cashiers need it to remove items, cancel orders and void.",
-        "s4": "Someone leaves? Tap Remove. Their login stops working; their past sales stay in your reports."
+        "title": "Staff, PINs and café tablets",
+        "summary": "Everyone signs in on the café tablet with their own PIN.",
+        "s1": "Backend Portal → Staff: tap + Add staff, type their name, choose a role and give them a 4–6 digit PIN (each person a different PIN). Give yourself a PIN too.",
+        "s2": "Backend Portal → Café tablets: add each counter or kitchen tablet, then open its link or scan its QR code on that tablet once.",
+        "s3": "On the tablet, staff tap their name and type their PIN. Tap 🔒 Switch staff when the next person starts. Cashiers need a manager's PIN to remove items, cancel orders and void.",
+        "s4": "Someone leaves? Remove them in Staff. Their PIN stops working; their past sales stay in your reports."
       },
       "features": {
         "title": "Turn features on or off",
@@ -500,11 +501,11 @@
         "s4": "Settings → Display: choose Day (white) or Dark mode. Kitchen screens always stay dark."
       },
       "settings": {
-        "title": "Settings overview",
-        "summary": "Business details, receipts, taxes and more.",
-        "s1": "Business: company name, registration no., address, phone and receipt footer.",
-        "s2": "Taxes and Payments: SST, service charge, rounding and payment methods.",
-        "s3": "Also: Features, Staff, Manager PIN, Branding, Display, Plan & add-ons and Printer. Tap ? on any section for help with it."
+        "title": "Backend Portal and café settings",
+        "summary": "Owner settings live in the Backend Portal; the café screen keeps daily ones.",
+        "s1": "Backend Portal (log in with your phone number): business details, taxes, payment methods, features, staff, café tablets, branding, plan and reports.",
+        "s2": "Café screen → Settings: printer, Day/Dark display and your own PIN.",
+        "s3": "Tap ? on any section for help with it."
       },
       "members": {
         "title": "Members, points and vouchers",
@@ -1209,7 +1210,8 @@
       "loyalty": "Loyalty",
       "pickup": "Self pickup",
       "scanner": "Phone scanner",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "tablets": "Café tablets"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1500,13 +1502,14 @@
       "saved": "PIN saved. Don't share it with cashiers.",
       "failed": "Could not save. Please try again.",
       "set": "Set PIN",
-      "change": "Change PIN"
+      "change": "Change PIN",
+      "taken": "Someone else already uses this PIN. Choose another."
     },
     "staff": {
       "title": "Staff",
       "add": "Add staff",
       "addButton": "Add",
-      "hint": "Give each staff member their own login. Cashiers and waiters then need your Manager PIN to remove items, cancel orders or void receipts.",
+      "hint": "Add everyone who works here with a name and PIN. They sign in on the café tablet by tapping their name and typing their PIN. Cashiers and waiters need a manager's PIN to remove items, cancel orders or void receipts.",
       "you": "you",
       "allOutlets": "All outlets",
       "roleFor": "Role for {name}",
@@ -1525,7 +1528,7 @@
       "newPassword": "New password",
       "role": "Role",
       "outlets": "Outlets they can use",
-      "added": "{name} can now sign in.",
+      "added": "{name} added. They can sign in on the café tablet with their PIN.",
       "passwordReset": "Password changed for {name}.",
       "removed": "{name} removed.",
       "resetTitle": "New password for {name}",
@@ -1549,8 +1552,20 @@
         "nameRequired": "Please enter a name.",
         "pickOutlet": "Choose at least one outlet.",
         "ownAccount": "This person signs in with their own account, so only they can change its password.",
-        "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
-      }
+        "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan.",
+        "pinFormat": "Use 4 to 6 digits.",
+        "pinTaken": "Someone else already uses this PIN. Choose another."
+      },
+      "pin": "PIN (4–6 digits)",
+      "pinHint": "They type this on the café tablet. Each person needs a different PIN.",
+      "pinSet": "PIN set",
+      "pinNone": "No PIN",
+      "pinTitle": "PIN for {name}",
+      "newPin": "New PIN (4–6 digits)",
+      "pinClear": "Remove PIN",
+      "pinSaved": "PIN saved for {name}.",
+      "pinCleared": "PIN removed for {name}.",
+      "pinOnly": "PIN sign-in"
     },
     "features": {
       "title": "Features",
@@ -1841,6 +1856,39 @@
       "owner": "Taxes, payment methods, staff, features, branding and your plan are set up in the Backend Portal (log in with your phone number).",
       "staff": "Taxes, payments, staff and features are set up by the owner in the AOMI Backend Portal.",
       "open": "Open Backend Portal"
+    },
+    "tablets": {
+      "title": "Café tablets",
+      "hint": "Pair each counter or kitchen tablet once. After that, staff sign in on it by tapping their name and typing their PIN. No passwords on the tablet, and the Backend Portal stays locked.",
+      "how1": "Type a name (e.g. Counter iPad) and tap Add tablet.",
+      "how2": "On that tablet, open the link or scan the QR code (or tap \"Use this device\" if you're on it now).",
+      "how3": "Give each staff member a PIN in Staff. They tap their name on the tablet and type it.",
+      "noPins": "No one has a PIN yet. Set PINs in Staff (yourself too), or nobody can sign in on the tablet.",
+      "name": "Tablet name",
+      "namePh": "e.g. Counter iPad",
+      "add": "Add tablet",
+      "added": "Tablet added. Open its link on the tablet.",
+      "lastUsed": "Last sign-in {when}",
+      "notUsed": "Not used yet",
+      "showLink": "Show link & QR",
+      "hideLink": "Hide link",
+      "useHere": "Use this device",
+      "paired": "This device is now a café tablet.",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "removed": "Tablet removed. Its link stops working.",
+      "qr": "Pairing QR for {name}",
+      "pairHint": "Scan with the tablet's camera, or open this link in its browser:",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "keepPrivate": "Keep this link private: anyone with it can show your staff sign-in screen (they still need a PIN).",
+      "errors": {
+        "notAllowed": "Please log in to the Backend Portal again.",
+        "invalid": "Please type a name (up to 20 tablets).",
+        "failed": "Couldn't save. Please try again.",
+        "pinFormat": "Use 4 to 6 digits.",
+        "pinTaken": "Someone else already uses this PIN. Choose another."
+      }
     }
   },
   "reports": {
@@ -2966,7 +3014,8 @@
       "staff": "Staff",
       "branding": "Branding & languages",
       "plan": "Plan & add-ons",
-      "reports": "Sales reports"
+      "reports": "Sales reports",
+      "tablets": "Café tablets"
     },
     "tile": {
       "features": "Switch features on or off",
@@ -3009,6 +3058,29 @@
         "weakPassword": "Password must be at least 8 characters (and different from the old one).",
         "failed": "Couldn't save. Please try again."
       }
+    }
+  },
+  "cafe": {
+    "notPairedTitle": "This device isn't a café tablet yet",
+    "badLinkTitle": "This pairing link no longer works",
+    "notPairedBody": "Owner: in the AOMI Backend Portal, open Café tablets, add this tablet and open its link (or scan its QR code) on this device. Staff then sign in here with their PIN.",
+    "ownerLogin": "Owner log in",
+    "ownerHint": "Owner settings are in the Backend Portal.",
+    "whoAreYou": "Who's working?",
+    "back": "Back",
+    "hello": "Hi {name}",
+    "typePin": "Type your PIN",
+    "pinLabel": "PIN",
+    "delete": "Delete",
+    "signIn": "OK",
+    "wrong": "Wrong PIN. {left, plural, one {# try left} other {# tries left}}.",
+    "noStaffTitle": "No staff PINs yet",
+    "noStaffBody": "Owner: in the Backend Portal → Staff, give each person a PIN (yourself too). They'll appear here.",
+    "errors": {
+      "notPaired": "This tablet was removed. Ask the owner to pair it again.",
+      "locked": "Too many wrong PINs. Try again in 10 minutes or ask the owner.",
+      "failed": "Couldn't sign in. Please try again.",
+      "wrong": "Wrong PIN."
     }
   }
 }

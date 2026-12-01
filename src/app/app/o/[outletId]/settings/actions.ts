@@ -141,12 +141,13 @@ export async function saveTheme(outletId: string, theme: "light" | "dark"): Prom
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
 
-export async function setMyPin(outletId: string, pin: string): Promise<SettingsResult | { ok: false; error: "pinFormat" }> {
+export async function setMyPin(outletId: string, pin: string): Promise<SettingsResult | { ok: false; error: "pinFormat" | "pinTaken" }> {
   const g = await guard(outletId, "cafe");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
   const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });
-  return error ? { ok: false, error: "failed" } : done(outletId);
+  if (error) return { ok: false, error: error.hint === "pinTaken" ? "pinTaken" : "failed" };
+  return done(outletId);
 }
 
 /** Switch optional features on or off for this outlet. */

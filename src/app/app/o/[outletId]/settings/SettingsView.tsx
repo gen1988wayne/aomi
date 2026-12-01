@@ -24,6 +24,7 @@ import { loadPickupConfig } from "@/modules/pickup/data";
 import { pickupPath } from "@/modules/pickup/pickup";
 import { scannerPath } from "@/modules/scanner/scanner";
 import { ScannerSection, type ScannerRow } from "./ScannerSection";
+import { TabletsSection, type TabletRow } from "./TabletsSection";
 import { PrinterSetup } from "./PrinterSetup";
 import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
@@ -64,6 +65,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
 
   // Staff list (owners only): members + names (profiles) + login emails (admin).
   let staff: StaffRow[] = [];
+  let pinOf = new Map<string, boolean>();
   let outlets: { id: string; name: string }[] = [];
   if (section === "staff" && isOwner) {
     const admin = createAdminClient();
@@ -84,8 +86,27 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
           role: m.role,
           outletIds: m.outlet_ids,
           isMe: m.user_id === ctx.userId,
+          hasPin: false,
           createdHere: createdByBusiness(u?.app_metadata, ctx.business.id),
         };
+      }),
+    );
+  }
+  // Café tablets: each with its pairing link and QR code.
+  let tablets: TabletRow[] = [];
+  let staffWithPin = 0;
+  if (section === "tablets" || section === "staff") {
+    const { data: pins } = await db.rpc("staff_pins", { p_business: ctx.business.id });
+    pinOf = new Map(((pins ?? []) as { user_id: string; has_pin: boolean }[]).map((r) => [r.user_id, r.has_pin]));
+    staffWithPin = [...pinOf.values()].filter(Boolean).length;
+  }
+  if (section === "tablets") {
+    const origin = await siteOrigin();
+    const { data: rows } = await db.from("cafe_devices").select("id, name, token, last_seen_at").eq("outlet_id", outletId).order("created_at");
+    tablets = await Promise.all(
+      (rows ?? []).map(async (r) => {
+        const link = `${origin}/cafe/pair/${r.token}`;
+        return { id: r.id, name: r.name, link, svg: await QRCode.toString(link, { type: "svg", margin: 1 }), lastSeenAt: r.last_seen_at };
       }),
     );
   }
@@ -235,9 +256,10 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
           />
         ) : null}
         {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} now={new Date().toISOString()} /> : null}
+        {section === "tablets" ? <TabletsSection outletId={outletId} tablets={tablets} now={new Date().toISOString()} staffWithPin={staffWithPin} /> : null}
         {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection
             outletId={outletId}
-            staff={staff}
+            staff={staff.map((r) => ({ ...r, hasPin: !!pinOf.get(r.userId) }))}
             outlets={outlets}
             lock={(await businessHas(ctx.business.id, "staff_management")) ? null : <PlanLock addon="staff_management" plans={plans} />}
           /> : null}

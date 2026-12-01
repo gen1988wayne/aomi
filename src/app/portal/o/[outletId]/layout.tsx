@@ -30,7 +30,7 @@ export default async function PortalOutletLayout({ children, params }: LayoutPro
         ...(f.phoneScanner ? [{ key: "scanner", icon: "📱", href: st("scanner") }] : []),
       ],
     },
-    { group: "people", items: ctx.business.isDemo ? [] : [{ key: "staff", icon: "👥", href: st("staff") }] },
+    { group: "people", items: [...(ctx.business.isDemo ? [] : [{ key: "staff", icon: "👥", href: st("staff") }]), { key: "tablets", icon: "📲", href: st("tablets") }] },
     { group: "brand", items: [{ key: "branding", icon: "🎨", href: st("branding") }, { key: "plan", icon: "💎", href: st("plan") }] },
     { group: "numbers", items: [{ key: "reports", icon: "📊", href: `/portal/o/${outletId}/reports` }] },
   ].filter((g) => g.items.length);

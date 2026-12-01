@@ -3,7 +3,9 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { Sheet } from "@/components/Sheet";
 import { STAFF_ROLES, type StaffRole } from "@/modules/staff/staff";
-import { addStaff, changeStaffRole, removeStaff, resetStaffPassword, type StaffResult } from "./staff-actions";
+import { isPinOnlyEmail } from "@/modules/cafe/pin";
+import { addPinStaff, changeStaffRole, removeStaff, resetStaffPassword, type StaffResult } from "./staff-actions";
+import { setStaffPin } from "./tablet-actions";
 
 export type StaffRow = {
   userId: string;
@@ -13,12 +15,13 @@ export type StaffRow = {
   outletIds: string[] | null;
   isMe: boolean;
   createdHere: boolean;
+  hasPin: boolean;
 };
 
 export function StaffSection({ outletId, staff, outlets, lock = null }: { outletId: string; staff: StaffRow[]; outlets: { id: string; name: string }[]; lock?: ReactNode }) {
   const t = useTranslations("settings.staff");
   const tr = useTranslations("roles");
-  const [open, setOpen] = useState<null | { kind: "add" } | { kind: "password"; row: StaffRow } | { kind: "remove"; row: StaffRow }>(null);
+  const [open, setOpen] = useState<null | { kind: "add" } | { kind: "password"; row: StaffRow } | { kind: "remove"; row: StaffRow } | { kind: "pin"; row: StaffRow }>(null);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
   const [pending, start] = useTransition();
   const report = (r: StaffResult, okText: string) => setMsg(r.ok ? { text: okText } : { text: t(`errors.${r.error}` as "errors.failed"), bad: true });
@@ -47,10 +50,17 @@ export function StaffSection({ outletId, staff, outlets, lock = null }: { outlet
             <b>{s.name || s.email}</b>
             {s.isMe ? <span className="ml-1.5 text-sm text-muted">({t("you")})</span> : null}
             <div className="truncate text-sm text-muted">
-              {s.email} · {outletNames(s.outletIds)}
+              {isPinOnlyEmail(s.email) ? t("pinOnly") : s.email} · {outletNames(s.outletIds)}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              className={`rounded-full px-2.5 py-1 text-xs font-bold ${s.hasPin ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-[color-mix(in_srgb,var(--warn)_18%,transparent)] text-warn"}`}
+              onClick={() => setOpen({ kind: "pin", row: s })}
+              data-testid="staff-pin"
+            >
+              🔢 {s.hasPin ? t("pinSet") : t("pinNone")}
+            </button>
             {s.role === "owner" || s.isMe ? (
               <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold text-muted">{tr(s.role as StaffRole)}</span>
             ) : (
@@ -101,6 +111,22 @@ export function StaffSection({ outletId, staff, outlets, lock = null }: { outlet
             report(r, t("added", { name }));
             if (r.ok) setOpen(null);
           }}
+        />
+      ) : null}
+      {open?.kind === "pin" ? (
+        <PinSheet
+          row={open.row}
+          onClose={() => setOpen(null)}
+          pending={pending}
+          onSave={(pin, setErr) =>
+            start(async () => {
+              const r = await setStaffPin(outletId, open.row.userId, pin);
+              if (r.ok) {
+                report(r, t(pin ? "pinSaved" : "pinCleared", { name: open.row.name || open.row.email }));
+                setOpen(null);
+              } else setErr(t(`errors.${r.error}` as "errors.failed"));
+            })
+          }
         />
       ) : null}
       {open?.kind === "password" ? (
@@ -162,7 +188,7 @@ function AddStaffSheet({
 }) {
   const t = useTranslations("settings.staff");
   const tr = useTranslations("roles");
-  const [f, setF] = useState({ name: "", email: "", password: "", role: "cashier" as StaffRole, all: true, outletIds: [] as string[] });
+  const [f, setF] = useState({ name: "", pin: "", role: "cashier" as StaffRole, all: true, outletIds: [] as string[] });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   return (
@@ -177,10 +203,10 @@ function AddStaffSheet({
           </button>
           <button
             className="btn"
-            disabled={pending || !f.name.trim() || !f.email.trim() || f.password.length < 8}
+            disabled={pending || !f.name.trim() || !/^[0-9]{4,6}$/.test(f.pin)}
             onClick={() =>
               start(async () => {
-                const r = await addStaff(outletId, { name: f.name, email: f.email, password: f.password, role: f.role, outletIds: f.all ? null : f.outletIds });
+                const r = await addPinStaff(outletId, { name: f.name, pin: f.pin, role: f.role, outletIds: f.all ? null : f.outletIds });
                 if (!r.ok) setError(t(`errors.${r.error}` as "errors.failed"));
                 else onDone(r, f.name.trim());
               })
@@ -196,14 +222,17 @@ function AddStaffSheet({
         <input className="inp" value={f.name} maxLength={60} autoFocus onChange={(e) => setF({ ...f, name: e.target.value })} placeholder={t("namePh")} />
       </label>
       <label className="field">
-        {t("email")}
-        <input className="inp" type="email" autoComplete="off" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder={t("emailPh")} />
-        <span className="text-xs font-normal">{t("emailHint")}</span>
-      </label>
-      <label className="field">
-        {t("password")}
-        <input className="inp" type="text" autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
-        <span className="text-xs font-normal">{t("passwordHint")}</span>
+        {t("pin")}
+        <input
+          className="inp max-w-[200px] text-center text-2xl tracking-[0.4em]"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={6}
+          value={f.pin}
+          onChange={(e) => setF({ ...f, pin: e.target.value.replace(/[^0-9]/g, "").slice(0, 6) })}
+          data-testid="new-staff-pin"
+        />
+        <span className="text-xs font-normal">{t("pinHint")}</span>
       </label>
       <label className="field">
         {t("role")}
@@ -266,6 +295,57 @@ function PasswordSheet({ row, onClose, onSave, pending }: { row: StaffRow; onClo
         <input className="inp" type="text" autoComplete="new-password" value={pw} autoFocus onChange={(e) => setPw(e.target.value)} />
         <span className="text-xs font-normal">{t("passwordHint")}</span>
       </label>
+    </Sheet>
+  );
+}
+
+function PinSheet({ row, onClose, onSave, pending }: { row: StaffRow; onClose: () => void; onSave: (pin: string, setErr: (e: string) => void) => void; pending: boolean }) {
+  const t = useTranslations("settings.staff");
+  const [pin, setPin] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <Sheet
+      title={t("pinTitle", { name: row.name || row.email })}
+      onClose={onClose}
+      footer={
+        <>
+          {row.hasPin ? (
+            <button className="btn btn-sec text-bad" disabled={pending} onClick={() => onSave("", setErr)}>
+              {t("pinClear")}
+            </button>
+          ) : null}
+          <div className="grow" />
+          <button className="btn btn-sec" onClick={onClose}>
+            {t("cancel")}
+          </button>
+          <button className="btn" disabled={pending || !/^[0-9]{4,6}$/.test(pin)} onClick={() => onSave(pin, setErr)} data-testid="save-staff-pin">
+            {t("save")}
+          </button>
+        </>
+      }
+    >
+      <label className="field">
+        {t("newPin")}
+        <input
+          className="inp max-w-[200px] text-center text-2xl tracking-[0.4em]"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={6}
+          value={pin}
+          autoFocus
+          onChange={(e) => {
+            setErr(null);
+            setPin(e.target.value.replace(/[^0-9]/g, "").slice(0, 6));
+          }}
+          data-testid="staff-pin-input"
+        />
+        <span className="text-xs font-normal">{t("pinHint")}</span>
+      </label>
+      {err ? (
+        <p role="alert" className="m-0 font-semibold text-bad">
+          {err}
+        </p>
+      ) : null}
     </Sheet>
   );
 }

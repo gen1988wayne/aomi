@@ -319,7 +319,8 @@
     "today": "Jualan hari ini",
     "todayTitle": "Jualan hari ini di telefon anda",
     "portal": "Portal Backend",
-    "portalTitle": "Tetapan pemilik: staf, cukai, ciri"
+    "portalTitle": "Tetapan pemilik: staf, cukai, ciri",
+    "switchStaff": "Tukar staf"
   },
   "help": {
     "centreTitle": "Pusat Bantuan",
@@ -477,12 +478,12 @@
         "s4": "Tambah cara sendiri (cth. ShopeePay, Boost, Pindahan bank). Anda boleh padam yang anda tambah."
       },
       "staff": {
-        "title": "Log masuk staf dan PIN Pengurus",
-        "summary": "Beri setiap staf log masuk sendiri.",
-        "s1": "Tetapan → Staf (pemilik sahaja): tekan + Tambah staf, taip nama, e-mel dan kata laluan, dan pilih peranan.",
-        "s2": "Peranan: Pengurus (semua kecuali staf), Juruwang, Pelayan dan Dapur.",
-        "s3": "Tetapan → PIN Pengurus: pemilik dan pengurus masing-masing tetapkan PIN 4–6 digit. Juruwang memerlukannya untuk buang item, batal pesanan dan batal resit.",
-        "s4": "Ada yang berhenti? Tekan Buang. Log masuk mereka tidak lagi berfungsi; jualan lepas kekal dalam laporan."
+        "title": "Staf, PIN dan tablet kafe",
+        "summary": "Semua orang log masuk pada tablet kafe dengan PIN sendiri.",
+        "s1": "Portal Backend → Staf: tekan + Tambah staf, taip nama, pilih peranan dan beri PIN 4–6 digit (setiap orang PIN berbeza). Beri diri anda PIN juga.",
+        "s2": "Portal Backend → Tablet kafe: tambah setiap tablet kaunter atau dapur, kemudian buka pautan atau imbas kod QR pada tablet itu sekali.",
+        "s3": "Pada tablet, staf tekan nama dan taip PIN. Tekan 🔒 Tukar staf apabila orang seterusnya mula. Juruwang perlukan PIN pengurus untuk buang item, batal pesanan dan batalkan resit.",
+        "s4": "Ada yang berhenti? Buang mereka di Staf. PIN mereka tidak lagi berfungsi; jualan lama kekal dalam laporan."
       },
       "features": {
         "title": "Hidupkan atau matikan ciri",
@@ -500,11 +501,11 @@
         "s4": "Tetapan → Paparan: pilih mod Siang (putih) atau Gelap. Skrin dapur sentiasa gelap."
       },
       "settings": {
-        "title": "Gambaran keseluruhan tetapan",
-        "summary": "Butiran perniagaan, resit, cukai dan lain-lain.",
-        "s1": "Perniagaan: nama syarikat, no. pendaftaran, alamat, telefon dan nota kaki resit.",
-        "s2": "Cukai dan Bayaran: SST, caj perkhidmatan, pembundaran dan cara bayaran.",
-        "s3": "Juga: Ciri, Staf, PIN Pengurus, Penjenamaan, Paparan, Pelan & tambahan dan Pencetak. Tekan ? pada mana-mana bahagian untuk bantuan."
+        "title": "Portal Backend dan tetapan kafe",
+        "summary": "Tetapan pemilik di Portal Backend; skrin kafe simpan tetapan harian.",
+        "s1": "Portal Backend (log masuk dengan nombor telefon): butiran perniagaan, cukai, kaedah bayaran, ciri, staf, tablet kafe, jenama, pelan dan laporan.",
+        "s2": "Skrin kafe → Tetapan: pencetak, paparan Siang/Gelap dan PIN anda sendiri.",
+        "s3": "Tekan ? pada mana-mana bahagian untuk bantuan."
       },
       "members": {
         "title": "Ahli, mata dan baucar",
@@ -1209,7 +1210,8 @@
       "loyalty": "Kesetiaan",
       "pickup": "Ambil sendiri",
       "scanner": "Pengimbas telefon",
-      "feedback": "Maklum balas"
+      "feedback": "Maklum balas",
+      "tablets": "Tablet kafe"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1500,13 +1502,14 @@
       "saved": "PIN disimpan. Jangan kongsi dengan juruwang.",
       "failed": "Tidak dapat simpan. Sila cuba lagi.",
       "set": "Tetapkan PIN",
-      "change": "Tukar PIN"
+      "change": "Tukar PIN",
+      "taken": "PIN ini sudah digunakan orang lain. Pilih yang lain."
     },
     "staff": {
       "title": "Kakitangan",
       "add": "Tambah kakitangan",
       "addButton": "Tambah",
-      "hint": "Beri setiap kakitangan log masuk sendiri. Juruwang dan pelayan kemudian memerlukan PIN pengurus anda untuk membuang item, membatalkan pesanan atau resit.",
+      "hint": "Tambah semua pekerja dengan nama dan PIN. Mereka log masuk pada tablet kafe dengan tekan nama dan taip PIN. Juruwang dan pelayan perlukan PIN pengurus untuk buang item, batal pesanan atau batalkan resit.",
       "you": "anda",
       "allOutlets": "Semua cawangan",
       "roleFor": "Peranan untuk {name}",
@@ -1525,7 +1528,7 @@
       "newPassword": "Kata laluan baru",
       "role": "Peranan",
       "outlets": "Cawangan yang boleh digunakan",
-      "added": "{name} kini boleh log masuk.",
+      "added": "{name} ditambah. Mereka boleh log masuk pada tablet kafe dengan PIN.",
       "passwordReset": "Kata laluan ditukar untuk {name}.",
       "removed": "{name} dibuang.",
       "resetTitle": "Kata laluan baru untuk {name}",
@@ -1549,8 +1552,20 @@
         "nameRequired": "Sila masukkan nama.",
         "pickOutlet": "Pilih sekurang-kurangnya satu cawangan.",
         "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya.",
-        "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
-      }
+        "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan.",
+        "pinFormat": "Guna 4 hingga 6 digit.",
+        "pinTaken": "PIN ini sudah digunakan orang lain. Pilih yang lain."
+      },
+      "pin": "PIN (4–6 digit)",
+      "pinHint": "Mereka taip ini pada tablet kafe. Setiap orang perlu PIN berbeza.",
+      "pinSet": "PIN ditetapkan",
+      "pinNone": "Tiada PIN",
+      "pinTitle": "PIN untuk {name}",
+      "newPin": "PIN baharu (4–6 digit)",
+      "pinClear": "Buang PIN",
+      "pinSaved": "PIN disimpan untuk {name}.",
+      "pinCleared": "PIN dibuang untuk {name}.",
+      "pinOnly": "Log masuk PIN"
     },
     "features": {
       "title": "Ciri",
@@ -1841,6 +1856,39 @@
       "owner": "Cukai, kaedah bayaran, staf, ciri, jenama dan pelan anda ditetapkan di Portal Backend (log masuk dengan nombor telefon).",
       "staff": "Cukai, bayaran, staf dan ciri ditetapkan oleh pemilik di Portal Backend AOMI.",
       "open": "Buka Portal Backend"
+    },
+    "tablets": {
+      "title": "Tablet kafe",
+      "hint": "Pasangkan setiap tablet kaunter atau dapur sekali sahaja. Selepas itu, staf log masuk dengan tekan nama dan taip PIN. Tiada kata laluan pada tablet, dan Portal Backend kekal berkunci.",
+      "how1": "Taip nama (cth. iPad Kaunter) dan tekan Tambah tablet.",
+      "how2": "Pada tablet itu, buka pautan atau imbas kod QR (atau tekan \"Guna peranti ini\" jika anda sedang menggunakannya).",
+      "how3": "Beri setiap staf PIN di Staf. Mereka tekan nama pada tablet dan taip PIN.",
+      "noPins": "Belum ada sesiapa yang ada PIN. Tetapkan PIN di Staf (termasuk anda), jika tidak tiada siapa boleh log masuk pada tablet.",
+      "name": "Nama tablet",
+      "namePh": "cth. iPad Kaunter",
+      "add": "Tambah tablet",
+      "added": "Tablet ditambah. Buka pautannya pada tablet.",
+      "lastUsed": "Log masuk terakhir {when}",
+      "notUsed": "Belum digunakan",
+      "showLink": "Tunjuk pautan & QR",
+      "hideLink": "Sembunyi pautan",
+      "useHere": "Guna peranti ini",
+      "paired": "Peranti ini kini tablet kafe.",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "removed": "Tablet dibuang. Pautannya tidak lagi berfungsi.",
+      "qr": "QR pasangan untuk {name}",
+      "pairHint": "Imbas dengan kamera tablet, atau buka pautan ini dalam pelayarnya:",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "keepPrivate": "Rahsiakan pautan ini: sesiapa yang ada boleh membuka skrin log masuk staf anda (masih perlukan PIN).",
+      "errors": {
+        "notAllowed": "Sila log masuk semula ke Portal Backend.",
+        "invalid": "Sila taip nama (sehingga 20 tablet).",
+        "failed": "Gagal disimpan. Sila cuba lagi.",
+        "pinFormat": "Guna 4 hingga 6 digit.",
+        "pinTaken": "PIN ini sudah digunakan orang lain. Pilih yang lain."
+      }
     }
   },
   "reports": {
@@ -2966,7 +3014,8 @@
       "staff": "Staf",
       "branding": "Jenama & bahasa",
       "plan": "Pelan & tambahan",
-      "reports": "Laporan jualan"
+      "reports": "Laporan jualan",
+      "tablets": "Tablet kafe"
     },
     "tile": {
       "features": "Hidupkan atau matikan ciri",
@@ -3009,6 +3058,29 @@
         "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara (dan berbeza daripada yang lama).",
         "failed": "Gagal disimpan. Sila cuba lagi."
       }
+    }
+  },
+  "cafe": {
+    "notPairedTitle": "Peranti ini belum menjadi tablet kafe",
+    "badLinkTitle": "Pautan pasangan ini tidak lagi berfungsi",
+    "notPairedBody": "Pemilik: di Portal Backend AOMI, buka Tablet kafe, tambah tablet ini dan buka pautannya (atau imbas kod QR) pada peranti ini. Staf kemudian log masuk di sini dengan PIN mereka.",
+    "ownerLogin": "Log masuk pemilik",
+    "ownerHint": "Tetapan pemilik ada di Portal Backend.",
+    "whoAreYou": "Siapa yang bertugas?",
+    "back": "Kembali",
+    "hello": "Hai {name}",
+    "typePin": "Taip PIN anda",
+    "pinLabel": "PIN",
+    "delete": "Padam",
+    "signIn": "OK",
+    "wrong": "PIN salah. Tinggal {left} cubaan.",
+    "noStaffTitle": "Belum ada PIN staf",
+    "noStaffBody": "Pemilik: di Portal Backend → Staf, beri setiap orang PIN (termasuk anda). Mereka akan muncul di sini.",
+    "errors": {
+      "notPaired": "Tablet ini telah dibuang. Minta pemilik memasangkannya semula.",
+      "locked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit atau tanya pemilik.",
+      "failed": "Gagal log masuk. Sila cuba lagi.",
+      "wrong": "PIN salah."
     }
   }
 }

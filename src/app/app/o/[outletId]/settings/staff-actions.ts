@@ -4,6 +4,8 @@ import { businessHas } from "@/modules/plans/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { PIN_LOGIN_DOMAIN } from "@/modules/cafe/pin";
+import { randomUUID } from "node:crypto";
 import { addStaffSchema, createdByBusiness, CREATED_BY_KEY, passwordSchema, STAFF_ROLES, type AddStaffInput } from "@/modules/staff/staff";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { hasPortalSession } from "@/modules/accounts/portal";
@@ -134,6 +136,56 @@ export async function removeStaff(outletId: string, userId: string): Promise<Sta
       const { error: banError } = await g.admin.auth.admin.updateUserById(userId, { ban_duration: "876000h" });
       if (banError) return { ok: false, error: "failed" };
     }
+  }
+  return done(outletId);
+}
+
+const pinStaffSchema = z.object({
+  name: z.string().trim().min(1, "nameRequired").max(60, "nameRequired"),
+  role: z.enum(STAFF_ROLES),
+  outletIds: z.array(z.uuid()).min(1, "pickOutlet").max(100).nullable(),
+  pin: z.string().regex(/^[0-9]{4,6}$/, "pinFormat"),
+});
+
+/**
+ * Add a team member who signs in on the café tablet with a PIN (no email or
+ * password). Behind the scenes they get a hidden login nobody can type.
+ */
+export async function addPinStaff(outletId: string, input: z.input<typeof pinStaffSchema>): Promise<StaffResult> {
+  const g = await ownerGuard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!(await businessHas(g.ctx.business.id, "staff_management"))) return { ok: false, error: "plan" };
+  const p = pinStaffSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: /^[a-zA-Z]+$/.test(p.error.issues[0].message) ? p.error.issues[0].message : "invalid" };
+  const d = p.data;
+  const bizId = g.ctx.business.id;
+  if (d.outletIds) {
+    const { data: outs } = await g.db.from("outlets").select("id").eq("business_id", bizId).in("id", d.outletIds);
+    if ((outs ?? []).length !== d.outletIds.length) return { ok: false, error: "invalid" };
+  }
+  const created = await g.admin.auth.admin.createUser({
+    email: `s-${randomUUID().replace(/-/g, "").slice(0, 16)}@${PIN_LOGIN_DOMAIN}`,
+    password: randomUUID() + randomUUID(),
+    email_confirm: true,
+    app_metadata: { [CREATED_BY_KEY]: bizId },
+    user_metadata: { name: d.name },
+  });
+  const userId = created.data.user?.id;
+  if (!userId) return { ok: false, error: "failed" };
+  const undo = async () => {
+    await g.admin.from("business_members").delete().eq("business_id", bizId).eq("user_id", userId);
+    await g.admin.auth.admin.deleteUser(userId);
+  };
+  const { error } = await g.db.from("business_members").insert({ business_id: bizId, user_id: userId, role: d.role, outlet_ids: d.outletIds });
+  if (error) {
+    await g.admin.auth.admin.deleteUser(userId);
+    return { ok: false, error: "failed" };
+  }
+  await g.admin.from("profiles").upsert({ id: userId, display_name: d.name });
+  const { error: pinErr } = await g.db.rpc("set_staff_pin", { p_business: bizId, p_user: userId, p_pin: d.pin });
+  if (pinErr) {
+    await undo();
+    return { ok: false, error: pinErr.hint === "pinTaken" ? "pinTaken" : "failed" };
   }
   return done(outletId);
 }

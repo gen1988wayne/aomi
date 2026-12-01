@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { signOut } from "@/app/actions";
+import { lockCafe } from "@/app/cafe/actions";
+import { isPairedBrowser } from "@/modules/cafe/device";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { OwnerTabs } from "@/components/OwnerTabs";
 import { tabsFor } from "@/components/owner-tabs";
@@ -18,6 +20,9 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
   // Tabs for switched-off features stay out of the way (Settings → Features turns them back on).
   const { data: fo } = await (await createClient())!.from("outlets").select("features").eq("id", outletId).maybeSingle();
   const feat = readFeatures(fo?.features);
+  // On a paired café tablet: "Switch staff" locks the screen instead of signing out.
+  const paired = await isPairedBrowser();
+  const me = paired ? ((await (await createClient())!.from("profiles").select("display_name").eq("id", ctx.userId).maybeSingle()).data?.display_name ?? "") : "";
   const tabs = tabsFor(ctx.role).filter((k) => k !== "members" || feat.members);
   return (
     <div
@@ -42,9 +47,18 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
             {tc("helpCentre")}
           </Link>
           <LanguageSwitcher />
-          <form action={signOut}>
-            <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">{tc("signOut")}</button>
-          </form>
+          {paired ? (
+            <form action={lockCafe}>
+              <button className="btn min-h-9 px-3 py-1.5 text-sm" data-testid="switch-staff">
+                🔒 {me ? <span className="hidden sm:inline">{me} · </span> : null}
+                {t("switchStaff")}
+              </button>
+            </form>
+          ) : (
+            <form action={signOut}>
+              <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">{tc("signOut")}</button>
+            </form>
+          )}
         </div>
         <OwnerTabs outletId={outletId} tabs={tabs} />
       </header>

@@ -2192,5 +2192,199 @@
     "signedInAs": "You are signed in as",
     "text": "AOMI Admin is only for the AOMI team. If you opened the demo cafe in this browser, you are signed in with the demo login. Sign out and log in with your own AOMI account. If this is your own account, it hasn't been added to the AOMI team yet.",
     "switch": "Sign out and log in with another account"
+  },
+  "legal": {
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Service",
+    "updated": "Last updated: {date}",
+    "missing": "[to be added]",
+    "onThisPage": "On this page",
+    "agreeSignup": "By signing up, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "agreeMember": "Your details are used by this cafe as described in the <privacy>Privacy Policy</privacy>.",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what personal data AOMI Eats collects, why we collect it, and the choices you have. It follows Malaysia's Personal Data Protection Act 2010 (PDPA). The service is run by {company} (\"AOMI\", \"we\").",
+      "sections": [
+        {
+          "h": "Who is responsible",
+          "p": [
+            "For the accounts of cafe owners and staff, AOMI decides how that data is used.",
+            "For data about a cafe's customers and members (such as phone numbers, birthdays, orders and points), the cafe decides how it is used. AOMI processes that data on the cafe's behalf, only to run the service. If you are a member, you can ask the cafe first; we will help them answer."
+          ]
+        },
+        {
+          "h": "What we collect",
+          "p": [
+            "Owner and staff accounts: name, email address, password (stored only in scrambled form, called a hash), role, which outlets you can use, and a manager PIN if you set one (also stored as a hash).",
+            "Business details: business and outlet names, company and SST registration numbers, address, phone, logo, photos, menu, prices, tax settings and payment methods.",
+            "Orders and sales: items, table or counter name, times, amounts, payment method, receipts, voids and cancellations with their reasons, and shift cash counts.",
+            "QR table orders: customers do not need an account. We keep the order, and a random code in the customer's browser so they can follow their order status.",
+            "Members (if the cafe uses them): phone number, name, birthday (optional), a PIN the member chooses (stored only as a hash), whether they agreed to receive promotions, and their points, stamps, vouchers and visits.",
+            "Self-pickup orders: the member's name, phone number, the order, and the payment screenshot they upload, which only that cafe's staff can see.",
+            "Technical data: the cookies and device storage listed below, and basic server logs (such as IP address and browser type) kept by our hosting providers for security."
+          ]
+        },
+        {
+          "h": "Why we use it",
+          "p": [
+            "To run the service: take and show orders, calculate totals, print receipts, keep points and vouchers, and show reports.",
+            "To keep accounts secure, stop abuse (for example, limits on repeated orders and wrong PINs) and fix problems.",
+            "To give support. AOMI staff can open a business's settings and records only to help that business, manage its plan or keep the service safe, and each such action is logged.",
+            "To tell owners about important changes to the service.",
+            "AOMI does not send marketing to a cafe's members. Only the cafe can contact its members, for example a birthday greeting the cafe sends from its own WhatsApp.",
+            "We do not sell personal data and we do not show advertising."
+          ]
+        },
+        {
+          "h": "Who we share it with",
+          "p": [
+            "The cafe you order from or join as a member, and its staff.",
+            "Companies that run AOMI's systems for us: Supabase (database, logins and file storage) and Vercel (website hosting). They handle data only on our instructions. Their servers may be outside Malaysia, for example in Singapore.",
+            "Government authorities, when the law requires it.",
+            "If AOMI is merged or sold, the new owner, who must keep following this policy."
+          ]
+        },
+        {
+          "h": "Cookies and storage on your device",
+          "p": [
+            "aomi_locale remembers your language for up to 1 year.",
+            "Login cookies keep owners and staff signed in.",
+            "A member sign-in cookie keeps a member signed in at that cafe for up to 180 days. It does not contain the PIN.",
+            "Cashier and kitchen tablets save orders and settings on the device so they keep working without internet, then send them when back online.",
+            "We do not use advertising or tracking cookies."
+          ]
+        },
+        {
+          "h": "How long we keep it",
+          "p": [
+            "Owner, staff and business data is kept while the account is open. Sales records may need to be kept longer under tax and accounting laws; each cafe is responsible for its own records.",
+            "Member data is kept until the member asks for it to be deleted, the cafe deletes it, or the cafe closes its account.",
+            "When an account is closed, we delete or anonymise its data, except what we must keep by law."
+          ]
+        },
+        {
+          "h": "How we protect it",
+          "p": [
+            "All data travels over encrypted connections (HTTPS).",
+            "Database access rules keep each business's data separate, so one cafe cannot see another cafe's data.",
+            "Passwords and PINs are stored only as hashes, and repeated wrong PINs lock entry for a while.",
+            "No system is perfectly secure. If a data breach is likely to cause harm, we will inform affected cafes and the authorities as the PDPA requires."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can ask to see the personal data we hold about you, ask us to correct it, or withdraw your consent and ask us to delete it.",
+            "Members can also ask the cafe directly; owners can edit or delete member records in AOMI.",
+            "Email {email}. We reply within 21 days.",
+            "Some details are needed for a feature to work (for example, a phone number to join as a member). If you choose not to give them, we cannot provide that feature."
+          ]
+        },
+        {
+          "h": "Changes and contact",
+          "p": [
+            "We will post any changes on this page and update the date above. For important changes we will also tell owners in the app or by email.",
+            "{company}, {regNo}, {address}. Email: {email}.",
+            "This policy is available in English, Bahasa Melayu and Chinese. If the versions differ, the English version applies."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These terms are an agreement between {company} (\"AOMI\", \"we\") and the business that signs up for AOMI Eats (\"you\"). By creating an account or using AOMI Eats, you accept them.",
+      "sections": [
+        {
+          "h": "The service",
+          "p": [
+            "AOMI Eats is a point-of-sale system with QR table ordering, kitchen screens, members, reports and related tools, used in a web browser.",
+            "Some features are free. Others are paid add-ons or part of the All-in Pro Plan, as shown on our pricing page."
+          ]
+        },
+        {
+          "h": "Your account",
+          "p": [
+            "Give correct details and keep them up to date.",
+            "Keep passwords and PINs secret. You are responsible for the staff you add and for what is done with your account.",
+            "Tell us quickly if you think someone is misusing your account."
+          ]
+        },
+        {
+          "h": "Plans, prices and free trials",
+          "p": [
+            "The free plan is free, with the limits shown on the pricing page (for example, the number of QR tables and days of sales history).",
+            "Paid add-ons and the All-in Pro Plan are charged per outlet, monthly or yearly, at the price shown when you subscribe.",
+            "The All-in Pro Plan has a {proDays}-day free trial, and each single add-on has a {days}-day free trial.",
+            "You can cancel anytime. A paid feature stays on until the end of the period you paid for. We do not refund part periods unless the law requires it.",
+            "We may change prices with at least 30 days' notice; new prices apply from your next period. If a payment fails, paid features switch off and free features keep working."
+          ]
+        },
+        {
+          "h": "0% commission",
+          "p": [
+            "AOMI does not take a commission on your sales.",
+            "Payment providers (e-wallets, card terminals, payment gateways) charge their own fees under their own terms."
+          ]
+        },
+        {
+          "h": "Your responsibilities as a business",
+          "p": [
+            "Your menu, prices, allergen information, food safety and service to customers.",
+            "Charging the correct taxes (such as SST and service charge), issuing receipts and e-invoices (LHDN MyInvois) where required, and keeping your own records.",
+            "Checking that payments are really received. AOMI records the payment method your staff choose; for self-pickup orders, check each payment screenshot before accepting the order.",
+            "Your customers' and members' data: tell them how you use it, ask their consent before sending promotions, follow the PDPA, and contact members only in the ways they agreed to."
+          ]
+        },
+        {
+          "h": "Acceptable use",
+          "p": [
+            "Do not use AOMI to break the law, or to upload content that is misleading, offensive or that you have no right to use.",
+            "Do not try to access other businesses' data, overload or attack the service, copy or reverse-engineer it, or resell it without our written agreement.",
+            "We may suspend an account that breaks these terms or puts the service or other people at risk. We will tell you why, unless the law or safety prevents it."
+          ]
+        },
+        {
+          "h": "Your content and data",
+          "p": [
+            "You own your menus, photos, sales records and customer data.",
+            "You allow AOMI to store and use them only to run, support and improve the service.",
+            "You can export your reports. When you close your account, we delete your data as described in the Privacy Policy."
+          ]
+        },
+        {
+          "h": "Availability and offline use",
+          "p": [
+            "We work to keep AOMI running at all times, but we cannot promise it will never be interrupted.",
+            "The cashier and kitchen screens keep working without internet and sync later. Keep a backup way to take orders and payments.",
+            "We may change or improve features. We will tell you in advance before removing an important feature."
+          ]
+        },
+        {
+          "h": "Liability",
+          "p": [
+            "As far as the law allows, AOMI is provided \"as is\".",
+            "AOMI is not liable for indirect losses, such as lost profits, lost data or business interruption.",
+            "Our total liability for any claim is limited to the amount you paid AOMI in the 12 months before the claim.",
+            "Nothing in these terms removes rights or liability that cannot be excluded under Malaysian law."
+          ]
+        },
+        {
+          "h": "Ending the agreement",
+          "p": [
+            "You can stop using AOMI and close your account at any time.",
+            "We may close an account after notice for serious or repeated breaches of these terms."
+          ]
+        },
+        {
+          "h": "Changes, law and contact",
+          "p": [
+            "We will post changes on this page and update the date above. For important changes we will give owners at least 30 days' notice in the app or by email. Using AOMI after a change means you accept it.",
+            "These terms are governed by the laws of Malaysia, and the courts of Malaysia handle any dispute.",
+            "{company}, {regNo}, {address}. Email: {email}.",
+            "These terms are available in English, Bahasa Melayu and Chinese. If the versions differ, the English version applies."
+          ]
+        }
+      ]
+    }
   }
 }

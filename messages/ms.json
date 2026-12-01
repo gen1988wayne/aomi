@@ -994,7 +994,8 @@
       "billSubtotal": "Subjumlah bil",
       "shareOf": "Bahagian {no} daripada {count}",
       "voucher": "Baucar: {name}",
-      "pointsEarned": "Mata diperoleh"
+      "pointsEarned": "Mata diperoleh",
+      "discount": "Diskaun: {reason}"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -1026,7 +1027,8 @@
       "memberUnknown": "Tiada ahli dengan nombor ini. Mereka boleh menyertai dari menu QR.",
       "minSpend": "Bil belum mencapai belanja minimum baucar.",
       "pickupSoldOut": "Satu item dalam pesanan ini habis dijual. Tolak dengan sebab \"item habis dijual\", atau hidupkan semula item itu.",
-      "pickupDecided": "Pesanan ambil sendiri ini sudah diuruskan."
+      "pickupDecided": "Pesanan ambil sendiri ini sudah diuruskan.",
+      "oneDiscount": "Guna sama ada baucar atau diskaun pada satu bil, bukan kedua-duanya."
     },
     "printedUsb": "Dihantar ke pencetak resit.",
     "printerUnreachable": "Pencetak USB tidak menjawab. Semak kabel dan kuasa. Dialog cetak dibuka sebagai ganti.",
@@ -1121,6 +1123,29 @@
       "back": "Kembali",
       "accepted": "Ambil sendiri diterima dan dihantar ke dapur. Resit ada dalam Dibayar hari ini.",
       "rejected": "Ambil sendiri ditolak. Pelanggan sudah dimaklumkan."
+    },
+    "discount": {
+      "title": "Diskaun",
+      "add": "Tambah diskaun",
+      "applied": "Diskaun: {reason}",
+      "remove": "Buang diskaun",
+      "apply": "Guna",
+      "kind": "Jenis diskaun",
+      "percentOff": "% potongan",
+      "amountOff": "Potongan {symbol}",
+      "percentLabel": "Peratus potongan",
+      "amountLabel": "Jumlah potongan ({symbol})",
+      "reason": "Sebab",
+      "reasonPlaceholder": "Atau taip sebab",
+      "pinHint": "Pengurus atau pemilik menaip PIN mereka untuk membenarkan diskaun ini.",
+      "preview": "Potong {amount} daripada subjumlah, sebelum caj perkhidmatan dan SST.",
+      "reasons": {
+        "staff": "Staf",
+        "family": "Kawan & keluarga",
+        "regular": "Pelanggan tetap",
+        "complaint": "Aduan",
+        "promo": "Promosi"
+      }
     }
   },
   "settings": {

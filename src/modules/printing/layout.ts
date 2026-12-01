@@ -23,9 +23,10 @@ export type ReceiptDocLike = {
   split?: boolean;
   /** Equal split: this receipt is share `no` of `count`; `lines` are the whole table's items. */
   share?: { no: number; count: number } | null;
-  /** Voucher discount (off the subtotal) and the voucher's name. */
+  /** Discount off the subtotal: a voucher (its name) or a manual discount (its reason). */
   discount?: number;
   voucherName?: string | null;
+  discountReason?: string | null;
   /** Points the member earned on this receipt. */
   pointsEarned?: number;
   voided?: boolean;
@@ -70,6 +71,7 @@ export type ReceiptLabels = {
   billSubtotal: string;
   shareOf: (no: number, count: number) => string;
   voucher: (name: string) => string;
+  discount: (reason: string) => string;
   pointsEarned: string;
 };
 
@@ -109,7 +111,10 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     out.push({ kind: "center", text: L.shareOf(doc.share.no, doc.share.count), bold: true });
   }
   out.push({ kind: "pair", left: L.subtotal, right: m(doc.subtotal) });
-  if (doc.discount) out.push({ kind: "pair", left: L.voucher(doc.voucherName ?? ""), right: m(-doc.discount) });
+  if (doc.discount) {
+    const left = doc.voucherName || !doc.discountReason ? L.voucher(doc.voucherName ?? "") : L.discount(doc.discountReason);
+    out.push({ kind: "pair", left, right: m(-doc.discount) });
+  }
   if (doc.serviceCharge) out.push({ kind: "pair", left: L.service(pct(doc.serviceBp)), right: m(doc.serviceCharge) });
   if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp)), right: m(doc.sst) });
   if (doc.rounding) out.push({ kind: "pair", left: L.rounding, right: m(doc.rounding) });

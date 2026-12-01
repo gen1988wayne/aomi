@@ -994,7 +994,8 @@
       "billSubtotal": "Bill subtotal",
       "shareOf": "Share {no} of {count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Points earned"
+      "pointsEarned": "Points earned",
+      "discount": "Discount: {reason}"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -1026,7 +1027,8 @@
       "memberUnknown": "No member with this phone number. They can join from the QR menu.",
       "minSpend": "The bill doesn't reach the voucher's minimum spend.",
       "pickupSoldOut": "An item in this order is sold out. Reject it with the reason \"item sold out\", or switch the item back on.",
-      "pickupDecided": "Someone already handled this pickup."
+      "pickupDecided": "Someone already handled this pickup.",
+      "oneDiscount": "Use either a voucher or a discount on one bill, not both."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -1121,6 +1123,29 @@
       "back": "Back",
       "accepted": "Pickup accepted and sent to the kitchen. The receipt is in Paid today.",
       "rejected": "Pickup rejected. The customer has been told."
+    },
+    "discount": {
+      "title": "Discount",
+      "add": "Add discount",
+      "applied": "Discount: {reason}",
+      "remove": "Remove discount",
+      "apply": "Apply",
+      "kind": "Discount type",
+      "percentOff": "% off",
+      "amountOff": "{symbol} off",
+      "percentLabel": "Percent off",
+      "amountLabel": "Amount off ({symbol})",
+      "reason": "Reason",
+      "reasonPlaceholder": "Or type a reason",
+      "pinHint": "A manager or the owner types their PIN to allow this discount.",
+      "preview": "Takes {amount} off the subtotal, before service charge and SST.",
+      "reasons": {
+        "staff": "Staff",
+        "family": "Friends & family",
+        "regular": "Regular customer",
+        "complaint": "Complaint",
+        "promo": "Promotion"
+      }
     }
   },
   "settings": {

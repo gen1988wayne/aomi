@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { BILL_COLUMNS, toBillRow, type BillRow } from "@/modules/cashier/data";
 import { cleanCounterName } from "@/modules/cashier/view";
+import { isValidManualDiscount, type ManualDiscount } from "@/modules/money";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { optionGroupsSchema } from "@/modules/menu/menu";
 import { MAX_EQUAL_SHARES } from "@/modules/money";
@@ -35,7 +36,7 @@ async function guard(outletId: string, permission: Permission) {
 function fail(error: { code?: string; hint?: string | null } | null): CashierResult<never> {
   if (error?.code === "42501") return { ok: false, error: "notAllowed" };
   const hint = error?.hint ?? "";
-  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount", "shares", "voucherUnknown", "voucherUsed", "voucherExpired", "voucherOther", "memberUnknown", "minSpend"].includes(hint)) return { ok: false, error: hint };
+  if (["state", "paid", "reason", "short", "method", "empty", "line", "qty", "pinRequired", "pinLocked", "noManagerPin", "shiftOpen", "shiftClosed", "amount", "shares", "voucherUnknown", "voucherUsed", "voucherExpired", "voucherOther", "memberUnknown", "minSpend", "oneDiscount"].includes(hint)) return { ok: false, error: hint };
   return { ok: false, error: "failed" };
 }
 
@@ -272,7 +273,12 @@ export async function findMember(outletId: string, query: string): Promise<Cashi
   };
 }
 
-/** Pay the whole table with a member (points, stamps) and/or a voucher. Needs the internet. */
+export type TillDiscount = ManualDiscount & { reason: string; pin: string | null };
+
+/**
+ * Pay the whole table with a member (points, stamps), a voucher and/or a manual
+ * discount (cashiers and waiters need a manager's PIN). Needs the internet.
+ */
 export async function payWithMember(
   outletId: string,
   tableLabel: string,
@@ -282,6 +288,7 @@ export async function payWithMember(
   clientRef: string,
   memberId: string | null,
   voucherCode: string | null,
+  discount: TillDiscount | null = null,
 ): Promise<CashierResult<BillRow>> {
   const g = await guard(outletId, "payments.take");
   if (!g) return { ok: false, error: "notAllowed" };
@@ -292,7 +299,13 @@ export async function payWithMember(
     !/^[a-z0-9_-]{1,40}$/.test(methodId) ||
     (memberId !== null && !uuid.safeParse(memberId).success) ||
     (voucherCode !== null && !/^[A-HJ-NP-Z2-9]{8}$/i.test(voucherCode)) ||
-    (!memberId && !voucherCode) ||
+    (!memberId && !voucherCode && !discount) ||
+    (discount !== null &&
+      (!isValidManualDiscount(discount) ||
+        typeof discount.reason !== "string" ||
+        !discount.reason.trim() ||
+        discount.reason.length > 120 ||
+        (discount.pin !== null && !/^[0-9]{4,6}$/.test(discount.pin)))) ||
     (cashReceived !== null && (!Number.isSafeInteger(cashReceived) || cashReceived < 0))
   ) {
     return { ok: false, error: "invalid" };
@@ -307,8 +320,14 @@ export async function payWithMember(
     p_cash_received: cashReceived,
     p_member: memberId,
     p_voucher_code: voucherCode,
+    p_disc_kind: discount?.kind ?? null,
+    p_disc_value: discount?.value ?? null,
+    p_disc_reason: discount?.reason.trim() ?? null,
+    p_pin: discount?.pin ?? null,
   });
   if (error) return fail(error);
+  // Wrong manager PIN: the database records the attempt and returns no bill.
+  if (!billId) return { ok: false, error: "pinWrong" };
   const { data: bill } = await g.db.from("bills").select(BILL_COLUMNS).eq("id", billId as string).single();
   return done(outletId, toBillRow(bill as Record<string, unknown>));
 }

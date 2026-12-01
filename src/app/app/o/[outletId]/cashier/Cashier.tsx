@@ -80,6 +80,7 @@ export function billToDoc(b: BillRow, tableName: string, methodName: string): Re
     share: b.shareNo && b.shareCount ? { no: b.shareNo, count: b.shareCount } : null,
     discount: b.discount,
     voucherName: b.voucherName,
+    discountReason: b.discountReason,
     pointsEarned: b.pointsEarned,
     voided: !!b.voidedAt,
   };
@@ -764,6 +765,7 @@ export function Cashier({
               outletId={outletId}
               top={cartBlock}
               unsent={cart.length > 0}
+              needsPin={needsPin}
               key={sel.label}
               data={data}
               bill={bill}

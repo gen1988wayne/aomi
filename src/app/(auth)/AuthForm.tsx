@@ -34,6 +34,11 @@ export function AuthForm({ mode, action, next }: Props) {
         />
         {mode === "signUp" ? <span className="text-xs font-normal">{t("passwordHint")}</span> : null}
       </label>
+      {mode === "signIn" ? (
+        <Link className="-mt-1 self-end text-sm font-semibold text-brand" href="/forgot">
+          {t("forgotLink")}
+        </Link>
+      ) : null}
       {state.error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
           {t(`errors.${state.error}` as "errors.generic")}

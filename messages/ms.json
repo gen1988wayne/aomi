@@ -222,8 +222,22 @@
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
       "notConfigured": "Log masuk belum disediakan pada pelayan ini.",
-      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik."
-    }
+      "disabled": "Log masuk ini telah dimatikan. Sila tanya pemilik.",
+      "tooMany": "Terlalu banyak e-mel dihantar. Sila tunggu beberapa minit dan cuba lagi.",
+      "mismatch": "Kedua-dua kata laluan tidak sama.",
+      "linkExpired": "Pautan ini telah tamat tempoh atau sudah digunakan. Minta pautan baharu di bawah.",
+      "samePassword": "Sila pilih kata laluan yang berbeza daripada yang lama."
+    },
+    "forgotLink": "Lupa kata laluan?",
+    "forgotTitle": "Tetapkan semula kata laluan",
+    "forgotHint": "Taip e-mel yang anda guna untuk log masuk. Kami akan e-melkan pautan untuk memilih kata laluan baharu. Buka pautan itu pada peranti ini.",
+    "sendResetLink": "E-melkan pautan tetapan semula",
+    "backToSignIn": "Kembali ke log masuk",
+    "resetSent": "Jika e-mel ini mempunyai akaun AOMI, pautan tetapan semula sedang dihantar. Semak peti masuk (dan folder spam).",
+    "resetTitle": "Pilih kata laluan baharu",
+    "newPassword": "Kata laluan baharu",
+    "confirmPassword": "Taip sekali lagi",
+    "saveNewPassword": "Simpan dan log masuk"
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",

@@ -222,8 +222,22 @@
       "weakPassword": "Password must be at least 8 characters.",
       "generic": "Something went wrong. Please try again.",
       "notConfigured": "Sign-in is not set up on this server yet.",
-      "disabled": "This login has been switched off. Please ask the owner."
-    }
+      "disabled": "This login has been switched off. Please ask the owner.",
+      "tooMany": "Too many emails sent. Please wait a few minutes and try again.",
+      "mismatch": "The two passwords don't match.",
+      "linkExpired": "This reset link has expired or was already used. Request a new one below.",
+      "samePassword": "Please choose a password different from your old one."
+    },
+    "forgotLink": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Type the email you sign in with. We'll email you a link to choose a new password. Open the link on this device.",
+    "sendResetLink": "Email me a reset link",
+    "backToSignIn": "Back to sign in",
+    "resetSent": "If this email has an AOMI account, a reset link is on its way. Check your inbox (and spam folder).",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "confirmPassword": "Type it again",
+    "saveNewPassword": "Save and sign in"
   },
   "onboarding": {
     "title": "Set up your business",

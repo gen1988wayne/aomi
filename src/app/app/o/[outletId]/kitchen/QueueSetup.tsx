@@ -8,7 +8,7 @@ import { addQueueDisplay, removeQueueDisplay, setQueueShow, type ScreenResult } 
 export type QueueCard = { id: string; name: string; show: QueueShow; link: string; svg: string; lastSeenAt: string | null };
 
 /** Kitchen tab → Queue display: pair a TV/tablet that shows numbers preparing and ready. */
-export function QueueSetup({ outletId, displays, canEdit }: { outletId: string; displays: QueueCard[]; canEdit: boolean }) {
+export function QueueSetup({ outletId, displays, canEdit, now }: { outletId: string; displays: QueueCard[]; canEdit: boolean; now: string }) {
   const t = useTranslations("kitchen.queue");
   const f = useFormatter();
   const router = useRouter();
@@ -54,7 +54,7 @@ export function QueueSetup({ outletId, displays, canEdit }: { outletId: string; 
           <div className="w-[120px] rounded-xl bg-white p-1.5 leading-none [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={t("qr", { name: d.name })} dangerouslySetInnerHTML={{ __html: d.svg }} />
           <div className="flex min-w-0 grow flex-col gap-2">
             <b>📺 {d.name}</b>
-            <span className="text-[13px] text-muted">{d.lastSeenAt ? t("lastSeen", { when: f.relativeTime(new Date(d.lastSeenAt)) }) : t("notSeen")}</span>
+            <span className="text-[13px] text-muted">{d.lastSeenAt ? t("lastSeen", { when: f.relativeTime(new Date(d.lastSeenAt), new Date(now)) }) : t("notSeen")}</span>
             {modeButtons(d.show, (v) => run(() => setQueueShow(outletId, d.id, v), t("saved")))}
             <div className="flex flex-wrap gap-2">
               <a className="btn btn-sec min-h-9 px-3 py-1 text-sm" href={d.link} target="_blank" rel="noreferrer" data-testid="queue-open">

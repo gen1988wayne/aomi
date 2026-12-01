@@ -13,6 +13,15 @@ const KNOWN = [
   "team.remove",
   "plans.set",
   "team.reset2fa",
+  "crew.login",
+  "crew.create",
+  "crew.update",
+  "crew.disable",
+  "crew.enable",
+  "crew.resetPassword",
+  "crew.reset2fa",
+  "crew.remove",
+  "crew.changePassword",
 ];
 
 /** Admin actions, newest first. */
@@ -53,7 +62,7 @@ export function AuditList({
                   {" · "}
                   <Link
                     className="font-semibold text-brand"
-                    href={`/admin/businesses/${r.businessId}`}
+                    href={`/crew/businesses/${r.businessId}`}
                   >
                     {r.businessName ?? r.businessId}
                   </Link>

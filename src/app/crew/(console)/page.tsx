@@ -16,7 +16,7 @@ export default async function AdminOverview() {
       label: t("businesses"),
       value: String(o.businesses),
       hint: t("newThisWeek", { n: o.newThisWeek }),
-      href: "/admin/businesses",
+      href: "/crew/businesses",
     },
     {
       label: t("outlets"),
@@ -34,7 +34,7 @@ export default async function AdminOverview() {
     {
       label: t("pro"),
       value: String(o.proOutlets),
-      href: "/admin/businesses?f=pro",
+      href: "/crew/businesses?f=pro",
     },
     {
       label: t("paidAddons"),
@@ -45,7 +45,7 @@ export default async function AdminOverview() {
     {
       label: t("suspended"),
       value: String(o.suspended),
-      href: "/admin/businesses?f=suspended",
+      href: "/crew/businesses?f=suspended",
     },
   ];
   return (

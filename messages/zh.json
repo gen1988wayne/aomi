@@ -2072,18 +2072,17 @@
     }
   },
   "admin": {
-    "title": "AOMI 后台",
+    "title": "AOMI Crew",
     "nav": {
       "overview": "总览",
       "businesses": "商家",
       "audit": "操作记录",
-      "team": "AOMI 团队",
+      "team": "Crew",
       "plans": "方案与价格"
     },
     "roles": {
-      "super": "超级管理员",
-      "support": "客服",
-      "viewer": "只读"
+      "founder": "创始人",
+      "crew": "Crew"
     },
     "overview": {
       "title": "总览",
@@ -2215,30 +2214,105 @@
         "team_set": "已添加 / 更改 AOMI 团队成员",
         "team_remove": "已移除 AOMI 团队成员",
         "plans_set": "方案与价格已更改",
-        "team_reset2fa": "两步登录已重置"
+        "team_reset2fa": "两步登录已重置",
+        "crew_login": "Crew 登录",
+        "crew_create": "已建立 crew 登录",
+        "crew_update": "已更改 crew 权限",
+        "crew_disable": "已停用 crew 登录",
+        "crew_enable": "已启用 crew 登录",
+        "crew_resetPassword": "已重置 crew 密码",
+        "crew_reset2fa": "已重置 crew 两步登录",
+        "crew_remove": "已移除 crew",
+        "crew_changePassword": "Crew 更改了自己的密码"
       }
     },
     "team": {
-      "title": "AOMI 团队",
-      "hint": "可以进入 AOMI 后台的人。每个人只给需要的最小权限。",
-      "roleHint": {
-        "super": "全部功能，包括这个团队名单",
-        "support": "管理商家：方案、开关、停用、备注",
-        "viewer": "只能查看，不能更改"
-      },
+      "title": "AOMI crew",
+      "hint": "为每位 crew 建立登录，并勾选他们可以做的事。他们在 /crew/login 用 Crew ID 登录，设置自己的密码，再设置两步登录。",
       "you": "你",
-      "role": "角色",
-      "remove": "移除",
-      "email": "对方 AOMI 登录邮箱",
-      "add": "加入团队",
-      "addHint": "对方需要先有 AOMI 账号：请他们用这个邮箱在 AOMI 网站注册。",
-      "added": "已加入 AOMI 团队。",
-      "saved": "角色已更改。",
-      "removed": "已从 AOMI 团队移除。",
+      "founder": "创始人",
+      "founderAll": "全部权限（创始人）",
+      "disabled": "已停用",
+      "locked": "锁定 15 分钟",
       "twoStepOn": "已开启两步",
       "twoStepOff": "未设置两步",
+      "crewIdIs": "Crew ID：{id}",
+      "lastLogin": "上次登录 {when}",
+      "neverLoggedIn": "从未登录",
+      "edit": "修改权限",
+      "resetPassword": "重置密码",
       "reset2fa": "重置两步登录",
-      "reset2faDone": "已重置两步登录。对方下次登录时会设置新的验证器。"
+      "disable": "停用",
+      "enable": "启用",
+      "remove": "移除",
+      "removeConfirm": "确定移除",
+      "newPasswordHint": "把这个新的临时密码交给对方，下次登录时他们会设置自己的密码。",
+      "setPassword": "设置密码",
+      "tempPassword": "临时密码",
+      "addTitle": "添加 crew",
+      "name": "名字",
+      "namePh": "例如：Ali Hassan",
+      "crewId": "Crew ID",
+      "crewIdRule": "3–30 个字符：小写字母、数字、点、短横或下划线（例如 ali、mei.ling）。",
+      "create": "建立 crew 登录",
+      "presets": "快速选择：",
+      "preset": {
+        "viewer": "只读",
+        "support": "客服",
+        "sales": "销售",
+        "manager": "经理"
+      },
+      "perm": {
+        "view": {
+          "name": "查看商家",
+          "hint": "总览、商家列表和详情（一定开启）"
+        },
+        "plans": {
+          "name": "方案与附加功能",
+          "hint": "给试用、开关附加功能"
+        },
+        "features": {
+          "name": "功能开关",
+          "hint": "帮店家更改功能开关"
+        },
+        "suspend": {
+          "name": "停用商家",
+          "hint": "暂停或重新启用店家"
+        },
+        "notes": {
+          "name": "内部备注",
+          "hint": "在商家上写备注"
+        },
+        "audit": {
+          "name": "操作记录",
+          "hint": "查看大家改了什么"
+        },
+        "pricing": {
+          "name": "方案与价格",
+          "hint": "更改价格和执行方案"
+        }
+      },
+      "handOver": "已建立 crew 登录。请当面或用 WhatsApp 交给对方：",
+      "handOverLink": "登录网址",
+      "handOverHint": "对方第一次登录时必须更改密码，然后用验证器应用设置两步登录。",
+      "created": "已建立 crew 登录。",
+      "saved": "已保存。",
+      "reset2faDone": "已重置两步登录，对方下次登录时设置新的验证器。",
+      "passwordResetDone": "新的临时密码：{password}",
+      "disabledDone": "已停用 crew 登录。",
+      "enabledDone": "已启用 crew 登录。",
+      "removed": "已从 crew 移除。",
+      "errors": {
+        "notAllowed": "只有创始人可以管理 crew。",
+        "invalid": "请检查名字和 Crew ID。",
+        "crewIdTaken": "这个 Crew ID 已被使用，请换一个。",
+        "password": "密码至少需要 10 个字符。",
+        "founder": "创始人不能在这里更改。",
+        "self": "不能更改自己的权限。",
+        "notFound": "找不到，请刷新页面。",
+        "failed": "保存失败，请再试一次。"
+      },
+      "generate": "生成密码"
     },
     "errors": {
       "notAllowed": "你的角色不能做这个操作。",
@@ -2286,12 +2360,6 @@
   "suspended": {
     "title": "这个商家已暂停",
     "text": "AOMI 团队已暂停这个账户，收银和顾客点单暂时关闭。资料没有被删除。请联系 AOMI 客服重新启用。"
-  },
-  "adminAccess": {
-    "title": "这个登录不能进入 AOMI 后台",
-    "signedInAs": "你目前登录的是",
-    "text": "AOMI 后台只限 AOMI 团队使用。如果你在这个浏览器打开过示范店，你现在登录的是示范账号。请登出，再用你自己的 AOMI 账号登录。如果这就是你自己的账号，表示它还没有被加入 AOMI 团队。",
-    "switch": "登出并用其他账号登录"
   },
   "legal": {
     "privacyLink": "隐私政策",
@@ -2496,7 +2564,7 @@
   "adminMfa": {
     "setupTitle": "设置两步登录",
     "verifyTitle": "输入 6 位数验证码",
-    "signedInAs": "AOMI 后台 ·",
+    "signedInAs": "AOMI Crew ·",
     "otherAccount": "登出并使用其他账号",
     "step1": "在手机安装验证器应用：Google Authenticator 或 Microsoft Authenticator（免费）。",
     "step2": "在应用里点 +，选择扫描二维码，扫描下面的二维码。",
@@ -2508,7 +2576,7 @@
     "turnOn": "开启并继续",
     "continue": "继续",
     "checking": "检查中…",
-    "lostPhone": "手机丢了？请另一位超级管理员重置你的两步登录（AOMI 团队页面）。",
+    "lostPhone": "手机丢了？请创始人重置你的两步登录。",
     "errors": {
       "notReady": "这个项目还没开启两步登录。在 Supabase：Authentication → Multi-Factor → 开启 Authenticator app (TOTP)，然后刷新。",
       "noFactor": "这个登录没有验证器，请刷新页面设置。",
@@ -2551,5 +2619,41 @@
     "tapForSound": "点一下屏幕开启声音",
     "removed": "这个屏幕已被移除，请在「厨房」页面重新配对。",
     "footer": "你的订单号码在收据和手机上。"
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "团队后台 · 非店家使用",
+    "staffOnly": "仅限 AOMI 团队。店家请在 AOMI 网站登录。",
+    "login": {
+      "title": "AOMI Crew 登录",
+      "login": "Crew ID",
+      "loginPh": "例如：ali（创始人可用邮箱）",
+      "password": "密码",
+      "submit": "登录",
+      "checking": "检查中…",
+      "forgot": "忘记密码？请创始人帮你重置。",
+      "notCrewSignedIn": "你目前在 AOMI 登录的是 {email}，这不是 crew 账号。请在下面用你的 Crew ID 登录。",
+      "errors": {
+        "invalid": "请输入 Crew ID（3–30 个字母或数字）和密码。",
+        "wrong": "Crew ID 或密码错误。",
+        "locked": "密码错误太多次，这个 Crew ID 被锁定 15 分钟。忘记密码请找创始人。",
+        "disabled": "这个 crew 账号已停用，请找创始人。",
+        "notCrew": "这个账号不属于 AOMI crew。",
+        "failed": "登录失败，请再试一次。"
+      }
+    },
+    "password": {
+      "title": "欢迎，{name}！请设置你自己的密码",
+      "hint": "你用了创始人给的临时密码登录。请设置只有你知道的新密码（至少 10 个字符）。",
+      "new": "新密码",
+      "again": "再输入一次",
+      "save": "保存并继续",
+      "saving": "保存中…",
+      "errors": {
+        "short": "至少需要 10 个字符。",
+        "mismatch": "两次输入的密码不一样。",
+        "failed": "保存失败，请再试一次。"
+      }
+    }
   }
 }

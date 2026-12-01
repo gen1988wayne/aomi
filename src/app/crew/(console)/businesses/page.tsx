@@ -88,7 +88,7 @@ export default async function AdminBusinesses({
               >
                 <td className="border-b border-line px-3 py-2.5">
                   <Link
-                    href={`/admin/businesses/${b.id}`}
+                    href={`/crew/businesses/${b.id}`}
                     className="font-bold text-brand underline-offset-2 hover:underline"
                   >
                     {b.name}

@@ -55,7 +55,7 @@ export function MfaForm({ mode }: { mode: "setup" | "verify" }) {
       return setError(t("errors.wrongCode"));
     }
     // The new (two-step) session is in the cookies now; the server reads it on the next page.
-    router.replace("/admin");
+    router.replace("/crew");
     router.refresh();
   }
 

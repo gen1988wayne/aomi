@@ -15,7 +15,7 @@ export function AdminNav({
     >
       {items.map((i) => {
         const on =
-          i.href === "/admin" ? path === "/admin" : path.startsWith(i.href);
+          i.href === "/crew" ? path === "/crew" : path.startsWith(i.href);
         return (
           <Link
             key={i.href}

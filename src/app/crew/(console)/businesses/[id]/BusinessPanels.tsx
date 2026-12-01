@@ -54,10 +54,14 @@ export function OutletPanel({
   outlet,
   addonIds,
   canManage,
+  canFeatures,
 }: {
   outlet: BusinessDetail["outlets"][number];
   addonIds: string[];
+  /** May change plans and add-ons. */
   canManage: boolean;
+  /** May change the feature switches. */
+  canFeatures: boolean;
 }) {
   const t = useTranslations("admin.business");
   const tp = useTranslations("settings.plan");
@@ -242,13 +246,13 @@ export function OutletPanel({
             <Switch
               on={feat[k]}
               label={t(`featureNames.${k}`)}
-              disabled={!canManage}
+              disabled={!canFeatures}
               onChange={(v) => setFeat({ ...feat, [k]: v })}
             />
           </div>
         ))}
       </div>
-      {canManage && featDirty ? (
+      {canFeatures && featDirty ? (
         <button
           className="btn self-start"
           disabled={pending}

@@ -2072,18 +2072,17 @@
     }
   },
   "admin": {
-    "title": "AOMI Admin",
+    "title": "AOMI Crew",
     "nav": {
       "overview": "Overview",
       "businesses": "Businesses",
       "audit": "Audit log",
-      "team": "AOMI team",
+      "team": "Crew",
       "plans": "Plans & prices"
     },
     "roles": {
-      "super": "Super admin",
-      "support": "Support",
-      "viewer": "Viewer"
+      "founder": "Founder",
+      "crew": "Crew"
     },
     "overview": {
       "title": "Overview",
@@ -2215,30 +2214,105 @@
         "team_set": "AOMI team member added / changed",
         "team_remove": "AOMI team member removed",
         "plans_set": "Plans & prices changed",
-        "team_reset2fa": "Two-step login reset"
+        "team_reset2fa": "Two-step login reset",
+        "crew_login": "Crew logged in",
+        "crew_create": "Crew login created",
+        "crew_update": "Crew access changed",
+        "crew_disable": "Crew login turned off",
+        "crew_enable": "Crew login turned on",
+        "crew_resetPassword": "Crew password reset",
+        "crew_reset2fa": "Crew two-step reset",
+        "crew_remove": "Crew member removed",
+        "crew_changePassword": "Crew changed own password"
       }
     },
     "team": {
-      "title": "AOMI team",
-      "hint": "People who can open AOMI Admin. Give each person the smallest role they need.",
-      "roleHint": {
-        "super": "everything, including this team list",
-        "support": "manage businesses: plans, switches, suspend, notes",
-        "viewer": "look only, can't change anything"
-      },
+      "title": "AOMI crew",
+      "hint": "Create a login for each crew member and tick what they may do. They log in at /crew/login with their crew ID, choose their own password, then set up two-step login.",
       "you": "you",
-      "role": "Role",
-      "remove": "Remove",
-      "email": "Email of their AOMI login",
-      "add": "Add to team",
-      "addHint": "They need an AOMI login first: ask them to sign up at the AOMI website with this email.",
-      "added": "Added to the AOMI team.",
-      "saved": "Role changed.",
-      "removed": "Removed from the AOMI team.",
+      "founder": "Founder",
+      "founderAll": "Full access (founder)",
+      "disabled": "Turned off",
+      "locked": "Blocked 15 min",
       "twoStepOn": "2-step on",
       "twoStepOff": "2-step not set up",
+      "crewIdIs": "Crew ID: {id}",
+      "lastLogin": "last login {when}",
+      "neverLoggedIn": "never logged in",
+      "edit": "Edit access",
+      "resetPassword": "Reset password",
       "reset2fa": "Reset 2-step",
-      "reset2faDone": "Two-step login reset. They set up a new authenticator at next login."
+      "disable": "Turn off",
+      "enable": "Turn on",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "newPasswordHint": "Give them this new temporary password. They choose their own at next login.",
+      "setPassword": "Set password",
+      "tempPassword": "Temporary password",
+      "addTitle": "Add a crew member",
+      "name": "Name",
+      "namePh": "e.g. Ali Hassan",
+      "crewId": "Crew ID",
+      "crewIdRule": "3–30 characters: small letters, numbers, dot, dash or underscore (e.g. ali, mei.ling).",
+      "create": "Create crew login",
+      "presets": "Quick pick:",
+      "preset": {
+        "viewer": "Viewer",
+        "support": "Support",
+        "sales": "Sales",
+        "manager": "Manager"
+      },
+      "perm": {
+        "view": {
+          "name": "View businesses",
+          "hint": "Overview, business list and details (always on)"
+        },
+        "plans": {
+          "name": "Plans & add-ons",
+          "hint": "Give trials, turn add-ons on or off"
+        },
+        "features": {
+          "name": "Feature switches",
+          "hint": "Change a café's switches to help them"
+        },
+        "suspend": {
+          "name": "Suspend businesses",
+          "hint": "Pause or reactivate a café"
+        },
+        "notes": {
+          "name": "Internal notes",
+          "hint": "Write notes on businesses"
+        },
+        "audit": {
+          "name": "Audit log",
+          "hint": "See what everyone changed"
+        },
+        "pricing": {
+          "name": "Plans & prices",
+          "hint": "Change prices and Enforce plans"
+        }
+      },
+      "handOver": "Crew login created. Give these to them in person or by WhatsApp:",
+      "handOverLink": "Log in at",
+      "handOverHint": "They must change the password at first login, then set up two-step login with an authenticator app.",
+      "created": "Crew login created.",
+      "saved": "Saved.",
+      "reset2faDone": "Two-step login reset. They set up a new authenticator at next login.",
+      "passwordResetDone": "New temporary password set: {password}",
+      "disabledDone": "Crew login turned off.",
+      "enabledDone": "Crew login turned on.",
+      "removed": "Removed from the crew.",
+      "errors": {
+        "notAllowed": "Only the founder can manage the crew.",
+        "invalid": "Check the name and crew ID.",
+        "crewIdTaken": "That crew ID is already used. Pick another.",
+        "password": "The password needs at least 10 characters.",
+        "founder": "The founder can't be changed here.",
+        "self": "You can't change your own access.",
+        "notFound": "Not found. Refresh the page.",
+        "failed": "Couldn't save. Please try again."
+      },
+      "generate": "Make a password"
     },
     "errors": {
       "notAllowed": "Your role can't do this.",
@@ -2286,12 +2360,6 @@
   "suspended": {
     "title": "This business is paused",
     "text": "The AOMI team has paused this account, so the cashier and customer ordering are off for now. Nothing has been deleted. Please contact AOMI support to turn it back on."
-  },
-  "adminAccess": {
-    "title": "This login can't open AOMI Admin",
-    "signedInAs": "You are signed in as",
-    "text": "AOMI Admin is only for the AOMI team. If you opened the demo cafe in this browser, you are signed in with the demo login. Sign out and log in with your own AOMI account. If this is your own account, it hasn't been added to the AOMI team yet.",
-    "switch": "Sign out and log in with another account"
   },
   "legal": {
     "privacyLink": "Privacy Policy",
@@ -2496,7 +2564,7 @@
   "adminMfa": {
     "setupTitle": "Set up two-step login",
     "verifyTitle": "Enter your 6-digit code",
-    "signedInAs": "AOMI Admin ·",
+    "signedInAs": "AOMI Crew ·",
     "otherAccount": "Sign out and use another account",
     "step1": "Install an authenticator app on your phone: Google Authenticator or Microsoft Authenticator (free).",
     "step2": "In the app tap +, then Scan a QR code, and scan the code below.",
@@ -2508,7 +2576,7 @@
     "turnOn": "Turn on and continue",
     "continue": "Continue",
     "checking": "Checking…",
-    "lostPhone": "Lost your phone? Ask another super admin to reset your two-step login (AOMI team page).",
+    "lostPhone": "Lost your phone? Ask the founder to reset your two-step login.",
     "errors": {
       "notReady": "Two-step login isn't switched on for this project yet. In Supabase: Authentication → Multi-Factor → enable Authenticator app (TOTP), then refresh.",
       "noFactor": "No authenticator found for this login. Refresh the page to set one up.",
@@ -2551,5 +2619,41 @@
     "tapForSound": "Tap the screen to turn on sound",
     "removed": "This screen was removed. Pair it again from the Kitchen tab.",
     "footer": "Your order number is on your receipt and on your phone."
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "Team console · not for café owners",
+    "staffOnly": "For the AOMI team only. Café owners log in at the AOMI website.",
+    "login": {
+      "title": "AOMI Crew Log in",
+      "login": "Crew ID",
+      "loginPh": "e.g. ali (the founder can use their email)",
+      "password": "Password",
+      "submit": "Log in",
+      "checking": "Checking…",
+      "forgot": "Forgot your password? Ask the founder to reset it.",
+      "notCrewSignedIn": "You're signed in to AOMI as {email}, which isn't a crew login. Log in below with your crew ID.",
+      "errors": {
+        "invalid": "Type your crew ID (3–30 letters or numbers) and password.",
+        "wrong": "Crew ID or password is wrong.",
+        "locked": "Too many wrong passwords. This crew ID is blocked for 15 minutes. Ask the founder if you forgot it.",
+        "disabled": "This crew login is turned off. Ask the founder.",
+        "notCrew": "That login isn't on the AOMI crew.",
+        "failed": "Couldn't log in. Please try again."
+      }
+    },
+    "password": {
+      "title": "Welcome, {name}! Choose your own password",
+      "hint": "You logged in with a temporary password from the founder. Choose a new one that only you know (at least 10 characters).",
+      "new": "New password",
+      "again": "Type it again",
+      "save": "Save and continue",
+      "saving": "Saving…",
+      "errors": {
+        "short": "Use at least 10 characters.",
+        "mismatch": "The two passwords are different.",
+        "failed": "Couldn't save. Please try again."
+      }
+    }
   }
 }

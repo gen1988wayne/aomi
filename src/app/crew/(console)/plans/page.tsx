@@ -11,7 +11,7 @@ export default async function AdminPlans() {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-extrabold">{t("title")}</h1>
-      <PlansEditor initial={settings} enforced={enforced} canEdit={adminCan(admin.role, "team")} />
+      <PlansEditor initial={settings} enforced={enforced} canEdit={adminCan(admin, "pricing")} />
     </div>
   );
 }

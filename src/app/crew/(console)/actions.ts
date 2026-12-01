@@ -4,8 +4,7 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ADDONS, type AddonId } from "@/config/pricing";
 import { adminFor, audit } from "@/modules/admin/access";
-import { findUserByEmail } from "@/modules/admin/data";
-import { ADDON_STATES, ADMIN_ROLES } from "@/modules/admin/roles";
+import { ADDON_STATES } from "@/modules/admin/roles";
 import { FEATURES } from "@/modules/features/features";
 import { planSettingsSchema } from "@/modules/plans/plans";
 
@@ -51,7 +50,7 @@ const addonSchema = z.object({
 export async function setOutletAddon(
   input: z.input<typeof addonSchema>,
 ): Promise<AdminResult> {
-  const admin = await adminFor("manage");
+  const admin = await adminFor("plans");
   if (!admin) return { ok: false, error: "notAllowed" };
   const p = addonSchema.safeParse(input);
   if (!p.success) return { ok: false, error: "invalid" };
@@ -90,7 +89,7 @@ export async function setOutletAddon(
     { businessId, outletId: d.outletId },
     { addon: d.addon, state: d.state, days: d.days, note: d.note },
   );
-  revalidatePath(`/admin/businesses/${businessId}`);
+  revalidatePath(`/crew/businesses/${businessId}`);
   return { ok: true };
 }
 
@@ -99,7 +98,7 @@ export async function setOutletFeatures(
   outletId: string,
   features: Record<string, boolean>,
 ): Promise<AdminResult> {
-  const admin = await adminFor("manage");
+  const admin = await adminFor("features");
   if (!admin) return { ok: false, error: "notAllowed" };
   if (
     !uuid.safeParse(outletId).success ||
@@ -139,7 +138,7 @@ export async function setOutletFeatures(
       { businessId: o.business_id, outletId },
       changed,
     );
-  revalidatePath(`/admin/businesses/${o.business_id}`);
+  revalidatePath(`/crew/businesses/${o.business_id}`);
   return { ok: true };
 }
 
@@ -149,7 +148,7 @@ export async function setSuspended(
   suspend: boolean,
   reason: string,
 ): Promise<AdminResult> {
-  const admin = await adminFor("manage");
+  const admin = await adminFor("suspend");
   if (!admin) return { ok: false, error: "notAllowed" };
   const r = z.string().trim().max(200).safeParse(reason);
   if (!uuid.safeParse(businessId).success || !r.success || (suspend && !r.data))
@@ -177,7 +176,7 @@ export async function setSuspended(
     { businessId },
     suspend ? { reason: r.data } : {},
   );
-  revalidatePath(`/admin/businesses/${businessId}`);
+  revalidatePath(`/crew/businesses/${businessId}`);
   return { ok: true };
 }
 
@@ -186,7 +185,7 @@ export async function addNote(
   businessId: string,
   body: string,
 ): Promise<AdminResult> {
-  const admin = await adminFor("manage");
+  const admin = await adminFor("notes");
   if (!admin) return { ok: false, error: "notAllowed" };
   const b = z.string().trim().min(1).max(2000).safeParse(body);
   if (!uuid.safeParse(businessId).success || !b.success)
@@ -200,64 +199,16 @@ export async function addNote(
       body: b.data,
     });
   if (error) return { ok: false, error: "failed" };
-  revalidatePath(`/admin/businesses/${businessId}`);
+  revalidatePath(`/crew/businesses/${businessId}`);
   return { ok: true };
 }
 
-// ------------------------------------------------------------------ AOMI team (super only)
-
-/** Add someone to the AOMI team. They must already have an AOMI login (sign up first). */
-export async function addTeamMember(
-  email: string,
-  role: string,
-): Promise<AdminResult> {
-  const admin = await adminFor("team");
-  if (!admin) return { ok: false, error: "notAllowed" };
-  const e = z.email().safeParse(String(email ?? "").trim());
-  const r = z.enum(ADMIN_ROLES).safeParse(role);
-  if (!e.success || !r.success) return { ok: false, error: "invalid" };
-  const u = await findUserByEmail(e.data);
-  if (!u) return { ok: false, error: "noAccount" };
-  const { error } = await createAdminClient()!
-    .from("platform_admins")
-    .upsert({ user_id: u.id, role: r.data, created_by: admin.userId });
-  if (error) return { ok: false, error: "failed" };
-  await audit(admin, "team.set", {}, { email: u.email, role: r.data });
-  revalidatePath("/admin/team");
-  return { ok: true };
-}
-
-export async function removeTeamMember(userId: string): Promise<AdminResult> {
-  const admin = await adminFor("team");
-  if (!admin) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(userId).success) return { ok: false, error: "invalid" };
-  if (userId === admin.userId) return { ok: false, error: "self" };
-  const db = createAdminClient()!;
-  const { data: rows } = await db
-    .from("platform_admins")
-    .select("user_id, role");
-  const target = (rows ?? []).find((r) => r.user_id === userId);
-  if (!target) return { ok: false, error: "notFound" };
-  if (
-    target.role === "super" &&
-    (rows ?? []).filter((r) => r.role === "super").length <= 1
-  )
-    return { ok: false, error: "lastSuper" };
-  const { error } = await db
-    .from("platform_admins")
-    .delete()
-    .eq("user_id", userId);
-  if (error) return { ok: false, error: "failed" };
-  await audit(admin, "team.remove", {}, { userId });
-  revalidatePath("/admin/team");
-  return { ok: true };
-}
 
 // ------------------------------------------------------------------ plans & prices (super only)
 
 /** Save prices, free-plan limits, trials and the "Enforce plans" switch. */
 export async function savePlans(input: unknown, enforced: boolean): Promise<AdminResult> {
-  const admin = await adminFor("team");
+  const admin = await adminFor("pricing");
   if (!admin) return { ok: false, error: "notAllowed" };
   const p = planSettingsSchema.safeParse(input);
   if (!p.success || typeof enforced !== "boolean") return { ok: false, error: "invalid" };
@@ -277,24 +228,5 @@ export async function savePlans(input: unknown, enforced: boolean): Promise<Admi
   });
   // Prices show on the homepage and every owner's Plan page.
   revalidatePath("/", "layout");
-  return { ok: true };
-}
-
-/** A team member lost their phone: remove their authenticator so they set up a new one at next login. */
-export async function resetTeamTwoStep(userId: string): Promise<AdminResult> {
-  const admin = await adminFor("team");
-  if (!admin) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(userId).success) return { ok: false, error: "invalid" };
-  if (userId === admin.userId) return { ok: false, error: "self" };
-  const db = createAdminClient()!;
-  const { data: member } = await db.from("platform_admins").select("user_id").eq("user_id", userId).maybeSingle();
-  if (!member) return { ok: false, error: "notFound" };
-  const { data } = await db.auth.admin.mfa.listFactors({ userId });
-  for (const f of data?.factors ?? []) {
-    const { error } = await db.auth.admin.mfa.deleteFactor({ userId, id: f.id });
-    if (error) return { ok: false, error: "failed" };
-  }
-  await audit(admin, "team.reset2fa", {}, { userId });
-  revalidatePath("/admin/team");
   return { ok: true };
 }

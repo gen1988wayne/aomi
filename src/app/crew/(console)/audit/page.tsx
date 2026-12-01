@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireAdmin } from "@/modules/admin/access";
 import { loadAudit } from "@/modules/admin/data";
 import { AuditList } from "../AuditList";
 
 export default async function AdminAudit() {
+  await requireAdmin("audit");
   const t = await getTranslations("admin.audit");
   const rows = await loadAudit({ limit: 200 });
   return (

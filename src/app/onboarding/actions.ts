@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createBusinessSchema } from "@/modules/tenancy/schemas";
 import { isDemoEmail } from "@/modules/demo/account";
+import { isCrewOnlyEmail } from "@/modules/admin/roles";
 
 export type OnboardingState = { error?: string };
 
@@ -18,7 +19,9 @@ export async function createBusiness(_prev: OnboardingState, formData: FormData)
   if (!supabase) return { error: "generic" };
   // The shared demo login can't create businesses.
   const { data: who } = await supabase.auth.getClaims();
-  if (isDemoEmail(typeof who?.claims?.email === "string" ? who.claims.email : null)) return { error: "generic" };
+  const email = typeof who?.claims?.email === "string" ? who.claims.email : null;
+  // Neither can AOMI crew logins (they manage cafés from /crew, they don't run one).
+  if (isDemoEmail(email) || isCrewOnlyEmail(email)) return { error: "generic" };
   const { error } = await supabase.rpc("create_business", {
     p_name: parsed.data.name,
     p_outlet_name: parsed.data.outletName,

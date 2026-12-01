@@ -2072,18 +2072,17 @@
     }
   },
   "admin": {
-    "title": "AOMI Admin",
+    "title": "AOMI Crew",
     "nav": {
       "overview": "Ringkasan",
       "businesses": "Perniagaan",
       "audit": "Log audit",
-      "team": "Pasukan AOMI",
+      "team": "Crew",
       "plans": "Pelan & harga"
     },
     "roles": {
-      "super": "Super admin",
-      "support": "Sokongan",
-      "viewer": "Pemerhati"
+      "founder": "Pengasas",
+      "crew": "Crew"
     },
     "overview": {
       "title": "Ringkasan",
@@ -2215,30 +2214,105 @@
         "team_set": "Ahli pasukan AOMI ditambah / diubah",
         "team_remove": "Ahli pasukan AOMI dibuang",
         "plans_set": "Pelan & harga diubah",
-        "team_reset2fa": "Log masuk dua langkah diset semula"
+        "team_reset2fa": "Log masuk dua langkah diset semula",
+        "crew_login": "Crew log masuk",
+        "crew_create": "Log masuk crew dibuat",
+        "crew_update": "Akses crew diubah",
+        "crew_disable": "Log masuk crew dimatikan",
+        "crew_enable": "Log masuk crew dihidupkan",
+        "crew_resetPassword": "Kata laluan crew diset semula",
+        "crew_reset2fa": "2 langkah crew diset semula",
+        "crew_remove": "Crew dibuang",
+        "crew_changePassword": "Crew tukar kata laluan sendiri"
       }
     },
     "team": {
-      "title": "Pasukan AOMI",
-      "hint": "Orang yang boleh buka AOMI Admin. Beri setiap orang peranan paling kecil yang diperlukan.",
-      "roleHint": {
-        "super": "semua, termasuk senarai pasukan ini",
-        "support": "urus perniagaan: pelan, suis, gantung, nota",
-        "viewer": "lihat sahaja, tidak boleh ubah"
-      },
+      "title": "Crew AOMI",
+      "hint": "Buat log masuk untuk setiap crew dan tanda apa yang mereka boleh buat. Mereka log masuk di /crew/login dengan ID crew, pilih kata laluan sendiri, kemudian sediakan log masuk dua langkah.",
       "you": "anda",
-      "role": "Peranan",
-      "remove": "Buang",
-      "email": "E-mel log masuk AOMI mereka",
-      "add": "Tambah ke pasukan",
-      "addHint": "Mereka perlu ada log masuk AOMI dahulu: minta mereka daftar di laman AOMI dengan e-mel ini.",
-      "added": "Ditambah ke pasukan AOMI.",
-      "saved": "Peranan diubah.",
-      "removed": "Dibuang dari pasukan AOMI.",
+      "founder": "Pengasas",
+      "founderAll": "Akses penuh (pengasas)",
+      "disabled": "Dimatikan",
+      "locked": "Disekat 15 min",
       "twoStepOn": "2 langkah aktif",
       "twoStepOff": "2 langkah belum disediakan",
+      "crewIdIs": "ID crew: {id}",
+      "lastLogin": "log masuk terakhir {when}",
+      "neverLoggedIn": "belum pernah log masuk",
+      "edit": "Ubah akses",
+      "resetPassword": "Set semula kata laluan",
       "reset2fa": "Set semula 2 langkah",
-      "reset2faDone": "Log masuk dua langkah diset semula. Mereka sediakan pengesah baharu pada log masuk seterusnya."
+      "disable": "Matikan",
+      "enable": "Hidupkan",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "newPasswordHint": "Beri mereka kata laluan sementara baharu ini. Mereka pilih sendiri pada log masuk seterusnya.",
+      "setPassword": "Tetapkan kata laluan",
+      "tempPassword": "Kata laluan sementara",
+      "addTitle": "Tambah crew",
+      "name": "Nama",
+      "namePh": "cth. Ali Hassan",
+      "crewId": "ID crew",
+      "crewIdRule": "3–30 aksara: huruf kecil, nombor, titik, sengkang atau garis bawah (cth. ali, mei.ling).",
+      "create": "Buat log masuk crew",
+      "presets": "Pilih cepat:",
+      "preset": {
+        "viewer": "Pemerhati",
+        "support": "Sokongan",
+        "sales": "Jualan",
+        "manager": "Pengurus"
+      },
+      "perm": {
+        "view": {
+          "name": "Lihat perniagaan",
+          "hint": "Ringkasan, senarai dan butiran perniagaan (sentiasa aktif)"
+        },
+        "plans": {
+          "name": "Pelan & tambahan",
+          "hint": "Beri percubaan, hidup/matikan tambahan"
+        },
+        "features": {
+          "name": "Suis ciri",
+          "hint": "Ubah suis kafe untuk membantu mereka"
+        },
+        "suspend": {
+          "name": "Gantung perniagaan",
+          "hint": "Gantung atau aktifkan semula kafe"
+        },
+        "notes": {
+          "name": "Nota dalaman",
+          "hint": "Tulis nota pada perniagaan"
+        },
+        "audit": {
+          "name": "Log audit",
+          "hint": "Lihat apa yang semua orang ubah"
+        },
+        "pricing": {
+          "name": "Pelan & harga",
+          "hint": "Ubah harga dan Kuatkuasakan pelan"
+        }
+      },
+      "handOver": "Log masuk crew dibuat. Beri ini kepada mereka secara bersemuka atau WhatsApp:",
+      "handOverLink": "Log masuk di",
+      "handOverHint": "Mereka mesti tukar kata laluan pada log masuk pertama, kemudian sediakan log masuk dua langkah dengan aplikasi pengesah.",
+      "created": "Log masuk crew dibuat.",
+      "saved": "Disimpan.",
+      "reset2faDone": "Log masuk dua langkah diset semula. Mereka sediakan pengesah baharu pada log masuk seterusnya.",
+      "passwordResetDone": "Kata laluan sementara baharu: {password}",
+      "disabledDone": "Log masuk crew dimatikan.",
+      "enabledDone": "Log masuk crew dihidupkan.",
+      "removed": "Dibuang dari crew.",
+      "errors": {
+        "notAllowed": "Hanya pengasas boleh urus crew.",
+        "invalid": "Semak nama dan ID crew.",
+        "crewIdTaken": "ID crew itu sudah digunakan. Pilih yang lain.",
+        "password": "Kata laluan perlu sekurang-kurangnya 10 aksara.",
+        "founder": "Pengasas tidak boleh diubah di sini.",
+        "self": "Anda tidak boleh ubah akses sendiri.",
+        "notFound": "Tidak dijumpai. Muat semula halaman.",
+        "failed": "Gagal disimpan. Sila cuba lagi."
+      },
+      "generate": "Jana kata laluan"
     },
     "errors": {
       "notAllowed": "Peranan anda tidak boleh buat ini.",
@@ -2286,12 +2360,6 @@
   "suspended": {
     "title": "Perniagaan ini digantung sementara",
     "text": "Pasukan AOMI telah menggantung akaun ini, jadi juruwang dan pesanan pelanggan dimatikan buat sementara. Tiada apa dipadam. Sila hubungi sokongan AOMI untuk aktifkan semula."
-  },
-  "adminAccess": {
-    "title": "Log masuk ini tidak boleh buka AOMI Admin",
-    "signedInAs": "Anda log masuk sebagai",
-    "text": "AOMI Admin hanya untuk pasukan AOMI. Jika anda buka kafe demo dalam pelayar ini, anda log masuk dengan akaun demo. Log keluar dan log masuk dengan akaun AOMI anda sendiri. Jika ini akaun anda sendiri, ia belum ditambah ke pasukan AOMI.",
-    "switch": "Log keluar dan log masuk dengan akaun lain"
   },
   "legal": {
     "privacyLink": "Dasar Privasi",
@@ -2496,7 +2564,7 @@
   "adminMfa": {
     "setupTitle": "Sediakan log masuk dua langkah",
     "verifyTitle": "Masukkan kod 6 digit anda",
-    "signedInAs": "AOMI Admin ·",
+    "signedInAs": "AOMI Crew ·",
     "otherAccount": "Log keluar dan guna akaun lain",
     "step1": "Pasang aplikasi pengesah di telefon: Google Authenticator atau Microsoft Authenticator (percuma).",
     "step2": "Dalam aplikasi tekan +, kemudian Imbas kod QR, dan imbas kod di bawah.",
@@ -2508,7 +2576,7 @@
     "turnOn": "Hidupkan dan teruskan",
     "continue": "Teruskan",
     "checking": "Menyemak…",
-    "lostPhone": "Telefon hilang? Minta super admin lain set semula log masuk dua langkah anda (halaman pasukan AOMI).",
+    "lostPhone": "Telefon hilang? Minta pengasas set semula log masuk dua langkah anda.",
     "errors": {
       "notReady": "Log masuk dua langkah belum dihidupkan untuk projek ini. Dalam Supabase: Authentication → Multi-Factor → hidupkan Authenticator app (TOTP), kemudian muat semula.",
       "noFactor": "Tiada pengesah untuk log masuk ini. Muat semula halaman untuk sediakan.",
@@ -2551,5 +2619,41 @@
     "tapForSound": "Tekan skrin untuk hidupkan bunyi",
     "removed": "Skrin ini telah dibuang. Pasangkan semula dari tab Dapur.",
     "footer": "Nombor pesanan anda ada pada resit dan telefon anda."
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "Konsol pasukan · bukan untuk pemilik kafe",
+    "staffOnly": "Untuk pasukan AOMI sahaja. Pemilik kafe log masuk di laman AOMI.",
+    "login": {
+      "title": "Log masuk AOMI Crew",
+      "login": "ID Crew",
+      "loginPh": "cth. ali (pengasas boleh guna e-mel)",
+      "password": "Kata laluan",
+      "submit": "Log masuk",
+      "checking": "Menyemak…",
+      "forgot": "Lupa kata laluan? Minta pengasas set semula.",
+      "notCrewSignedIn": "Anda log masuk ke AOMI sebagai {email}, yang bukan log masuk crew. Log masuk di bawah dengan ID crew anda.",
+      "errors": {
+        "invalid": "Taip ID crew (3–30 huruf atau nombor) dan kata laluan.",
+        "wrong": "ID crew atau kata laluan salah.",
+        "locked": "Terlalu banyak kata laluan salah. ID crew ini disekat 15 minit. Tanya pengasas jika anda lupa.",
+        "disabled": "Log masuk crew ini dimatikan. Tanya pengasas.",
+        "notCrew": "Log masuk itu bukan crew AOMI.",
+        "failed": "Gagal log masuk. Sila cuba lagi."
+      }
+    },
+    "password": {
+      "title": "Selamat datang, {name}! Pilih kata laluan sendiri",
+      "hint": "Anda log masuk dengan kata laluan sementara daripada pengasas. Pilih yang baharu yang hanya anda tahu (sekurang-kurangnya 10 aksara).",
+      "new": "Kata laluan baharu",
+      "again": "Taip sekali lagi",
+      "save": "Simpan dan teruskan",
+      "saving": "Menyimpan…",
+      "errors": {
+        "short": "Guna sekurang-kurangnya 10 aksara.",
+        "mismatch": "Dua kata laluan tidak sama.",
+        "failed": "Gagal disimpan. Sila cuba lagi."
+      }
+    }
   }
 }

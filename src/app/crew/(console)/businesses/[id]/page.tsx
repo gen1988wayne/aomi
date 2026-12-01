@@ -21,7 +21,7 @@ export default async function AdminBusiness({
   const t = await getTranslations("admin.business");
   const tr = await getTranslations("roles");
   const f = await getFormatter();
-  const canManage = adminCan(admin.role, "manage");
+  const can = (a: Parameters<typeof adminCan>[1]) => adminCan(admin, a);
   const addonIds = ["all_in_pro", ...(Object.keys(ADDONS) as AddonId[])];
   const facts: [string, string][] = [
     [t("owner"), b.ownerEmail || "–"],
@@ -38,7 +38,7 @@ export default async function AdminBusiness({
   ];
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/admin/businesses" className="text-sm font-bold text-muted">
+      <Link href="/crew/businesses" className="text-sm font-bold text-muted">
         ← {t("back")}
       </Link>
       <div className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,8 @@ export default async function AdminBusiness({
               key={o.id}
               outlet={o}
               addonIds={addonIds}
-              canManage={canManage}
+              canManage={can("plans")}
+              canFeatures={can("features")}
             />
           ))}
           <section className="card flex flex-col gap-2">
@@ -93,9 +94,9 @@ export default async function AdminBusiness({
             suspendedAt={b.suspendedAt}
             reason={b.suspendedReason}
             isDemo={b.isDemo}
-            canManage={canManage}
+            canManage={can("suspend")}
           />
-          <NotesPanel businessId={b.id} notes={b.notes} canManage={canManage} />
+          <NotesPanel businessId={b.id} notes={b.notes} canManage={can("notes")} />
           <section className="card flex flex-col gap-2">
             <h2 className="text-lg font-bold">{t("history")}</h2>
             <AuditList rows={b.audit} compact />

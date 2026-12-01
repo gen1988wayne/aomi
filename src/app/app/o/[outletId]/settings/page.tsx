@@ -186,7 +186,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
             membersOn={readFeatures(o.features).members}
           />
         ) : null}
-        {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} /> : null}
+        {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} now={new Date().toISOString()} /> : null}
         {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection
             outletId={outletId}
             staff={staff}

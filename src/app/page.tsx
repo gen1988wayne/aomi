@@ -214,7 +214,7 @@ export default async function Home() {
   const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays };
 
   return (
-    <>
+    <div className="site contents">
       <TopBar>
         <nav className="hidden items-center gap-1 text-sm font-bold text-muted lg:flex">
           <a href="#why" className="px-2 hover:text-ink">
@@ -395,7 +395,7 @@ export default async function Home() {
         <Section>
           <div className="rounded-[28px] bg-brand px-6 py-12 text-center text-brand-ink">
             <h2 className="text-[clamp(26px,4vw,38px)] leading-tight font-extrabold text-balance">{t("final.title")}</h2>
-            <p className="mt-3 text-lg opacity-90">{t("final.body")}</p>
+            <p className="mt-3 text-lg">{t("final.body")}</p>
             <Link
               href="/signup"
               className="mt-7 inline-flex min-h-14 items-center rounded-[14px] bg-white px-7 text-lg font-bold text-[#1f1a17]"
@@ -408,6 +408,6 @@ export default async function Home() {
 
       <SiteFooter />
       <SiteAnalytics />
-    </>
+    </div>
   );
 }

@@ -89,7 +89,7 @@ export function Pricing({ plans }: { plans: PlanSettings }) {
                 <Check />
                 {tAddons(id)}
                 {proOnly.includes(id) && (
-                  <span className="rounded-full bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] px-2 py-0.5 text-xs font-bold text-brand">
+                  <span className="rounded-full bg-[color-mix(in_srgb,var(--brand)_8%,transparent)] px-2 py-0.5 text-xs font-bold text-brand">
                     {t("proOnly")}
                   </span>
                 )}

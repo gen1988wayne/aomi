@@ -87,6 +87,9 @@ npm run typecheck && npm run lint
 
 Create a Supabase project in Singapore (ap-southeast-1), run
 `npx supabase link` and `npx supabase db push`, then deploy to Vercel with the
-two `NEXT_PUBLIC_SUPABASE_*` variables, `SUPABASE_SECRET_KEY` (server only) and
-`NEXT_PUBLIC_SITE_URL` (the domain printed in table QR codes). Set the Auth site URL and redirect URL
+two `NEXT_PUBLIC_SUPABASE_*` variables, `SUPABASE_SECRET_KEY` (server only),
+`AOMI_SESSION_SECRET` (server only, its own random value: `openssl rand -base64 48`;
+signs member logins) and `NEXT_PUBLIC_SITE_URL` (the domain printed in table QR codes).
+To change `AOMI_SESSION_SECRET` without logging members out, move the old value to
+`AOMI_SESSION_SECRET_PREVIOUS` for a while. Set the Auth site URL and redirect URL
 (`https://<domain>/auth/callback`) in Supabase.

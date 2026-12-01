@@ -6,7 +6,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Logo() {
   return (
-    <Link href="/" aria-label="AOMI Eats" className="text-[20px]">
+    <Link href="/" className="text-[20px]">
       <AomiWordmark product="Eats" />
     </Link>
   );

@@ -62,7 +62,7 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
   const { trials } = await getPlans();
   const vals = { ...values, proDays: String(trials.proDays), days: String(trials.addonDays) };
   return (
-    <>
+    <div className="site contents">
       <TopBar />
       <main className="mx-auto w-full max-w-[760px] px-[max(5vw,16px)] py-[clamp(32px,6vw,72px)]">
         <h1 className="text-[clamp(30px,5vw,44px)] leading-tight font-extrabold text-balance">{t(`${doc}.title`)}</h1>
@@ -103,6 +103,6 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
       </main>
       <SiteFooter />
       <SiteAnalytics />
-    </>
+    </div>
   );
 }

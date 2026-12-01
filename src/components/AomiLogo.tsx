@@ -20,7 +20,12 @@ export function AomiWordmark({ product, className = "" }: { product?: string; cl
       <AomiMark className="size-[30px] shrink-0" />
       <span>
         AOMI
-        {product && <span className="ml-1 font-bold text-brand">{product}</span>}
+        {product && (
+          <>
+            {" "}
+            <span className="font-bold text-brand">{product}</span>
+          </>
+        )}
       </span>
     </span>
   );

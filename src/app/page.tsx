@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { getPlans } from "@/modules/plans/server";
 import {
   CashierScene,
@@ -406,6 +407,7 @@ export default async function Home() {
       </main>
 
       <SiteFooter />
+      <SiteAnalytics />
     </>
   );
 }

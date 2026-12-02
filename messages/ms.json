@@ -247,7 +247,12 @@
     "notYou": "Bukan anda? Log masuk dengan akaun lain",
     "cafeTitle": "Log masuk ke kafe anda",
     "toPortal": "Pemilik? Pergi ke Portal Backend",
-    "toCafe": "Buka skrin kafe"
+    "toCafe": "Buka skrin kafe",
+    "alreadyTitle": "Anda sudah log masuk",
+    "noCafeYet": "Akaun ini belum ada kafe. Untuk buka kafe anda, log masuk dengan akaun yang digunakan untuk menyediakannya.",
+    "otherAccount": "Log masuk dengan akaun lain",
+    "continueCafe": "Teruskan ke skrin kafe",
+    "setUpCafe": "Sediakan kafe baharu dengan akaun ini"
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",

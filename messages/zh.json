@@ -247,7 +247,12 @@
     "notYou": "不是你？用另一个账号登录",
     "cafeTitle": "登录你的店",
     "toPortal": "店主？前往后台",
-    "toCafe": "改为打开店面屏幕"
+    "toCafe": "改为打开店面屏幕",
+    "alreadyTitle": "你已经登录了",
+    "noCafeYet": "这个账号还没有店。要打开你的店，请用当初设置店铺的账号登录。",
+    "otherAccount": "用另一个账号登录",
+    "continueCafe": "继续进入店面屏幕",
+    "setUpCafe": "用这个账号设置新店"
   },
   "onboarding": {
     "title": "设置您的生意",

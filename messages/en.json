@@ -247,7 +247,12 @@
     "notYou": "Not you? Log in with another account",
     "cafeTitle": "Log in to your café",
     "toPortal": "Owner? Go to the Backend Portal",
-    "toCafe": "Open the café screen instead"
+    "toCafe": "Open the café screen instead",
+    "alreadyTitle": "You're already logged in",
+    "noCafeYet": "This account has no café yet. To open your café, log in with the account you used to set it up.",
+    "otherAccount": "Log in with another account",
+    "continueCafe": "Continue to the café screen",
+    "setUpCafe": "Set up a new café with this account"
   },
   "onboarding": {
     "title": "Set up your business",

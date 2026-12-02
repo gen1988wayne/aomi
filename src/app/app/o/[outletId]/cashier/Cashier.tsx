@@ -17,7 +17,8 @@ import { useLocalStore } from "@/lib/local-store";
 import { applyOutbox, offlineRef, type OrderOp, type PayOp } from "@/modules/offline/outbox";
 import { useOnline, useOutbox, type Outcome, type Runner } from "@/modules/offline/useOutbox";
 import { priceCart } from "@/modules/ordering/ordering";
-import { usePrinter } from "@/modules/printing/usePrinter";
+import { printerName, usePrinter } from "@/modules/printing/usePrinter";
+import { PrinterLinkBanner } from "@/components/PrinterLinkBanner";
 import type { Line } from "@/modules/printing/layout";
 import { finishCall, pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
@@ -371,7 +372,9 @@ export function Cashier({
 
   const submitPay = useCallback((op: PayOp) => outbox.submit<BillRow>(op) as Promise<Outcome<BillRow>>, [outbox]);
 
-  const banner =
+  // USB printer lost by Chrome (unplugged, tablet slept): one-tap "Connect printer".
+  const printerBanner = printer.link.linked === false ? <PrinterLinkBanner link={printer.link} name={printerName(printer.settings)} /> : null;
+  const syncBanner =
     !online || outbox.pending || outbox.failed.length ? (
       <div role="status" className={`flex flex-col gap-1.5 rounded-xl p-3 text-sm ${online ? "bg-soft" : "bg-[color-mix(in_srgb,var(--warn)_16%,transparent)]"}`}>
         {!online ? <b>{t("offlineBanner")}</b> : null}
@@ -394,6 +397,13 @@ export function Cashier({
             </button>
           </span>
         ))}
+      </div>
+    ) : null;
+  const banner =
+    printerBanner || syncBanner ? (
+      <div className="flex flex-col gap-2">
+        {printerBanner}
+        {syncBanner}
       </div>
     ) : null;
 

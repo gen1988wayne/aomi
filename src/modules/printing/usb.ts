@@ -11,6 +11,22 @@ export async function choosePrinter(showAll = false): Promise<USBDevice> {
   return navigator.usb.requestDevice({ filters: showAll ? [] : [{ classCode: 7 }] });
 }
 
+/**
+ * Chrome on Android forgets a USB printer whenever it is unplugged, the tablet
+ * sleeps or Chrome restarts. Reconnecting shows the chooser with only the
+ * saved printer in it, so it's one tap. (Needs a tap: browsers never allow it silently.)
+ */
+export async function reconnectPrinter(saved?: { vendorId: number; productId: number } | null): Promise<USBDevice> {
+  return navigator.usb.requestDevice({ filters: saved ? [{ vendorId: saved.vendorId, productId: saved.productId }] : [{ classCode: 7 }] });
+}
+
+/** Is the saved printer usable right now (allowed and plugged in)? */
+export async function printerLinked(saved: { vendorId: number; productId: number; serialNumber?: string | null } | null): Promise<boolean> {
+  if (!usbSupported() || !saved) return false;
+  const devices = await navigator.usb.getDevices();
+  return devices.some((d) => d.vendorId === saved.vendorId && d.productId === saved.productId && (!saved.serialNumber || d.serialNumber === saved.serialNumber));
+}
+
 /** A printer this site was already allowed to use, matching the saved one if any. */
 export async function rememberedPrinter(saved?: { vendorId: number; productId: number; serialNumber?: string | null } | null): Promise<USBDevice | null> {
   if (!usbSupported()) return null;

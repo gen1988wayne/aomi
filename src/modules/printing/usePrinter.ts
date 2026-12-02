@@ -1,5 +1,5 @@
 "use client";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocalStore } from "@/lib/local-store";
 import { mediaUrl } from "@/modules/media/media";
 import type { CurrencyCode } from "@/modules/money";
@@ -8,7 +8,7 @@ import { sendEpson } from "./epson";
 import { sendRawbt } from "./rawbt";
 import { receiptLines, type Line, type ReceiptDocLike, type ReceiptInfoLike, type ReceiptLabels } from "./layout";
 import { renderReceipt } from "./render";
-import { choosePrinter, markNoPrinter, rememberedPrinter, sendToPrinter, setPrinterProblem, usbProblem, usbSupported } from "./usb";
+import { choosePrinter, markNoPrinter, printerLinked, reconnectPrinter, rememberedPrinter, sendToPrinter, setPrinterProblem, usbProblem, usbSupported } from "./usb";
 
 /** Printer settings belong to this device (each tablet has its own printer). */
 export type PrinterSettings = {
@@ -148,5 +148,49 @@ export function usePrinter(storageKey = "aomi:printer") {
     [setSettings],
   );
 
-  return { settings, setSettings, connect, forget, useNetwork, printReceipt, printLines, openDrawer, send, usbSupported, usbProblem };
+  return { settings, setSettings, connect, forget, link: useUsbLink(settings, setSettings), useNetwork, printReceipt, printLines, openDrawer, send, usbSupported, usbProblem };
+}
+
+/**
+ * Live "is the USB printer connected?" for the cashier and kitchen screens,
+ * re-checked when the tablet wakes, the cable is plugged in or pulled out.
+ * `reconnect` is the one-tap fix (must be called from a tap).
+ */
+function useUsbLink(settings: PrinterSettings, setSettings: (f: (s: PrinterSettings) => PrinterSettings) => void) {
+  const [linked, setLinked] = useState<boolean | null>(null);
+  const saved = settings.mode === "usb" ? settings.device : null;
+  const key = saved ? `${saved.vendorId}:${saved.productId}:${saved.serialNumber ?? ""}` : "";
+  useEffect(() => {
+    if (!key || !usbSupported()) return;
+    const [vendorId, productId, serial] = key.split(":");
+    const want = { vendorId: Number(vendorId), productId: Number(productId), serialNumber: serial || null };
+    let alive = true;
+    const check = () => void printerLinked(want).then((ok) => alive && setLinked(ok)).catch(() => {});
+    check();
+    const onVisible = () => document.visibilityState === "visible" && check();
+    navigator.usb.addEventListener("connect", check);
+    navigator.usb.addEventListener("disconnect", check);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", check);
+    return () => {
+      alive = false;
+      navigator.usb.removeEventListener("connect", check);
+      navigator.usb.removeEventListener("disconnect", check);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", check);
+    };
+  }, [key]);
+
+  const reconnect = useCallback(async () => {
+    const d = await reconnectPrinter(saved);
+    setSettings((s) => ({
+      ...s,
+      mode: "usb",
+      device: { vendorId: d.vendorId, productId: d.productId, serialNumber: d.serialNumber ?? null, name: s.device?.name ?? ([d.manufacturerName, d.productName].filter(Boolean).join(" ") || "USB printer") },
+    }));
+    setLinked(true);
+  }, [saved, setSettings]);
+
+  /** true = ready, false = needs "Connect printer", null = not a USB printer (or not checked yet). */
+  return { linked: key ? linked : null, reconnect };
 }

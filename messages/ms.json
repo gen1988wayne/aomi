@@ -1140,7 +1140,7 @@
     "paymentTitle": "Bayaran · {table}",
     "orderedItems": "Item dipesan",
     "printerProblem": {
-      "noPrinter": "Tablet ini tidak menjumpai pencetak USB. Pastikan kabel dipasang dan pencetak dihidupkan. Jika masih tidak mencetak, pergi ke Tetapan → Pencetak dan tekan Sambung pencetak USB sekali lagi.",
+      "noPrinter": "Tablet ini tidak menjumpai pencetak USB. Pastikan kabel dipasang dan pencetak dihidupkan, kemudian tekan Sambung pencetak di atas skrin juruwang.",
       "busy": "Pencetak sedang digunakan oleh tab atau aplikasi AOMI lain. Tutup tab AOMI lain di tablet ini (biar satu sahaja) dan cuba lagi.",
       "noAnswer": "Pencetak USB tidak menjawab. Pastikan pencetak dihidupkan, ada kertas dan penutup ditutup, kemudian cuba lagi."
     },
@@ -3082,5 +3082,12 @@
       "failed": "Gagal log masuk. Sila cuba lagi.",
       "wrong": "PIN salah."
     }
+  },
+  "printerLink": {
+    "title": "Pencetak tidak bersambung",
+    "hint": "Tablet kehilangan {name} (tablet tidur, atau kabel tercabut). Tekan Sambung pencetak, pilih dalam senarai dan tekan Sambung.",
+    "connect": "Sambung pencetak",
+    "failed": "Belum bersambung. Pastikan pencetak hidup dan kabel dipasang, kemudian tekan Sambung pencetak lagi.",
+    "ready": "{name} sedia."
   }
 }

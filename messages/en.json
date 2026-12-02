@@ -1140,7 +1140,7 @@
     "paymentTitle": "Payment · {table}",
     "orderedItems": "Items ordered",
     "printerProblem": {
-      "noPrinter": "This tablet can't find the USB printer. Check the cable is plugged in and the printer is on. If it still doesn't print, go to Settings → Printer and tap Connect USB printer again.",
+      "noPrinter": "This tablet can't find the USB printer. Check the cable is plugged in and the printer is on, then tap Connect printer at the top of the cashier screen.",
       "busy": "The printer is being used by another AOMI tab or app. Close other AOMI tabs on this tablet (keep only one open) and try again.",
       "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
     },
@@ -3082,5 +3082,12 @@
       "failed": "Couldn't sign in. Please try again.",
       "wrong": "Wrong PIN."
     }
+  },
+  "printerLink": {
+    "title": "Printer not connected",
+    "hint": "The tablet lost {name} (it slept, or the cable was unplugged). Tap Connect printer, choose it in the list and tap Connect.",
+    "connect": "Connect printer",
+    "failed": "Not connected. Check the printer is on and the cable is plugged in, then tap Connect printer again.",
+    "ready": "{name} is ready."
   }
 }

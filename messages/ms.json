@@ -9,7 +9,7 @@
     "cancel": "Batal",
     "save": "Simpan",
     "helpCentre": "Bantuan",
-    "demoBanner": "Kafe demo: dikongsi dan diset semula setiap hari. Ahli contoh guna PIN {pin}.",
+    "demoBanner": "Kafe demo: dikongsi dan ditetapkan semula setiap hari. Ahli contoh, PIN pengurus dan Portal Backend (ID demo) semuanya guna PIN {pin}.",
     "demoSignup": "Cipta kafe percuma anda →"
   },
   "home": {
@@ -219,7 +219,7 @@
     "haveAccount": "Sudah ada akaun?",
     "checkEmail": "Semak e-mel anda dan tekan pautan untuk mengesahkan akaun anda.",
     "errors": {
-      "invalid": "Nombor telefon atau kata laluan salah.",
+      "invalid": "E-mel atau kata laluan salah.",
       "emailInvalid": "Sila masukkan e-mel yang sah.",
       "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
       "generic": "Ada masalah. Sila cuba lagi.",
@@ -233,18 +233,8 @@
     },
     "portalName": "Portal Backend AOMI",
     "name": "Nama anda",
-    "phone": "Nombor telefon",
-    "phoneOrEmail": "Nombor telefon atau e-mel",
-    "phoneOrEmailHint": "Guna nombor telefon atau e-mel yang anda daftar.",
-    "emailOptional": "E-mel (pilihan)",
-    "emailOptionalHint": "Hanya digunakan jika anda lupa kata laluan.",
     "remembered": "Anda kekal log masuk pada peranti ini.",
-    "unlockTitle": "Hai {name} 👋",
-    "unlockWhy": "Portal Backend menyimpan tetapan penting anda (staf, cukai, bayaran). Untuk keselamatan, taip kata laluan sekali pada peranti ini. Selepas itu ia terus dibuka.",
     "signedInAs": "Log masuk sebagai",
-    "unlock": "Buka Portal Backend",
-    "unlockOnce": "Hanya diminta sekali pada peranti ini. Staf pada tablet kafe tidak akan nampak ini.",
-    "notYou": "Bukan anda? Log masuk dengan akaun lain",
     "cafeTitle": "Log masuk ke kafe anda",
     "toPortal": "Pemilik? Pergi ke Portal Backend",
     "toCafe": "Buka skrin kafe",
@@ -252,7 +242,9 @@
     "noCafeYet": "Akaun ini belum ada kafe. Untuk buka kafe anda, log masuk dengan akaun yang digunakan untuk menyediakannya.",
     "otherAccount": "Log masuk dengan akaun lain",
     "continueCafe": "Teruskan ke skrin kafe",
-    "setUpCafe": "Sediakan kafe baharu dengan akaun ini"
+    "setUpCafe": "Sediakan kafe baharu dengan akaun ini",
+    "businessEmail": "E-mel perniagaan",
+    "portalStep": "Seterusnya anda akan masukkan ID dan PIN pemilik atau pengurus."
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",
@@ -336,8 +328,7 @@
     "today": "Jualan hari ini",
     "todayTitle": "Jualan hari ini di telefon anda",
     "portal": "Portal Backend",
-    "portalTitle": "Tetapan pemilik: staf, cukai, ciri",
-    "switchStaff": "Tukar staf"
+    "portalTitle": "Tetapan pemilik: staf, cukai, ciri"
   },
   "help": {
     "centreTitle": "Pusat Bantuan",
@@ -495,12 +486,12 @@
         "s4": "Tambah cara sendiri (cth. ShopeePay, Boost, Pindahan bank). Anda boleh padam yang anda tambah."
       },
       "staff": {
-        "title": "Staf, PIN dan tablet kafe",
-        "summary": "Semua orang log masuk pada tablet kafe dengan PIN sendiri.",
-        "s1": "Portal Backend → Staf: tekan + Tambah staf, taip nama, pilih peranan dan beri PIN 4–6 digit (setiap orang PIN berbeza). Beri diri anda PIN juga.",
-        "s2": "Portal Backend → Tablet kafe: tambah setiap tablet kaunter atau dapur, kemudian buka pautan atau imbas kod QR pada tablet itu sekali.",
-        "s3": "Pada tablet, staf tekan nama dan taip PIN. Tekan 🔒 Tukar staf apabila orang seterusnya mula. Juruwang perlukan PIN pengurus untuk buang item, batal pesanan dan batalkan resit.",
-        "s4": "Ada yang berhenti? Buang mereka di Staf. PIN mereka tidak lagi berfungsi; jualan lama kekal dalam laporan."
+        "title": "Log masuk, ID staf dan PIN",
+        "summary": "E-mel perniagaan pada skrin kafe; ID + PIN untuk Portal Backend.",
+        "s1": "Tablet kafe log masuk sekali dengan e-mel dan kata laluan perniagaan. Skrin kafe terus dibuka.",
+        "s2": "Tekan Portal Backend. Kali pertama, buat ID Pemilik dan PIN. Pada telefon anda: log masuk dengan e-mel perniagaan sekali, kemudian ID + PIN.",
+        "s3": "Portal Backend → Staf: tambah setiap orang dengan nama, ID staf, peranan dan PIN. Pengurus boleh membuka Portal Backend (bukan Staf atau Pelan) dan PIN mereka meluluskan pembatalan.",
+        "s4": "Ada yang berhenti? Buang mereka di Staf. ID dan PIN tidak lagi berfungsi; jualan lama kekal dalam laporan."
       },
       "features": {
         "title": "Hidupkan atau matikan ciri",
@@ -520,8 +511,8 @@
       "settings": {
         "title": "Portal Backend dan tetapan kafe",
         "summary": "Tetapan pemilik di Portal Backend; skrin kafe simpan tetapan harian.",
-        "s1": "Portal Backend (log masuk dengan nombor telefon): butiran perniagaan, cukai, kaedah bayaran, ciri, staf, tablet kafe, jenama, pelan dan laporan.",
-        "s2": "Skrin kafe → Tetapan: pencetak, paparan Siang/Gelap dan PIN anda sendiri.",
+        "s1": "Portal Backend (ID + PIN): butiran perniagaan, cukai, kaedah bayaran, menu & foto, ciri, staf, jenama, pelan dan laporan.",
+        "s2": "Skrin kafe → Tetapan: pencetak dan paparan Siang/Gelap.",
         "s3": "Tekan ? pada mana-mana bahagian untuk bantuan."
       },
       "members": {
@@ -1095,7 +1086,7 @@
       "pinWrong": "PIN salah. Sila cuba lagi.",
       "pinRequired": "PIN pengurus diperlukan untuk ini.",
       "pinLocked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit.",
-      "noManagerPin": "Belum ada PIN pengurus. Minta pemilik tetapkan dalam Tetapan → PIN pengurus.",
+      "noManagerPin": "Belum ada PIN pengurus. Pemilik tetapkan PIN di Portal Backend → Staf.",
       "shiftOpen": "Syif sudah dibuka di cawangan ini.",
       "shiftClosed": "Syif ini sudah ditutup.",
       "amount": "Sila masukkan jumlah yang sah.",
@@ -1227,8 +1218,7 @@
       "loyalty": "Kesetiaan",
       "pickup": "Ambil sendiri",
       "scanner": "Pengimbas telefon",
-      "feedback": "Maklum balas",
-      "tablets": "Tablet kafe"
+      "feedback": "Maklum balas"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1526,7 +1516,7 @@
       "title": "Kakitangan",
       "add": "Tambah kakitangan",
       "addButton": "Tambah",
-      "hint": "Tambah semua pekerja dengan nama dan PIN. Mereka log masuk pada tablet kafe dengan tekan nama dan taip PIN. Juruwang dan pelayan perlukan PIN pengurus untuk buang item, batal pesanan atau batalkan resit.",
+      "hint": "Beri setiap orang ID dan PIN. Pemilik dan pengurus membuka Portal Backend dengan ID + PIN, dan PIN mereka meluluskan pembatalan di juruwang.",
       "you": "anda",
       "allOutlets": "Semua cawangan",
       "roleFor": "Peranan untuk {name}",
@@ -1545,7 +1535,7 @@
       "newPassword": "Kata laluan baru",
       "role": "Peranan",
       "outlets": "Cawangan yang boleh digunakan",
-      "added": "{name} ditambah. Mereka boleh log masuk pada tablet kafe dengan PIN.",
+      "added": "{name} ditambah.",
       "passwordReset": "Kata laluan ditukar untuk {name}.",
       "removed": "{name} dibuang.",
       "resetTitle": "Kata laluan baru untuk {name}",
@@ -1554,7 +1544,7 @@
       "removeBodyLogin": "Mereka hilang akses, dan log masuk yang anda cipta untuk mereka dimatikan. Pesanan lepas mereka kekal dalam rekod anda.",
       "rolesTitle": "Apa yang setiap peranan boleh buat",
       "roleInfo": {
-        "manager": "semua kecuali kakitangan dan bil langganan. PIN mereka boleh meluluskan pembatalan.",
+        "manager": "semua dalam Portal Backend kecuali Staf dan Pelan. PIN mereka meluluskan pembatalan.",
         "cashier": "ambil pesanan dan bayaran. Membuang item, membatal dan membatalkan resit perlukan PIN pengurus.",
         "kitchen": "hanya nampak skrin dapur.",
         "waiter": "ambil pesanan di meja dan tandakan item habis."
@@ -1571,18 +1561,23 @@
         "ownAccount": "Orang ini log masuk dengan akaun sendiri, jadi hanya mereka boleh menukar kata laluannya.",
         "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan.",
         "pinFormat": "Guna 4 hingga 6 digit.",
-        "pinTaken": "PIN ini sudah digunakan orang lain. Pilih yang lain."
+        "pinTaken": "PIN ini sudah digunakan orang lain. Pilih yang lain.",
+        "codeFormat": "Guna 2–20 huruf atau nombor (. _ - dibenarkan).",
+        "codeTaken": "Seseorang dalam pasukan anda sudah guna ID ini."
       },
       "pin": "PIN (4–6 digit)",
       "pinHint": "Mereka taip ini pada tablet kafe. Setiap orang perlu PIN berbeza.",
       "pinSet": "PIN ditetapkan",
       "pinNone": "Tiada PIN",
-      "pinTitle": "PIN untuk {name}",
       "newPin": "PIN baharu (4–6 digit)",
-      "pinClear": "Buang PIN",
-      "pinSaved": "PIN disimpan untuk {name}.",
-      "pinCleared": "PIN dibuang untuk {name}.",
-      "pinOnly": "Log masuk PIN"
+      "staffId": "ID staf",
+      "staffIdPh": "cth. ali",
+      "staffIdHint": "2–20 huruf atau nombor. Pengurus gunakannya untuk membuka Portal Backend.",
+      "noId": "Tiada ID",
+      "loginTitle": "ID dan PIN untuk {name}",
+      "newPinOptional": "PIN baharu (biarkan kosong untuk kekalkan)",
+      "loginSaved": "ID dan PIN disimpan untuk {name}.",
+      "pinOnly": "Log masuk ID staf"
     },
     "features": {
       "title": "Ciri",
@@ -1873,39 +1868,6 @@
       "owner": "Cukai, kaedah bayaran, staf, ciri, jenama dan pelan anda ditetapkan di Portal Backend (log masuk dengan nombor telefon).",
       "staff": "Cukai, bayaran, staf dan ciri ditetapkan oleh pemilik di Portal Backend AOMI.",
       "open": "Buka Portal Backend"
-    },
-    "tablets": {
-      "title": "Tablet kafe",
-      "hint": "Pasangkan setiap tablet kaunter atau dapur sekali sahaja. Selepas itu, staf log masuk dengan tekan nama dan taip PIN. Tiada kata laluan pada tablet, dan Portal Backend kekal berkunci.",
-      "how1": "Taip nama (cth. iPad Kaunter) dan tekan Tambah tablet.",
-      "how2": "Pada tablet itu, buka pautan atau imbas kod QR (atau tekan \"Guna peranti ini\" jika anda sedang menggunakannya).",
-      "how3": "Beri setiap staf PIN di Staf. Mereka tekan nama pada tablet dan taip PIN.",
-      "noPins": "Belum ada sesiapa yang ada PIN. Tetapkan PIN di Staf (termasuk anda), jika tidak tiada siapa boleh log masuk pada tablet.",
-      "name": "Nama tablet",
-      "namePh": "cth. iPad Kaunter",
-      "add": "Tambah tablet",
-      "added": "Tablet ditambah. Buka pautannya pada tablet.",
-      "lastUsed": "Log masuk terakhir {when}",
-      "notUsed": "Belum digunakan",
-      "showLink": "Tunjuk pautan & QR",
-      "hideLink": "Sembunyi pautan",
-      "useHere": "Guna peranti ini",
-      "paired": "Peranti ini kini tablet kafe.",
-      "remove": "Buang",
-      "removeConfirm": "Ya, buang",
-      "removed": "Tablet dibuang. Pautannya tidak lagi berfungsi.",
-      "qr": "QR pasangan untuk {name}",
-      "pairHint": "Imbas dengan kamera tablet, atau buka pautan ini dalam pelayarnya:",
-      "copy": "Salin pautan",
-      "copied": "Disalin",
-      "keepPrivate": "Rahsiakan pautan ini: sesiapa yang ada boleh membuka skrin log masuk staf anda (masih perlukan PIN).",
-      "errors": {
-        "notAllowed": "Sila log masuk semula ke Portal Backend.",
-        "invalid": "Sila taip nama (sehingga 20 tablet).",
-        "failed": "Gagal disimpan. Sila cuba lagi.",
-        "pinFormat": "Guna 4 hingga 6 digit.",
-        "pinTaken": "PIN ini sudah digunakan orang lain. Pilih yang lain."
-      }
     }
   },
   "reports": {
@@ -3010,14 +2972,15 @@
     "nav": {
       "home": "Utama",
       "today": "Jualan hari ini",
-      "account": "Akaun saya"
+      "account": "Log masuk"
     },
     "group": {
       "business": "Perniagaan",
       "features": "Ciri",
       "people": "Orang",
       "brand": "Rupa & pelan",
-      "numbers": "Angka"
+      "numbers": "Angka",
+      "menu": "Menu"
     },
     "item": {
       "business": "Butiran perniagaan",
@@ -3032,7 +2995,7 @@
       "branding": "Jenama & bahasa",
       "plan": "Pelan & tambahan",
       "reports": "Laporan jualan",
-      "tablets": "Tablet kafe"
+      "menu": "Menu & foto"
     },
     "tile": {
       "features": "Hidupkan atau matikan ciri",
@@ -3042,63 +3005,38 @@
       "business": "Nama, alamat, resit",
       "branding": "Logo, warna, bahasa",
       "reports": "Jualan, eksport, perakaunan",
-      "plan": "Pelan dan tambahan anda"
+      "plan": "Pelan dan tambahan anda",
+      "menu": "Item, harga, foto, habis"
     },
     "cafe": {
       "choose": "Pilih cawangan",
       "portal": "Portal Backend"
     },
     "account": {
-      "title": "Akaun saya",
-      "lead": "Log masuk Portal Backend anda. Rahsiakan kata laluan: staf guna PIN sendiri di skrin kafe.",
-      "nameTitle": "Nama anda",
-      "name": "Nama",
-      "save": "Simpan",
-      "saved": "Disimpan.",
-      "phoneTitle": "Nombor telefon log masuk",
-      "phoneHint": "Anda log masuk ke Portal Backend dengan nombor ini.",
-      "phoneMissing": "Tambah nombor telefon supaya boleh log masuk dengannya lain kali.",
-      "phone": "Nombor telefon",
+      "title": "Log masuk",
+      "lead": "Cara pasukan anda masuk.",
+      "businessLogin": "Log masuk perniagaan (skrin kafe)",
+      "email": "E-mel",
+      "businessLoginHint": "Guna e-mel dan kata laluan ini untuk log masuk pada tablet kafe dan telefon anda (sekali setiap peranti).",
+      "portalLogin": "ID Portal Backend",
+      "youAre": "Anda membuka portal sebagai {name}.",
+      "portalLoginHint": "ID dan PIN pemilik dan pengurus diurus di Staf.",
+      "openStaff": "Buka Staf",
+      "passwordTitle": "Tukar kata laluan perniagaan",
+      "passwordLead": "Peranti yang sudah log masuk terus berfungsi; peranti baharu perlu kata laluan baharu.",
       "currentPassword": "Kata laluan semasa",
-      "savePhone": "Simpan nombor telefon",
-      "emailNote": "Anda masih boleh log masuk dengan {email}.",
-      "passwordTitle": "Tukar kata laluan",
       "newPassword": "Kata laluan baharu",
       "passwordHint": "Sekurang-kurangnya 8 aksara",
       "savePassword": "Tukar kata laluan",
+      "saved": "Disimpan.",
       "errors": {
-        "notAllowed": "Sila log masuk semula ke Portal Backend.",
-        "nameRequired": "Sila masukkan nama anda.",
-        "phoneInvalid": "Sila masukkan nombor telefon yang sah, cth. 012-345 6789.",
-        "phoneTaken": "Nombor telefon ini sudah digunakan akaun AOMI lain.",
+        "notAllowed": "Hanya pemilik boleh menukar ini. Buka portal dengan ID Pemilik.",
         "wrongPassword": "Kata laluan salah.",
         "weakPassword": "Kata laluan mesti sekurang-kurangnya 8 aksara (dan berbeza daripada yang lama).",
         "failed": "Gagal disimpan. Sila cuba lagi."
       }
-    }
-  },
-  "cafe": {
-    "notPairedTitle": "Peranti ini belum menjadi tablet kafe",
-    "badLinkTitle": "Pautan pasangan ini tidak lagi berfungsi",
-    "notPairedBody": "Pemilik: di Portal Backend AOMI, buka Tablet kafe, tambah tablet ini dan buka pautannya (atau imbas kod QR) pada peranti ini. Staf kemudian log masuk di sini dengan PIN mereka.",
-    "ownerLogin": "Log masuk pemilik",
-    "ownerHint": "Tetapan pemilik ada di Portal Backend.",
-    "whoAreYou": "Siapa yang bertugas?",
-    "back": "Kembali",
-    "hello": "Hai {name}",
-    "typePin": "Taip PIN anda",
-    "pinLabel": "PIN",
-    "delete": "Padam",
-    "signIn": "OK",
-    "wrong": "PIN salah. Tinggal {left} cubaan.",
-    "noStaffTitle": "Belum ada PIN staf",
-    "noStaffBody": "Pemilik: di Portal Backend → Staf, beri setiap orang PIN (termasuk anda). Mereka akan muncul di sini.",
-    "errors": {
-      "notPaired": "Tablet ini telah dibuang. Minta pemilik memasangkannya semula.",
-      "locked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit atau tanya pemilik.",
-      "failed": "Gagal log masuk. Sila cuba lagi.",
-      "wrong": "PIN salah."
-    }
+    },
+    "lock": "Kunci"
   },
   "printerLink": {
     "title": "Pencetak tidak bersambung",
@@ -3106,5 +3044,40 @@
     "connect": "Sambung pencetak",
     "failed": "Belum bersambung. Pastikan pencetak hidup dan kabel dipasang, kemudian tekan Sambung pencetak lagi.",
     "ready": "{name} sedia."
+  },
+  "unlock": {
+    "portal": "Portal Backend",
+    "title": "Masukkan ID dan PIN anda",
+    "lead": "Pemilik dan pengurus membuka Portal Backend dengan ID dan PIN sendiri.",
+    "id": "ID anda",
+    "pin": "PIN",
+    "open": "Buka Portal Backend",
+    "who": "Hanya pemilik dan pengurus boleh membuka Portal Backend. Tanya pemilik jika anda lupa ID atau PIN.",
+    "cafeLogin": "Log masuk perniagaan:",
+    "otherAccount": "Log masuk dengan akaun lain",
+    "wrongLeft": "ID atau PIN salah. Tinggal {left} cubaan.",
+    "demoHint": "Kafe demo: ID demo, PIN 1234",
+    "createTitle": "Buat ID Pemilik dan PIN anda",
+    "createLead": "Kali pertama di Portal Backend untuk {business}. Pilih ID Pemilik dan PIN. Anda akan gunakannya untuk membuka portal, pada peranti ini atau telefon anda sendiri.",
+    "yourName": "Nama anda",
+    "ownerId": "ID Pemilik",
+    "ownerIdPh": "cth. heiya.boss",
+    "idHint": "2–20 huruf atau nombor (boleh guna . _ -). Mudah diingat.",
+    "newPin": "PIN (4–6 digit)",
+    "pinAgain": "Taip PIN sekali lagi",
+    "pinHint": "Jangan kongsi dengan staf. PIN anda juga meluluskan pembatalan di juruwang.",
+    "create": "Simpan dan buka Portal Backend",
+    "errors": {
+      "wrong": "ID atau PIN salah.",
+      "locked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit.",
+      "noAccess": "ID ini tidak boleh membuka Portal Backend. Hanya pemilik dan pengurus boleh.",
+      "login": "Sila log masuk dengan e-mel perniagaan dahulu.",
+      "mismatch": "Dua PIN itu berbeza.",
+      "codeFormat": "Guna 2–20 huruf atau nombor (. _ - dibenarkan).",
+      "codeTaken": "Seseorang dalam pasukan anda sudah guna ID ini.",
+      "pinFormat": "Guna 4 hingga 6 digit.",
+      "pinTaken": "Seseorang dalam pasukan anda sudah guna PIN ini. Pilih yang lain.",
+      "failed": "Gagal disimpan. Sila cuba lagi."
+    }
   }
 }

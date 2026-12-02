@@ -2,28 +2,31 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { isCrewOnlyEmail } from "@/modules/admin/roles";
 import { getCurrentUser, listMyBusinesses, type BusinessSummary } from "@/modules/tenancy/data";
-import { hasPortalSession } from "./portal";
+import { readPortalSession, type PortalSession } from "./portal";
 
 /**
- * Backend Portal pages: owners only, logged in with their password on this
- * device (a café tablet signed in with a PIN is sent to the portal login).
- * Staff are sent to the café screen; people without a business to onboarding.
+ * Backend Portal pages: the browser must be logged in with the business email
+ * (else the login), and opened with an owner's or manager's ID + PIN (else the
+ * "Enter your ID and PIN" page). Managers can't open owner-only pages.
  */
-export async function requirePortal(path: string): Promise<{ userId: string; email: string | null; businesses: BusinessSummary[] }> {
+export async function requirePortal(path: string, opts: { ownerOnly?: boolean } = {}): Promise<{ userId: string; email: string | null; businesses: BusinessSummary[]; portal: PortalSession }> {
   const user = await getCurrentUser();
-  const login = `/login?next=${encodeURIComponent(path)}`;
-  if (!user) redirect(login);
+  if (!user) redirect(`/login?next=${encodeURIComponent(path)}`);
   if (isCrewOnlyEmail(user.email)) redirect("/crew");
   const businesses = await listMyBusinesses(user.id);
   if (businesses.length === 0) redirect("/onboarding");
-  const owned = businesses.filter((b) => b.role === "owner");
-  if (owned.length === 0) redirect("/app");
-  if (!(await hasPortalSession(user.id))) redirect(`${login}&again=1`);
-  return { userId: user.id, email: user.email, businesses: owned };
+  const portal = await readPortalSession(user.id);
+  const business = portal && businesses.find((b) => b.id === portal.businessId);
+  if (!portal || !business) redirect(`/portal/unlock?next=${encodeURIComponent(path)}`);
+  if (opts.ownerOnly && portal.role !== "owner") redirect("/portal");
+  return { userId: user.id, email: user.email, businesses: [business], portal };
 }
 
-/** For portal server actions: the owner's user id when this is a password-login portal session, else null. */
-export async function portalUser(): Promise<string | null> {
+/** For portal server actions: the portal session if it is for this business (and owner, when asked). */
+export async function portalFor(businessId: string, ownerOnly = false): Promise<PortalSession | null> {
   const user = await getCurrentUser();
-  return user && (await hasPortalSession(user.id)) ? user.id : null;
+  if (!user) return null;
+  const p = await readPortalSession(user.id);
+  if (!p || p.businessId !== businessId || (ownerOnly && p.role !== "owner")) return null;
+  return p;
 }

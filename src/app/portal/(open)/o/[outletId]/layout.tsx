@@ -11,9 +11,11 @@ import { PortalNav, type NavGroup } from "./PortalNav";
 /** Portal pages for one outlet: side menu of owner settings + reports, and a way back to the café screen. */
 export default async function PortalOutletLayout({ children, params }: LayoutProps<"/portal/o/[outletId]">) {
   const { outletId } = await params;
-  const { businesses } = await requirePortal(`/portal/o/${outletId}/settings`);
+  const { businesses, portal } = await requirePortal(`/portal/o/${outletId}/settings`);
   const ctx = await getOutletContext(outletId);
-  if (ctx.role !== "owner") redirect(`/app/o/${outletId}`);
+  // The portal was opened for another business: ask for an ID + PIN of this one.
+  if (ctx.business.id !== portal.businessId) redirect(`/portal/unlock?next=/portal/o/${outletId}/settings`);
+  const isOwner = portal.role === "owner";
   const t = await getTranslations("portal");
   const { data: fo } = await (await createClient())!.from("outlets").select("features").eq("id", outletId).maybeSingle();
   const f = readFeatures(fo?.features);
@@ -30,8 +32,9 @@ export default async function PortalOutletLayout({ children, params }: LayoutPro
         ...(f.phoneScanner ? [{ key: "scanner", icon: "📱", href: st("scanner") }] : []),
       ],
     },
-    { group: "people", items: [...(ctx.business.isDemo ? [] : [{ key: "staff", icon: "👥", href: st("staff") }]), { key: "tablets", icon: "📲", href: st("tablets") }] },
-    { group: "brand", items: [{ key: "branding", icon: "🎨", href: st("branding") }, { key: "plan", icon: "💎", href: st("plan") }] },
+    { group: "menu", items: [{ key: "menu", icon: "📋", href: `/portal/o/${outletId}/menu` }] },
+    { group: "people", items: isOwner && !ctx.business.isDemo ? [{ key: "staff", icon: "👥", href: st("staff") }] : [] },
+    { group: "brand", items: [{ key: "branding", icon: "🎨", href: st("branding") }, ...(isOwner ? [{ key: "plan", icon: "💎", href: st("plan") }] : [])] },
     { group: "numbers", items: [{ key: "reports", icon: "📊", href: `/portal/o/${outletId}/reports` }] },
   ].filter((g) => g.items.length);
   const allOutlets = businesses.flatMap((b) => b.outlets.map((o) => ({ ...o, business: b.name })));

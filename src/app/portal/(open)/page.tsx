@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { SetupChecklist } from "@/components/SetupChecklist";
 import { TellAomi } from "@/components/TellAomi";
-import { isPhoneOnlyEmail } from "@/modules/accounts/phone";
 import { requirePortal } from "@/modules/accounts/portal-access";
 import type { PortalSection } from "@/modules/portal/links";
 import { mediaUrl } from "@/modules/media/media";
@@ -13,6 +12,7 @@ import { loadSetupFacts } from "@/modules/setup/data";
 import { loadToday, type TodayOutlet } from "@/modules/today/data";
 
 const PORTAL_TILES: { key: string; icon: string; section?: PortalSection }[] = [
+  { key: "menu", icon: "📋" },
   { key: "features", icon: "🎛", section: "features" },
   { key: "staff", icon: "👥", section: "staff" },
   { key: "taxes", icon: "🧮", section: "taxes" },
@@ -25,8 +25,9 @@ const PORTAL_TILES: { key: string; icon: string; section?: PortalSection }[] = [
 
 /** Backend Portal home: the owner's outlets, today's numbers, and the settings that run the business. */
 export default async function PortalHome() {
-  const { userId, email, businesses } = await requirePortal("/portal");
-  const user = { id: userId, email: isPhoneOnlyEmail(email) ? "" : email };
+  const { userId, email, businesses, portal } = await requirePortal("/portal");
+  const ownerOnly = new Set(["staff", "plan"]);
+  const user = { id: userId, email };
 
   const db = (await createClient())!;
   const outletIds = businesses.flatMap((b) => b.outlets.map((o) => o.id));
@@ -42,7 +43,7 @@ export default async function PortalHome() {
   ]);
   const brand = new Map((brands.data ?? []).map((o) => [o.id, o as { id: string; brand_color: string; logo_path: string | null }]));
   const todayBy = new Map<string, TodayOutlet>(today.flatMap((b) => b.outlets.map((o) => [o.id, o] as const)));
-  const name = (profile.data?.display_name as string | undefined)?.trim() || (user.email ?? "").split("@")[0];
+  const name = portal.name || (profile.data?.display_name as string | undefined)?.trim() || (user.email ?? "").split("@")[0];
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kuala_Lumpur" }).format(new Date()));
   const greeting = t(hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening", { name });
 
@@ -118,10 +119,10 @@ export default async function PortalHome() {
                       </Link>
                     </div>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-                      {PORTAL_TILES.filter((k) => k.key !== "staff" || !b.isDemo).map((k) => (
+                      {PORTAL_TILES.filter((k) => (k.key !== "staff" || !b.isDemo) && (portal.role === "owner" || !ownerOnly.has(k.key))).map((k) => (
                         <Link
                           key={k.key}
-                          href={k.section ? `/portal/o/${o.id}/settings?s=${k.section}` : `/portal/o/${o.id}/reports`}
+                          href={k.section ? `/portal/o/${o.id}/settings?s=${k.section}` : `/portal/o/${o.id}/${k.key}`}
                           className="flex items-start gap-2.5 rounded-xl border border-line bg-bg p-3 transition-colors hover:border-[var(--brand)] hover:bg-[color-mix(in_srgb,var(--brand)_6%,transparent)]"
                           data-testid={`tile-${k.key}`}
                         >

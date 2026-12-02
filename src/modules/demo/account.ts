@@ -1,5 +1,6 @@
 import "server-only";
-import { createHmac } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
+import { pinDigest } from "@/modules/cafe/pin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
 import { DEMO_PAY_QR, demoMenuPayload } from "./menu";
@@ -8,6 +9,8 @@ import { DEMO_PAY_QR, demoMenuPayload } from "./menu";
 export const DEMO_EMAIL = "demo@aomi-demo.my";
 /** PIN of the sample members (shown in the demo banner so visitors can try logging in). */
 export const DEMO_MEMBER_PIN = "1234";
+/** ID for the demo Backend Portal (PIN: DEMO_MEMBER_PIN). */
+export const DEMO_PORTAL_ID = "demo";
 
 export const isDemoEmail = (email: string | null | undefined) => (email ?? "").toLowerCase() === DEMO_EMAIL;
 
@@ -50,6 +53,9 @@ export async function prepareDemo(): Promise<string> {
   // Self pickup is on in the demo, with a sample QR (rebuilt with the cafe each day).
   const { data: biz } = await admin.from("outlets").select("business_id").eq("id", outletId).single();
   if (biz) {
+    // Visitors open the demo Backend Portal (and approve voids) with ID "demo", PIN 1234.
+    const salt = randomBytes(16).toString("hex");
+    await admin.from("business_members").update({ staff_code: DEMO_PORTAL_ID, pin_salt: salt, pin_hash: pinDigest(salt, DEMO_MEMBER_PIN) }).eq("business_id", biz.business_id).eq("user_id", owner);
     await admin
       .from("pickup_settings")
       .upsert({ outlet_id: outletId, business_id: biz.business_id, enabled: true, pay_qr_path: DEMO_PAY_QR, pay_note: "Demo only · do not pay" }, { onConflict: "outlet_id", ignoreDuplicates: true });

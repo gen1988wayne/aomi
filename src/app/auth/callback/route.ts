@@ -1,4 +1,3 @@
-import { startPortalSession } from "@/modules/accounts/portal";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/safe-next";
@@ -7,12 +6,11 @@ import { safeNextPath } from "@/lib/safe-next";
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const code = url.searchParams.get("code");
-  const next = safeNextPath(url.searchParams.get("next"), "/portal");
+  const next = safeNextPath(url.searchParams.get("next"), "/app");
   const supabase = await createClient();
   if (code && supabase) {
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      if (data.user) await startPortalSession(data.user.id);
       return NextResponse.redirect(new URL(next, url.origin));
     }
   }

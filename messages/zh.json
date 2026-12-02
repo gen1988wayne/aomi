@@ -9,7 +9,7 @@
     "cancel": "取消",
     "save": "保存",
     "helpCentre": "帮助",
-    "demoBanner": "示范咖啡馆：共用，每天重置。示例会员的 PIN 是 {pin}。",
+    "demoBanner": "示范店：共用并每天重置。示范会员、经理 PIN 和后台（ID demo）都用 PIN {pin}。",
     "demoSignup": "免费创建你自己的咖啡馆 →"
   },
   "home": {
@@ -219,7 +219,7 @@
     "haveAccount": "已有账户？",
     "checkEmail": "请查看您的邮箱，点击链接确认账户。",
     "errors": {
-      "invalid": "手机号码或密码错误。",
+      "invalid": "电邮或密码错误。",
       "emailInvalid": "请输入有效的邮箱。",
       "weakPassword": "密码至少需要 8 个字符。",
       "generic": "出了点问题，请重试。",
@@ -233,18 +233,8 @@
     },
     "portalName": "AOMI 后台",
     "name": "你的名字",
-    "phone": "手机号码",
-    "phoneOrEmail": "手机号码或电邮",
-    "phoneOrEmailHint": "使用你注册时的手机号码或电邮。",
-    "emailOptional": "电邮（可选）",
-    "emailOptionalHint": "只在忘记密码时使用。",
     "remembered": "此设备会保持登录。",
-    "unlockTitle": "你好，{name} 👋",
-    "unlockWhy": "后台保存了重要设置（员工、税、付款）。为了安全，请在这台设备输入一次密码，之后会直接打开。",
     "signedInAs": "已登录：",
-    "unlock": "打开后台",
-    "unlockOnce": "这台设备只问一次。店面平板上的员工不会看到这个。",
-    "notYou": "不是你？用另一个账号登录",
     "cafeTitle": "登录你的店",
     "toPortal": "店主？前往后台",
     "toCafe": "改为打开店面屏幕",
@@ -252,7 +242,9 @@
     "noCafeYet": "这个账号还没有店。要打开你的店，请用当初设置店铺的账号登录。",
     "otherAccount": "用另一个账号登录",
     "continueCafe": "继续进入店面屏幕",
-    "setUpCafe": "用这个账号设置新店"
+    "setUpCafe": "用这个账号设置新店",
+    "businessEmail": "店铺电邮",
+    "portalStep": "接下来输入店主或经理的 ID 和 PIN。"
   },
   "onboarding": {
     "title": "设置您的生意",
@@ -336,8 +328,7 @@
     "today": "今日销售",
     "todayTitle": "在手机查看今日销售",
     "portal": "后台",
-    "portalTitle": "店主设置：员工、税、功能",
-    "switchStaff": "换人"
+    "portalTitle": "店主设置：员工、税、功能"
   },
   "help": {
     "centreTitle": "帮助中心",
@@ -495,12 +486,12 @@
         "s4": "添加自己的付款方式（例如 ShopeePay、Boost、银行转账）。自己添加的可以删除。"
       },
       "staff": {
-        "title": "员工、PIN 和店面平板",
-        "summary": "每个人都用自己的 PIN 在店面平板登录。",
-        "s1": "后台 → 员工：点「+ 添加员工」，输入名字、选择职位并设置 4–6 位 PIN（每人不同）。也给自己设置 PIN。",
-        "s2": "后台 → 店面平板：添加每台柜台或厨房平板，然后在那台平板上打开链接或扫描二维码一次。",
-        "s3": "员工在平板上点自己的名字并输入 PIN。换下一个人时点「🔒 换人」。收银员删除品项、取消订单和作废需要经理 PIN。",
-        "s4": "有人离职？在「员工」移除。他们的 PIN 立即失效；以前的销售仍保留在报表。"
+        "title": "登录、员工 ID 和 PIN",
+        "summary": "店面屏幕用店铺电邮；后台用 ID + PIN。",
+        "s1": "店面平板用店铺电邮和密码登录一次，店面屏幕就直接打开。",
+        "s2": "点「后台」。第一次请创建店主 ID 和 PIN。在你自己的手机上：先用店铺电邮登录一次，之后用 ID + PIN。",
+        "s3": "后台 → 员工：用名字、员工 ID、职位和 PIN 添加每个人。经理可以打开后台（员工和配套除外），他们的 PIN 可批准作废。",
+        "s4": "有人离职？在「员工」移除。他们的 ID 和 PIN 立即失效；以前的销售仍保留在报表。"
       },
       "features": {
         "title": "打开或关闭功能",
@@ -520,8 +511,8 @@
       "settings": {
         "title": "后台与店面设置",
         "summary": "店主设置在后台；店面屏幕保留日常设置。",
-        "s1": "后台（用手机号码登录）：店铺资料、税、付款方式、功能、员工、店面平板、品牌、配套和报表。",
-        "s2": "店面屏幕 → 设置：打印机、日间/夜间显示和你自己的 PIN。",
+        "s1": "后台（ID + PIN）：店铺资料、税、付款方式、菜单与照片、功能、员工、品牌、配套和报表。",
+        "s2": "店面屏幕 → 设置：打印机和日间/夜间显示。",
         "s3": "在任何部分点 ? 查看帮助。"
       },
       "members": {
@@ -1095,7 +1086,7 @@
       "pinWrong": "密码错误，请重试。",
       "pinRequired": "此操作需要经理密码。",
       "pinLocked": "密码错误次数太多，请 10 分钟后再试。",
-      "noManagerPin": "还没有设置经理密码。请老板在 设置 → 经理密码 中设置。",
+      "noManagerPin": "还没有设置经理 PIN。请店主在 后台 → 员工 设置。",
       "shiftOpen": "此分店已经有一个班次在进行中。",
       "shiftClosed": "此班次已经结束。",
       "amount": "请输入有效的金额。",
@@ -1227,8 +1218,7 @@
       "loyalty": "会员奖励",
       "pickup": "自取",
       "scanner": "手机扫描器",
-      "feedback": "反馈",
-      "tablets": "店面平板"
+      "feedback": "反馈"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -1526,7 +1516,7 @@
       "title": "员工",
       "add": "添加员工",
       "addButton": "添加",
-      "hint": "用名字和 PIN 添加每位员工。他们在店面平板上点自己的名字并输入 PIN 登录。收银员和服务员需要经理 PIN 才能删除品项、取消订单或作废收据。",
+      "hint": "给每个人一个 ID 和 PIN。店主和经理用 ID + PIN 打开后台，他们的 PIN 也用来在收银台批准作废。",
       "you": "您",
       "allOutlets": "所有分店",
       "roleFor": "{name}的角色",
@@ -1545,7 +1535,7 @@
       "newPassword": "新密码",
       "role": "角色",
       "outlets": "可使用的分店",
-      "added": "已添加 {name}，可用 PIN 在店面平板登录。",
+      "added": "已添加 {name}。",
       "passwordReset": "已更改 {name} 的密码。",
       "removed": "已移除 {name}。",
       "resetTitle": "{name}的新密码",
@@ -1554,7 +1544,7 @@
       "removeBodyLogin": "对方将无法再进入，您为对方创建的登录账号会被停用。对方以往的订单会保留在记录中。",
       "rolesTitle": "各角色可以做什么",
       "roleInfo": {
-        "manager": "除员工和订阅以外的所有功能。其密码可以批准作废。",
+        "manager": "可使用后台全部功能（员工和配套除外）。他们的 PIN 可批准作废。",
         "cashier": "接单和收款。移除菜品、取消订单和作废收据需要经理密码。",
         "kitchen": "只能看到厨房屏幕。",
         "waiter": "在桌边点单，并可将菜品设为售罄。"
@@ -1571,18 +1561,23 @@
         "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。",
         "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。",
         "pinFormat": "请用 4 到 6 位数字。",
-        "pinTaken": "这个 PIN 已有人使用，请换一个。"
+        "pinTaken": "这个 PIN 已有人使用，请换一个。",
+        "codeFormat": "请用 2–20 个字母或数字（可用 . _ -）。",
+        "codeTaken": "团队里已有人使用这个 ID。"
       },
       "pin": "PIN（4–6 位数字）",
       "pinHint": "他们在店面平板上输入这个。每人的 PIN 必须不同。",
       "pinSet": "已设 PIN",
       "pinNone": "没有 PIN",
-      "pinTitle": "{name} 的 PIN",
       "newPin": "新 PIN（4–6 位数字）",
-      "pinClear": "删除 PIN",
-      "pinSaved": "已保存 {name} 的 PIN。",
-      "pinCleared": "已删除 {name} 的 PIN。",
-      "pinOnly": "PIN 登录"
+      "staffId": "员工 ID",
+      "staffIdPh": "例如 ali",
+      "staffIdHint": "2–20 个字母或数字。经理用它打开后台。",
+      "noId": "没有 ID",
+      "loginTitle": "{name} 的 ID 和 PIN",
+      "newPinOptional": "新 PIN（留空则保持不变）",
+      "loginSaved": "已保存 {name} 的 ID 和 PIN。",
+      "pinOnly": "员工 ID 登录"
     },
     "features": {
       "title": "功能",
@@ -1873,39 +1868,6 @@
       "owner": "税、付款方式、员工、功能、品牌和配套都在后台设置（用手机号码登录）。",
       "staff": "税、付款、员工和功能由店主在 AOMI 后台设置。",
       "open": "打开后台"
-    },
-    "tablets": {
-      "title": "店面平板",
-      "hint": "每台柜台或厨房平板只需配对一次。之后员工点自己的名字、输入 PIN 就能登录。平板上不需要密码，后台也保持锁定。",
-      "how1": "输入名称（例如 柜台 iPad），点「添加平板」。",
-      "how2": "在那台平板上打开链接或扫描二维码（如果你正在用它，点「用这台设备」）。",
-      "how3": "在「员工」给每个人设置 PIN。他们在平板上点名字并输入 PIN。",
-      "noPins": "还没有人设置 PIN。请在「员工」设置 PIN（包括你自己），否则没人能在平板上登录。",
-      "name": "平板名称",
-      "namePh": "例如 柜台 iPad",
-      "add": "添加平板",
-      "added": "已添加平板，请在平板上打开它的链接。",
-      "lastUsed": "最近登录 {when}",
-      "notUsed": "尚未使用",
-      "showLink": "显示链接和二维码",
-      "hideLink": "隐藏链接",
-      "useHere": "用这台设备",
-      "paired": "这台设备现在是店面平板。",
-      "remove": "移除",
-      "removeConfirm": "确定移除",
-      "removed": "已移除平板，它的链接已失效。",
-      "qr": "{name} 的配对二维码",
-      "pairHint": "用平板相机扫描，或在平板浏览器打开此链接：",
-      "copy": "复制链接",
-      "copied": "已复制",
-      "keepPrivate": "请勿公开此链接：任何人打开都能看到员工登录画面（仍需 PIN）。",
-      "errors": {
-        "notAllowed": "请重新登录后台。",
-        "invalid": "请输入名称（最多 20 台平板）。",
-        "failed": "保存失败，请再试一次。",
-        "pinFormat": "请用 4 到 6 位数字。",
-        "pinTaken": "这个 PIN 已有人使用，请换一个。"
-      }
     }
   },
   "reports": {
@@ -3010,14 +2972,15 @@
     "nav": {
       "home": "首页",
       "today": "今日销售",
-      "account": "我的账号"
+      "account": "登录"
     },
     "group": {
       "business": "店铺",
       "features": "功能",
       "people": "人员",
       "brand": "外观与配套",
-      "numbers": "数据"
+      "numbers": "数据",
+      "menu": "菜单"
     },
     "item": {
       "business": "店铺资料",
@@ -3032,7 +2995,7 @@
       "branding": "品牌与语言",
       "plan": "配套与附加功能",
       "reports": "销售报表",
-      "tablets": "店面平板"
+      "menu": "菜单与照片"
     },
     "tile": {
       "features": "开启或关闭功能",
@@ -3042,63 +3005,38 @@
       "business": "名称、地址、收据",
       "branding": "标志、颜色、语言",
       "reports": "销售、导出、会计",
-      "plan": "你的配套和附加功能"
+      "plan": "你的配套和附加功能",
+      "menu": "品项、价格、照片、售罄"
     },
     "cafe": {
       "choose": "选择分店",
       "portal": "后台"
     },
     "account": {
-      "title": "我的账号",
-      "lead": "你的后台登录。请保管好密码：员工在店面屏幕用自己的 PIN。",
-      "nameTitle": "你的名字",
-      "name": "名字",
-      "save": "保存",
-      "saved": "已保存。",
-      "phoneTitle": "登录手机号码",
-      "phoneHint": "你用这个号码登录后台。",
-      "phoneMissing": "添加手机号码，下次就能用它登录。",
-      "phone": "手机号码",
+      "title": "登录",
+      "lead": "团队如何登录。",
+      "businessLogin": "店铺登录（店面屏幕）",
+      "email": "电邮",
+      "businessLoginHint": "在店面平板和你自己的手机上用这个电邮和密码登录（每台设备一次）。",
+      "portalLogin": "后台 ID",
+      "youAre": "你以 {name} 的身份打开了后台。",
+      "portalLoginHint": "店主和经理的 ID 和 PIN 在「员工」管理。",
+      "openStaff": "打开员工",
+      "passwordTitle": "更改店铺密码",
+      "passwordLead": "已登录的设备继续可用；新设备需要新密码。",
       "currentPassword": "当前密码",
-      "savePhone": "保存手机号码",
-      "emailNote": "你仍可用 {email} 登录。",
-      "passwordTitle": "更改密码",
       "newPassword": "新密码",
       "passwordHint": "至少 8 个字符",
       "savePassword": "更改密码",
+      "saved": "已保存。",
       "errors": {
-        "notAllowed": "请重新登录后台。",
-        "nameRequired": "请输入你的名字。",
-        "phoneInvalid": "请输入正确的手机号码，例如 012-345 6789。",
-        "phoneTaken": "这个手机号码已被另一个 AOMI 账号使用。",
+        "notAllowed": "只有店主可以更改。请用店主 ID 打开后台。",
         "wrongPassword": "密码错误。",
         "weakPassword": "密码至少 8 个字符（且不能与旧密码相同）。",
         "failed": "保存失败，请再试一次。"
       }
-    }
-  },
-  "cafe": {
-    "notPairedTitle": "这台设备还不是店面平板",
-    "badLinkTitle": "这个配对链接已失效",
-    "notPairedBody": "店主：在 AOMI 后台打开「店面平板」，添加这台平板并在此设备上打开它的链接（或扫描二维码）。之后员工在这里用 PIN 登录。",
-    "ownerLogin": "店主登录",
-    "ownerHint": "店主设置在后台。",
-    "whoAreYou": "谁在上班？",
-    "back": "返回",
-    "hello": "你好，{name}",
-    "typePin": "输入你的 PIN",
-    "pinLabel": "PIN",
-    "delete": "删除",
-    "signIn": "确定",
-    "wrong": "PIN 错误，还剩 {left} 次。",
-    "noStaffTitle": "还没有员工 PIN",
-    "noStaffBody": "店主：在后台 → 员工，给每个人设置 PIN（包括你自己），他们就会出现在这里。",
-    "errors": {
-      "notPaired": "这台平板已被移除，请店主重新配对。",
-      "locked": "PIN 错误太多次，请 10 分钟后再试或联系店主。",
-      "failed": "登录失败，请再试一次。",
-      "wrong": "PIN 错误。"
-    }
+    },
+    "lock": "锁定"
   },
   "printerLink": {
     "title": "打印机未连接",
@@ -3106,5 +3044,40 @@
     "connect": "连接打印机",
     "failed": "未连接。请确认打印机已开机、数据线已插好，然后再点「连接打印机」。",
     "ready": "{name} 已就绪。"
+  },
+  "unlock": {
+    "portal": "后台",
+    "title": "输入你的 ID 和 PIN",
+    "lead": "店主和经理用自己的 ID 和 PIN 打开后台。",
+    "id": "你的 ID",
+    "pin": "PIN",
+    "open": "打开后台",
+    "who": "只有店主和经理可以打开后台。忘记 ID 或 PIN 请问店主。",
+    "cafeLogin": "店铺登录：",
+    "otherAccount": "用另一个账号登录",
+    "wrongLeft": "ID 或 PIN 错误，还剩 {left} 次。",
+    "demoHint": "示范店：ID demo，PIN 1234",
+    "createTitle": "创建店主 ID 和 PIN",
+    "createLead": "第一次进入 {business} 的后台。请设置店主 ID 和 PIN，之后在这台设备或你自己的手机上用它们打开后台。",
+    "yourName": "你的名字",
+    "ownerId": "店主 ID",
+    "ownerIdPh": "例如 heiya.boss",
+    "idHint": "2–20 个字母或数字（可用 . _ -），容易记住就好。",
+    "newPin": "PIN（4–6 位数字）",
+    "pinAgain": "再输入一次 PIN",
+    "pinHint": "不要告诉员工。你的 PIN 也用来在收银台批准作废。",
+    "create": "保存并打开后台",
+    "errors": {
+      "wrong": "ID 或 PIN 错误。",
+      "locked": "PIN 错误太多次，请 10 分钟后再试。",
+      "noAccess": "这个 ID 不能打开后台，只有店主和经理可以。",
+      "login": "请先用店铺电邮登录。",
+      "mismatch": "两次输入的 PIN 不一样。",
+      "codeFormat": "请用 2–20 个字母或数字（可用 . _ -）。",
+      "codeTaken": "团队里已有人使用这个 ID。",
+      "pinFormat": "请用 4 到 6 位数字。",
+      "pinTaken": "团队里已有人使用这个 PIN，请换一个。",
+      "failed": "保存失败，请再试一次。"
+    }
   }
 }

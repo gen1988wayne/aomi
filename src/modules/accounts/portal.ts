@@ -3,35 +3,46 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
 /**
- * Backend Portal session: set only when the owner logs in with their password
- * (phone or email). A café tablet signed in with a staff PIN never gets it,
- * so the portal always asks for the owner's password there. Kept ~400 days,
- * like the login itself, so owners stay logged in on their own phone.
+ * Backend Portal session: opened with a personal ID + PIN (the owner, or a
+ * manager) on a browser that is logged in with the business email. Signed,
+ * tied to that login and business, and ends after PORTAL_HOURS (or "Lock").
  */
 const COOKIE = "aomi_portal";
-const MAX_AGE = 60 * 60 * 24 * 400;
+export const PORTAL_HOURS = 12;
+
+export type PortalRole = "owner" | "manager";
+export type PortalSession = { businessId: string; memberId: string; role: PortalRole; name: string };
+type Payload = PortalSession & { u: string; exp: number };
 
 function secret(): string {
   const s = process.env.MEMBER_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY;
   if (!s) throw new Error("No server secret");
   return s;
 }
-const sign = (userId: string) => createHmac("sha256", secret()).update(`aomi-portal-v1:${userId}`).digest("base64url");
+const sign = (body: string) => createHmac("sha256", secret()).update(`aomi-portal-v2:${body}`).digest("base64url");
 
-export async function startPortalSession(userId: string) {
-  (await cookies()).set(COOKIE, `${userId}.${sign(userId)}`, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: MAX_AGE });
+export async function startPortalSession(loginUserId: string, s: PortalSession) {
+  const body = Buffer.from(JSON.stringify({ ...s, u: loginUserId, exp: Date.now() + PORTAL_HOURS * 3600_000 } satisfies Payload)).toString("base64url");
+  (await cookies()).set(COOKIE, `${body}.${sign(body)}`, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: PORTAL_HOURS * 3600 });
 }
 
 export async function endPortalSession() {
   (await cookies()).delete(COOKIE);
 }
 
-/** True when this browser logged in to the portal with a password as this user. */
-export async function hasPortalSession(userId: string): Promise<boolean> {
+/** The portal session of this browser for this login (null when locked, expired or someone else's). */
+export async function readPortalSession(loginUserId: string): Promise<PortalSession | null> {
   const v = (await cookies()).get(COOKIE)?.value ?? "";
-  const [id, sig] = v.split(".");
-  if (id !== userId || !sig) return false;
-  const want = Buffer.from(sign(userId));
+  const [body, sig] = v.split(".");
+  if (!body || !sig) return null;
+  const want = Buffer.from(sign(body));
   const got = Buffer.from(sig);
-  return want.length === got.length && timingSafeEqual(want, got);
+  if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(body, "base64url").toString()) as Payload;
+    if (p.u !== loginUserId || p.exp < Date.now() || (p.role !== "owner" && p.role !== "manager")) return null;
+    return { businessId: p.businessId, memberId: p.memberId, role: p.role, name: p.name };
+  } catch {
+    return null;
+  }
 }

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef } from "react";
 import type { AuthState } from "./actions";
 
-const REMEMBER_KEY = "aomi_login";
+const REMEMBER_KEY = "aomi_login_email";
 
 type Props = {
   mode: "signIn" | "signUp";
@@ -52,20 +52,8 @@ export function AuthForm({ mode, action, next, area = "portal" }: Props) {
         </label>
       ) : null}
       <label className="field">
-        {t(mode === "signIn" ? "phoneOrEmail" : "phone")}
-        <input
-          ref={loginRef}
-          className="inp"
-          name="login"
-          type={mode === "signIn" ? "text" : "tel"}
-          inputMode={mode === "signIn" ? "text" : "tel"}
-          autoComplete={mode === "signIn" ? "username" : "tel"}
-          placeholder="012-345 6789"
-          required
-          defaultValue={state.login}
-          data-testid="login-phone"
-        />
-        {mode === "signIn" ? <span className="text-xs font-normal">{t("phoneOrEmailHint")}</span> : null}
+        {t("businessEmail")}
+        <input ref={loginRef} className="inp" name="email" type="email" autoComplete="email" placeholder="e.g. heiyacoffee@gmail.com" required defaultValue={state.email} data-testid="login-email" />
       </label>
       <label className="field">
         {t("password")}
@@ -79,15 +67,7 @@ export function AuthForm({ mode, action, next, area = "portal" }: Props) {
         />
         {mode === "signUp" ? <span className="text-xs font-normal">{t("passwordHint")}</span> : null}
       </label>
-      {mode === "signUp" ? (
-        <label className="field">
-          {t("emailOptional")}
-          <input className="inp" name="email" type="email" autoComplete="email" defaultValue={state.email} />
-          <span className="text-xs font-normal">{t("emailOptionalHint")}</span>
-        </label>
-      ) : (
-        <p className="m-0 text-xs text-muted">{t("remembered")}</p>
-      )}
+      {mode === "signIn" ? <p className="m-0 text-xs text-muted">{t(area === "portal" ? "portalStep" : "remembered")}</p> : null}
       {state.error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
           {t(`errors.${state.error}` as "errors.generic")}

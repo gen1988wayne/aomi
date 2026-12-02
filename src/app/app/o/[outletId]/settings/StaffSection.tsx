@@ -4,8 +4,7 @@ import { useState, useTransition, type ReactNode } from "react";
 import { Sheet } from "@/components/Sheet";
 import { STAFF_ROLES, type StaffRole } from "@/modules/staff/staff";
 import { isPinOnlyEmail } from "@/modules/cafe/pin";
-import { addPinStaff, changeStaffRole, removeStaff, resetStaffPassword, type StaffResult } from "./staff-actions";
-import { setStaffPin } from "./tablet-actions";
+import { addPinStaff, changeStaffRole, removeStaff, resetStaffPassword, setStaffLogin, type StaffResult } from "./staff-actions";
 
 export type StaffRow = {
   userId: string;
@@ -16,6 +15,8 @@ export type StaffRow = {
   isMe: boolean;
   createdHere: boolean;
   hasPin: boolean;
+  /** Their ID for the Backend Portal and PIN checks ("" = not set). */
+  code: string;
 };
 
 export function StaffSection({ outletId, staff, outlets, lock = null }: { outletId: string; staff: StaffRow[]; outlets: { id: string; name: string }[]; lock?: ReactNode }) {
@@ -59,7 +60,7 @@ export function StaffSection({ outletId, staff, outlets, lock = null }: { outlet
               onClick={() => setOpen({ kind: "pin", row: s })}
               data-testid="staff-pin"
             >
-              🔢 {s.hasPin ? t("pinSet") : t("pinNone")}
+              🔢 {s.code ? `ID ${s.code}` : t("noId")} · {s.hasPin ? t("pinSet") : t("pinNone")}
             </button>
             {s.role === "owner" || s.isMe ? (
               <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold text-muted">{tr(s.role as StaffRole)}</span>
@@ -118,11 +119,11 @@ export function StaffSection({ outletId, staff, outlets, lock = null }: { outlet
           row={open.row}
           onClose={() => setOpen(null)}
           pending={pending}
-          onSave={(pin, setErr) =>
+          onSave={(code, pin, setErr) =>
             start(async () => {
-              const r = await setStaffPin(outletId, open.row.userId, pin);
+              const r = await setStaffLogin(outletId, open.row.userId, code, pin);
               if (r.ok) {
-                report(r, t(pin ? "pinSaved" : "pinCleared", { name: open.row.name || open.row.email }));
+                report(r, t("loginSaved", { name: open.row.name || open.row.email }));
                 setOpen(null);
               } else setErr(t(`errors.${r.error}` as "errors.failed"));
             })
@@ -188,7 +189,7 @@ function AddStaffSheet({
 }) {
   const t = useTranslations("settings.staff");
   const tr = useTranslations("roles");
-  const [f, setF] = useState({ name: "", pin: "", role: "cashier" as StaffRole, all: true, outletIds: [] as string[] });
+  const [f, setF] = useState({ name: "", code: "", pin: "", role: "cashier" as StaffRole, all: true, outletIds: [] as string[] });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   return (
@@ -203,10 +204,10 @@ function AddStaffSheet({
           </button>
           <button
             className="btn"
-            disabled={pending || !f.name.trim() || !/^[0-9]{4,6}$/.test(f.pin)}
+            disabled={pending || !f.name.trim() || !f.code.trim() || !/^[0-9]{4,6}$/.test(f.pin)}
             onClick={() =>
               start(async () => {
-                const r = await addPinStaff(outletId, { name: f.name, pin: f.pin, role: f.role, outletIds: f.all ? null : f.outletIds });
+                const r = await addPinStaff(outletId, { name: f.name, code: f.code, pin: f.pin, role: f.role, outletIds: f.all ? null : f.outletIds });
                 if (!r.ok) setError(t(`errors.${r.error}` as "errors.failed"));
                 else onDone(r, f.name.trim());
               })
@@ -220,6 +221,11 @@ function AddStaffSheet({
       <label className="field">
         {t("name")}
         <input className="inp" value={f.name} maxLength={60} autoFocus onChange={(e) => setF({ ...f, name: e.target.value })} placeholder={t("namePh")} />
+      </label>
+      <label className="field">
+        {t("staffId")}
+        <input className="inp" value={f.code} maxLength={20} autoCapitalize="none" autoComplete="off" placeholder={t("staffIdPh")} onChange={(e) => setF({ ...f, code: e.target.value.toLowerCase().replace(/\s/g, "") })} data-testid="new-staff-code" />
+        <span className="text-xs font-normal">{t("staffIdHint")}</span>
       </label>
       <label className="field">
         {t("pin")}
@@ -299,40 +305,41 @@ function PasswordSheet({ row, onClose, onSave, pending }: { row: StaffRow; onClo
   );
 }
 
-function PinSheet({ row, onClose, onSave, pending }: { row: StaffRow; onClose: () => void; onSave: (pin: string, setErr: (e: string) => void) => void; pending: boolean }) {
+function PinSheet({ row, onClose, onSave, pending }: { row: StaffRow; onClose: () => void; onSave: (code: string, pin: string, setErr: (e: string) => void) => void; pending: boolean }) {
   const t = useTranslations("settings.staff");
+  const [code, setCode] = useState(row.code);
   const [pin, setPin] = useState("");
   const [err, setErr] = useState<string | null>(null);
+  const pinOk = pin === "" ? row.hasPin : /^[0-9]{4,6}$/.test(pin);
   return (
     <Sheet
-      title={t("pinTitle", { name: row.name || row.email })}
+      title={t("loginTitle", { name: row.name || row.email })}
       onClose={onClose}
       footer={
         <>
-          {row.hasPin ? (
-            <button className="btn btn-sec text-bad" disabled={pending} onClick={() => onSave("", setErr)}>
-              {t("pinClear")}
-            </button>
-          ) : null}
           <div className="grow" />
           <button className="btn btn-sec" onClick={onClose}>
             {t("cancel")}
           </button>
-          <button className="btn" disabled={pending || !/^[0-9]{4,6}$/.test(pin)} onClick={() => onSave(pin, setErr)} data-testid="save-staff-pin">
+          <button className="btn" disabled={pending || !code.trim() || !pinOk} onClick={() => onSave(code, pin, setErr)} data-testid="save-staff-pin">
             {t("save")}
           </button>
         </>
       }
     >
       <label className="field">
-        {t("newPin")}
+        {t("staffId")}
+        <input className="inp" value={code} maxLength={20} autoCapitalize="none" autoComplete="off" onChange={(e) => setCode(e.target.value.toLowerCase().replace(/\s/g, ""))} data-testid="staff-code-input" />
+        <span className="text-xs font-normal">{t("staffIdHint")}</span>
+      </label>
+      <label className="field">
+        {row.hasPin ? t("newPinOptional") : t("newPin")}
         <input
           className="inp max-w-[200px] text-center text-2xl tracking-[0.4em]"
           inputMode="numeric"
           autoComplete="off"
           maxLength={6}
           value={pin}
-          autoFocus
           onChange={(e) => {
             setErr(null);
             setPin(e.target.value.replace(/[^0-9]/g, "").slice(0, 6));

@@ -92,6 +92,8 @@ export async function removeLine(outletId: string, lineId: string, qty: number, 
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(lineId).success || !reasonSchema.safeParse(reason).success || !Number.isInteger(qty) || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("remove_order_line", { p_line: lineId, p_qty: qty, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }
@@ -100,6 +102,8 @@ export async function cancelOrder(outletId: string, orderId: string, reason: str
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(orderId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("cancel_order", { p_order: orderId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }
@@ -171,6 +175,8 @@ export async function voidBill(outletId: string, billId: string, reason: string,
   const g = await guard(outletId, "payments.void");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(billId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("void_bill", { p_bill: billId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }

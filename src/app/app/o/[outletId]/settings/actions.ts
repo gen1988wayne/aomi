@@ -13,20 +13,20 @@ import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
 import { businessHas, outletHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
-import { hasPortalSession } from "@/modules/accounts/portal";
+import { portalFor } from "@/modules/accounts/portal-access";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
 export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" };
 
 /**
- * Portal settings (the default) need the owner, logged in to the Backend
- * Portal with their password on this device. Café settings (display, own PIN)
- * follow the role's permission.
+ * Portal settings (the default) need the Backend Portal open for this
+ * business (owner's or manager's ID + PIN). Café settings (display) follow the
+ * login's permission.
  */
 async function guard(outletId: string, area: "portal" | "cafe" = "portal", permission: Permission = "outlet.settings") {
   const ctx = await getOutletContext(outletId);
   if (!can(ctx.role, permission)) return null;
-  if (area === "portal" && (ctx.role !== "owner" || !(await hasPortalSession(ctx.userId)))) return null;
+  if (area === "portal" && !(await portalFor(ctx.business.id))) return null;
   return { ctx, db: (await createClient())! };
 }
 
@@ -139,15 +139,6 @@ export async function saveTheme(outletId: string, theme: "light" | "dark"): Prom
   if (theme !== "light" && theme !== "dark") return { ok: false, error: "invalid" };
   const { error } = await g.db.from("outlets").update({ theme }).eq("id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
-}
-
-export async function setMyPin(outletId: string, pin: string): Promise<SettingsResult | { ok: false; error: "pinFormat" | "pinTaken" }> {
-  const g = await guard(outletId, "cafe");
-  if (!g) return { ok: false, error: "notAllowed" };
-  if (!/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
-  const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });
-  if (error) return { ok: false, error: error.hint === "pinTaken" ? "pinTaken" : "failed" };
-  return done(outletId);
 }
 
 /** Switch optional features on or off for this outlet. */

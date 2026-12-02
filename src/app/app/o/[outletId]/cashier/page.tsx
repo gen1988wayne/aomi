@@ -34,7 +34,7 @@ export default async function CashierPage({ params }: PageProps<"/app/o/[outletI
         head={<ScreenHead title={t("title")} topic="cashier" outlet={outletId} />}
         help={<HelpButton topic="cashier" outlet={outletId} />}
         setup={setup}
-        outletId={outletId} data={data} menu={timedMenu} needsPin={ctx.role === "cashier" || ctx.role === "waiter"} />
+        outletId={outletId} data={data} menu={timedMenu} needsPin />
     </>
   );
 }

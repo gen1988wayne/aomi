@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { startPortalSession } from "@/modules/accounts/portal";
+import { endPortalSession } from "@/modules/accounts/portal";
 import { DEMO_EMAIL, demoPassword, prepareDemo } from "@/modules/demo/account";
 
 export type DemoState = { error?: string };
@@ -16,8 +16,7 @@ export async function startDemo(): Promise<DemoState> {
     await supabase.auth.signOut();
     const { data, error } = await supabase.auth.signInWithPassword({ email: DEMO_EMAIL, password: demoPassword() });
     if (error || !data.user) return { error: "failed" };
-    // Visitors may look around the demo Backend Portal too.
-    await startPortalSession(data.user.id);
+    await endPortalSession();
   } catch {
     return { error: "failed" };
   }

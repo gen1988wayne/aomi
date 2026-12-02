@@ -17,14 +17,14 @@ import { createdByBusiness } from "@/modules/staff/staff";
 import { StaffSection, type StaffRow } from "./StaffSection";
 import { FeaturesHub, type FeatureStatus } from "./FeaturesHub";
 import { matchStyle } from "@/modules/features/presets";
-import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeedbackForm, PaymentsForm, PickupForm, PinForm, TaxesForm } from "./SettingsForms";
+import { BrandingForm, BusinessForm, CustomerLanguagesForm, DisplayForm, FeedbackForm, PaymentsForm, PickupForm, TaxesForm } from "./SettingsForms";
+import { portalFor } from "@/modules/accounts/portal-access";
 import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
 import { loadPickupConfig } from "@/modules/pickup/data";
 import { pickupPath } from "@/modules/pickup/pickup";
 import { scannerPath } from "@/modules/scanner/scanner";
 import { ScannerSection, type ScannerRow } from "./ScannerSection";
-import { TabletsSection, type TabletRow } from "./TabletsSection";
 import { PrinterSetup } from "./PrinterSetup";
 import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
@@ -45,23 +45,25 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
   const section: Section = (SECTIONS as readonly string[]).includes(wanted) ? (wanted as Section) : SECTIONS[0];
   const ctx = await getOutletContext(outletId);
   const db = (await createClient())!;
-  const [{ data: o, error }, { data: addons }, { data: pinStatus }] = await Promise.all([
+  const [{ data: o, error }, { data: addons }] = await Promise.all([
     db
       .from("outlets")
       .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
-    db.rpc("my_pin_status", { p_business: ctx.business.id }),
   ]);
   if (error) throw error;
   const t = await getTranslations("settings");
   const plans = await getPlans();
-  const isOwner = can(ctx.role, "staff.manage");
+  // In the portal, the person who opened it (owner or manager) decides; managers don't see Staff or Plan.
+  const portal = area === "portal" ? await portalFor(ctx.business.id) : null;
+  const isOwner = area === "portal" ? portal?.role === "owner" : can(ctx.role, "staff.manage");
+  if (area === "portal" && !isOwner && (section === "staff" || section === "plan")) redirect(settingsHref(outletId, "business"));
   // Settings pages for features that are switched off stay out of the way (turn them on in Features).
   const feat = readFeatures(o.features);
   const hiddenWhenOff: Partial<Record<Section, boolean>> = { loyalty: !feat.members, feedback: !feat.feedback, scanner: !feat.phoneScanner };
-  const sections = SECTIONS.filter((x) => (x !== "staff" || (isOwner && !ctx.business.isDemo)) && (!hiddenWhenOff[x] || x === section));
+  const sections = SECTIONS.filter((x) => (x !== "staff" || (isOwner && !ctx.business.isDemo)) && (x !== "plan" || isOwner) && (!hiddenWhenOff[x] || x === section));
 
   // Staff list (owners only): members + names (profiles) + login emails (admin).
   let staff: StaffRow[] = [];
@@ -70,7 +72,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
   if (section === "staff" && isOwner) {
     const admin = createAdminClient();
     const [{ data: members }, { data: outs }] = await Promise.all([
-      db.from("business_members").select("user_id, role, outlet_ids").eq("business_id", ctx.business.id).order("created_at"),
+      db.from("business_members").select("user_id, role, outlet_ids, staff_code").eq("business_id", ctx.business.id).order("created_at"),
       db.from("outlets").select("id, name").eq("business_id", ctx.business.id).order("created_at"),
     ]);
     outlets = outs ?? [];
@@ -87,28 +89,16 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
           outletIds: m.outlet_ids,
           isMe: m.user_id === ctx.userId,
           hasPin: false,
+          code: m.staff_code ?? "",
           createdHere: createdByBusiness(u?.app_metadata, ctx.business.id),
         };
       }),
     );
   }
-  // Café tablets: each with its pairing link and QR code.
-  let tablets: TabletRow[] = [];
-  let staffWithPin = 0;
-  if (section === "tablets" || section === "staff") {
+  // Who has a PIN (the hashes never leave the database).
+  if (section === "staff" && isOwner) {
     const { data: pins } = await db.rpc("staff_pins", { p_business: ctx.business.id });
     pinOf = new Map(((pins ?? []) as { user_id: string; has_pin: boolean }[]).map((r) => [r.user_id, r.has_pin]));
-    staffWithPin = [...pinOf.values()].filter(Boolean).length;
-  }
-  if (section === "tablets") {
-    const origin = await siteOrigin();
-    const { data: rows } = await db.from("cafe_devices").select("id, name, token, last_seen_at").eq("outlet_id", outletId).order("created_at");
-    tablets = await Promise.all(
-      (rows ?? []).map(async (r) => {
-        const link = `${origin}/cafe/pair/${r.token}`;
-        return { id: r.id, name: r.name, link, svg: await QRCode.toString(link, { type: "svg", margin: 1 }), lastSeenAt: r.last_seen_at };
-      }),
-    );
   }
   // Loyalty (members): points, stamp card and voucher types.
   let loyalty = { pointsOn: true, pointsPerUnit: 1, stampsOn: false, stampsNeeded: 10 };
@@ -256,14 +246,12 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
           />
         ) : null}
         {section === "scanner" ? <ScannerSection outletId={outletId} on={readFeatures(o.features).phoneScanner} phones={phones} now={new Date().toISOString()} /> : null}
-        {section === "tablets" ? <TabletsSection outletId={outletId} tablets={tablets} now={new Date().toISOString()} staffWithPin={staffWithPin} /> : null}
         {section === "staff" && isOwner && !ctx.business.isDemo ? <StaffSection
             outletId={outletId}
             staff={staff.map((r) => ({ ...r, hasPin: !!pinOf.get(r.userId) }))}
             outlets={outlets}
             lock={(await businessHas(ctx.business.id, "staff_management")) ? null : <PlanLock addon="staff_management" plans={plans} />}
           /> : null}
-        {section === "pin" ? <PinForm outletId={outletId} hasPin={!!(pinStatus as { mine?: boolean } | null)?.mine} /> : null}
         {section === "branding" ? (
           <BrandingForm
             outletId={outletId}

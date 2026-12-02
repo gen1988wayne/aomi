@@ -5,16 +5,13 @@ import { getCurrentUser } from "@/modules/tenancy/data";
 import { OnboardingForm } from "./OnboardingForm";
 import { getTranslations } from "next-intl/server";
 import { switchAccount } from "@/app/(auth)/actions";
-import { createClient } from "@/lib/supabase/server";
-import { formatPhone, isPhoneOnlyEmail } from "@/modules/accounts/phone";
 
 export default async function OnboardingPage() {
   const user = await getCurrentUser();
   // AOMI crew logins have no café to set up.
   if (isCrewOnlyEmail(user?.email)) redirect("/crew");
   const t = await getTranslations("auth");
-  const { data } = user ? await (await createClient())!.from("profiles").select("phone").eq("id", user.id).maybeSingle() : { data: null };
-  const login = formatPhone(data?.phone) || (isPhoneOnlyEmail(user?.email) ? "" : (user?.email ?? ""));
+  const login = user?.email ?? "";
   return (
     <>
       <TopBar />

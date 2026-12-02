@@ -17,6 +17,7 @@ async function guard(outletId: string, permission: Permission) {
 
 const done = (outletId: string, extra?: Partial<{ count: number }>): ActionResult => {
   revalidatePath(`/app/o/${outletId}/menu`);
+  revalidatePath(`/portal/o/${outletId}/menu`);
   return { ok: true, ...extra };
 };
 

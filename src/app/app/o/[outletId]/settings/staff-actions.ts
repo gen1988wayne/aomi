@@ -8,7 +8,7 @@ import { PIN_LOGIN_DOMAIN } from "@/modules/cafe/pin";
 import { randomUUID } from "node:crypto";
 import { addStaffSchema, createdByBusiness, CREATED_BY_KEY, passwordSchema, STAFF_ROLES, type AddStaffInput } from "@/modules/staff/staff";
 import { getOutletContext } from "@/modules/tenancy/outlet";
-import { hasPortalSession } from "@/modules/accounts/portal";
+import { portalFor } from "@/modules/accounts/portal-access";
 import { can } from "@/modules/tenancy/roles";
 
 export type StaffResult = { ok: true } | { ok: false; error: string };
@@ -18,8 +18,8 @@ async function ownerGuard(outletId: string) {
   const ctx = await getOutletContext(outletId);
   // No real staff logins in the shared demo cafe.
   if (!can(ctx.role, "staff.manage") || ctx.business.isDemo) return null;
-  // Staff changes happen in the Backend Portal (password login), never from a PIN session.
-  if (!(await hasPortalSession(ctx.userId))) return null;
+  // Staff changes: the owner, in the Backend Portal (Owner ID + PIN).
+  if (!(await portalFor(ctx.business.id, true))) return null;
   const admin = createAdminClient();
   if (!admin) return null;
   return { ctx, db: (await createClient())!, admin };
@@ -142,6 +142,7 @@ export async function removeStaff(outletId: string, userId: string): Promise<Sta
 
 const pinStaffSchema = z.object({
   name: z.string().trim().min(1, "nameRequired").max(60, "nameRequired"),
+  code: z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9._-]{1,19}$/, "codeFormat"),
   role: z.enum(STAFF_ROLES),
   outletIds: z.array(z.uuid()).min(1, "pickOutlet").max(100).nullable(),
   pin: z.string().regex(/^[0-9]{4,6}$/, "pinFormat"),
@@ -182,10 +183,21 @@ export async function addPinStaff(outletId: string, input: z.input<typeof pinSta
     return { ok: false, error: "failed" };
   }
   await g.admin.from("profiles").upsert({ id: userId, display_name: d.name });
-  const { error: pinErr } = await g.db.rpc("set_staff_pin", { p_business: bizId, p_user: userId, p_pin: d.pin });
+  const { error: pinErr } = await g.db.rpc("set_staff_login", { p_business: bizId, p_user: userId, p_code: d.code, p_pin: d.pin });
   if (pinErr) {
     await undo();
-    return { ok: false, error: pinErr.hint === "pinTaken" ? "pinTaken" : "failed" };
+    return { ok: false, error: ["pinTaken", "codeTaken", "codeFormat", "pinFormat"].includes(pinErr.hint ?? "") ? pinErr.hint! : "failed" };
   }
+  return done(outletId);
+}
+
+/** Change a team member's ID and/or PIN (empty PIN = keep the current one). The owner's own too. */
+export async function setStaffLogin(outletId: string, userId: string, code: string, pin: string): Promise<StaffResult> {
+  const g = await ownerGuard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(userId).success) return { ok: false, error: "invalid" };
+  if (pin && !/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
+  const { error } = await g.db.rpc("set_staff_login", { p_business: g.ctx.business.id, p_user: userId, p_code: code, p_pin: pin || null });
+  if (error) return { ok: false, error: ["pinTaken", "codeTaken", "codeFormat", "pinFormat"].includes(error.hint ?? "") ? error.hint! : "failed" };
   return done(outletId);
 }

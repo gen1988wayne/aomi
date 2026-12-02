@@ -7,6 +7,15 @@ import { getStripe, syncSubscription } from "@/modules/payments/stripe";
  * Stripe → AOMI: subscriptions started, renewed, failed or cancelled. The
  * signature proves it came from Stripe; each event is handled once.
  */
+/** The subscription as our Stripe library reads it (falls back to the event's copy, e.g. in tests). */
+async function fresh(stripe: Stripe, sub: Stripe.Subscription): Promise<Stripe.Subscription> {
+  try {
+    return await stripe.subscriptions.retrieve(sub.id);
+  } catch {
+    return sub;
+  }
+}
+
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -28,7 +37,8 @@ export async function POST(req: NextRequest) {
       case "customer.subscription.updated":
       case "customer.subscription.deleted":
       case "customer.subscription.trial_will_end":
-        await syncSubscription(event.data.object);
+        // Read the subscription back from Stripe, so the event's API version never matters.
+        await syncSubscription(await fresh(stripe, event.data.object as Stripe.Subscription));
         break;
       case "checkout.session.completed": {
         const s = event.data.object;

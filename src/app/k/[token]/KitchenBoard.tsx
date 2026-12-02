@@ -215,6 +215,7 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
       {printerOpen ? (
         <KitchenPrinter
           printer={printer}
+          wizKey={`aomi:kprinter-wizard:${token}`}
           autoOn={!!auto.enabledAt}
           onAuto={(on) => setAuto(on ? enableAutoPrint(new Date()) : AUTO_PRINT_OFF)}
           onTest={() =>

@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { normalizePhone, PHONE_LOGIN_DOMAIN } from "@/modules/accounts/phone";
 import { startPortalSession } from "@/modules/accounts/portal";
 import { safeNextPath } from "@/lib/safe-next";
+import { getCurrentUser } from "@/modules/tenancy/data";
 
 export type AuthState = { error?: string; info?: string; login?: string; name?: string; email?: string };
 
@@ -108,4 +109,26 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   }
   await startPortalSession(userId);
   redirect("/onboarding");
+}
+
+/**
+ * Already signed in (e.g. on the café screen) and opening the Backend Portal:
+ * just type your password once on this device.
+ */
+export async function unlockPortal(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  if (!user?.email || !supabase) return { error: "generic" };
+  const pw = String(formData.get("password") ?? "");
+  const { error } = await supabase.auth.signInWithPassword({ email: user.email, password: pw });
+  if (error) return { error: error.code === "invalid_credentials" ? "wrongPassword" : "generic" };
+  await startPortalSession(user.id);
+  redirect(safeNextPath(formData.get("next"), "/portal"));
+}
+
+/** "Not you?": sign out here and show the normal login. */
+export async function switchAccount(formData: FormData) {
+  const supabase = await createClient();
+  await supabase?.auth.signOut({ scope: "local" });
+  redirect(`/login?next=${encodeURIComponent(safeNextPath(formData.get("next"), "/portal"))}`);
 }

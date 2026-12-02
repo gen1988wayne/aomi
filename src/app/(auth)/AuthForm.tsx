@@ -10,9 +10,11 @@ type Props = {
   mode: "signIn" | "signUp";
   action: (prev: AuthState, fd: FormData) => Promise<AuthState>;
   next?: string;
+  /** Where this login leads: the owner's Backend Portal or the café screen. */
+  area?: "portal" | "cafe";
 };
 
-export function AuthForm({ mode, action, next }: Props) {
+export function AuthForm({ mode, action, next, area = "portal" }: Props) {
   const t = useTranslations("auth");
   const tl = useTranslations("legal");
   const [state, formAction, pending] = useActionState(action, {});
@@ -31,8 +33,17 @@ export function AuthForm({ mode, action, next }: Props) {
       }}
       className="card flex flex-col gap-3"
     >
-      <span className="text-xs font-extrabold tracking-wide text-brand uppercase">🔐 {t("portalName")}</span>
-      <h1 className="text-2xl font-extrabold">{t(mode === "signIn" ? "signInTitle" : "signUpTitle")}</h1>
+      {mode === "signIn" && area === "cafe" ? (
+        <>
+          <span className="text-xs font-extrabold tracking-wide text-brand uppercase">☕ AOMI Eats</span>
+          <h1 className="text-2xl font-extrabold">{t("cafeTitle")}</h1>
+        </>
+      ) : (
+        <>
+          <span className="text-xs font-extrabold tracking-wide text-brand uppercase">🔐 {t("portalName")}</span>
+          <h1 className="text-2xl font-extrabold">{t(mode === "signIn" ? "signInTitle" : "signUpTitle")}</h1>
+        </>
+      )}
       {next ? <input type="hidden" name="next" value={next} /> : null}
       {mode === "signUp" ? (
         <label className="field">
@@ -106,6 +117,11 @@ export function AuthForm({ mode, action, next }: Props) {
       <button className="btn min-h-14 text-lg" disabled={pending}>
         {t(mode === "signIn" ? "signIn" : "signUp")}
       </button>
+      {mode === "signIn" ? (
+        <Link className="text-sm font-bold text-brand" href={area === "cafe" ? "/login?next=/portal" : "/login?next=/app"} data-testid="other-login">
+          {area === "cafe" ? `🔐 ${t("toPortal")}` : `☕ ${t("toCafe")}`} →
+        </Link>
+      ) : null}
       <p className="m-0 text-sm text-muted">
         {mode === "signIn" ? t("noAccount") : t("haveAccount")}{" "}
         <Link className="font-bold text-brand" href={mode === "signIn" ? "/signup" : "/login"}>

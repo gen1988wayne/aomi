@@ -23,7 +23,8 @@
     "getStarted": "Mula secara percuma",
     "haveAccount": "Sudah menggunakan AOMI?",
     "signIn": "Log masuk",
-    "tryDemo": "Cuba demo"
+    "tryDemo": "Cuba demo",
+    "portal": "Portal Backend"
   },
   "landing": {
     "meta": {
@@ -202,7 +203,8 @@
       "help": "Pusat Bantuan",
       "signIn": "Log masuk",
       "signUp": "Daftar",
-      "rights": "© {year} AOMI. Buatan Malaysia."
+      "rights": "© {year} AOMI. Buatan Malaysia.",
+      "portal": "Portal Backend (pemilik)"
     }
   },
   "auth": {
@@ -226,16 +228,26 @@
       "phoneInvalid": "Sila masukkan nombor telefon yang sah, cth. 012-345 6789.",
       "phoneTaken": "Nombor telefon ini sudah ada akaun AOMI. Sila log masuk.",
       "emailTaken": "E-mel ini sudah ada akaun AOMI. Sila log masuk.",
-      "nameRequired": "Sila masukkan nama anda."
+      "nameRequired": "Sila masukkan nama anda.",
+      "wrongPassword": "Kata laluan salah. Sila cuba lagi."
     },
     "portalName": "Portal Backend AOMI",
     "name": "Nama anda",
     "phone": "Nombor telefon",
-    "phoneOrEmail": "Nombor telefon",
-    "phoneOrEmailHint": "Pernah daftar dengan e-mel? Anda boleh taip e-mel di sini.",
+    "phoneOrEmail": "Nombor telefon atau e-mel",
+    "phoneOrEmailHint": "Guna nombor telefon atau e-mel yang anda daftar.",
     "emailOptional": "E-mel (pilihan)",
     "emailOptionalHint": "Hanya digunakan jika anda lupa kata laluan.",
-    "remembered": "Anda kekal log masuk pada peranti ini."
+    "remembered": "Anda kekal log masuk pada peranti ini.",
+    "unlockTitle": "Hai {name} 👋",
+    "unlockWhy": "Portal Backend menyimpan tetapan penting anda (staf, cukai, bayaran). Untuk keselamatan, taip kata laluan sekali pada peranti ini. Selepas itu ia terus dibuka.",
+    "signedInAs": "Log masuk sebagai",
+    "unlock": "Buka Portal Backend",
+    "unlockOnce": "Hanya diminta sekali pada peranti ini. Staf pada tablet kafe tidak akan nampak ini.",
+    "notYou": "Bukan anda? Log masuk dengan akaun lain",
+    "cafeTitle": "Log masuk ke kafe anda",
+    "toPortal": "Pemilik? Pergi ke Portal Backend",
+    "toCafe": "Buka skrin kafe"
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",

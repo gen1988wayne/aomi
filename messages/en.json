@@ -22,8 +22,9 @@
     "shopSub": "AOMI Shop, coming later",
     "getStarted": "Get started free",
     "haveAccount": "Already using AOMI?",
-    "signIn": "Sign in",
-    "tryDemo": "Try the demo"
+    "signIn": "Log in",
+    "tryDemo": "Try the demo",
+    "portal": "Backend Portal"
   },
   "landing": {
     "meta": {
@@ -200,9 +201,10 @@
     "footer": {
       "tagline": "Free POS and QR table ordering for cafes and restaurants.",
       "help": "Help Centre",
-      "signIn": "Sign in",
+      "signIn": "Log in",
       "signUp": "Sign up",
-      "rights": "© {year} AOMI. Made in Malaysia."
+      "rights": "© {year} AOMI. Made in Malaysia.",
+      "portal": "Backend Portal (owners)"
     }
   },
   "auth": {
@@ -226,16 +228,26 @@
       "phoneInvalid": "Please enter a valid phone number, e.g. 012-345 6789.",
       "phoneTaken": "This phone number already has an AOMI account. Please log in.",
       "emailTaken": "This email already has an AOMI account. Please log in.",
-      "nameRequired": "Please enter your name."
+      "nameRequired": "Please enter your name.",
+      "wrongPassword": "Wrong password. Please try again."
     },
     "portalName": "AOMI Backend Portal",
     "name": "Your name",
     "phone": "Phone number",
-    "phoneOrEmail": "Phone number",
-    "phoneOrEmailHint": "Signed up with email before? You can type your email here.",
+    "phoneOrEmail": "Phone number or email",
+    "phoneOrEmailHint": "Use the phone number or email you signed up with.",
     "emailOptional": "Email (optional)",
     "emailOptionalHint": "Only used if you forget your password.",
-    "remembered": "You stay logged in on this device."
+    "remembered": "You stay logged in on this device.",
+    "unlockTitle": "Hi {name} 👋",
+    "unlockWhy": "The Backend Portal holds your important settings (staff, taxes, payments). For safety, type your password once on this device. After that it opens straight away.",
+    "signedInAs": "Logged in as",
+    "unlock": "Open Backend Portal",
+    "unlockOnce": "Only asked once on this device. Staff on the café tablet never see this.",
+    "notYou": "Not you? Log in with another account",
+    "cafeTitle": "Log in to your café",
+    "toPortal": "Owner? Go to the Backend Portal",
+    "toCafe": "Open the café screen instead"
   },
   "onboarding": {
     "title": "Set up your business",

@@ -7,7 +7,8 @@ export async function SiteFooter() {
   const [t, tl] = await Promise.all([getTranslations("landing.footer"), getTranslations("legal")]);
   const links: [string, string][] = [
     ["/help", t("help")],
-    ["/login", t("signIn")],
+    ["/login?next=/app", t("signIn")],
+    ["/login?next=/portal", t("portal")],
     ["/signup", t("signUp")],
     ["/privacy", tl("privacyLink")],
     ["/terms", tl("termsLink")],

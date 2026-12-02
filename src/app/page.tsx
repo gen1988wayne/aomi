@@ -233,7 +233,10 @@ export default async function Home() {
             {t("nav.faq")}
           </a>
         </nav>
-        <Link href="/login" className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">
+        <Link href="/login?next=/portal" className="hidden px-2 text-sm font-bold text-muted hover:text-ink sm:inline" data-testid="landing-portal">
+          🔐 {tHome("portal")}
+        </Link>
+        <Link href="/login?next=/app" className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" data-testid="landing-login">
           {tHome("signIn")}
         </Link>
         <Link href="/signup" className="btn hidden min-h-9 px-3 py-1.5 text-sm sm:inline-flex">

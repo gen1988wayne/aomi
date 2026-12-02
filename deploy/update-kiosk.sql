@@ -1,5 +1,5 @@
--- AOMI update: self-order kiosk.
--- Paste into Supabase → SQL Editor → New query → Run (once).
+-- AOMI update: self-order kiosk (safe to run again).
+-- Paste into Supabase → SQL Editor → New query → Run.
 
 -- Self-order kiosk: a tablet at the counter (paired by a secret link, no
 -- staff login) where customers order on their own and pay at the counter.
@@ -7,7 +7,7 @@
 -- ("K012 · Ali"), so the cashier takes payment and the kitchen and queue
 -- display see them like any counter order.
 
-create table public.kiosks (
+create table if not exists public.kiosks (
   id uuid primary key default gen_random_uuid(),
   business_id uuid not null references public.businesses (id) on delete cascade,
   outlet_id uuid not null references public.outlets (id) on delete cascade,
@@ -16,12 +16,15 @@ create table public.kiosks (
   created_at timestamptz not null default now(),
   last_seen_at timestamptz
 );
-create index kiosks_outlet_idx on public.kiosks (outlet_id);
+create index if not exists kiosks_outlet_idx on public.kiosks (outlet_id);
+drop trigger if exists kiosks_tenant on public.kiosks;
 create trigger kiosks_tenant before insert or update on public.kiosks
   for each row execute function public.check_menu_tenant();
 alter table public.kiosks enable row level security;
+drop policy if exists kiosks_select on public.kiosks;
 create policy kiosks_select on public.kiosks for select to authenticated
   using (public.can_access_outlet(business_id, outlet_id));
+drop policy if exists kiosks_write on public.kiosks;
 create policy kiosks_write on public.kiosks for all to authenticated
   using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
   with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
@@ -30,7 +33,7 @@ grant select, delete on public.kiosks to authenticated;
 grant insert (business_id, outlet_id, name) on public.kiosks to authenticated;
 grant update (name) on public.kiosks to authenticated;
 
-alter table public.orders drop constraint orders_source_check;
+alter table public.orders drop constraint if exists orders_source_check;
 alter table public.orders add constraint orders_source_check check (source in ('qr', 'pos', 'kiosk'));
 
 -- create_order: kiosk orders get a K number and their own bill label.

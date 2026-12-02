@@ -217,7 +217,7 @@
     "signUp": "Create account",
     "noAccount": "New to AOMI?",
     "haveAccount": "Already have an account?",
-    "checkEmail": "Check your email and tap the link to confirm your account.",
+    "checkEmail": "Almost done! We emailed a link to {email}. Tap it to confirm your email, then you can log in.",
     "errors": {
       "invalid": "Wrong email or password.",
       "emailInvalid": "Please enter a valid email.",
@@ -229,7 +229,13 @@
       "phoneTaken": "This phone number already has an AOMI account. Please log in.",
       "emailTaken": "This email already has an AOMI account. Please log in.",
       "nameRequired": "Please enter your name.",
-      "wrongPassword": "Wrong password. Please try again."
+      "wrongPassword": "Wrong password. Please try again.",
+      "notConfirmed": "Please confirm your email first: tap the link we emailed you.",
+      "resetLink": "This reset link has expired or was already used. Ask for a new one.",
+      "confirmLink": "This confirmation link has expired or was already used. Log in to send a new one.",
+      "mismatch": "The two passwords are different.",
+      "samePassword": "Choose a password different from your old one.",
+      "tooMany": "Too many emails just now. Please wait a few minutes and try again."
     },
     "portalName": "AOMI Backend Portal",
     "name": "Your name",
@@ -244,7 +250,21 @@
     "continueCafe": "Continue to the café screen",
     "setUpCafe": "Set up a new café with this account",
     "businessEmail": "Business email",
-    "portalStep": "Next you'll enter your owner or manager ID and PIN."
+    "portalStep": "Next you'll enter your owner or manager ID and PIN.",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Forgot your password?",
+    "forgotLead": "Type your business email. We'll email you a link to choose a new password.",
+    "sendLink": "Email me a reset link",
+    "backToLogin": "Back to log in",
+    "resetSent": "If {email} has an AOMI account, a reset link is on its way. Check your inbox (and spam). The link works once.",
+    "resetTitle": "Choose a new password",
+    "resetLead": "For {email}. Every device keeps working; new devices need the new password.",
+    "newPassword": "New password",
+    "newPasswordAgain": "Type it again",
+    "savePassword": "Save new password",
+    "resendConfirm": "Send the confirmation email again",
+    "confirmSent": "Sent again to {email}. Check your inbox (and spam).",
+    "noEmail": "Didn't get the email? Check spam, or send it again."
   },
   "onboarding": {
     "title": "Set up your business",

@@ -217,7 +217,7 @@
     "signUp": "Cipta akaun",
     "noAccount": "Baru dengan AOMI?",
     "haveAccount": "Sudah ada akaun?",
-    "checkEmail": "Semak e-mel anda dan tekan pautan untuk mengesahkan akaun anda.",
+    "checkEmail": "Hampir siap! Kami telah e-mel pautan ke {email}. Tekan untuk sahkan e-mel, kemudian anda boleh log masuk.",
     "errors": {
       "invalid": "E-mel atau kata laluan salah.",
       "emailInvalid": "Sila masukkan e-mel yang sah.",
@@ -229,7 +229,13 @@
       "phoneTaken": "Nombor telefon ini sudah ada akaun AOMI. Sila log masuk.",
       "emailTaken": "E-mel ini sudah ada akaun AOMI. Sila log masuk.",
       "nameRequired": "Sila masukkan nama anda.",
-      "wrongPassword": "Kata laluan salah. Sila cuba lagi."
+      "wrongPassword": "Kata laluan salah. Sila cuba lagi.",
+      "notConfirmed": "Sila sahkan e-mel anda dahulu: tekan pautan yang kami e-mel.",
+      "resetLink": "Pautan set semula ini telah tamat atau sudah digunakan. Minta yang baharu.",
+      "confirmLink": "Pautan pengesahan ini telah tamat atau sudah digunakan. Log masuk untuk menghantar yang baharu.",
+      "mismatch": "Dua kata laluan itu berbeza.",
+      "samePassword": "Pilih kata laluan berbeza daripada yang lama.",
+      "tooMany": "Terlalu banyak e-mel sebentar tadi. Sila tunggu beberapa minit dan cuba lagi."
     },
     "portalName": "Portal Backend AOMI",
     "name": "Nama anda",
@@ -244,7 +250,21 @@
     "continueCafe": "Teruskan ke skrin kafe",
     "setUpCafe": "Sediakan kafe baharu dengan akaun ini",
     "businessEmail": "E-mel perniagaan",
-    "portalStep": "Seterusnya anda akan masukkan ID dan PIN pemilik atau pengurus."
+    "portalStep": "Seterusnya anda akan masukkan ID dan PIN pemilik atau pengurus.",
+    "forgot": "Lupa kata laluan?",
+    "forgotTitle": "Lupa kata laluan?",
+    "forgotLead": "Taip e-mel perniagaan anda. Kami akan e-mel pautan untuk memilih kata laluan baharu.",
+    "sendLink": "E-mel pautan set semula",
+    "backToLogin": "Kembali ke log masuk",
+    "resetSent": "Jika {email} ada akaun AOMI, pautan set semula sedang dihantar. Semak peti masuk (dan spam). Pautan berfungsi sekali.",
+    "resetTitle": "Pilih kata laluan baharu",
+    "resetLead": "Untuk {email}. Semua peranti terus berfungsi; peranti baharu perlu kata laluan baharu.",
+    "newPassword": "Kata laluan baharu",
+    "newPasswordAgain": "Taip sekali lagi",
+    "savePassword": "Simpan kata laluan baharu",
+    "resendConfirm": "Hantar e-mel pengesahan sekali lagi",
+    "confirmSent": "Dihantar semula ke {email}. Semak peti masuk (dan spam).",
+    "noEmail": "Tidak terima e-mel? Semak spam, atau hantar semula."
   },
   "onboarding": {
     "title": "Sediakan perniagaan anda",

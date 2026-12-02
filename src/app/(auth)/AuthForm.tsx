@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef } from "react";
 import type { AuthState } from "./actions";
+import { ResendConfirm } from "./PasswordForms";
 
 const REMEMBER_KEY = "aomi_login_email";
 
@@ -12,9 +13,11 @@ type Props = {
   next?: string;
   /** Where this login leads: the owner's Backend Portal or the café screen. */
   area?: "portal" | "cafe";
+  /** A message from a link that didn't work (e.g. an old reset link). */
+  notice?: string | null;
 };
 
-export function AuthForm({ mode, action, next, area = "portal" }: Props) {
+export function AuthForm({ mode, action, next, area = "portal", notice = null }: Props) {
   const t = useTranslations("auth");
   const tl = useTranslations("legal");
   const [state, formAction, pending] = useActionState(action, {});
@@ -25,6 +28,7 @@ export function AuthForm({ mode, action, next, area = "portal" }: Props) {
     if (el && !el.value && mode === "signIn") el.value = localStorage.getItem(REMEMBER_KEY) ?? "";
   }, [mode]);
   return (
+    <div className="flex flex-col gap-3">
     <form
       action={formAction}
       onSubmit={() => {
@@ -67,15 +71,27 @@ export function AuthForm({ mode, action, next, area = "portal" }: Props) {
         />
         {mode === "signUp" ? <span className="text-xs font-normal">{t("passwordHint")}</span> : null}
       </label>
-      {mode === "signIn" ? <p className="m-0 text-xs text-muted">{t(area === "portal" ? "portalStep" : "remembered")}</p> : null}
+      {mode === "signIn" ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="m-0 text-xs text-muted">{t(area === "portal" ? "portalStep" : "remembered")}</p>
+          <Link href="/forgot-password" className="text-sm font-bold text-brand" data-testid="forgot-link">
+            {t("forgot")}
+          </Link>
+        </div>
+      ) : null}
       {state.error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
           {t(`errors.${state.error}` as "errors.generic")}
         </p>
       ) : null}
+      {!state.error && notice ? (
+        <p role="alert" className="m-0 font-semibold text-bad">
+          {t(`errors.${notice}` as "errors.generic")}
+        </p>
+      ) : null}
       {state.info ? (
         <p role="status" className="m-0 rounded-xl bg-soft p-3 text-sm">
-          {t(state.info as "checkEmail")}
+          {t(state.info as "checkEmail", { email: state.email ?? "" })}
         </p>
       ) : null}
       {mode === "signUp" ? (
@@ -109,5 +125,12 @@ export function AuthForm({ mode, action, next, area = "portal" }: Props) {
         </Link>
       </p>
     </form>
+      {state.error === "notConfirmed" || state.info === "checkEmail" ? (
+        <div className="card flex flex-col gap-2">
+          <p className="m-0 text-sm text-muted">{t("noEmail")}</p>
+          <ResendConfirm email={state.email ?? ""} />
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -10,7 +10,8 @@ import { getCurrentUser, listMyBusinesses } from "@/modules/tenancy/data";
  * (?next=/app), "Backend Portal" (?next=/portal) then asks for an ID + PIN.
  */
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const { next } = await searchParams;
+  const { next, e } = await searchParams;
+  const notice = e === "resetLink" || e === "confirmLink" ? e : null;
   const to = safeNextPath(next, "/app");
   const area = to.startsWith("/portal") ? "portal" : "cafe";
   const user = await getCurrentUser();
@@ -19,5 +20,5 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     const businesses = await listMyBusinesses(user.id);
     return <SignedInCard login={user.email ?? ""} hasCafe={businesses.length > 0} continueTo={businesses.length ? to : "/onboarding"} next={to} />;
   }
-  return <AuthForm mode="signIn" action={signIn} next={to} area={area} />;
+  return <AuthForm mode="signIn" action={signIn} next={to} area={area} notice={notice} />;
 }

@@ -21,7 +21,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email: rawEmail };
   const { error } = await supabase.auth.signInWithPassword({ email: e.data, password: pw.data });
-  if (error) return { error: error.code === "invalid_credentials" ? "invalid" : error.code === "user_banned" ? "disabled" : "generic", email: rawEmail };
+  if (error) return { error: error.code === "invalid_credentials" ? "invalid" : error.code === "user_banned" ? "disabled" : error.code === "email_not_confirmed" ? "notConfirmed" : "generic", email: rawEmail };
   await endPortalSession();
   redirect(safeNextPath(formData.get("next"), "/app"));
 }
@@ -59,4 +59,47 @@ export async function switchAccount(formData: FormData) {
   await supabase?.auth.signOut({ scope: "local" });
   await endPortalSession();
   redirect(`/login?next=${encodeURIComponent(safeNextPath(formData.get("next"), "/app"))}`);
+}
+
+/** "Forgot password": email a reset link. Same answer whether or not the email has an account. */
+export async function requestPasswordReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const rawEmail = String(formData.get("email") ?? "").trim();
+  const e = email.safeParse(rawEmail);
+  if (!e.success) return { error: "emailInvalid", email: rawEmail };
+  const supabase = await createClient();
+  if (!supabase) return { error: "notConfigured", email: rawEmail };
+  const h = await headers();
+  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  const { error } = await supabase.auth.resetPasswordForEmail(e.data, { redirectTo: `${origin}/auth/callback?next=/reset-password` });
+  if (error?.status === 429) return { error: "tooMany", email: rawEmail };
+  return { info: "resetSent", email: rawEmail };
+}
+
+/** After tapping the email link: choose a new password (the link signed this browser in). */
+export async function setNewPassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const pw = password.safeParse(formData.get("password"));
+  if (!pw.success) return { error: "weakPassword" };
+  if (pw.data !== String(formData.get("password2") ?? "")) return { error: "mismatch" };
+  const supabase = await createClient();
+  if (!supabase) return { error: "notConfigured" };
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "resetLink" };
+  const { error } = await supabase.auth.updateUser({ password: pw.data });
+  if (error) return { error: error.code === "same_password" ? "samePassword" : error.code === "weak_password" ? "weakPassword" : "generic" };
+  await endPortalSession();
+  redirect("/app");
+}
+
+/** "Didn't get the email?": send the sign-up confirmation again. */
+export async function resendConfirmation(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const rawEmail = String(formData.get("email") ?? "").trim();
+  const e = email.safeParse(rawEmail);
+  if (!e.success) return { error: "emailInvalid", email: rawEmail };
+  const supabase = await createClient();
+  if (!supabase) return { error: "notConfigured", email: rawEmail };
+  const h = await headers();
+  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  const { error } = await supabase.auth.resend({ type: "signup", email: e.data, options: { emailRedirectTo: `${origin}/auth/callback?next=/onboarding` } });
+  if (error?.status === 429) return { error: "tooMany", email: rawEmail };
+  return { info: "confirmSent", email: rawEmail };
 }

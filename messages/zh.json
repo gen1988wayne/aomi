@@ -217,7 +217,7 @@
     "signUp": "创建账户",
     "noAccount": "第一次使用 AOMI？",
     "haveAccount": "已有账户？",
-    "checkEmail": "请查看您的邮箱，点击链接确认账户。",
+    "checkEmail": "快完成了！我们已寄链接到 {email}。点击确认电邮后就可以登录。",
     "errors": {
       "invalid": "电邮或密码错误。",
       "emailInvalid": "请输入有效的邮箱。",
@@ -229,7 +229,13 @@
       "phoneTaken": "这个手机号码已有 AOMI 账号，请直接登录。",
       "emailTaken": "这个电邮已有 AOMI 账号，请直接登录。",
       "nameRequired": "请输入你的名字。",
-      "wrongPassword": "密码错误，请再试一次。"
+      "wrongPassword": "密码错误，请再试一次。",
+      "notConfirmed": "请先确认你的电邮：点击我们寄给你的链接。",
+      "resetLink": "这个重设链接已过期或已用过，请重新申请。",
+      "confirmLink": "这个确认链接已过期或已用过。登录后可重新寄出。",
+      "mismatch": "两次输入的密码不一样。",
+      "samePassword": "请设置与旧密码不同的密码。",
+      "tooMany": "刚才寄出太多邮件，请等几分钟再试。"
     },
     "portalName": "AOMI 后台",
     "name": "你的名字",
@@ -244,7 +250,21 @@
     "continueCafe": "继续进入店面屏幕",
     "setUpCafe": "用这个账号设置新店",
     "businessEmail": "店铺电邮",
-    "portalStep": "接下来输入店主或经理的 ID 和 PIN。"
+    "portalStep": "接下来输入店主或经理的 ID 和 PIN。",
+    "forgot": "忘记密码？",
+    "forgotTitle": "忘记密码？",
+    "forgotLead": "输入你的店铺电邮，我们会寄一个链接给你设置新密码。",
+    "sendLink": "寄重设链接给我",
+    "backToLogin": "返回登录",
+    "resetSent": "如果 {email} 有 AOMI 账号，重设链接已寄出。请查看收件箱（和垃圾邮件）。链接只能用一次。",
+    "resetTitle": "设置新密码",
+    "resetLead": "账号 {email}。已登录的设备继续可用；新设备需要新密码。",
+    "newPassword": "新密码",
+    "newPasswordAgain": "再输入一次",
+    "savePassword": "保存新密码",
+    "resendConfirm": "重新寄出确认邮件",
+    "confirmSent": "已重新寄到 {email}。请查看收件箱（和垃圾邮件）。",
+    "noEmail": "没收到邮件？请查看垃圾邮件，或重新寄出。"
   },
   "onboarding": {
     "title": "设置您的生意",

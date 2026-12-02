@@ -805,7 +805,8 @@
       "notFound": "This table's QR code is no longer valid. Please ask our staff.",
       "failed": "Order not sent. Please check your connection and try again.",
       "tooManyCalls": "You've called many times. Please wave to the staff.",
-      "callFailed": "Couldn't reach the staff. Please check your internet and try again."
+      "callFailed": "Couldn't reach the staff. Please check your internet and try again.",
+      "expired": "This QR code has expired. Please ask staff for a new one."
     },
     "promotion": "Promotion {n}",
     "callWaiter": "🔔 Call waiter",
@@ -818,7 +819,12 @@
     "feedbackAsk": "All paid, thank you! How was everything?",
     "feedbackStars": "{n, plural, one {# star} other {# stars}}",
     "feedbackLater": "Not now",
-    "promoLine": "{name}: {pct}% off until {until}"
+    "promoLine": "{name}: {pct}% off until {until}",
+    "expiredTitle": "This QR code has expired",
+    "expiredBody": "Please ask our staff for a new QR code for {table}. Thank you! · {business}",
+    "permanentOffBody": "{business} uses QR codes printed for each visit. Please ask our staff for a new QR code for {table}.",
+    "qrUntil": "QR works until {time}",
+    "qrUntilPaid": "QR works until paid (latest {time})"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1198,7 +1204,8 @@
       "counter": "Counter",
       "seen": "Seen"
     },
-    "notNow": "Not now"
+    "notNow": "Not now",
+    "tableQr": "Table QR"
   },
   "settings": {
     "title": "Settings",
@@ -3078,6 +3085,62 @@
       "pinFormat": "Use 4 to 6 digits.",
       "pinTaken": "Someone in your team already uses this PIN. Choose another.",
       "failed": "Couldn't save. Please try again."
+    }
+  },
+  "tableQr": {
+    "button": "Print QR",
+    "title": "Print QR for {table}",
+    "howLong": "How long should this QR work?",
+    "d": {
+      "h1": "1 hour",
+      "h2": "2 hours",
+      "h3": "3 hours",
+      "day": "1 day",
+      "paid": "Until paid",
+      "perm": "Permanent"
+    },
+    "dh": {
+      "h1": "Quick drinks",
+      "h2": "A normal meal",
+      "h3": "Long lunch or group",
+      "day": "24 hours",
+      "paid": "Ends when the bill is paid (max 12 h)",
+      "perm": "The table's fixed QR"
+    },
+    "format": "Print on",
+    "f": {
+      "slip": "Receipt printer",
+      "card": "Card (A4 / any printer)"
+    },
+    "noPrinter": "No receipt printer on this tablet: it prints as a card. Set the printer up in Settings → Printer.",
+    "wifi": "Add Wi-Fi details (optional)",
+    "wifiName": "Wi-Fi name",
+    "wifiPass": "Wi-Fi password",
+    "wifiHint": "Printed under the QR. Saved on this tablet only.",
+    "password": "Password",
+    "print": "Print",
+    "close": "Close",
+    "endNow": "End timed QR now",
+    "ended": "Timed QR ended. Old prints for this table no longer take orders.",
+    "activeNow": "A timed QR for this table works until {time}. Printing a new one ends it.",
+    "scan": "Scan to order · Imbas untuk pesan · 扫码点餐",
+    "validUntil": "Valid until {time}",
+    "validPaid": "Valid until the bill is paid (latest {time})",
+    "printedTimed": "Printed. This QR works until {time}.",
+    "printedPerm": "Printed the table's permanent QR.",
+    "slipFailed": "Couldn't print on the receipt printer. Check it, or choose Card.",
+    "popupBlocked": "Your browser blocked the print window. Allow pop-ups for AOMI and try again.",
+    "badge": "Timed QR until {time}",
+    "permTitle": "Permanent table QR codes",
+    "permOn": "On: the fixed QR on each table takes orders. Print timed QR codes when you want them to expire.",
+    "permOff": "Off: only freshly printed timed QR codes take orders. Old printed or photographed codes show \"ask staff for a new QR\".",
+    "permOnSaved": "Permanent QR codes are on.",
+    "permOffSaved": "Permanent QR codes are off. Print a timed QR for each table you seat.",
+    "permOffBadge": "Fixed QR is off · print a timed QR",
+    "errors": {
+      "notAllowed": "You can't print QR codes with this login.",
+      "invalid": "Something is wrong with this table. Refresh and try again.",
+      "saveFailed": "Couldn't create the QR. Please try again."
     }
   }
 }

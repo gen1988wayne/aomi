@@ -19,6 +19,7 @@ import { useOnline, useOutbox, type Outcome, type Runner } from "@/modules/offli
 import { priceCart } from "@/modules/ordering/ordering";
 import { printerName, usePrinter } from "@/modules/printing/usePrinter";
 import { PrinterLinkBanner } from "@/components/PrinterLinkBanner";
+import { PrintTableQr } from "@/components/PrintTableQr";
 import type { Line } from "@/modules/printing/layout";
 import { finishCall, pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
@@ -120,6 +121,7 @@ export function Cashier({
   const [picking, setPicking] = useState<MenuItem | null>(null);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [q, setQ] = useState("");
+  const [qrOpen, setQrOpen] = useState(false);
   const [cat, setCat] = useState("all");
   const [leaveWarned, setLeaveWarned] = useState(false);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -738,6 +740,11 @@ export function Cashier({
           {help}
         </div>
         <div className="flex flex-wrap gap-2.5">
+          {sel.tableId && online ? (
+            <button className="btn btn-sec" onClick={() => setQrOpen(true)} data-testid="cashier-print-qr">
+              🖨 {t("tableQr")}
+            </button>
+          ) : null}
           {feat.moveTable ? (
             <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "move" })}>
               {t("moveTable")}
@@ -750,6 +757,16 @@ export function Cashier({
           ) : null}
         </div>
       </div>
+      {qrOpen && sel.tableId ? (
+        <PrintTableQr
+          outletId={outletId}
+          table={{ id: sel.tableId, label: sel.label }}
+          tableName={text.tableName(sel.label)}
+          businessName={data.receipt.businessName}
+          logoUrl={mediaUrl(data.receipt.logoPath)}
+          onClose={() => setQrOpen(false)}
+        />
+      ) : null}
       {banner ? <div className="mb-3">{banner}</div> : null}
       {waitingCalls.some((c) => c.tableLabel === sel.label) ? <div className="mb-3">{callList(waitingCalls.filter((c) => c.tableLabel === sel.label))}</div> : null}
       {message ? <div className="mb-3">{message}</div> : null}

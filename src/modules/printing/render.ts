@@ -5,6 +5,7 @@
  */
 import { PAPER, toMonochrome, type PaperWidth } from "./escpos";
 import type { Line } from "./layout";
+import QRCode from "qrcode";
 
 const FONT = `"Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
 
@@ -64,6 +65,22 @@ export async function renderReceipt(lines: Line[], paper: PaperWidth, logoUrl: s
       lc.fillRect(0, 0, c.width, c.height);
       lc.drawImage(img, Math.round((width - w) / 2), pad, w, h);
       logoBits = toMonochrome(lc.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { dither: true });
+      continue;
+    }
+    if (l.kind === "qr") {
+      const m = QRCode.create(l.text, { errorCorrectionLevel: "M" }).modules;
+      const quiet = 2;
+      const cell = Math.max(2, Math.floor((width * (l.size ?? 0.6)) / (m.size + quiet * 2)));
+      const total = cell * (m.size + quiet * 2);
+      const x0 = Math.round((width - total) / 2) + cell * quiet;
+      const y0 = y + cell * quiet;
+      ops.push({
+        y: y0,
+        draw: (ctx) => {
+          for (let r = 0; r < m.size; r++) for (let c = 0; c < m.size; c++) if (m.get(r, c)) ctx.fillRect(x0 + c * cell, y0 + r * cell, cell, cell);
+        },
+      });
+      y += total;
       continue;
     }
     if (l.kind === "rule") {

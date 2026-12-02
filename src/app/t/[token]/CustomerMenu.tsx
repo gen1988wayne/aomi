@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition, type CSSProperties } from "react";
 import { browserSessionId, useLocalStore } from "@/lib/local-store";
@@ -20,6 +20,7 @@ const EMPTY_CART: CartLine[] = [];
 export function CustomerMenu({ token, data }: { token: string; data: PublicTable }) {
   const t = useTranslations("customer");
   const tt = useTranslations("tables");
+  const fmt = useFormatter();
   const locale = useLocale() as Locale;
   const router = useRouter();
   const cur = data.outlet.currency;
@@ -117,6 +118,22 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
     });
   }
 
+  // Timed QR ran out (or the café only accepts freshly printed QR codes).
+  if (data.qr.expired) {
+    return (
+      <div data-theme={data.outlet.theme} style={{ "--brand": data.outlet.brandColor } as CSSProperties} className="grid min-h-full grow place-items-center bg-bg p-6 text-ink">
+        <section className="card flex max-w-sm flex-col items-center gap-3 text-center" data-testid="qr-expired">
+          <span className="text-5xl" aria-hidden>
+            ⏰
+          </span>
+          <h1 className="text-2xl font-extrabold">{t("expiredTitle")}</h1>
+          <p className="m-0 text-muted">{t(data.qr.timed ? "expiredBody" : "permanentOffBody", { business: data.businessName, table: tableName })}</p>
+        </section>
+      </div>
+    );
+  }
+  const qrUntil = data.qr.timed && data.qr.expiresAt ? fmt.dateTime(new Date(data.qr.expiresAt), { hour: "numeric", minute: "2-digit" }) : null;
+
   return (
     <div
       data-theme={data.outlet.theme}
@@ -126,7 +143,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
       <div className="mx-auto min-h-screen max-w-[620px] bg-bg pb-28">
         <MenuHeader
           data={data}
-          subtitle={tableName}
+          subtitle={qrUntil ? `${tableName} · ${t(data.qr.untilPaid ? "qrUntilPaid" : "qrUntil", { time: qrUntil })}` : tableName}
           action={
             data.outlet.features.members ? (
               <Link href={`/member/${data.outlet.id}?t=${encodeURIComponent(token)}`} className="rounded-full border border-brand px-3 py-1.5 text-sm font-bold whitespace-nowrap text-brand">

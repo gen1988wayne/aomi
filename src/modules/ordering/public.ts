@@ -22,6 +22,8 @@ export type PublicItem = {
 
 export type PublicTable = {
   table: { id: string; label: string };
+  /** How this QR works: the table's permanent one, or a timed print (until expiresAt / payment). expired = no more orders. */
+  qr: { timed: boolean; expiresAt: string | null; untilPaid: boolean; expired: boolean };
   outlet: {
     id: string;
     name: string;
@@ -45,7 +47,18 @@ export type PublicTable = {
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,40}$/;
 
-export type PublicMenu = Omit<PublicTable, "table">;
+export type PublicMenu = Omit<PublicTable, "table" | "qr">;
+
+type ResolvedToken = { table_id: string; outlet_id: string; label: string; timed: boolean; expires_at: string | null; until_paid: boolean; expired: boolean };
+
+/** A customer link → its table: the table's permanent QR or a timed print. */
+async function resolveToken(token: string): Promise<ResolvedToken | null> {
+  if (!TOKEN_RE.test(token)) return null;
+  const db = createAdminClient();
+  if (!db) return null;
+  const { data } = await db.rpc("resolve_table_token", { p_token: token });
+  return ((data ?? []) as ResolvedToken[])[0] ?? null;
+}
 
 type OutletRow = {
   id: string; name: string; currency: string; brand_color: string; theme: string;
@@ -55,16 +68,15 @@ const OUTLET_COLUMNS = "id, name, currency, brand_color, theme, logo_path, cover
 
 /** Everything the public QR page shows, looked up by the table's secret token. */
 export async function loadPublicTable(token: string): Promise<PublicTable | null> {
-  if (!TOKEN_RE.test(token)) return null;
+  const r = await resolveToken(token);
   const db = createAdminClient();
-  if (!db) return null;
-  const { data: t } = await db.from("dining_tables").select(`id, label, outlets ( ${OUTLET_COLUMNS} )`).eq("qr_token", token).maybeSingle();
-  if (!t) return null;
-  const o = t.outlets as unknown as OutletRow;
+  if (!r || !db) return null;
+  const { data: row } = await db.from("outlets").select(OUTLET_COLUMNS).eq("id", r.outlet_id).maybeSingle();
+  const o = row as unknown as OutletRow | null;
   // Suspended businesses don't take orders.
-  if (o.businesses.suspended_at) return null;
+  if (!o || o.businesses.suspended_at) return null;
   const menu = await menuFor(o);
-  return { table: { id: t.id, label: t.label }, ...menu };
+  return { table: { id: r.table_id, label: r.label }, qr: { timed: r.timed, expiresAt: r.expires_at, untilPaid: r.until_paid, expired: r.expired }, ...menu };
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -138,7 +150,8 @@ export async function loadCustomerStatus(token: string, session: string): Promis
   if (!TOKEN_RE.test(token)) return none;
   const db = createAdminClient();
   if (!db) return none;
-  const { data: t } = await db.from("dining_tables").select("id").eq("qr_token", token).maybeSingle();
+  const r = await resolveToken(token);
+  const t = r ? { id: r.table_id } : null;
   if (!t) return none;
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
   const { data: callRows } = await db.from("table_calls").select("kind").eq("table_id", t.id).is("done_at", null).gte("created_at", since);
@@ -187,7 +200,8 @@ export async function sessionBill(token: string, session: string): Promise<{ out
   if (!TOKEN_RE.test(token) || !/^[0-9a-f-]{36}$/i.test(session)) return null;
   const db = createAdminClient();
   if (!db) return null;
-  const { data: t } = await db.from("dining_tables").select("id, label, outlet_id").eq("qr_token", token).maybeSingle();
+  const r = await resolveToken(token);
+  const t = r ? { id: r.table_id, label: r.label, outlet_id: r.outlet_id } : null;
   if (!t) return null;
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
   const { data } = await db

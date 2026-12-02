@@ -46,3 +46,9 @@ export function readCustomerLanguages(raw: unknown): CustomerLanguages {
 export function customerLocale(langs: CustomerLanguages, chosen: unknown): Locale {
   return isLocale(chosen) && langs.locales.includes(chosen) ? chosen : langs.defaultLocale;
 }
+
+/** Do the tables' permanent QR codes take orders? (Off = only freshly printed timed QR codes.) Stored with the features; on unless switched off. */
+export function readPermanentQr(raw: unknown): boolean {
+  const obj = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  return obj.permanentQr !== false;
+}

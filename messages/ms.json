@@ -805,7 +805,8 @@
       "notFound": "Kod QR meja ini tidak lagi sah. Sila tanya kakitangan kami.",
       "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi.",
       "tooManyCalls": "Anda sudah memanggil banyak kali. Sila lambai kepada staf.",
-      "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi."
+      "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi.",
+      "expired": "Kod QR ini telah tamat tempoh. Sila minta yang baharu daripada staf."
     },
     "promotion": "Promosi {n}",
     "callWaiter": "🔔 Panggil pelayan",
@@ -818,7 +819,12 @@
     "feedbackAsk": "Sudah dibayar, terima kasih! Bagaimana semuanya?",
     "feedbackStars": "{n} bintang",
     "feedbackLater": "Bukan sekarang",
-    "promoLine": "{name}: {pct}% diskaun hingga {until}"
+    "promoLine": "{name}: {pct}% diskaun hingga {until}",
+    "expiredTitle": "Kod QR ini telah tamat tempoh",
+    "expiredBody": "Sila minta kod QR baharu untuk {table} daripada staf kami. Terima kasih! · {business}",
+    "permanentOffBody": "{business} menggunakan kod QR yang dicetak untuk setiap kunjungan. Sila minta kod QR baharu untuk {table} daripada staf kami.",
+    "qrUntil": "QR sah sehingga {time}",
+    "qrUntilPaid": "QR sah sehingga bayar (paling lewat {time})"
   },
   "kitchen": {
     "title": "Dapur",
@@ -1198,7 +1204,8 @@
       "counter": "Kaunter",
       "seen": "Dilihat"
     },
-    "notNow": "Bukan sekarang"
+    "notNow": "Bukan sekarang",
+    "tableQr": "QR meja"
   },
   "settings": {
     "title": "Tetapan",
@@ -3078,6 +3085,62 @@
       "pinFormat": "Guna 4 hingga 6 digit.",
       "pinTaken": "Seseorang dalam pasukan anda sudah guna PIN ini. Pilih yang lain.",
       "failed": "Gagal disimpan. Sila cuba lagi."
+    }
+  },
+  "tableQr": {
+    "button": "Cetak QR",
+    "title": "Cetak QR untuk {table}",
+    "howLong": "Berapa lama QR ini berfungsi?",
+    "d": {
+      "h1": "1 jam",
+      "h2": "2 jam",
+      "h3": "3 jam",
+      "day": "1 hari",
+      "paid": "Sehingga bayar",
+      "perm": "Kekal"
+    },
+    "dh": {
+      "h1": "Minum sekejap",
+      "h2": "Makan biasa",
+      "h3": "Makan lama atau kumpulan",
+      "day": "24 jam",
+      "paid": "Tamat apabila bil dibayar (maks 12 j)",
+      "perm": "QR tetap meja"
+    },
+    "format": "Cetak pada",
+    "f": {
+      "slip": "Pencetak resit",
+      "card": "Kad (A4 / mana-mana pencetak)"
+    },
+    "noPrinter": "Tiada pencetak resit pada tablet ini: ia dicetak sebagai kad. Sediakan pencetak di Tetapan → Pencetak.",
+    "wifi": "Tambah butiran Wi-Fi (pilihan)",
+    "wifiName": "Nama Wi-Fi",
+    "wifiPass": "Kata laluan Wi-Fi",
+    "wifiHint": "Dicetak di bawah QR. Disimpan pada tablet ini sahaja.",
+    "password": "Kata laluan",
+    "print": "Cetak",
+    "close": "Tutup",
+    "endNow": "Tamatkan QR bermasa sekarang",
+    "ended": "QR bermasa ditamatkan. Cetakan lama untuk meja ini tidak lagi menerima pesanan.",
+    "activeNow": "QR bermasa untuk meja ini berfungsi sehingga {time}. Mencetak yang baharu akan menamatkannya.",
+    "scan": "Scan to order · Imbas untuk pesan · 扫码点餐",
+    "validUntil": "Sah sehingga {time}",
+    "validPaid": "Sah sehingga bil dibayar (paling lewat {time})",
+    "printedTimed": "Dicetak. QR ini berfungsi sehingga {time}.",
+    "printedPerm": "QR kekal meja dicetak.",
+    "slipFailed": "Gagal mencetak pada pencetak resit. Semak pencetak, atau pilih Kad.",
+    "popupBlocked": "Pelayar menyekat tetingkap cetak. Benarkan pop-up untuk AOMI dan cuba lagi.",
+    "badge": "QR bermasa sehingga {time}",
+    "permTitle": "QR kekal meja",
+    "permOn": "Hidup: QR tetap di setiap meja menerima pesanan. Cetak QR bermasa jika mahu ia tamat tempoh.",
+    "permOff": "Mati: hanya QR bermasa yang baru dicetak menerima pesanan. Kod lama atau yang difoto akan papar \"minta QR baharu daripada staf\".",
+    "permOnSaved": "QR kekal dihidupkan.",
+    "permOffSaved": "QR kekal dimatikan. Cetak QR bermasa untuk setiap meja.",
+    "permOffBadge": "QR tetap dimatikan · cetak QR bermasa",
+    "errors": {
+      "notAllowed": "Anda tidak boleh mencetak QR dengan log masuk ini.",
+      "invalid": "Ada masalah dengan meja ini. Muat semula dan cuba lagi.",
+      "saveFailed": "Gagal mencipta QR. Sila cuba lagi."
     }
   }
 }

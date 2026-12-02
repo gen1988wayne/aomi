@@ -805,7 +805,8 @@
       "notFound": "此桌的二维码已失效，请联系店员。",
       "failed": "订单未发送，请检查网络后重试。",
       "tooManyCalls": "您已呼叫多次，请向店员招手。",
-      "callFailed": "无法通知店员，请检查网络后再试。"
+      "callFailed": "无法通知店员，请检查网络后再试。",
+      "expired": "这个二维码已过期，请向员工索取新的。"
     },
     "promotion": "促销 {n}",
     "callWaiter": "🔔 呼叫服务员",
@@ -818,7 +819,12 @@
     "feedbackAsk": "已付款，谢谢！一切都还好吗？",
     "feedbackStars": "{n} 星",
     "feedbackLater": "稍后再说",
-    "promoLine": "{name}：{pct}% 折扣至 {until}"
+    "promoLine": "{name}：{pct}% 折扣至 {until}",
+    "expiredTitle": "这个二维码已过期",
+    "expiredBody": "请向我们的员工索取 {table} 的新二维码。谢谢！· {business}",
+    "permanentOffBody": "{business} 每次来店都会打印新的二维码。请向员工索取 {table} 的新二维码。",
+    "qrUntil": "二维码有效至 {time}",
+    "qrUntilPaid": "二维码有效至付款（最迟 {time}）"
   },
   "kitchen": {
     "title": "厨房",
@@ -1198,7 +1204,8 @@
       "counter": "柜台",
       "seen": "已看到"
     },
-    "notNow": "非供应时段"
+    "notNow": "非供应时段",
+    "tableQr": "桌子二维码"
   },
   "settings": {
     "title": "设置",
@@ -3078,6 +3085,62 @@
       "pinFormat": "请用 4 到 6 位数字。",
       "pinTaken": "团队里已有人使用这个 PIN，请换一个。",
       "failed": "保存失败，请再试一次。"
+    }
+  },
+  "tableQr": {
+    "button": "打印二维码",
+    "title": "打印 {table} 的二维码",
+    "howLong": "这个二维码有效多久？",
+    "d": {
+      "h1": "1 小时",
+      "h2": "2 小时",
+      "h3": "3 小时",
+      "day": "1 天",
+      "paid": "直到付款",
+      "perm": "永久"
+    },
+    "dh": {
+      "h1": "快速喝饮料",
+      "h2": "一般用餐",
+      "h3": "长时间或团体",
+      "day": "24 小时",
+      "paid": "账单付款后失效（最多 12 小时）",
+      "perm": "桌子的固定二维码"
+    },
+    "format": "打印在",
+    "f": {
+      "slip": "收据打印机",
+      "card": "卡片（A4 / 任何打印机）"
+    },
+    "noPrinter": "这台平板没有收据打印机，将打印成卡片。请到 设置 → 打印机 设置。",
+    "wifi": "添加 Wi-Fi 资料（可选）",
+    "wifiName": "Wi-Fi 名称",
+    "wifiPass": "Wi-Fi 密码",
+    "wifiHint": "打印在二维码下方。只保存在这台平板。",
+    "password": "密码",
+    "print": "打印",
+    "close": "关闭",
+    "endNow": "立即结束限时二维码",
+    "ended": "限时二维码已结束，这桌的旧打印不能再点单。",
+    "activeNow": "这桌的限时二维码有效至 {time}。打印新的会结束它。",
+    "scan": "Scan to order · Imbas untuk pesan · 扫码点餐",
+    "validUntil": "有效至 {time}",
+    "validPaid": "有效至付款（最迟 {time}）",
+    "printedTimed": "已打印，这个二维码有效至 {time}。",
+    "printedPerm": "已打印桌子的永久二维码。",
+    "slipFailed": "收据打印机打印失败。请检查打印机，或选择卡片。",
+    "popupBlocked": "浏览器阻止了打印窗口。请允许 AOMI 的弹出窗口后再试。",
+    "badge": "限时二维码至 {time}",
+    "permTitle": "桌子永久二维码",
+    "permOn": "开启：每桌的固定二维码可以点单。想让二维码过期时，打印限时二维码。",
+    "permOff": "关闭：只有新打印的限时二维码可以点单。旧的或被拍照的二维码会显示“请向员工索取新二维码”。",
+    "permOnSaved": "永久二维码已开启。",
+    "permOffSaved": "永久二维码已关闭。请为每桌客人打印限时二维码。",
+    "permOffBadge": "固定二维码已关闭 · 请打印限时二维码",
+    "errors": {
+      "notAllowed": "这个登录不能打印二维码。",
+      "invalid": "这张桌子有问题，请刷新后再试。",
+      "saveFailed": "无法创建二维码，请再试一次。"
     }
   }
 }

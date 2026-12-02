@@ -952,6 +952,27 @@
       "removed": "Display removed.",
       "saved": "Saved.",
       "failed": "Couldn't save. Please try again."
+    },
+    "kiosk": {
+      "title": "Self-order kiosks",
+      "hint": "A tablet at the counter where customers order by themselves and pay at the counter. Orders get a K number (K001), show up in the cashier as a counter bill and go to the kitchen and queue screen.",
+      "how1": "Type a name (e.g. Front kiosk) and tap Add kiosk.",
+      "how2": "On the kiosk tablet, open its link or scan its QR code. Then add it to the home screen and keep it plugged in.",
+      "how3": "Customers tap their order; the cashier sees \"K012 · Ali 🥡\" and takes payment.",
+      "name": "Kiosk name",
+      "namePh": "e.g. Front kiosk",
+      "add": "Add kiosk",
+      "added": "Kiosk added. Open its link on the kiosk tablet.",
+      "open": "Open kiosk",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "removed": "Kiosk removed. Its link stops working.",
+      "lastSeen": "Last order {when}",
+      "notSeen": "Not used yet",
+      "qr": "Kiosk QR for {name}",
+      "failed": "Couldn't save. Please try again."
     }
   },
   "cashier": {
@@ -1887,6 +1908,10 @@
         "queueDisplay": {
           "name": "Queue number TV",
           "hint": "Show numbers preparing and ready at the counter."
+        },
+        "kiosk": {
+          "name": "Self-order kiosk",
+          "hint": "Customers order on a counter tablet and pay at the counter."
         }
       }
     },
@@ -3161,6 +3186,38 @@
       "notAllowed": "You can't print QR codes with this login.",
       "invalid": "Something is wrong with this table. Refresh and try again.",
       "saveFailed": "Couldn't create the QR. Please try again."
+    }
+  },
+  "kiosk": {
+    "tapToOrder": "Tap to order",
+    "payAtCounter": "Order here, pay at the counter",
+    "language": "Language",
+    "whereEat": "Where will you eat?",
+    "dineIn": "Eat here",
+    "takeaway": "Take away",
+    "cancel": "Back",
+    "startOver": "Start over",
+    "review": "Review order ({count})",
+    "yourOrder": "Your order",
+    "total": "Total",
+    "yourName": "Your name (optional)",
+    "namePh": "So we can call you",
+    "nameHint": "We call this name with your number when it's ready.",
+    "addMore": "Add more",
+    "placeOrder": "Place order",
+    "sending": "Sending…",
+    "thanks": "Thank you!",
+    "yourNumber": "Your number",
+    "goPay": "Please pay at the counter.",
+    "watchScreen": "Watch the screen for your number. This page starts over by itself.",
+    "newOrder": "New order",
+    "errors": {
+      "soldOut": "Sorry, {name} just sold out. We took it out of your order.",
+      "changed": "{name} changed. Please check your order again.",
+      "tooMany": "Lots of orders right now. Please ask at the counter.",
+      "notFound": "This kiosk was switched off. Please order at the counter.",
+      "invalid": "Something went wrong. Please try again.",
+      "failed": "Couldn't send your order. Please try again or order at the counter."
     }
   }
 }

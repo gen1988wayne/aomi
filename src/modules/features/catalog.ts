@@ -21,6 +21,7 @@ export const FEATURE_CATALOG: CatalogEntry[] = [
   { id: "feedback", group: "customers", icon: "💬", switch: "feedback", setup: "settings?s=feedback" },
   { id: "kitchenScreens", group: "kitchen", icon: "👨‍🍳", setup: "kitchen" },
   { id: "queueDisplay", group: "kitchen", icon: "📺", setup: "kitchen" },
+  { id: "kiosk", group: "kitchen", icon: "🖥", setup: "kitchen" },
 ];
 
 export const CATALOG_GROUPS = ["ordering", "cashier", "customers", "kitchen"] as const;

@@ -76,3 +76,26 @@ export async function removeQueueDisplay(outletId: string, id: string): Promise<
   revalidatePath(`/app/o/${outletId}/kitchen`);
   return { ok: true };
 }
+
+// ------------------------------------------------------------------ self-order kiosks
+export async function addKiosk(outletId: string, name: string): Promise<ScreenResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const n = z.string().trim().min(1).max(40).safeParse(name);
+  if (!n.success) return { ok: false, error: "invalid" };
+  const { error } = await g.supabase.from("kiosks").insert({ business_id: g.ctx.business.id, outlet_id: outletId, name: n.data });
+  if (error) return { ok: false, error: "saveFailed" };
+  revalidatePath(`/app/o/${outletId}/kitchen`);
+  return { ok: true };
+}
+
+/** Remove a kiosk: its link stops working at once. */
+export async function removeKiosk(outletId: string, id: string): Promise<ScreenResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const { error } = await g.supabase.from("kiosks").delete().eq("id", id).eq("outlet_id", outletId);
+  if (error) return { ok: false, error: "saveFailed" };
+  revalidatePath(`/app/o/${outletId}/kitchen`);
+  return { ok: true };
+}

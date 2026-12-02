@@ -143,7 +143,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
   let hub: { statuses: Record<string, FeatureStatus>; votes: Record<string, number> } | null = null;
   if (section === "features") {
     const th = await getTranslations("settings.hub.note");
-    const [ps, phones, screens, queues, promos, timed, votes] = await Promise.all([
+    const [ps, phones, screens, queues, promos, timed, votes, kiosks] = await Promise.all([
       db.from("pickup_settings").select("enabled, pay_qr_path").eq("outlet_id", outletId).maybeSingle(),
       db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
       db.from("kitchen_screens").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
@@ -151,6 +151,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
       db.from("promotions").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).eq("active", true),
       db.from("menu_categories").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).not("available_from", "is", null),
       db.from("feature_votes").select("feature, vote").eq("business_id", ctx.business.id).eq("user_id", ctx.userId),
+      db.from("kiosks").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
     ]);
     const n = (r: { count: number | null }) => r.count ?? 0;
     const googleUrl = (o as { google_review_url?: string | null }).google_review_url;
@@ -163,6 +164,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
         feedback: googleUrl ? { state: "on" } : { state: "setup", note: th("noGoogle") },
         kitchenScreens: n(screens) ? { state: "on", note: th("screens", { n: n(screens) }) } : { state: "off" },
         queueDisplay: n(queues) ? { state: "on", note: th("screens", { n: n(queues) }) } : { state: "off" },
+        kiosk: n(kiosks) ? { state: "on", note: th("screens", { n: n(kiosks) }) } : { state: "off" },
       },
     };
   }

@@ -952,6 +952,27 @@
       "removed": "Paparan dibuang.",
       "saved": "Disimpan.",
       "failed": "Gagal disimpan. Sila cuba lagi."
+    },
+    "kiosk": {
+      "title": "Kiosk pesan sendiri",
+      "hint": "Tablet di kaunter untuk pelanggan pesan sendiri dan bayar di kaunter. Pesanan dapat nombor K (K001), muncul di juruwang sebagai bil kaunter dan dihantar ke dapur dan skrin giliran.",
+      "how1": "Taip nama (cth. Kiosk depan) dan tekan Tambah kiosk.",
+      "how2": "Pada tablet kiosk, buka pautan atau imbas kod QR. Kemudian tambah ke skrin utama dan pastikan dicas.",
+      "how3": "Pelanggan tekan pesanan; juruwang nampak \"K012 · Ali 🥡\" dan terima bayaran.",
+      "name": "Nama kiosk",
+      "namePh": "cth. Kiosk depan",
+      "add": "Tambah kiosk",
+      "added": "Kiosk ditambah. Buka pautannya pada tablet kiosk.",
+      "open": "Buka kiosk",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "remove": "Buang",
+      "removeConfirm": "Ya, buang",
+      "removed": "Kiosk dibuang. Pautannya tidak lagi berfungsi.",
+      "lastSeen": "Pesanan terakhir {when}",
+      "notSeen": "Belum digunakan",
+      "qr": "QR kiosk untuk {name}",
+      "failed": "Gagal disimpan. Sila cuba lagi."
     }
   },
   "cashier": {
@@ -1887,6 +1908,10 @@
         "queueDisplay": {
           "name": "TV nombor giliran",
           "hint": "Papar nombor sedang disediakan dan sedia di kaunter."
+        },
+        "kiosk": {
+          "name": "Kiosk pesan sendiri",
+          "hint": "Pelanggan pesan di tablet kaunter dan bayar di kaunter."
         }
       }
     },
@@ -3161,6 +3186,38 @@
       "notAllowed": "Anda tidak boleh mencetak QR dengan log masuk ini.",
       "invalid": "Ada masalah dengan meja ini. Muat semula dan cuba lagi.",
       "saveFailed": "Gagal mencipta QR. Sila cuba lagi."
+    }
+  },
+  "kiosk": {
+    "tapToOrder": "Tekan untuk pesan",
+    "payAtCounter": "Pesan di sini, bayar di kaunter",
+    "language": "Bahasa",
+    "whereEat": "Makan di mana?",
+    "dineIn": "Makan sini",
+    "takeaway": "Bungkus",
+    "cancel": "Kembali",
+    "startOver": "Mula semula",
+    "review": "Semak pesanan ({count})",
+    "yourOrder": "Pesanan anda",
+    "total": "Jumlah",
+    "yourName": "Nama anda (pilihan)",
+    "namePh": "Supaya kami boleh panggil anda",
+    "nameHint": "Kami panggil nama ini bersama nombor anda apabila siap.",
+    "addMore": "Tambah lagi",
+    "placeOrder": "Hantar pesanan",
+    "sending": "Menghantar…",
+    "thanks": "Terima kasih!",
+    "yourNumber": "Nombor anda",
+    "goPay": "Sila bayar di kaunter.",
+    "watchScreen": "Lihat skrin untuk nombor anda. Halaman ini akan mula semula sendiri.",
+    "newOrder": "Pesanan baharu",
+    "errors": {
+      "soldOut": "Maaf, {name} baru habis. Kami keluarkan daripada pesanan anda.",
+      "changed": "{name} telah berubah. Sila semak pesanan anda.",
+      "tooMany": "Banyak pesanan sekarang. Sila tanya di kaunter.",
+      "notFound": "Kiosk ini telah dimatikan. Sila pesan di kaunter.",
+      "invalid": "Ada masalah. Sila cuba lagi.",
+      "failed": "Gagal menghantar pesanan. Cuba lagi atau pesan di kaunter."
     }
   }
 }

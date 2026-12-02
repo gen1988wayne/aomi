@@ -22,7 +22,7 @@ export type OpenOrder = {
   customerName: string | null;
   status: OrderStatus;
   createdAt: string;
-  source: "qr" | "pos";
+  source: "qr" | "pos" | "kiosk";
   /** Unpaid lines only. */
   lines: OpenLine[];
 };

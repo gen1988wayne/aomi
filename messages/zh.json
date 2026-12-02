@@ -1352,7 +1352,7 @@
       "off": "未开启",
       "allInPrice": "All-in Pro 方案：以下全部功能，每月 {month} 或每年 {year}（每月 {usd}）。",
       "trial": "All-in Pro 可免费试用 {proDays} 天。每个单项附加功能可免费试用 {days} 天。可随时取消。",
-      "soon": "在线订阅即将推出。试用期间，请联系 AOMI 开启附加功能。",
+      "soon": "在线订阅尚未开启。试行期间请联系 AOMI 开启附加功能。",
       "addons": {
         "unlimited_tables": "无限桌号二维码",
         "takeaway": "外带 / 自取订单",
@@ -1363,7 +1363,44 @@
         "custom_domain": "自定义域名"
       },
       "proOnly": "仅包含在 All-in Pro 中",
-      "pilot": "试点期：目前所有功能免费开放（「移除 Powered by AOMI」和自订网域除外）。"
+      "pilot": "试点期：目前所有功能免费开放（「移除 Powered by AOMI」和自订网域除外）。",
+      "proIncludes": "全部功能：无限二维码桌、外带与自取、会员与优惠券、无限历史、员工管理、去除“Powered by AOMI”、自定义域名。",
+      "billingPeriod": "计费周期",
+      "monthly": "按月",
+      "yearly": "按年",
+      "save2": "免 2 个月",
+      "perMonthShort": "月",
+      "perYearShort": "年",
+      "startTrial": "开始 {days} 天免费试用",
+      "tryDays": "免费试用 {days} 天",
+      "subscribe": "订阅",
+      "trialNote": "免费 {days} 天。试用结束前随时添加卡片即可继续；随时可取消。",
+      "addonsTitle": "附加功能",
+      "inPro": "已含在 All-in Pro",
+      "pilotOn": "试行期免费",
+      "trialing": "免费试用中",
+      "active": "使用中",
+      "trialUntil": "免费试用至 {date}",
+      "renewsOn": "使用中 · {date} 续订",
+      "endsOn": "使用至 {date}（已取消）",
+      "byAomi": "由 AOMI 开启",
+      "manageTitle": "账单",
+      "manageHint": "更换卡片、查看发票、切换按月/按年或取消（Stripe 安全页面）。",
+      "manage": "管理账单",
+      "stripeNote": "付款由 Stripe 安全处理，AOMI 不会看到你的卡号。",
+      "flash": {
+        "success": "谢谢！订阅正在设置，一分钟内会显示在这里。",
+        "cancel": "已取消付款，没有扣款。"
+      },
+      "errors": {
+        "notAllowed": "请用店主 ID 打开后台来管理配套。",
+        "notReady": "在线订阅尚未开启。",
+        "notSold": "这项不单独出售。",
+        "already": "这家分店已开启此功能。",
+        "demo": "示范店不能订阅。请创建你自己的免费店铺来试用。",
+        "noCustomer": "还没有账单账户：请先订阅。",
+        "failed": "无法打开付款页面，请再试一次。"
+      }
     },
     "printer": {
       "title": "这台平板的打印机",

@@ -1352,7 +1352,7 @@
       "off": "Off",
       "allInPrice": "All-in Pro Plan: everything below for {month}/month or {year}/year ({usd}/month).",
       "trial": "All-in Pro has a {proDays}-day free trial. Each single add-on has a {days}-day free trial. Cancel anytime.",
-      "soon": "Online subscription is coming soon. During the pilot, contact AOMI to turn on an add-on.",
+      "soon": "Online subscription isn't switched on yet. During the pilot, contact AOMI to turn on an add-on.",
       "addons": {
         "unlimited_tables": "Unlimited QR tables",
         "takeaway": "Takeaway / self-pickup ordering",
@@ -1363,7 +1363,44 @@
         "custom_domain": "Custom domain"
       },
       "proOnly": "Included in All-in Pro only",
-      "pilot": "Pilot: all features are on for free for now (except \"Remove Powered by AOMI\" and custom domain)."
+      "pilot": "Pilot: all features are on for free for now (except \"Remove Powered by AOMI\" and custom domain).",
+      "proIncludes": "Everything: unlimited QR tables, takeaway & self pickup, CRM & vouchers, unlimited history, staff management, no \"Powered by AOMI\", custom domain.",
+      "billingPeriod": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "save2": "2 months free",
+      "perMonthShort": "month",
+      "perYearShort": "year",
+      "startTrial": "Start {days}-day free trial",
+      "tryDays": "Try {days} days free",
+      "subscribe": "Subscribe",
+      "trialNote": "Free for {days} days. Add a card any time before the trial ends to keep it; cancel anytime.",
+      "addonsTitle": "Add-ons",
+      "inPro": "In All-in Pro",
+      "pilotOn": "Free in pilot",
+      "trialing": "Free trial",
+      "active": "Active",
+      "trialUntil": "Free trial until {date}",
+      "renewsOn": "Active · renews {date}",
+      "endsOn": "Active until {date} (cancelled)",
+      "byAomi": "Turned on by AOMI",
+      "manageTitle": "Billing",
+      "manageHint": "Change card, see invoices, switch monthly/yearly or cancel (Stripe's secure page).",
+      "manage": "Manage billing",
+      "stripeNote": "Payments are handled securely by Stripe. AOMI never sees your card number.",
+      "flash": {
+        "success": "Thank you! Your subscription is being set up; it shows here within a minute.",
+        "cancel": "Checkout was cancelled. Nothing was charged."
+      },
+      "errors": {
+        "notAllowed": "Open the Backend Portal with your Owner ID to manage the plan.",
+        "notReady": "Online subscription isn't switched on yet.",
+        "notSold": "This isn't sold on its own.",
+        "already": "This is already on for this outlet.",
+        "demo": "The demo café can't subscribe. Create your own free café to try it.",
+        "noCustomer": "No billing account yet: subscribe first.",
+        "failed": "Couldn't open the payment page. Please try again."
+      }
     },
     "printer": {
       "title": "Printer on this tablet",

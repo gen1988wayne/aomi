@@ -1352,7 +1352,7 @@
       "off": "Mati",
       "allInPrice": "Pelan All-in Pro: semua di bawah dengan {month}/bulan atau {year}/tahun ({usd}/bulan).",
       "trial": "All-in Pro ada percubaan percuma {proDays} hari. Setiap tambahan ada percubaan percuma {days} hari. Batal bila-bila masa.",
-      "soon": "Langganan dalam talian akan datang. Semasa perintis, hubungi AOMI untuk menghidupkan tambahan.",
+      "soon": "Langganan dalam talian belum dihidupkan. Semasa perintis, hubungi AOMI untuk menghidupkan tambahan.",
       "addons": {
         "unlimited_tables": "Meja QR tanpa had",
         "takeaway": "Pesanan bungkus / ambil sendiri",
@@ -1363,7 +1363,44 @@
         "custom_domain": "Domain sendiri"
       },
       "proOnly": "Hanya dalam All-in Pro",
-      "pilot": "Perintis: semua ciri percuma buat masa ini (kecuali \"Buang Dikuasakan oleh AOMI\" dan domain sendiri)."
+      "pilot": "Perintis: semua ciri percuma buat masa ini (kecuali \"Buang Dikuasakan oleh AOMI\" dan domain sendiri).",
+      "proIncludes": "Semua: meja QR tanpa had, bungkus & ambil sendiri, CRM & baucar, sejarah tanpa had, pengurusan staf, tanpa \"Powered by AOMI\", domain sendiri.",
+      "billingPeriod": "Tempoh bil",
+      "monthly": "Bulanan",
+      "yearly": "Tahunan",
+      "save2": "2 bulan percuma",
+      "perMonthShort": "bulan",
+      "perYearShort": "tahun",
+      "startTrial": "Mula percubaan percuma {days} hari",
+      "tryDays": "Cuba {days} hari percuma",
+      "subscribe": "Langgan",
+      "trialNote": "Percuma {days} hari. Tambah kad bila-bila masa sebelum percubaan tamat untuk teruskan; batal bila-bila masa.",
+      "addonsTitle": "Tambahan",
+      "inPro": "Dalam All-in Pro",
+      "pilotOn": "Percuma semasa perintis",
+      "trialing": "Percubaan percuma",
+      "active": "Aktif",
+      "trialUntil": "Percubaan percuma hingga {date}",
+      "renewsOn": "Aktif · diperbaharui {date}",
+      "endsOn": "Aktif hingga {date} (dibatalkan)",
+      "byAomi": "Dihidupkan oleh AOMI",
+      "manageTitle": "Bil",
+      "manageHint": "Tukar kad, lihat invois, tukar bulanan/tahunan atau batal (halaman selamat Stripe).",
+      "manage": "Urus bil",
+      "stripeNote": "Bayaran diurus dengan selamat oleh Stripe. AOMI tidak pernah melihat nombor kad anda.",
+      "flash": {
+        "success": "Terima kasih! Langganan anda sedang disediakan; ia akan muncul di sini dalam seminit.",
+        "cancel": "Pembayaran dibatalkan. Tiada caj dikenakan."
+      },
+      "errors": {
+        "notAllowed": "Buka Portal Backend dengan ID Pemilik untuk mengurus pelan.",
+        "notReady": "Langganan dalam talian belum dihidupkan.",
+        "notSold": "Ini tidak dijual secara berasingan.",
+        "already": "Ini sudah hidup untuk cawangan ini.",
+        "demo": "Kafe demo tidak boleh melanggan. Buat kafe percuma anda sendiri untuk mencuba.",
+        "noCustomer": "Belum ada akaun bil: langgan dahulu.",
+        "failed": "Gagal membuka halaman bayaran. Sila cuba lagi."
+      }
     },
     "printer": {
       "title": "Pencetak pada tablet ini",

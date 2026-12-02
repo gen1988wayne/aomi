@@ -25,6 +25,8 @@ import { loadPickupConfig } from "@/modules/pickup/data";
 import { pickupPath } from "@/modules/pickup/pickup";
 import { scannerPath } from "@/modules/scanner/scanner";
 import { ScannerSection, type ScannerRow } from "./ScannerSection";
+import { PlanSection, type PlanPrices, type PlanRow } from "./PlanSection";
+import { billingReady } from "@/modules/payments/stripe";
 import { PrinterSetup } from "./PrinterSetup";
 import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
@@ -38,7 +40,7 @@ type Section = PortalSection | CafeSection;
  * lives in the owner's Backend Portal. Old links to a section in the other
  * area are sent there.
  */
-export async function SettingsView({ outletId, s, area }: { outletId: string; s: unknown; area: "cafe" | "portal" }) {
+export async function SettingsView({ outletId, s, area, flash }: { outletId: string; s: unknown; area: "cafe" | "portal"; flash?: unknown }) {
   const SECTIONS: readonly Section[] = area === "portal" ? PORTAL_SECTIONS : CAFE_SECTIONS;
   const wanted = String(s ?? "");
   if (wanted && !(SECTIONS as readonly string[]).includes(wanted) && ([...PORTAL_SECTIONS, ...CAFE_SECTIONS] as readonly string[]).includes(wanted)) redirect(settingsHref(outletId, wanted));
@@ -51,7 +53,7 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
       .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
       .eq("id", outletId)
       .single(),
-    db.from("outlet_addons").select("addon, status, current_period_end").eq("outlet_id", outletId),
+    db.from("outlet_addons").select("addon, status, current_period_end, cancel_at_period_end, source").eq("outlet_id", outletId),
   ]);
   if (error) throw error;
   const t = await getTranslations("settings");
@@ -168,10 +170,27 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
       },
     };
   }
+  // Plan & add-ons: prices from AOMI Crew → Plans & prices, this outlet's subscriptions (Stripe).
+  let planData: { prices: PlanPrices; rows: PlanRow[]; hasCustomer: boolean } | null = null;
+  if (section === "plan") {
+    const cur = o.currency === "USD" ? "USD" : "MYR";
+    const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).maybeSingle();
+    planData = {
+      hasCustomer: !!biz?.stripe_customer_id,
+      rows: (addons ?? []).map((a) => ({ addon: a.addon, status: a.status, currentPeriodEnd: a.current_period_end, cancelAtPeriodEnd: !!a.cancel_at_period_end, source: a.source })),
+      prices: {
+        pro: { month: plans.pro.monthly[cur], year: plans.pro.yearly[cur], trialDays: plans.trials.proDays },
+        addons: (Object.keys(ADDONS) as AddonId[]).map((id) => ({ id, sold: plans.addons[id].sold, month: plans.addons[id].monthly[cur] })),
+        addonTrialDays: plans.trials.addonDays,
+        freeTables: plans.limits.freeTables,
+        freeDays: plans.limits.freeHistoryDays,
+        enforced: plans.enforced,
+        alwaysPaid: [...ALWAYS_PAID],
+      },
+    };
+  }
   const activeRows = new Set((addons ?? []).filter((a) => a.status === "active" || a.status === "trialing").map((a) => a.addon));
   const active = activeRows;
-  // In pilot mode every add-on is on except the always-paid ones.
-  const planOn = (k: AddonId) => active.has(k) || active.has("all_in_pro") || (!plans.enforced && !ALWAYS_PAID.includes(k));
   const receiptInfo = {
     businessName: ctx.business.name,
     outletName: o.name,
@@ -266,33 +285,18 @@ export async function SettingsView({ outletId, s, area }: { outletId: string; s:
         {section === "display" ? (
           <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} />
         ) : null}
-        {section === "plan" ? (
-          <section className="card flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">{active.has("all_in_pro") ? t("plan.allIn") : t("plan.free")}</h2>
-              <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-bold text-muted">{t("plan.current")}</span>
-            </div>
-            {!plans.enforced ? <p className="m-0 rounded-xl bg-[color-mix(in_srgb,var(--ok)_12%,transparent)] p-3 text-sm font-semibold">{t("plan.pilot")}</p> : null}
-            <p className="m-0 text-sm text-muted">{t("plan.freeIncludes", { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays })}</p>
-            {(Object.keys(ADDONS) as AddonId[]).map((k) => (
-              <div key={k} className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
-                <div>
-                  <b>{t(`plan.addons.${k}`)}</b>
-                  <div className="text-sm text-muted">
-                    {plans.addons[k].sold ? t("plan.perMonth", { price: `RM${plans.addons[k].monthly.MYR / 100}` }) : t("plan.proOnly")}
-                  </div>
-                </div>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${planOn(k) ? "bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] text-ok" : "bg-soft text-muted"}`}>
-                  {planOn(k) ? t("plan.on") : t("plan.off")}
-                </span>
-              </div>
-            ))}
-            <div className="rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
-              {t("plan.allInPrice", { month: `RM${plans.pro.monthly.MYR / 100}`, year: `RM${plans.pro.yearly.MYR / 100}`, usd: `USD ${(plans.pro.monthly.USD / 100).toFixed(2)}` })}{" "}
-              {t("plan.trial", { days: plans.trials.addonDays, proDays: plans.trials.proDays })}
-            </div>
-            <p className="m-0 text-sm text-muted">{t("plan.soon")}</p>
-          </section>
+        {section === "plan" && planData ? (
+          <PlanSection
+            outletId={outletId}
+            currency={o.currency === "USD" ? "USD" : "MYR"}
+            prices={planData.prices}
+            rows={planData.rows}
+            ready={billingReady()}
+            hasCustomer={planData.hasCustomer}
+            isDemo={ctx.business.isDemo}
+            flash={flash === "success" || flash === "cancel" ? flash : null}
+            now={new Date().toISOString()}
+          />
         ) : null}
         {section === "printer" ? <PrinterSetup currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
         {area === "cafe" ? (

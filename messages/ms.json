@@ -1404,8 +1404,6 @@
     },
     "printer": {
       "title": "Pencetak pada tablet ini",
-      "deviceHint": "Setiap tablet mengingati pencetaknya sendiri. Sediakan ini pada tablet juruwang.",
-      "usingDialog": "Belum ada pencetak resit. Resit akan membuka dialog cetak.",
       "forget": "Lupakan pencetak",
       "mode": {
         "dialog": "Dialog cetak",
@@ -1434,30 +1432,6 @@
       "useRawbt": "Guna RawBT pada tablet ini",
       "rawbtSaved": "Tablet ini kini mencetak melalui RawBT. Tekan Cetak ujian.",
       "androidOnly": "Aplikasi RawBT untuk tablet Android. Buka halaman ini dalam Chrome pada tablet Android.",
-      "setupTitle": "Sediakan pencetak",
-      "howConnect": "Bagaimana pencetak anda disambung ke tablet ini?",
-      "flow": {
-        "usb": {
-          "name": "Kabel USB",
-          "where": "Tablet Android · semua jenama",
-          "intro": "Paling mudah untuk kebanyakan pencetak, termasuk Xprinter, Zywell dan Epson. Anda perlukan Chrome pada tablet Android dan kabel atau hab USB-C (OTG)."
-        },
-        "epson": {
-          "name": "Epson melalui Wi-Fi / LAN",
-          "where": "Semua tablet, termasuk iPad",
-          "intro": "Untuk pencetak Epson TM (TM-m30III, TM-T82X-II, TM-T82IV, TM-T20IV…). Pencetak menyertai rangkaian kedai, jadi tablet tidak perlu kabel."
-        },
-        "rawbt": {
-          "name": "Jenama lain melalui Wi-Fi / LAN / Bluetooth",
-          "where": "Tablet Android · aplikasi percuma",
-          "intro": "Untuk pencetak bajet (Xprinter, Zywell, Aiyin, Caysn, Posmac…) melalui port rangkaian atau Bluetooth. Aplikasi percuma RawBT menghantar resit ke pencetak."
-        },
-        "builtIn": {
-          "name": "Pencetak terbina dalam",
-          "where": "Sunmi, iMin · akan datang",
-          "intro": "Tablet dengan pencetak di dalam (Sunmi, iMin) akan berfungsi dengan aplikasi Android AOMI, akan datang. Buat masa ini, sambungkan pencetak USB."
-        }
-      },
       "art": {
         "power": {
           "title": "Hidupkan",
@@ -1530,6 +1504,26 @@
         "pdHub": {
           "title": "Pastikan tablet dicas",
           "text": "Tablet ada satu port USB-C. Guna hab USB-C dengan cas PD (Ugreen, Baseus, Orico…): pengecas ke port PD hab, pencetak ke port USB-A, hab ke tablet. Pasang pengecas dahulu dan pastikan bateri menunjukkan sedang dicas."
+        },
+        "rawbtUsb": {
+          "title": "Pilih pencetak dalam RawBT",
+          "text": "Buka RawBT → Settings → Connection → USB, dan pilih pencetak anda. Jika Android minta kebenaran, tanda \"Always\" dan OK. Tekan Test dalam RawBT: satu halaman sepatutnya dicetak."
+        },
+        "btPair": {
+          "title": "Pasangkan pencetak",
+          "text": "Hidupkan pencetak. Pada tablet: Tetapan → Bluetooth → pilih pencetak (PIN biasanya 0000 atau 1234)."
+        },
+        "rawbtBt": {
+          "title": "Pilih dalam RawBT",
+          "text": "Buka RawBT → Settings → Connection → Bluetooth, dan pilih pencetak anda. Tekan Test dalam RawBT: satu halaman sepatutnya dicetak."
+        },
+        "pcDriver": {
+          "title": "Pasang pencetak pada komputer",
+          "text": "Sambung pencetak dan pasang pemacu dari laman web pengeluar, kemudian cetak halaman ujian Windows/Mac untuk semak."
+        },
+        "pcDialog": {
+          "title": "Cetak melalui dialog cetak",
+          "text": "Tekan Guna dialog cetak. Setiap resit membuka dialog cetak: pilih pencetak resit, kertas 80 mm, margin None. Tanda \"Remember\" jika pelayar menawarkannya."
         }
       },
       "recommendTitle": "Pencetak disyorkan",
@@ -1551,11 +1545,6 @@
         "mobile": "Dibawa staf, acara luar"
       },
       "kitchenNote": "Pencetak dapur dan bar: buka skrin dapur / bar pada tabletnya, tekan 🖨 Pencetak, pilih USB, Epson melalui LAN / Wi-Fi, atau RawBT (lihat jadual di atas) dan hidupkan cetak automatik. Cetakan tanpa tablet (cetakan awan) akan datang.",
-      "group": {
-        "shopee": "Mudah dibeli di Shopee",
-        "pro": "Pencetak pro"
-      },
-      "setUpThis": "Sediakan",
       "findShopee": "Cari di Shopee",
       "notes": {
         "cheapest": "Paling murah. Kertas 58 mm dan tiada pemotong automatik: sesuai untuk gerai kecil.",
@@ -1564,22 +1553,87 @@
         "network": "Juga berfungsi pada iPad melalui Wi-Fi / LAN."
       },
       "findHub": "Cari hab PD di Shopee",
-      "works": {
-        "title": "Pencetak mana yang berfungsi dengan tablet saya?",
-        "intro": "Juruwang dan skrin dapur / bar mencetak dengan cara yang sama: tablet yang memaparkan skrin itu menghantar tiket ke pencetaknya. Sediakan setiap tablet secara berasingan.",
-        "colHow": "Pencetak disambung melalui",
-        "colAndroid": "Tablet Android",
-        "colIpad": "iPad",
-        "usb": "Kabel USB ke tablet",
-        "epson": "Epson melalui kabel LAN atau Wi-Fi (router yang sama)",
-        "other": "Jenama lain (Xprinter, Zywell…) melalui kabel LAN atau Wi-Fi",
-        "bt": "Bluetooth",
-        "yes": "✓ Ya",
-        "viaRawbt": "✓ Dengan aplikasi percuma RawBT",
-        "no": "✗ Tidak",
-        "ipadNote": "iPad: Apple tidak membenarkan laman web menggunakan pencetak USB atau Bluetooth. Jika guna iPad, beli Epson yang ada LAN atau Wi-Fi (cth. TM-T82X, TM-m30). Xprinter belum boleh mencetak dari iPad (akan datang dengan cetakan awan).",
-        "lanNote": "Pencetak dapur atau bar dengan kabel LAN: pasang kabel ke router, bukan ke tablet. Tablet dapur hanya perlu guna Wi-Fi yang sama. Tiada kabel antara tablet dan pencetak.",
-        "awakeNote": "Untuk cetak automatik, biarkan skrin dapur / bar terbuka pada tabletnya, skrin sentiasa hidup dan tablet sedang dicas."
+      "wiz": {
+        "change": "Tukar pencetak",
+        "notSet": "Belum disediakan: peranti ini mencetak melalui dialog cetak pelayar. Jawab 2–3 soalan ringkas di bawah.",
+        "dialogMode": "Dialog cetak (pencetak dipasang pada peranti ini)",
+        "back": "Kembali",
+        "close": "Tutup",
+        "thisDevice": "Peranti ini",
+        "recommended": "Disyorkan",
+        "next": "Seterusnya",
+        "done": "Siap",
+        "allSet": "🎉 Siap! Resit kini dicetak pada pencetak ini.",
+        "stepOf": "Langkah {n} daripada {total}",
+        "buyTitle": "Perlukan pencetak? Lihat model yang berfungsi",
+        "useDialog": "Guna dialog cetak",
+        "dialogSaved": "Siap. Resit membuka dialog cetak; pilih pencetak anda di situ.",
+        "q": {
+          "device": "Peranti apakah ini?",
+          "printer": "Pencetak apa yang anda ada?",
+          "method": "Bagaimana anda mahu menyambungnya?"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "Berfungsi dengan pencetak Epson pada Wi-Fi / LAN kedai."
+          },
+          "android": {
+            "name": "Tablet Android",
+            "hint": "Berfungsi dengan pencetak USB, Wi-Fi / LAN dan Bluetooth."
+          },
+          "computer": {
+            "name": "Komputer",
+            "hint": "Windows atau Mac di kaunter."
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "Pencetak kabel USB",
+            "hint": "Xprinter, Rongta, Zywell… dipasang ke tablet."
+          },
+          "epson": {
+            "name": "Epson pada Wi-Fi / LAN",
+            "hint": "TM-m30III, TM-T82X… dipasang ke router."
+          },
+          "lanOther": {
+            "name": "Jenama lain pada Wi-Fi / LAN",
+            "hint": "Pencetak bajet dengan port LAN, melalui aplikasi percuma RawBT."
+          },
+          "bluetooth": {
+            "name": "Pencetak Bluetooth",
+            "hint": "Pencetak mudah alih kecil, melalui aplikasi percuma RawBT."
+          },
+          "builtIn": {
+            "name": "Pencetak dalam tablet",
+            "hint": "Sunmi, iMin: akan datang."
+          },
+          "pcDriver": {
+            "name": "Pencetak dipasang pada komputer ini",
+            "hint": "Mana-mana pencetak dengan pemacu dipasang. Cetak melalui dialog cetak."
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "Aplikasi RawBT",
+            "good": "Tidak perlu disambung semula, walaupun tablet tidur.",
+            "note": "Pasang satu aplikasi percuma sekali."
+          },
+          "usbChrome": {
+            "name": "Terus dalam Chrome",
+            "good": "Tiada aplikasi diperlukan.",
+            "note": "Selepas tablet tidur, tekan \"Sambung pencetak\" di skrin juruwang."
+          }
+        },
+        "ipad": {
+          "title": "iPad mencetak ke pencetak Epson pada rangkaian kedai",
+          "lead": "Apple tidak membenarkan laman web menggunakan pencetak USB atau Bluetooth, jadi pada iPad gunakan Epson yang dipasang ke router (LAN) atau Wi-Fi. Model ini berfungsi:",
+          "models": "LAN / Wi-Fi · berfungsi dengan iPad",
+          "anyEpson": "Kebanyakan pencetak resit Epson TM dengan port LAN atau Wi-Fi juga berfungsi (TM-T82IV, TM-T20IV…).",
+          "haveOne": "Saya ada: tunjukkan cara",
+          "noEpson": "Tiada Epson?",
+          "airprint": "Anda masih boleh mencetak resit melalui dialog cetak iPad (pencetak AirPrint), tetapi laci tunai tidak akan terbuka sendiri. Untuk pencetak USB, guna tablet Android di kaunter."
+        }
       }
     },
     "pin": {

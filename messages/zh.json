@@ -1404,8 +1404,6 @@
     },
     "printer": {
       "title": "这台平板的打印机",
-      "deviceHint": "每台平板会记住自己的打印机。请在收银平板上设置。",
-      "usingDialog": "还没有设置收据打印机。收据会打开打印对话框。",
       "forget": "移除打印机",
       "mode": {
         "dialog": "打印对话框",
@@ -1434,30 +1432,6 @@
       "useRawbt": "在这台平板使用 RawBT",
       "rawbtSaved": "这台平板现在通过 RawBT 打印。请点「测试打印」。",
       "androidOnly": "RawBT 应用适用于安卓平板。请在安卓平板的 Chrome 中打开此页面。",
-      "setupTitle": "设置打印机",
-      "howConnect": "你的打印机怎样连接这台平板？",
-      "flow": {
-        "usb": {
-          "name": "USB 线",
-          "where": "安卓平板 · 任何品牌",
-          "intro": "大多数打印机最简单的方式，包括 Xprinter、Zywell 和 Epson。需要安卓平板上的 Chrome，以及 USB-C（OTG）线或转接器。"
-        },
-        "epson": {
-          "name": "Epson Wi-Fi / LAN",
-          "where": "任何平板，包括 iPad",
-          "intro": "适用于 Epson TM 打印机（TM-m30III、TM-T82X-II、TM-T82IV、TM-T20IV…）。打印机连上店里的网络，平板不需要接线。"
-        },
-        "rawbt": {
-          "name": "其他品牌 Wi-Fi / LAN / 蓝牙",
-          "where": "安卓平板 · 免费桥接应用",
-          "intro": "适用于经济型打印机（Xprinter、Zywell、Aiyin、Caysn、Posmac…）的网络或蓝牙接口。免费应用 RawBT 会把收据传给打印机。"
-        },
-        "builtIn": {
-          "name": "内置打印机",
-          "where": "Sunmi、iMin · 即将推出",
-          "intro": "内置打印机的平板（Sunmi、iMin）将通过即将推出的 AOMI 安卓应用使用。在此之前，请连接 USB 打印机。"
-        }
-      },
       "art": {
         "power": {
           "title": "开机",
@@ -1530,6 +1504,26 @@
         "pdHub": {
           "title": "让平板保持充电",
           "text": "平板只有一个 USB-C 口。请用带 PD 充电的 USB-C 扩展坞（Ugreen、Baseus、Orico…）：充电器插扩展坞的 PD 口，打印机插 USB-A 口，扩展坞插平板。先插充电器，并确认电池显示正在充电。"
+        },
+        "rawbtUsb": {
+          "title": "在 RawBT 选择打印机",
+          "text": "打开 RawBT → Settings → Connection → USB，选择你的打印机。安卓询问权限时勾选「Always」并确定。在 RawBT 点 Test，应会打印一页。"
+        },
+        "btPair": {
+          "title": "配对打印机",
+          "text": "打开打印机。在平板上：设置 → 蓝牙 → 选择打印机（PIN 通常是 0000 或 1234）。"
+        },
+        "rawbtBt": {
+          "title": "在 RawBT 选择它",
+          "text": "打开 RawBT → Settings → Connection → Bluetooth，选择你的打印机。在 RawBT 点 Test，应会打印一页。"
+        },
+        "pcDriver": {
+          "title": "在电脑上安装打印机",
+          "text": "连接打印机，从厂商网站安装驱动，然后打印 Windows/Mac 测试页确认可用。"
+        },
+        "pcDialog": {
+          "title": "通过打印对话框打印",
+          "text": "点「使用打印对话框」。每张收据会打开打印对话框：选择收据打印机，纸张 80 mm，边距「无」。浏览器若提供「记住」请勾选。"
         }
       },
       "recommendTitle": "推荐打印机",
@@ -1551,11 +1545,6 @@
         "mobile": "员工随身携带、户外活动"
       },
       "kitchenNote": "厨房和吧台打印机：在平板上打开厨房 / 吧台屏幕，点 🖨 打印机，选择 USB、网线 / Wi-Fi 的 Epson 或 RawBT（见上面的表格），然后打开自动打印。完全不需要平板的云打印即将推出。",
-      "group": {
-        "shopee": "Shopee 容易买到",
-        "pro": "专业打印机"
-      },
-      "setUpThis": "设置",
       "findShopee": "在 Shopee 找",
       "notes": {
         "cheapest": "最便宜。58 mm 窄纸、没有自动切纸：适合小档口。",
@@ -1564,22 +1553,87 @@
         "network": "也可在 iPad 上通过 Wi-Fi / LAN 使用。"
       },
       "findHub": "在 Shopee 找 PD 扩展坞",
-      "works": {
-        "title": "哪种打印机适合我的平板？",
-        "intro": "收银台和厨房 / 吧台屏幕的打印方式相同：显示该屏幕的平板把单子发送到它的打印机。每台平板需要分别设置。",
-        "colHow": "打印机连接方式",
-        "colAndroid": "安卓平板",
-        "colIpad": "iPad",
-        "usb": "USB 线接到平板",
-        "epson": "Epson 用网线或 Wi-Fi（同一个路由器）",
-        "other": "其他品牌（Xprinter、Zywell…）用网线或 Wi-Fi",
-        "bt": "蓝牙",
-        "yes": "✓ 可以",
-        "viaRawbt": "✓ 用免费的 RawBT 应用",
-        "no": "✗ 不行",
-        "ipadNote": "iPad：苹果不允许网页使用 USB 或蓝牙打印机。用 iPad 的话，请买带网口或 Wi-Fi 的 Epson（例如 TM-T82X、TM-m30）。Xprinter 暂时无法从 iPad 打印（云打印推出后可以）。",
-        "lanNote": "厨房或吧台打印机用网线：网线插到路由器，不是插到平板。厨房平板只要连同一个 Wi-Fi 就可以，平板和打印机之间不需要线。",
-        "awakeNote": "要自动打印，请让厨房 / 吧台屏幕一直在平板上打开，屏幕保持亮着，平板保持充电。"
+      "wiz": {
+        "change": "更换打印机",
+        "notSet": "尚未设置：此设备用浏览器的打印对话框打印。请回答下面 2–3 个简单问题。",
+        "dialogMode": "打印对话框（打印机已安装在此设备）",
+        "back": "返回",
+        "close": "关闭",
+        "thisDevice": "此设备",
+        "recommended": "推荐",
+        "next": "下一步",
+        "done": "完成",
+        "allSet": "🎉 设置完成！收据现在会从这台打印机打印。",
+        "stepOf": "第 {n} 步，共 {total} 步",
+        "buyTitle": "需要打印机？查看可用型号",
+        "useDialog": "使用打印对话框",
+        "dialogSaved": "完成。收据会打开打印对话框，在那里选择你的打印机。",
+        "q": {
+          "device": "这是什么设备？",
+          "printer": "你用的是哪种打印机？",
+          "method": "你想怎样连接？"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "可使用店内 Wi-Fi / LAN 上的 Epson 打印机。"
+          },
+          "android": {
+            "name": "安卓平板",
+            "hint": "可使用 USB、Wi-Fi / LAN 和蓝牙打印机。"
+          },
+          "computer": {
+            "name": "电脑",
+            "hint": "柜台的 Windows 或 Mac。"
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "USB 线打印机",
+            "hint": "Xprinter、Rongta、Zywell… 插在平板上。"
+          },
+          "epson": {
+            "name": "Wi-Fi / LAN 的 Epson",
+            "hint": "TM-m30III、TM-T82X… 插在路由器上。"
+          },
+          "lanOther": {
+            "name": "其他品牌 Wi-Fi / LAN",
+            "hint": "有 LAN 口的平价打印机，通过免费 RawBT 应用。"
+          },
+          "bluetooth": {
+            "name": "蓝牙打印机",
+            "hint": "小型便携打印机，通过免费 RawBT 应用。"
+          },
+          "builtIn": {
+            "name": "平板内置打印机",
+            "hint": "Sunmi、iMin：即将推出。"
+          },
+          "pcDriver": {
+            "name": "电脑上已安装的打印机",
+            "hint": "任何已装驱动的打印机，通过打印对话框打印。"
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "RawBT 应用",
+            "good": "即使平板休眠也不用重新连接。",
+            "note": "只需安装一次免费应用。"
+          },
+          "usbChrome": {
+            "name": "直接用 Chrome",
+            "good": "不需要应用。",
+            "note": "平板休眠后，在收银画面点「连接打印机」。"
+          }
+        },
+        "ipad": {
+          "title": "iPad 打印到店内网络上的 Epson 打印机",
+          "lead": "Apple 不允许网页使用 USB 或蓝牙打印机，所以 iPad 请用插在路由器（LAN）或连 Wi-Fi 的 Epson。以下型号可用：",
+          "models": "LAN / Wi-Fi · 支持 iPad",
+          "anyEpson": "大部分有 LAN 或 Wi-Fi 口的 Epson TM 收据打印机也可以（TM-T82IV、TM-T20IV…）。",
+          "haveOne": "我有：教我怎么设置",
+          "noEpson": "没有 Epson？",
+          "airprint": "你仍可通过 iPad 的打印对话框打印（AirPrint 打印机），但钱箱不会自动打开。若用 USB 打印机，请在柜台使用安卓平板。"
+        }
       }
     },
     "pin": {

@@ -1404,8 +1404,6 @@
     },
     "printer": {
       "title": "Printer on this tablet",
-      "deviceHint": "Each tablet remembers its own printer. Set this up on the cashier tablet.",
-      "usingDialog": "No receipt printer set up yet. Receipts open the print dialog.",
       "forget": "Forget printer",
       "mode": {
         "dialog": "Print dialog",
@@ -1434,30 +1432,6 @@
       "useRawbt": "Use RawBT on this tablet",
       "rawbtSaved": "This tablet now prints through RawBT. Tap Test print.",
       "androidOnly": "The RawBT app is for Android tablets. Open this page in Chrome on the Android tablet.",
-      "setupTitle": "Set up a printer",
-      "howConnect": "How does your printer connect to this tablet?",
-      "flow": {
-        "usb": {
-          "name": "USB cable",
-          "where": "Android tablet · any brand",
-          "intro": "Easiest for most printers, including Xprinter, Zywell and Epson. You need Chrome on an Android tablet and a USB-C (OTG) cable or hub."
-        },
-        "epson": {
-          "name": "Epson on Wi-Fi / LAN",
-          "where": "Any tablet, also iPad",
-          "intro": "For Epson TM printers (TM-m30III, TM-T82X-II, TM-T82IV, TM-T20IV…). The printer joins your shop network, so the tablet needs no cable."
-        },
-        "rawbt": {
-          "name": "Other brand on Wi-Fi / LAN / Bluetooth",
-          "where": "Android tablet · free bridge app",
-          "intro": "For budget printers (Xprinter, Zywell, Aiyin, Caysn, Posmac…) using their network or Bluetooth port. A free app called RawBT passes receipts to the printer."
-        },
-        "builtIn": {
-          "name": "Built-in printer",
-          "where": "Sunmi, iMin · coming soon",
-          "intro": "Tablets with a printer inside (Sunmi, iMin) will work with the AOMI Android app, coming soon. Until then, connect a USB printer."
-        }
-      },
       "art": {
         "power": {
           "title": "Power on",
@@ -1530,6 +1504,26 @@
         "pdHub": {
           "title": "Keep the tablet charging",
           "text": "The tablet has one USB-C port. Use a USB-C hub with PD charging (Ugreen, Baseus, Orico…): charger into the hub's PD port, printer into its USB-A port, hub into the tablet. Plug the charger in first and check the battery shows charging."
+        },
+        "rawbtUsb": {
+          "title": "Choose your printer in RawBT",
+          "text": "Open RawBT → Settings → Connection → USB, and pick your printer. If Android asks to allow access, tick \"Always\" and OK. Tap Test in RawBT: a page should print."
+        },
+        "btPair": {
+          "title": "Pair the printer",
+          "text": "Switch the printer on. On the tablet: Settings → Bluetooth → choose the printer (PIN is often 0000 or 1234)."
+        },
+        "rawbtBt": {
+          "title": "Choose it in RawBT",
+          "text": "Open RawBT → Settings → Connection → Bluetooth, and pick your printer. Tap Test in RawBT: a page should print."
+        },
+        "pcDriver": {
+          "title": "Install the printer on the computer",
+          "text": "Connect the printer and install its driver from the maker's website, then print a Windows/Mac test page to check it works."
+        },
+        "pcDialog": {
+          "title": "Print through the print dialog",
+          "text": "Tap Use the print dialog. Each receipt opens the print dialog: choose your receipt printer, paper 80 mm, margins None. Tick \"Remember\" if your browser offers it."
         }
       },
       "recommendTitle": "Recommended printers",
@@ -1551,11 +1545,6 @@
         "mobile": "Carried by staff, outdoor events"
       },
       "kitchenNote": "Kitchen and bar printers: open the kitchen / bar screen on its tablet, tap 🖨 Printer, choose USB, Epson on LAN / Wi-Fi, or RawBT (see the table above) and switch on auto-print. Printing without any tablet (cloud printing) is coming.",
-      "group": {
-        "shopee": "Easy to buy on Shopee",
-        "pro": "Pro printers"
-      },
-      "setUpThis": "Set up",
       "findShopee": "Find on Shopee",
       "notes": {
         "cheapest": "Cheapest. Narrow 58 mm paper and no auto-cutter: fine for small stalls.",
@@ -1564,22 +1553,87 @@
         "network": "Also works on iPad over Wi-Fi / LAN."
       },
       "findHub": "Find a PD hub on Shopee",
-      "works": {
-        "title": "Which printer works with my tablet?",
-        "intro": "The cashier and the kitchen / bar screen print the same way: the tablet showing the screen sends the ticket to its printer. Set up each tablet on its own.",
-        "colHow": "Printer connects by",
-        "colAndroid": "Android tablet",
-        "colIpad": "iPad",
-        "usb": "USB cable into the tablet",
-        "epson": "Epson on LAN cable or Wi-Fi (same router)",
-        "other": "Other brands (Xprinter, Zywell…) on LAN cable or Wi-Fi",
-        "bt": "Bluetooth",
-        "yes": "✓ Yes",
-        "viaRawbt": "✓ With the free RawBT app",
-        "no": "✗ No",
-        "ipadNote": "iPad: Apple doesn't let web pages use USB or Bluetooth printers. With iPads, buy an Epson that has LAN or Wi-Fi (e.g. TM-T82X, TM-m30). An Xprinter can't print from an iPad yet (coming with cloud printing).",
-        "lanNote": "Kitchen or bar printer on a LAN cable: plug the cable into the router, not into the tablet. The kitchen tablet only needs to be on the same Wi-Fi. No cable between tablet and printer.",
-        "awakeNote": "For auto-print, keep the kitchen / bar screen open on its tablet, with the screen on and the tablet charging."
+      "wiz": {
+        "change": "Change printer",
+        "notSet": "Not set up yet: this device prints with the browser's print dialog. Answer 2–3 quick questions below.",
+        "dialogMode": "Print dialog (printer installed on this device)",
+        "back": "Back",
+        "close": "Close",
+        "thisDevice": "This device",
+        "recommended": "Recommended",
+        "next": "Next",
+        "done": "Done, all set",
+        "allSet": "🎉 All set! Receipts now print on this printer.",
+        "stepOf": "Step {n} of {total}",
+        "buyTitle": "Need a printer? See models that work",
+        "useDialog": "Use the print dialog",
+        "dialogSaved": "Done. Receipts open the print dialog; choose your printer there.",
+        "q": {
+          "device": "Which device is this?",
+          "printer": "Which printer do you have?",
+          "method": "How do you want to connect it?"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "Works with Epson printers on your shop Wi-Fi / LAN."
+          },
+          "android": {
+            "name": "Android tablet",
+            "hint": "Works with USB, Wi-Fi / LAN and Bluetooth printers."
+          },
+          "computer": {
+            "name": "Computer",
+            "hint": "Windows or Mac at the counter."
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "USB cable printer",
+            "hint": "Xprinter, Rongta, Zywell… plugged into the tablet."
+          },
+          "epson": {
+            "name": "Epson on Wi-Fi / LAN",
+            "hint": "TM-m30III, TM-T82X… plugged into your router."
+          },
+          "lanOther": {
+            "name": "Other brand on Wi-Fi / LAN",
+            "hint": "Budget printers with a LAN port, via the free RawBT app."
+          },
+          "bluetooth": {
+            "name": "Bluetooth printer",
+            "hint": "Small portable printers, via the free RawBT app."
+          },
+          "builtIn": {
+            "name": "Printer inside the tablet",
+            "hint": "Sunmi, iMin: coming soon."
+          },
+          "pcDriver": {
+            "name": "Printer installed on this computer",
+            "hint": "Any printer with its driver installed. Prints through the print dialog."
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "RawBT app",
+            "good": "Never needs reconnecting, even after the tablet sleeps.",
+            "note": "Install one free app once."
+          },
+          "usbChrome": {
+            "name": "Directly in Chrome",
+            "good": "No app needed.",
+            "note": "After the tablet sleeps, tap \"Connect printer\" on the cashier screen."
+          }
+        },
+        "ipad": {
+          "title": "iPad prints to Epson printers on your shop network",
+          "lead": "Apple doesn't let websites use USB or Bluetooth printers, so on iPad use an Epson that plugs into your router (LAN) or joins your Wi-Fi. These work:",
+          "models": "LAN / Wi-Fi · works with iPad",
+          "anyEpson": "Most Epson TM receipt printers with a LAN or Wi-Fi port work too (TM-T82IV, TM-T20IV…).",
+          "haveOne": "I have one: show me how",
+          "noEpson": "Don't have an Epson?",
+          "airprint": "You can still print receipts through the iPad's print dialog (AirPrint printers), but the cash drawer won't open by itself. For a USB printer, use an Android tablet at the counter."
+        }
       }
     },
     "pin": {

@@ -1235,7 +1235,12 @@
     },
     "notNow": "Not now",
     "tableQr": "Table QR",
-    "closeCounter": "Close counter"
+    "closeCounter": "Close counter",
+    "counterBtn": "Counter",
+    "lockTitle": "Start your shift",
+    "lockHint": "Count the money in the drawer and key in your PIN to start using the cashier. QR and kiosk orders still go to the kitchen.",
+    "lockLast": "Last shift: {name} left {amount} ({time}).",
+    "lockButton": "👋 Shift in"
   },
   "settings": {
     "title": "Settings",
@@ -3360,7 +3365,56 @@
       "over": "Over",
       "short": "Short",
       "exact": "Exact",
-      "noSales": "No sales today"
+      "noSales": "No sales today",
+      "shifts": "Shifts"
+    }
+  },
+  "counter": {
+    "title": "Counter",
+    "pin": "Your PIN",
+    "pinHint": "Your own staff PIN — it records who did this.",
+    "pinWrong": "Wrong PIN. Try again.",
+    "pinLocked": "Too many wrong PINs. Wait 10 minutes.",
+    "remarkNeeded": "Please write a remark.",
+    "cashIn": "Cash in",
+    "cashOut": "Cash out",
+    "save": "Save",
+    "savedIn": "Cash in {amount} saved.",
+    "savedOut": "Cash out {amount} saved.",
+    "amount": "Amount ({symbol})",
+    "remark": "Remark (required)",
+    "remarkInPh": "e.g. Change from bank",
+    "remarkOutPh": "e.g. Paid ice supplier",
+    "quick": {
+      "float": "Float / change",
+      "change": "Change from bank",
+      "topUp": "Owner top-up",
+      "supplier": "Paid supplier",
+      "bank": "Bank in",
+      "petty": "Petty cash",
+      "refund": "Refund to customer"
+    },
+    "shiftIn": "Shift in",
+    "shiftOut": "Shift out",
+    "shiftedIn": "Shift started. The counter is yours.",
+    "startShift": "👋 Start my shift",
+    "endShift": "🔄 End my shift",
+    "shiftInHint": "Count the money in the drawer, then key in your PIN.",
+    "shiftOutHint": "Count the money in the drawer before you hand over.",
+    "handover": "{name} left {amount} in the drawer at {time}.",
+    "handoverNoCount": "Last shift ended at {time} without a count.",
+    "handoverOver": "You counted {amount} more than the last shift left.",
+    "handoverShort": "You counted {amount} less than the last shift left. Check with the last staff.",
+    "note": "Note (optional)",
+    "onShift": "👤 {name} on shift since {time} · {amount} should be in the drawer",
+    "noOne": "No one is on shift. Shift in to start using the cashier.",
+    "closeCounter": "Close counter",
+    "hint": {
+      "in": "Put money into the drawer",
+      "out": "Take money out of the drawer",
+      "shiftOut": "Count the drawer and hand over",
+      "shiftIn": "Count the drawer and start",
+      "close": "End of day + daily report"
     }
   }
 }

@@ -26,7 +26,8 @@ import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
-import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
+import { ShiftReportSheet } from "./ShiftSheets";
+import { CounterSheet as TillSheet, type CounterAction } from "./CounterSheet";
 import { CloseCounterSheet } from "./CloseCounter";
 import { PickupSheet } from "./PickupSheet";
 import { useFitToScreen } from "@/lib/use-fit-to-screen";
@@ -41,9 +42,8 @@ export type Sheet =
   | { kind: "move" }
   | { kind: "counter" }
   | { kind: "receipt"; doc: ReceiptDoc; more?: ReceiptDoc[]; autoPrint: boolean }
-  | { kind: "openShift" }
+  | { kind: "till"; start?: CounterAction }
   | { kind: "closeCounter" }
-  | { kind: "shift" }
   | { kind: "shiftReport"; shift: ShiftSummary }
   | { kind: "pickup"; id: string };
 
@@ -294,6 +294,8 @@ export function Cashier({
   const openOrders = useMemo(() => applyOutbox(data.open, outbox.ops), [data.open, outbox.ops]);
   const bills = useMemo(() => billsByTable(openOrders), [openOrders]);
   const grid = useMemo(() => tableGrid(data.tables, bills), [data.tables, bills]);
+  // With shifts on, the cashier is locked until someone shifts in (PIN + drawer count).
+  const locked = feat.shifts && !data.shift && online;
   const bill: TableBill | null = sel ? (bills.get(sel.label) ?? null) : null;
   const itemsById = useMemo(() => new Map(menu.items.map((i) => [i.id, i])), [menu.items]);
   // Without any item photos, tiles drop the picture box so twice as many fit.
@@ -467,29 +469,26 @@ export function Cashier({
           }}
         />
       ) : null}
-      {sheet?.kind === "openShift" ? (
-        <OpenShiftSheet
+      {sheet?.kind === "till" ? (
+        <TillSheet
           outletId={outletId}
-          currency={cur}
-          onClose={() => setSheet(null)}
-          onDone={() => {
-            setSheet(null);
-            setMsg({ text: t("shiftOpened") });
-            router.refresh();
-          }}
-        />
-      ) : null}
-      {sheet?.kind === "shift" && data.shift ? (
-        <ShiftSheet
-          outletId={outletId}
-          shift={data.shift}
           currency={cur}
           methods={data.methods}
+          shift={data.shift}
+          shiftStaff={data.shiftStaff ?? null}
+          lastShift={data.lastShift ?? null}
+          start={sheet.start}
           onClose={() => setSheet(null)}
-          onClosed={(s) => {
+          onDone={(m) => {
+            setSheet(null);
+            setMsg({ text: m });
+            router.refresh();
+          }}
+          onShiftReport={(s) => {
             setSheet({ kind: "shiftReport", shift: s });
             router.refresh();
           }}
+          onCloseCounter={() => setSheet({ kind: "closeCounter" })}
         />
       ) : null}
       {sheet?.kind === "pickup" && pickups.some((p) => p.id === sheet.id) ? (
@@ -559,11 +558,12 @@ export function Cashier({
               🔒 {t("closeCounter")}
             </button>
             {feat.shifts ? (
-              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
-                {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
+              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet({ kind: "till" })} data-testid="counter-button">
+                🧾 {t("counterBtn")}
+                {data.shift ? <span className="ml-1 font-normal text-muted">· 👤 {data.shiftStaff ?? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) })}</span> : null}
               </button>
             ) : null}
-            <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
+            <button className="btn" disabled={locked} onClick={() => setSheet({ kind: "counter" })}>
               + {t("counterOrder")}
             </button>
           </div>
@@ -572,21 +572,33 @@ export function Cashier({
         {feedbackList}
         {pickupList}
         {callList(waitingCalls)}
-        {feat.shifts && !data.shift && online ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
-            <span>{t("noShift")}</span>
-            <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => setSheet({ kind: "openShift" })}>
-              {t("openShift")}
+        {locked ? (
+          <section className="flex flex-col items-center gap-3 rounded-2xl border-2 border-brand bg-[color-mix(in_srgb,var(--brand)_8%,transparent)] p-6 text-center" data-testid="shift-lock">
+            <span className="text-5xl" aria-hidden>
+              👋
+            </span>
+            <h2 className="text-2xl font-extrabold">{t("lockTitle")}</h2>
+            <p className="m-0 max-w-md text-muted">{t("lockHint")}</p>
+            {data.lastShift ? (
+              <p className="m-0 text-sm">
+                {data.lastShift.counted != null
+                  ? t("lockLast", { name: data.lastShift.staff ?? "—", amount: formatMoney(data.lastShift.counted, cur), time: f.dateTime(new Date(data.lastShift.closedAt), { dateStyle: "medium", timeStyle: "short" }) })
+                  : null}
+              </p>
+            ) : null}
+            <button className="btn min-h-14 px-8 text-lg" onClick={() => setSheet({ kind: "till", start: "shiftIn" })} data-testid="lock-shift-in">
+              {t("lockButton")}
             </button>
-          </div>
+          </section>
         ) : null}
         {message}
         <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
           {grid.map((g) => (
             <button
               key={g.label}
+              disabled={locked}
               onClick={() => open({ label: g.label, tableId: g.tableId })}
-              className={`flex min-h-24 flex-col gap-1 rounded-[14px] border bg-card p-3.5 text-left ${g.bill ? "border-brand shadow-[inset_0_0_0_1px_var(--brand)]" : "border-line"}`}
+              className={`flex min-h-24 flex-col gap-1 rounded-[14px] border bg-card p-3.5 text-left disabled:opacity-40 ${g.bill ? "border-brand shadow-[inset_0_0_0_1px_var(--brand)]" : "border-line"}`}
             >
               <span className="flex items-start justify-between gap-1">
                 <b>{text.tableName(g.label)}</b>

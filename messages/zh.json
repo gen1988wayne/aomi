@@ -1235,7 +1235,12 @@
     },
     "notNow": "非供应时段",
     "tableQr": "桌子二维码",
-    "closeCounter": "关柜台"
+    "closeCounter": "关柜台",
+    "counterBtn": "柜台",
+    "lockTitle": "开始你的班",
+    "lockHint": "数一数钱箱里的钱，输入 PIN 才能开始收银。QR 和自助点餐机的订单照样会送到厨房。",
+    "lockLast": "上一班：{name} 留下 {amount}（{time}）。",
+    "lockButton": "👋 上班"
   },
   "settings": {
     "title": "设置",
@@ -3360,7 +3365,56 @@
       "over": "多出",
       "short": "短少",
       "exact": "刚好",
-      "noSales": "今天没有销售"
+      "noSales": "今天没有销售",
+      "shifts": "班次"
+    }
+  },
+  "counter": {
+    "title": "柜台",
+    "pin": "你的 PIN",
+    "pinHint": "输入你自己的员工 PIN — 系统会记录是谁操作。",
+    "pinWrong": "PIN 错误，请再试。",
+    "pinLocked": "PIN 错误太多次，请等 10 分钟。",
+    "remarkNeeded": "请填写备注。",
+    "cashIn": "存入现金",
+    "cashOut": "取出现金",
+    "save": "保存",
+    "savedIn": "已存入 {amount}。",
+    "savedOut": "已取出 {amount}。",
+    "amount": "金额（{symbol}）",
+    "remark": "备注（必填）",
+    "remarkInPh": "例：银行换零钱",
+    "remarkOutPh": "例：付冰块供应商",
+    "quick": {
+      "float": "备用零钱",
+      "change": "银行换零钱",
+      "topUp": "老板补钱",
+      "supplier": "付供应商",
+      "bank": "存银行",
+      "petty": "零用金",
+      "refund": "退款给顾客"
+    },
+    "shiftIn": "上班",
+    "shiftOut": "交班",
+    "shiftedIn": "已上班，柜台交给你了。",
+    "startShift": "👋 开始我的班",
+    "endShift": "🔄 结束我的班",
+    "shiftInHint": "数一数钱箱里的钱，然后输入你的 PIN。",
+    "shiftOutHint": "交班前先数一数钱箱里的钱。",
+    "handover": "{name} 在 {time} 留下 {amount}。",
+    "handoverNoCount": "上一班在 {time} 结束，没有点钱。",
+    "handoverOver": "你点到的钱比上一班留下的多 {amount}。",
+    "handoverShort": "你点到的钱比上一班留下的少 {amount}，请和上一位员工核对。",
+    "note": "备注（可选）",
+    "onShift": "👤 {name} 从 {time} 开始值班 · 钱箱应有 {amount}",
+    "noOne": "目前没有人值班。请先上班才能使用收银。",
+    "closeCounter": "关柜台",
+    "hint": {
+      "in": "把钱放进钱箱",
+      "out": "从钱箱拿钱出来",
+      "shiftOut": "点钱并交班",
+      "shiftIn": "点钱并开始",
+      "close": "结束营业 + 日报"
     }
   }
 }

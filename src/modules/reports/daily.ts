@@ -28,6 +28,9 @@ export type DailyReport = {
 };
 
 /** Cash drawer figures of the shifts closed that day (optional on the report). */
+/** One shift of the day: who worked it (local times "HH:mm") and how the drawer counted. */
+export type DailyShift = { staff: string; from: string; to: string; expected: number; counted: number | null };
+
 export type DailyCash = { openingCash: number; cashSales: number; cashIn: number; cashOut: number; expected: number; counted: number | null };
 
 export function dailyReport(bills: readonly ReportBill[], tz: string, day: string, topN = 10): DailyReport {
@@ -99,11 +102,12 @@ export type DailyLabels = {
   short: string;
   exact: string;
   noSales: string;
+  shifts: string;
   method: (id: string, name: string) => string;
 };
 
 /** The daily report as printout lines (receipt printer or print dialog). */
-export function dailyReportLines(r: DailyReport, outletName: string, currency: CurrencyCode, L: DailyLabels, dateLabel: string, printedAt: string, cash: DailyCash | null): Line[] {
+export function dailyReportLines(r: DailyReport, outletName: string, currency: CurrencyCode, L: DailyLabels, dateLabel: string, printedAt: string, cash: DailyCash | null, shifts: readonly DailyShift[] = []): Line[] {
   const m = toDecimalString;
   const sym = CURRENCIES[currency].symbol;
   const out: Line[] = [
@@ -145,6 +149,17 @@ export function dailyReportLines(r: DailyReport, outletName: string, currency: C
     if (cash.counted !== null) {
       const d = cash.counted - cash.expected;
       out.push({ kind: "pair", left: L.counted, right: m(cash.counted), bold: true }, { kind: "pair", left: d === 0 ? L.exact : d > 0 ? L.over : L.short, right: m(Math.abs(d)), bold: true });
+    }
+  }
+  if (shifts.length) {
+    out.push({ kind: "rule" }, { kind: "center", text: L.shifts, bold: true });
+    for (const s of shifts) {
+      const d = s.counted === null ? null : s.counted - s.expected;
+      out.push({
+        kind: "pair",
+        left: `${s.staff} ${s.from}–${s.to}`,
+        right: d === null ? "–" : d === 0 ? L.exact : `${d > 0 ? L.over : L.short} ${m(Math.abs(d))}`,
+      });
     }
   }
   if (r.bestSellers.length) {

@@ -7,7 +7,8 @@ import type { ShiftSummary } from "@/modules/cashier/shift";
 import { cashDifference, formatMoney, type CurrencyCode } from "@/modules/money";
 import { getDailyReport, type DailyReportData } from "../reports/actions";
 import { DailyReportSheet } from "../reports/DailyReportSheet";
-import { closeShift } from "./actions";
+import { shiftOut } from "./actions";
+import { PinBox } from "./CounterSheet";
 import { CashCounter } from "./ShiftSheets";
 
 /**
@@ -46,6 +47,8 @@ export function CloseCounterSheet({
   const [stage, setStage] = useState<"check" | "cash" | "report">("check");
   const [counted, setCounted] = useState<number | null>(0);
   const [note, setNote] = useState("");
+  const [pin, setPin] = useState("");
+  const tk = useTranslations("counter");
   const [data, setData] = useState<DailyReportData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -90,11 +93,14 @@ export function CloseCounterSheet({
             <div className="grow" />
             <button
               className="btn min-h-14 text-lg"
-              disabled={pending || counted === null}
+              disabled={pending || counted === null || !/^[0-9]{4,6}$/.test(pin)}
               onClick={() =>
                 start(async () => {
-                  const r = await closeShift(outletId, shift.id, counted ?? 0, note);
-                  if (!r.ok) return setErr(tc(`errors.${r.error}` as "errors.failed"));
+                  const r = await shiftOut(outletId, shift.id, counted ?? 0, note, pin);
+                  if (!r.ok) {
+                    setPin("");
+                    return setErr(r.error === "pinWrong" ? tk("pinWrong") : r.error === "pinLocked" ? tk("pinLocked") : tc(`errors.${r.error}` as "errors.failed"));
+                  }
                   const d = await getDailyReport(outletId);
                   if (!d) return setErr(tc("errors.failed"));
                   setData(d);
@@ -130,6 +136,7 @@ export function CloseCounterSheet({
           {t("note")}
           <input className="inp" value={note} maxLength={300} placeholder={t("notePh")} onChange={(e) => setNote(e.target.value)} />
         </label>
+        <PinBox value={pin} onChange={setPin} />
         {err ? <p role="alert" className="m-0 font-semibold text-bad">{err}</p> : null}
       </Sheet>
     );

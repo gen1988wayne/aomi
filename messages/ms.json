@@ -1235,7 +1235,12 @@
     },
     "notNow": "Bukan sekarang",
     "tableQr": "QR meja",
-    "closeCounter": "Tutup kaunter"
+    "closeCounter": "Tutup kaunter",
+    "counterBtn": "Kaunter",
+    "lockTitle": "Mula syif anda",
+    "lockHint": "Kira duit dalam laci dan masukkan PIN untuk mula guna kaunter. Pesanan QR dan kiosk tetap masuk ke dapur.",
+    "lockLast": "Syif lepas: {name} tinggalkan {amount} ({time}).",
+    "lockButton": "👋 Masuk syif"
   },
   "settings": {
     "title": "Tetapan",
@@ -3360,7 +3365,56 @@
       "over": "Lebih",
       "short": "Kurang",
       "exact": "Tepat",
-      "noSales": "Tiada jualan hari ini"
+      "noSales": "Tiada jualan hari ini",
+      "shifts": "Syif"
+    }
+  },
+  "counter": {
+    "title": "Kaunter",
+    "pin": "PIN anda",
+    "pinHint": "PIN staf anda sendiri — ia merekod siapa yang buat.",
+    "pinWrong": "PIN salah. Cuba lagi.",
+    "pinLocked": "Terlalu banyak PIN salah. Tunggu 10 minit.",
+    "remarkNeeded": "Sila tulis catatan.",
+    "cashIn": "Tunai masuk",
+    "cashOut": "Tunai keluar",
+    "save": "Simpan",
+    "savedIn": "Tunai masuk {amount} disimpan.",
+    "savedOut": "Tunai keluar {amount} disimpan.",
+    "amount": "Jumlah ({symbol})",
+    "remark": "Catatan (wajib)",
+    "remarkInPh": "cth. Duit kecil dari bank",
+    "remarkOutPh": "cth. Bayar pembekal ais",
+    "quick": {
+      "float": "Duit apungan",
+      "change": "Duit kecil dari bank",
+      "topUp": "Tambahan pemilik",
+      "supplier": "Bayar pembekal",
+      "bank": "Masuk bank",
+      "petty": "Tunai runcit",
+      "refund": "Bayar balik pelanggan"
+    },
+    "shiftIn": "Masuk syif",
+    "shiftOut": "Keluar syif",
+    "shiftedIn": "Syif bermula. Kaunter di tangan anda.",
+    "startShift": "👋 Mula syif saya",
+    "endShift": "🔄 Tamat syif saya",
+    "shiftInHint": "Kira duit dalam laci, kemudian masukkan PIN anda.",
+    "shiftOutHint": "Kira duit dalam laci sebelum serah tugas.",
+    "handover": "{name} tinggalkan {amount} dalam laci pada {time}.",
+    "handoverNoCount": "Syif lepas tamat pada {time} tanpa kiraan.",
+    "handoverOver": "Anda kira {amount} lebih daripada yang ditinggalkan syif lepas.",
+    "handoverShort": "Anda kira {amount} kurang daripada yang ditinggalkan syif lepas. Semak dengan staf tadi.",
+    "note": "Nota (pilihan)",
+    "onShift": "👤 {name} bertugas sejak {time} · {amount} patut ada dalam laci",
+    "noOne": "Tiada sesiapa bertugas. Masuk syif untuk mula guna kaunter.",
+    "closeCounter": "Tutup kaunter",
+    "hint": {
+      "in": "Masukkan duit ke laci",
+      "out": "Keluarkan duit dari laci",
+      "shiftOut": "Kira laci dan serah tugas",
+      "shiftIn": "Kira laci dan mula",
+      "close": "Tamat hari + laporan harian"
     }
   }
 }

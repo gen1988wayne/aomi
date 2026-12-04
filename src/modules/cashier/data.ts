@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isCurrencyCode, type CurrencyCode, type TaxSettings } from "@/modules/money";
 import type { OpenOrder } from "./view";
 import type { ShiftSummary } from "./shift";
+import { loadStaffNames } from "./staff-names";
 import { readFeatures, type Features } from "@/modules/features/features";
 
 export type PaymentMethod = { id: string; on: boolean; cash?: boolean; custom?: boolean; name?: string };
@@ -71,6 +72,10 @@ export type CashierData = {
   receipt: ReceiptInfo;
   /** The open shift with live figures, or null. */
   shift: ShiftSummary | null;
+  /** Who is on the open shift (name), if known. */
+  shiftStaff?: string | null;
+  /** The last closed shift (for the handover hint at shift in). */
+  lastShift?: { closedAt: string; counted: number | null; staff: string | null } | null;
   /** Waiting customer calls, oldest first. */
   calls: TableCall[];
   /** Optional features switched on for this outlet. */
@@ -149,13 +154,21 @@ export async function loadCashier(outletId: string, businessName: string): Promi
     db.from("orders").select("id, order_no, table_label, created_at, cancel_reason, cancel_note, subtotal").eq("outlet_id", outletId).gte("cancelled_at", today).order("cancelled_at", { ascending: false }),
     db.from("order_line_removals").select("id, name, qty, unit_price, reason, note, removed_at").eq("outlet_id", outletId).gte("removed_at", today).order("removed_at", { ascending: false }),
     db.rpc("has_addon", { p_outlet: outletId, p_addon: "remove_branding" }),
-    db.from("shifts").select("id").eq("outlet_id", outletId).is("closed_at", null).maybeSingle(),
+    db.from("shifts").select("id, staff_id").eq("outlet_id", outletId).is("closed_at", null).maybeSingle(),
     db.from("table_calls").select("id, table_label, kind, created_at").eq("outlet_id", outletId).is("done_at", null).gte("created_at", callsSince).order("created_at"),
     loadCashierPickups(db, outletId),
     db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
     loadLowFeedback(db, outletId),
   ]);
-  const shift = openShift.data ? ((await db.rpc("shift_summary", { p_shift: openShift.data.id })).data as ShiftSummary | null) : null;
+  const [shiftRes, lastRes] = await Promise.all([
+    openShift.data ? db.rpc("shift_summary", { p_shift: openShift.data.id }) : Promise.resolve({ data: null }),
+    db.from("shifts").select("closed_at, counted_cash, closed_staff_id, staff_id").eq("outlet_id", outletId).not("closed_at", "is", null).order("closed_at", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  const shift = (shiftRes.data as ShiftSummary | null) ?? null;
+  // Staff names for the shift banner and the handover hint.
+  const nameOf = await loadStaffNames(db, [openShift.data?.staff_id, lastRes.data?.closed_staff_id ?? lastRes.data?.staff_id]);
+  const shiftStaff = nameOf(openShift.data?.staff_id);
+  const lastShift = lastRes.data ? { closedAt: lastRes.data.closed_at as string, counted: lastRes.data.counted_cash, staff: nameOf(lastRes.data.closed_staff_id ?? lastRes.data.staff_id) } : null;
   type L = { id: string; name: string; name_zh: string; options: OpenOrder["lines"][number]["options"]; note: string; unit_price: number; qty: number; bill_id: string | null; position: number };
   const open: OpenOrder[] = (orders.data ?? [])
     .map((r) => ({
@@ -198,6 +211,8 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       showPoweredBy: brand.data !== true,
     },
     shift,
+    shiftStaff,
+    lastShift,
     features: readFeatures(o.features),
     calls: (calls.data ?? []).map((c) => ({ id: c.id, tableLabel: c.table_label, kind: c.kind as TableCall["kind"], createdAt: c.created_at })),
     pickups,

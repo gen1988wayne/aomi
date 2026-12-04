@@ -67,4 +67,17 @@ describe("combineCash / printout", () => {
     expect(text).toContain('"left":"voids","right":"1 · 5.00"');
     expect(text).toContain('"right":"261204-001 – 261204-002"');
   });
+  it("lists each shift with who worked it and over/short", () => {
+    const L = new Proxy({}, { get: (_t, k) => (k === "method" ? (_id: string, n: string) => n : String(k)) }) as unknown as DailyLabels;
+    const shifts = [
+      { staff: "Ali", from: "08:00", to: "15:00", expected: 20000, counted: 19800 },
+      { staff: "Mei", from: "15:00", to: "22:00", expected: 30000, counted: 30000 },
+      { staff: "Siti", from: "22:00", to: "23:00", expected: 500, counted: null },
+    ];
+    const text = JSON.stringify(dailyReportLines(dailyReport(bills, TZ, "2026-12-04"), "Heiya", "MYR", L, "4 Dec", "23:05", null, shifts));
+    expect(text).toContain('"text":"shifts"');
+    expect(text).toContain('"left":"Ali 08:00–15:00","right":"short 2.00"');
+    expect(text).toContain('"left":"Mei 15:00–22:00","right":"exact"');
+    expect(text).toContain('"left":"Siti 22:00–23:00","right":"–"');
+  });
 });

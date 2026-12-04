@@ -17,7 +17,7 @@ export function useDailyLabels(methods: PaymentMethod[]): DailyLabels {
   return useMemo(
     () => ({
       ...(Object.fromEntries(
-        ["title", "date", "printedAt", "sales", "receipts", "orders", "average", "subtotal", "discount", "service", "sst", "rounding", "byMethod", "bestSellers", "voids", "receiptRange", "cash", "openingCash", "cashSales", "cashIn", "cashOut", "expected", "counted", "over", "short", "exact", "noSales"].map((k) => [k, t(`p.${k}`)]),
+        ["title", "date", "printedAt", "sales", "receipts", "orders", "average", "subtotal", "discount", "service", "sst", "rounding", "byMethod", "bestSellers", "voids", "receiptRange", "cash", "openingCash", "cashSales", "cashIn", "cashOut", "expected", "counted", "over", "short", "exact", "noSales", "shifts"].map((k) => [k, t(`p.${k}`)]),
       ) as Omit<DailyLabels, "method">),
       method: (id: string, name: string) => text.methodName(id, name),
     }),
@@ -56,7 +56,7 @@ export function DailyReportSheet({
   const dateLabel = f.dateTime(new Date(`${data.day}T12:00:00Z`), { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   const [printedAt] = useState(() => new Date().toISOString());
   const lines = useMemo(
-    () => dailyReportLines(data.report, outletName, currency, labels, dateLabel, f.dateTime(new Date(printedAt), { dateStyle: "medium", timeStyle: "short" }), data.cash),
+    () => dailyReportLines(data.report, outletName, currency, labels, dateLabel, f.dateTime(new Date(printedAt), { dateStyle: "medium", timeStyle: "short" }), data.cash, data.shifts),
     [data, outletName, currency, labels, dateLabel, f, printedAt],
   );
   const r = data.report;

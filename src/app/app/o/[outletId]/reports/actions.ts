@@ -2,9 +2,10 @@
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { ShiftSummary } from "@/modules/cashier/shift";
-import { combineCash, dailyReport, type DailyCash, type DailyReport } from "@/modules/reports/daily";
+import { combineCash, dailyReport, type DailyCash, type DailyReport, type DailyShift } from "@/modules/reports/daily";
 import { loadReportBills } from "@/modules/reports/data";
-import { localDay } from "@/modules/reports/reports";
+import { loadStaffNames } from "@/modules/cashier/staff-names";
+import { localDay, localTime } from "@/modules/reports/reports";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 
@@ -16,7 +17,7 @@ export async function getShiftSummary(outletId: string, shiftId: string): Promis
   return (data as ShiftSummary | null) ?? null;
 }
 
-export type DailyReportData = { report: DailyReport; cash: DailyCash | null; day: string };
+export type DailyReportData = { report: DailyReport; cash: DailyCash | null; shifts: DailyShift[]; day: string };
 
 /**
  * One business day's report (default: today, the outlet's local date): sales
@@ -35,15 +36,22 @@ export async function getDailyReport(outletId: string, day?: string): Promise<Da
   const db = (await createClient())!;
   const { data: shifts } = await db
     .from("shifts")
-    .select("opening_cash, cash_sales, cash_in, cash_out, expected_cash, counted_cash, closed_at")
+    .select("opening_cash, cash_sales, cash_in, cash_out, expected_cash, counted_cash, opened_at, closed_at, staff_id, closed_staff_id")
     .eq("outlet_id", outletId)
     .not("closed_at", "is", null)
     .gte("closed_at", from)
     .lte("closed_at", to);
+  const today = (shifts ?? []).filter((s) => localDay(s.closed_at as string, tz) === d).sort((a, b) => (a.opened_at < b.opened_at ? -1 : 1));
+  const nameOf = await loadStaffNames(db, today.flatMap((s) => [s.staff_id, s.closed_staff_id]));
   const cash = combineCash(
-    (shifts ?? [])
-      .filter((s) => localDay(s.closed_at as string, tz) === d)
-      .map((s) => ({ openingCash: s.opening_cash, cashSales: s.cash_sales ?? 0, cashIn: s.cash_in ?? 0, cashOut: s.cash_out ?? 0, expected: s.expected_cash ?? 0, counted: s.counted_cash })),
+    today.map((s) => ({ openingCash: s.opening_cash, cashSales: s.cash_sales ?? 0, cashIn: s.cash_in ?? 0, cashOut: s.cash_out ?? 0, expected: s.expected_cash ?? 0, counted: s.counted_cash })),
   );
-  return { report: dailyReport(bills.filter((b) => b.paidAt <= to), tz, d), cash, day: d };
+  const staffShifts: DailyShift[] = today.map((s) => ({
+    staff: nameOf(s.staff_id ?? s.closed_staff_id) ?? "—",
+    from: localTime(s.opened_at as string, tz),
+    to: localTime(s.closed_at as string, tz),
+    expected: s.expected_cash ?? 0,
+    counted: s.counted_cash,
+  }));
+  return { report: dailyReport(bills.filter((b) => b.paidAt <= to), tz, d), cash, shifts: staffShifts, day: d };
 }

@@ -27,6 +27,7 @@ import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type Re
 import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
 import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
+import { CloseCounterSheet } from "./CloseCounter";
 import { PickupSheet } from "./PickupSheet";
 import { useFitToScreen } from "@/lib/use-fit-to-screen";
 import { SetupChecklist } from "@/components/SetupChecklist";
@@ -41,6 +42,7 @@ export type Sheet =
   | { kind: "counter" }
   | { kind: "receipt"; doc: ReceiptDoc; more?: ReceiptDoc[]; autoPrint: boolean }
   | { kind: "openShift" }
+  | { kind: "closeCounter" }
   | { kind: "shift" }
   | { kind: "shiftReport"; shift: ShiftSummary }
   | { kind: "pickup"; id: string };
@@ -513,6 +515,20 @@ export function Cashier({
           }}
         />
       ) : null}
+      {sheet?.kind === "closeCounter" ? (
+        <CloseCounterSheet
+          outletId={outletId}
+          currency={cur}
+          methods={data.methods}
+          shift={feat.shifts ? data.shift : null}
+          unpaid={grid.filter((g) => g.bill).map((g) => ({ label: g.label, subtotal: g.bill!.subtotal }))}
+          outletName={data.receipt.outletName}
+          logoPath={data.receipt.logoPath}
+          tableName={text.tableName}
+          onClose={() => setSheet(null)}
+          onFinished={() => router.refresh()}
+        />
+      ) : null}
       {sheet?.kind === "shiftReport" ? (
         <ShiftReportSheet shift={sheet.shift} outletName={data.receipt.outletName} currency={cur} methods={data.methods} onClose={() => setSheet(null)} />
       ) : null}
@@ -539,6 +555,9 @@ export function Cashier({
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
           <div className="flex flex-wrap gap-2.5">
+            <button className="btn btn-sec" disabled={!online} onClick={() => setSheet({ kind: "closeCounter" })} data-testid="close-counter">
+              🔒 {t("closeCounter")}
+            </button>
             {feat.shifts ? (
               <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
                 {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}

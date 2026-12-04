@@ -35,7 +35,7 @@ export function useShiftLabels(methods: PaymentMethod[]): ShiftLabels {
 }
 
 /** Count the drawer by notes and coins, or type the total. Reports the total in minor units (null if invalid). */
-function CashCounter({ currency, onChange }: { currency: CurrencyCode; onChange: (minor: number | null) => void }) {
+export function CashCounter({ currency, onChange }: { currency: CurrencyCode; onChange: (minor: number | null) => void }) {
   const t = useTranslations("shift");
   const [mode, setMode] = useState<"count" | "total">("count");
   const [counts, setCounts] = useState<Record<number, number>>({});

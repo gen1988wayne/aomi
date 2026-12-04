@@ -11,6 +11,7 @@ import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { ReportsView } from "./ReportsView";
 import { ShiftList } from "./ShiftList";
+import { DailyReportPicker } from "./DailyReportPicker";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { loadFeedback } from "@/modules/feedback/data";
 
@@ -29,7 +30,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   const db = (await createClient())!;
   const [{ bills, historyLimited }, { data: o }, { data: shifts }, feedback] = await Promise.all([
     loadReportBills(outletId, since),
-    db.from("outlets").select("payment_methods").eq("id", outletId).single(),
+    db.from("outlets").select("payment_methods, logo_path").eq("id", outletId).single(),
     db
       .from("shifts")
       .select("id, opened_at, closed_at, expected_cash, counted_cash")
@@ -47,6 +48,16 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   return (
     <div style={{ "--chart": chartColor(ctx.outlet.brandColor, ctx.outlet.theme) } as CSSProperties}>
       <ScreenHead title={t("title")} topic="reports" outlet={outletId} />
+      <div className="mb-3.5">
+        <DailyReportPicker
+          outletId={outletId}
+          days={periodDays("d30", ctx.outlet.timezone).reverse()}
+          outletName={ctx.outlet.name}
+          logoPath={(o as { logo_path?: string | null } | null)?.logo_path ?? null}
+          currency={ctx.outlet.currency}
+          methods={(o?.payment_methods as PaymentMethod[]) ?? []}
+        />
+      </div>
       <ReportsView
         period={period}
         days={days}

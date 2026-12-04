@@ -446,13 +446,13 @@
         "s4": "Semua item dibuang, pesanan dibatal dan resit dibatal disenaraikan di bawah senarai meja, bersama sebabnya."
       },
       "shift": {
-        "title": "Buka dan tutup syif",
-        "summary": "Tunai pembukaan, tunai masuk dan keluar, dan kiraan akhir hari.",
-        "s1": "Awal hari: tekan Buka syif dan kira tunai dalam laci (ikut not, atau taip jumlah).",
-        "s2": "Wang ditambah atau dikeluarkan pada siang hari (duit kecil dari bank, bayar pembekal): tekan Syif → Tunai masuk atau Tunai keluar, dengan sebab.",
-        "s3": "Akhir hari: tekan Syif → Tutup syif dan kira laci sekali lagi.",
-        "s4": "AOMI menunjukkan jumlah yang sepatutnya dalam laci dan sama ada lebih atau kurang. Tambah nota jika perlu.",
-        "s5": "Cetak laporan syif. Laporan lepas ada dalam Laporan → Syif lepas."
+        "title": "Syif dan Kaunter",
+        "summary": "Masuk syif, tunai masuk/keluar, keluar syif dan tutup kaunter — semuanya dengan PIN anda sendiri.",
+        "s1": "Mula syif: kaunter menunjukkan “Mula syif anda”. Tekan Masuk syif, kira duit dalam laci dan masukkan PIN anda sendiri.",
+        "s2": "Duit ditambah atau dikeluarkan (duit kecil dari bank, bayar pembekal): tekan 🧾 Kaunter → Tunai masuk atau Tunai keluar, taip jumlah, catatan dan PIN anda.",
+        "s3": "Serah tugas kepada staf lain: 🧾 Kaunter → Keluar syif, kira laci dan masukkan PIN. Orang seterusnya masuk syif dengan PIN dan kiraan sendiri.",
+        "s4": "AOMI tunjuk berapa patut ada dalam laci dan sama ada lebih atau kurang, dan beri amaran jika kiraan orang seterusnya berbeza.",
+        "s5": "Hujung hari: 🧾 Kaunter → Tutup kaunter. Ia kira laci, kemudian tunjuk laporan harian dengan setiap syif dan siapa yang bertugas."
       },
       "customer-qr": {
         "title": "Apa yang pelanggan lihat pada halaman QR",
@@ -2760,7 +2760,15 @@
       "switchedOn": "Dihidupkan",
       "setupBased": "disediakan di halamannya sendiri",
       "messages": "Mesej",
-      "noMessages": "Belum ada mesej."
+      "noMessages": "Belum ada mesej.",
+      "aiTitle": "Soalan AOMI AI",
+      "aiHint": "Apa yang pemilik tanya AOMI AI (7 hari lepas, tanpa demo). Soalan yang tidak dapat dijawab ditanda 🙋 — idea baik untuk topik bantuan atau skrin yang lebih mudah.",
+      "aiToday": "24 jam lepas",
+      "aiWeek": "7 hari",
+      "aiHandoffs": "Tidak dapat jawab",
+      "aiScreens": "Paling banyak ditanya di",
+      "aiNone": "Belum ada soalan.",
+      "aiHandoff": "perlu pasukan"
     }
   },
   "suspended": {
@@ -3415,6 +3423,65 @@
       "shiftOut": "Kira laci dan serah tugas",
       "shiftIn": "Kira laci dan mula",
       "close": "Tamat hari + laporan harian"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "Tanya cara buat apa sahaja dalam AOMI",
+    "close": "Tutup",
+    "clear": "Sembang baru",
+    "hello": "Hai! Saya AOMI AI 👋 Tanya saya cara buat apa sahaja dalam AOMI — saya tunjuk di mana, atau tetapkan untuk anda.",
+    "placeholder": "Tanya soalan…",
+    "send": "Hantar",
+    "thinking": "Sedang fikir…",
+    "doIt": "Ya, buat",
+    "notNow": "Bukan sekarang",
+    "done": "Siap! Disimpan.",
+    "skipped": "Baik, tiada perubahan.",
+    "askTeam": "Tanya pasukan AOMI",
+    "teamSent": "Dihantar kepada pasukan AOMI. Kami akan hubungi anda.",
+    "openPortal": "Buka Portal Belakang",
+    "disclaimer": "AOMI AI boleh tersilap. Semak sebelum simpan.",
+    "left": "{n} soalan lagi hari ini",
+    "refused": "Maaf, saya tidak boleh bantu dengan itu. Anda boleh tanya pasukan AOMI.",
+    "suggest": {
+      "shift": "Bagaimana masuk dan keluar syif?",
+      "split": "Bagaimana pecah bil?",
+      "void": "Bagaimana batalkan resit?",
+      "soldOut": "Tanda item habis dijual",
+      "options": "Bagaimana tambah saiz dan tambahan?",
+      "bulk": "Muat naik menu dari Excel",
+      "qr": "Bagaimana pelanggan pesan guna QR?",
+      "printQr": "Cetak QR meja untuk 3 jam",
+      "kitchen": "Bagaimana sediakan skrin dapur?",
+      "kiosk": "Bagaimana kiosk pesan sendiri berfungsi?",
+      "daily": "Di mana laporan harian?",
+      "export": "Eksport jualan ke Excel",
+      "printer": "Bantu saya sambung pencetak",
+      "dark": "Tukar ke mod gelap",
+      "next": "Apa perlu saya sediakan seterusnya?",
+      "staff": "Bagaimana tambah staf?",
+      "sst": "Bagaimana tetapkan SST dan caj perkhidmatan?"
+    },
+    "places": {
+      "portalMenu": "Menu (Portal Belakang)",
+      "portalReports": "Laporan (Portal Belakang)"
+    },
+    "errors": {
+      "off": "AOMI AI belum dihidupkan.",
+      "limit": "Soalan AOMI AI hari ini sudah habis. Cuba esok, atau guna Pusat Bantuan.",
+      "invalid": "Sila taip soalan yang lebih pendek.",
+      "failed": "AOMI AI tidak dapat menjawab sekarang. Sila cuba lagi."
+    },
+    "run": {
+      "portal": "Tetapan ini dalam Portal Belakang. Buka dengan ID + PIN anda dahulu, kemudian tekan Ya sekali lagi.",
+      "notAllowed": "Log masuk anda tidak boleh ubah tetapan ini.",
+      "notFound": "Saya tidak jumpa itu dalam senarai anda. Semak nama dan tanya lagi.",
+      "many": "Lebih daripada satu item sepadan. Sila sebut nama penuh item.",
+      "exists": "Kaedah bayaran itu sudah ada dalam senarai.",
+      "invalid": "Nilai itu nampak tidak betul. Sila semak dan tanya lagi.",
+      "failed": "Tidak dapat simpan. Sila cuba lagi."
     }
   }
 }

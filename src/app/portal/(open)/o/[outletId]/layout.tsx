@@ -7,6 +7,8 @@ import { requirePortal } from "@/modules/accounts/portal-access";
 import { readFeatures } from "@/modules/features/features";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { PortalNav, type NavGroup } from "./PortalNav";
+import { AomiAi } from "@/components/ai/AomiAi";
+import { aiEnabled } from "@/modules/ai/server";
 
 /** Portal pages for one outlet: side menu of owner settings + reports, and a way back to the café screen. */
 export default async function PortalOutletLayout({ children, params }: LayoutProps<"/portal/o/[outletId]">) {
@@ -68,6 +70,7 @@ export default async function PortalOutletLayout({ children, params }: LayoutPro
         </Suspense>
       </aside>
       <main className="min-w-0 pb-16">{children}</main>
+      {aiEnabled() ? <AomiAi outletId={outletId} area="portal" /> : null}
     </div>
   );
 }

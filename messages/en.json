@@ -446,13 +446,13 @@
         "s4": "All removals, cancellations and voids are listed under the tables, with their reasons."
       },
       "shift": {
-        "title": "Open and close a shift",
-        "summary": "Opening cash, cash in and out, and the end-of-day count.",
-        "s1": "Start of the day: tap Open shift and count the cash in the drawer (note by note, or type the total).",
-        "s2": "Money added or taken out during the day (change from the bank, paying a supplier): tap Shift → Cash in or Cash out, with a reason.",
-        "s3": "End of the day: tap Shift → Close shift and count the drawer again.",
-        "s4": "AOMI shows what should be in the drawer and whether you're over or short. Add a note if needed.",
-        "s5": "Print the shift report. Past reports are in Reports → Past shifts."
+        "title": "Shifts and the Counter",
+        "summary": "Shift in, cash in/out, shift out and close counter — each with your own PIN.",
+        "s1": "Start of a shift: the cashier shows “Start your shift”. Tap Shift in, count the cash in the drawer and key in your own PIN.",
+        "s2": "Money added or taken out (change from the bank, paying a supplier): tap 🧾 Counter → Cash in or Cash out, type the amount, a remark and your PIN.",
+        "s3": "Handing over to another staff: 🧾 Counter → Shift out, count the drawer and key in your PIN. The next person then shifts in with their own PIN and count.",
+        "s4": "AOMI shows what should be in the drawer and whether you're over or short, and warns the next person if their count is different.",
+        "s5": "End of the day: 🧾 Counter → Close counter. It counts the drawer, then shows the daily report with every shift and who worked it."
       },
       "customer-qr": {
         "title": "What customers see on the QR page",
@@ -2760,7 +2760,15 @@
       "switchedOn": "Switched on",
       "setupBased": "set up in its own page",
       "messages": "Messages",
-      "noMessages": "No messages yet."
+      "noMessages": "No messages yet.",
+      "aiTitle": "AOMI AI questions",
+      "aiHint": "What owners ask AOMI AI (last 7 days, demo left out). Questions it couldn't answer are marked 🙋 — good ideas for help topics or simpler screens.",
+      "aiToday": "Last 24 h",
+      "aiWeek": "7 days",
+      "aiHandoffs": "Couldn't answer",
+      "aiScreens": "Asked most on",
+      "aiNone": "No questions yet.",
+      "aiHandoff": "needs the team"
     }
   },
   "suspended": {
@@ -3415,6 +3423,65 @@
       "shiftOut": "Count the drawer and hand over",
       "shiftIn": "Count the drawer and start",
       "close": "End of day + daily report"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "Ask how to do anything in AOMI",
+    "close": "Close",
+    "clear": "New chat",
+    "hello": "Hi! I'm AOMI AI 👋 Ask me how to do anything in AOMI — I'll show you where it is, or set it up for you.",
+    "placeholder": "Ask a question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "doIt": "Yes, do it",
+    "notNow": "Not now",
+    "done": "Done! Saved.",
+    "skipped": "Okay, nothing changed.",
+    "askTeam": "Ask the AOMI team",
+    "teamSent": "Sent to the AOMI team. We'll get back to you.",
+    "openPortal": "Open Backend Portal",
+    "disclaimer": "AOMI AI can make mistakes. Check before you save.",
+    "left": "{n} questions left today",
+    "refused": "Sorry, I can't help with that. You can ask the AOMI team instead.",
+    "suggest": {
+      "shift": "How do I shift in and out?",
+      "split": "How do I split a bill?",
+      "void": "How do I void a receipt?",
+      "soldOut": "Mark an item as sold out",
+      "options": "How do I add sizes and add-ons?",
+      "bulk": "Upload my menu from Excel",
+      "qr": "How do customers order by QR?",
+      "printQr": "Print a table QR for 3 hours",
+      "kitchen": "How do I set up the kitchen screen?",
+      "kiosk": "How does the self-order kiosk work?",
+      "daily": "Where is the daily report?",
+      "export": "Export sales to Excel",
+      "printer": "Help me connect my printer",
+      "dark": "Switch to dark mode",
+      "next": "What should I set up next?",
+      "staff": "How do I add staff?",
+      "sst": "How do I set SST and service charge?"
+    },
+    "places": {
+      "portalMenu": "Menu (Backend Portal)",
+      "portalReports": "Reports (Backend Portal)"
+    },
+    "errors": {
+      "off": "AOMI AI isn't switched on yet.",
+      "limit": "You've used today's AOMI AI questions. Try again tomorrow, or use the Help Centre.",
+      "invalid": "Please type a shorter question.",
+      "failed": "AOMI AI couldn't answer just now. Please try again."
+    },
+    "run": {
+      "portal": "This setting is in the Backend Portal. Open it with your ID + PIN first, then tap Yes again.",
+      "notAllowed": "Your login can't change this setting.",
+      "notFound": "I couldn't find that on your list. Check the name and ask again.",
+      "many": "More than one item matches. Please say the full item name.",
+      "exists": "That payment method is already on your list.",
+      "invalid": "That value doesn't look right. Please check and ask again.",
+      "failed": "Couldn't save. Please try again."
     }
   }
 }

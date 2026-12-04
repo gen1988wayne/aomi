@@ -9,6 +9,8 @@ import { createClient } from "@/lib/supabase/server";
 import { readFeatures } from "@/modules/features/features";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
+import { AomiAi } from "@/components/ai/AomiAi";
+import { aiEnabled } from "@/modules/ai/server";
 
 export default async function OutletLayout({ children, params }: LayoutProps<"/app/o/[outletId]">) {
   const { outletId } = await params;
@@ -59,6 +61,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
         ) : null}
         {children}
       </main>
+      {aiEnabled() ? <AomiAi outletId={outletId} area="cafe" /> : null}
     </div>
   );
 }

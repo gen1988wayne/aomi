@@ -415,6 +415,42 @@ export type OwnerVoice = {
   messages: { id: string; businessName: string | null; email: string; rating: number | null; message: string; page: string; createdAt: string }[];
 };
 
+export type AiQuestionsSummary = {
+  today: number;
+  week: number;
+  handoffs: number;
+  /** Screens asked about most this week. */
+  screens: { screen: string; count: number }[];
+  recent: { id: string; businessName: string | null; question: string; screen: string; handoff: boolean; createdAt: string }[];
+};
+
+/** AOMI Crew → Owner voice: what owners ask AOMI AI (demo left out). */
+export async function loadAiQuestions(): Promise<AiQuestionsSummary> {
+  const since = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const { data } = await db()
+    .from("ai_questions")
+    .select("id, question, screen, handoff, created_at, businesses!inner ( name, is_demo )")
+    .eq("businesses.is_demo", false)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  type R = { id: string; question: string; screen: string; handoff: boolean; created_at: string; businesses: { name: string } | null };
+  const rows = (data ?? []) as unknown as R[];
+  const dayAgo = Date.now() - 86400_000;
+  const by = new Map<string, number>();
+  for (const r of rows) {
+    const s = (r.screen || "home").split("?")[0];
+    by.set(s, (by.get(s) ?? 0) + 1);
+  }
+  return {
+    today: rows.filter((r) => Date.parse(r.created_at) > dayAgo).length,
+    week: rows.length,
+    handoffs: rows.filter((r) => r.handoff).length,
+    screens: [...by].map(([screen, count]) => ({ screen, count })).sort((a, b) => b.count - a.count).slice(0, 8),
+    recent: rows.slice(0, 60).map((r) => ({ id: r.id, businessName: r.businesses?.name ?? null, question: r.question, screen: r.screen, handoff: r.handoff, createdAt: r.created_at })),
+  };
+}
+
 /** What owners think: feature switches across cafés, 👍 / 👎 per feature, and "Tell AOMI" messages (demo left out). */
 export async function loadOwnerVoice(catalogIds: readonly string[]): Promise<OwnerVoice> {
   const [adoption, votes, msgs] = await Promise.all([

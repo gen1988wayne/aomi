@@ -12,6 +12,7 @@
     "test:db": "bash supabase/tests/run.sh"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "@vercel/analytics": "^2.0.1",

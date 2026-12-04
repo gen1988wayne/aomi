@@ -1,6 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/modules/admin/access";
-import { loadOwnerVoice } from "@/modules/admin/data";
+import { loadAiQuestions, loadOwnerVoice } from "@/modules/admin/data";
 import { CATALOG_IDS, FEATURE_CATALOG } from "@/modules/features/catalog";
 
 /** AOMI Crew → Owner voice: which features cafés keep on, what they vote, and what they tell us. */
@@ -9,7 +9,7 @@ export default async function OwnerVoicePage() {
   const t = await getTranslations("admin.voice");
   const tf = await getTranslations("settings.hub.f");
   const f = await getFormatter();
-  const v = await loadOwnerVoice(CATALOG_IDS);
+  const [v, ai] = await Promise.all([loadOwnerVoice(CATALOG_IDS), loadAiQuestions()]);
   const icon = new Map(FEATURE_CATALOG.map((e) => [e.id, e.icon]));
   return (
     <div className="flex flex-col gap-4">
@@ -54,6 +54,37 @@ export default async function OwnerVoicePage() {
             })}
           </tbody>
         </table>
+      </section>
+      <section className="card flex flex-col gap-2" data-testid="voice-ai">
+        <h2 className="text-lg font-bold">✨ {t("aiTitle")}</h2>
+        <p className="m-0 text-sm text-muted">{t("aiHint")}</p>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {[
+            [t("aiToday"), ai.today],
+            [t("aiWeek"), ai.week],
+            [t("aiHandoffs"), ai.handoffs],
+          ].map(([k, n]) => (
+            <div key={String(k)} className="rounded-xl bg-soft p-2.5">
+              <span className="block text-xs text-muted">{k}</span>
+              <b className="text-lg tabular-nums">{n}</b>
+            </div>
+          ))}
+        </div>
+        {ai.screens.length ? (
+          <p className="m-0 text-sm">
+            <b>{t("aiScreens")}:</b> {ai.screens.map((s) => `${s.screen} (${s.count})`).join(" · ")}
+          </p>
+        ) : null}
+        {ai.recent.length === 0 ? <p className="m-0 text-sm text-muted">{t("aiNone")}</p> : null}
+        {ai.recent.map((q) => (
+          <div key={q.id} className="flex flex-col gap-0.5 border-t border-line py-2 text-sm">
+            <span className="text-muted">
+              <b className="text-ink">{q.businessName ?? "–"}</b> · {q.screen || "home"} · {f.dateTime(new Date(q.createdAt), { dateStyle: "medium", timeStyle: "short" })}
+              {q.handoff ? <b className="ml-1.5 text-bad">🙋 {t("aiHandoff")}</b> : null}
+            </span>
+            <span className="whitespace-pre-wrap">{q.question}</span>
+          </div>
+        ))}
       </section>
       <section className="card flex flex-col gap-2" data-testid="voice-messages">
         <h2 className="text-lg font-bold">💬 {t("messages")}</h2>

@@ -85,3 +85,5 @@ export function demoMenuPayload() {
 
 /** The demo cafe's sample payment QR (marked "demo, do not pay"). */
 export const DEMO_PAY_QR = "/demo/pay-qr.png";
+/** Picture of the demo cafe's sample pop-up. */
+export const DEMO_POPUP_IMAGE = "/demo/matcha.jpg";

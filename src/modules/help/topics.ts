@@ -44,7 +44,8 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "payments-taxes", group: "setup", steps: 4, screen: "settings?s=payments", related: ["payment"] },
   { id: "staff", group: "setup", steps: 4, screen: "settings?s=staff", related: ["cancel-void"] },
   { id: "features", group: "setup", steps: 3, screen: "settings?s=features", related: ["split-bill", "customer-qr"] },
-  { id: "branding", group: "setup", steps: 4, screen: "settings?s=branding", related: ["customer-qr"] },
+  { id: "branding", group: "setup", steps: 4, screen: "settings?s=branding", related: ["customer-qr", "popups"] },
+  { id: "popups", group: "setup", steps: 5, screen: "settings?s=popups", related: ["customer-qr", "menu-times", "branding"] },
   { id: "settings", group: "setup", steps: 3, screen: "settings?s=business", related: ["payments-taxes", "printer", "staff", "features"] },
 ];
 
@@ -62,6 +63,7 @@ export const SETTINGS_HELP: Record<string, string> = {
   staff: "staff",
   pin: "staff",
   branding: "branding",
+  popups: "popups",
   display: "branding",
   printer: "printer",
 };

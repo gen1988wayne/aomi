@@ -15,7 +15,12 @@ export const planSettingsSchema = z.object({
   /** Per add-on: monthly price; sold = can be bought on its own (else All-in Pro only). */
   addons: z.record(z.string(), z.object({ sold: z.boolean(), monthly: priceSchema })),
   pro: z.object({ monthly: priceSchema, yearly: priceSchema }),
-  limits: z.object({ freeTables: z.number().int().min(1).max(500), freeHistoryDays: z.number().int().min(7).max(3660) }),
+  limits: z.object({
+    freeTables: z.number().int().min(1).max(500),
+    freeHistoryDays: z.number().int().min(7).max(3660),
+    /** Added later: older saved settings don't have it yet. */
+    freePopups: z.number().int().min(0).max(50).default(FREE_PLAN.popups),
+  }),
   trials: z.object({ addonDays: z.number().int().min(0).max(365), proDays: z.number().int().min(0).max(365) }),
   founding: z.object({ slots: z.number().int().min(0).max(100_000), discountPct: z.number().int().min(0).max(100) }),
 });
@@ -27,7 +32,7 @@ export const DEFAULT_PLAN_SETTINGS: PlanSettings = {
     ADDON_IDS.map((id) => [id, { sold: ADDONS[id].monthly !== null, monthly: { MYR: ADDONS[id].monthly?.MYR ?? 0, USD: ADDONS[id].monthly?.USD ?? 0 } }]),
   ),
   pro: { monthly: { MYR: ALL_IN_PRO.monthly.MYR ?? 0, USD: ALL_IN_PRO.monthly.USD ?? 0 }, yearly: { MYR: ALL_IN_PRO.yearly.MYR ?? 0, USD: ALL_IN_PRO.yearly.USD ?? 0 } },
-  limits: { freeTables: FREE_PLAN.maxTables, freeHistoryDays: FREE_PLAN.reportHistoryDays },
+  limits: { freeTables: FREE_PLAN.maxTables, freeHistoryDays: FREE_PLAN.reportHistoryDays, freePopups: FREE_PLAN.popups },
   trials: { addonDays: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS },
   founding: { slots: FOUNDING_OFFER.slots, discountPct: FOUNDING_OFFER.discountBp / 100 },
 };
@@ -56,6 +61,7 @@ export const FEATURE_ADDON = {
   vouchers: "crm_vouchers",
   birthdays: "crm_vouchers",
   staff: "staff_management",
+  popups: "crm_vouchers",
 } as const satisfies Record<string, AddonId>;
 export type LockedFeature = keyof typeof FEATURE_ADDON;
 

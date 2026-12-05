@@ -19,6 +19,7 @@ export const FEATURE_CATALOG: CatalogEntry[] = [
   { id: "phoneScanner", group: "cashier", icon: "📱", switch: "phoneScanner", setup: "settings?s=scanner" },
   { id: "members", group: "customers", icon: "⭐", switch: "members", setup: "settings?s=loyalty" },
   { id: "feedback", group: "customers", icon: "💬", switch: "feedback", setup: "settings?s=feedback" },
+  { id: "popups", group: "customers", icon: "📣", setup: "settings?s=popups" },
   { id: "kitchenScreens", group: "kitchen", icon: "👨‍🍳", setup: "kitchen" },
   { id: "queueDisplay", group: "kitchen", icon: "📺", setup: "kitchen" },
   { id: "kiosk", group: "kitchen", icon: "🖥", setup: "kitchen" },

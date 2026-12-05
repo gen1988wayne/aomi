@@ -31,6 +31,10 @@ import { PrinterSetup } from "./PrinterSetup";
 import { LoyaltySection, type VoucherType } from "./LoyaltySection";
 import { SETTINGS_HELP } from "@/modules/help/topics";
 import { readCustomerLanguages, readFeatures } from "@/modules/features/features";
+import { PopupsSection, type PopupItem, type TemplateTexts } from "./PopupsSection";
+import { loadPopups } from "@/modules/popups/data";
+import { localDate, POPUP_PLACES, POPUP_TEMPLATES, runningPopups } from "@/modules/popups/popups";
+import { localClock } from "@/modules/menu/schedule";
 
 type Section = PortalSection | CafeSection;
 
@@ -145,7 +149,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   let hub: { statuses: Record<string, FeatureStatus>; votes: Record<string, number> } | null = null;
   if (section === "features") {
     const th = await getTranslations("settings.hub.note");
-    const [ps, phones, screens, queues, promos, timed, votes, kiosks] = await Promise.all([
+    const [ps, phones, screens, queues, promos, timed, votes, kiosks, pops] = await Promise.all([
       db.from("pickup_settings").select("enabled, pay_qr_path").eq("outlet_id", outletId).maybeSingle(),
       db.from("scanner_devices").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
       db.from("kitchen_screens").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
@@ -154,6 +158,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
       db.from("menu_categories").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).not("available_from", "is", null),
       db.from("feature_votes").select("feature, vote").eq("business_id", ctx.business.id).eq("user_id", ctx.userId),
       db.from("kiosks").select("id", { count: "exact", head: true }).eq("outlet_id", outletId),
+      db.from("popups").select("id", { count: "exact", head: true }).eq("outlet_id", outletId).eq("active", true),
     ]);
     const n = (r: { count: number | null }) => r.count ?? 0;
     const googleUrl = (o as { google_review_url?: string | null }).google_review_url;
@@ -167,7 +172,41 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
         kitchenScreens: n(screens) ? { state: "on", note: th("screens", { n: n(screens) }) } : { state: "off" },
         queueDisplay: n(queues) ? { state: "on", note: th("screens", { n: n(queues) }) } : { state: "off" },
         kiosk: n(kiosks) ? { state: "on", note: th("screens", { n: n(kiosks) }) } : { state: "off" },
+        popups: n(pops) ? { state: "on", note: th("popups", { n: n(pops) }) } : { state: "off" },
       },
+    };
+  }
+  // Pop-ups: the list, the menu (for "open this item" buttons) and template texts in all three languages.
+  let popupData: { popups: Awaited<ReturnType<typeof loadPopups>>; running: string[]; today: string; items: PopupItem[]; categories: { id: string; name: string; name_ms: string; name_zh: string }[]; limit: number | null; templates: TemplateTexts } | null = null;
+  if (section === "popups") {
+    const [popups, its, cats, tz, lim] = await Promise.all([
+      loadPopups(db, outletId),
+      db.from("menu_items").select("id, name, name_ms, name_zh, category_id").eq("outlet_id", outletId).order("sort"),
+      db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", outletId).order("sort"),
+      db.from("outlets").select("timezone").eq("id", outletId).maybeSingle(),
+      db.rpc("popup_limit", { p_outlet: outletId }),
+    ]);
+    const zone = (tz.data?.timezone as string) || "Asia/Kuala_Lumpur";
+    const today = localDate(new Date(), zone);
+    const clock = localClock(new Date(), zone);
+    const running = new Set(POPUP_PLACES.flatMap((pl) => runningPopups(popups, pl, today, clock).map((p) => p.id)));
+    // Each language's own file (the request's translations are only in the screen's language).
+    type Tpl = Record<string, { title: string; body: string }>;
+    const [en, ms, zh] = await Promise.all(
+      (["en", "ms", "zh"] as const).map(async (l) => ((await import(`../../../../../../messages/${l}.json`)).default.popups.templates as Tpl)),
+    );
+    const templates = Object.fromEntries(
+      POPUP_TEMPLATES.map(({ id }) => [id, { title: { en: en[id].title, ms: ms[id].title, zh: zh[id].title }, body: { en: en[id].body, ms: ms[id].body, zh: zh[id].body } }]),
+    ) as TemplateTexts;
+    const limit = typeof lim.data === "number" && lim.data < 1000 ? lim.data : null;
+    popupData = {
+      popups,
+      running: [...running],
+      today,
+      items: (its.data ?? []).map((i) => ({ id: i.id, name: i.name, name_ms: i.name_ms, name_zh: i.name_zh, categoryId: i.category_id })),
+      categories: cats.data ?? [],
+      limit,
+      templates,
     };
   }
   // Plan & add-ons: prices from AOMI Crew → Plans & prices, this outlet's subscriptions (Stripe).
@@ -282,6 +321,15 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
           />
         ) : null}
         {section === "branding" ? <div className="mt-4"><CustomerLanguagesForm outletId={outletId} initial={readCustomerLanguages(o.features)} /></div> : null}
+        {section === "popups" && popupData ? (
+          <PopupsSection
+            outletId={outletId}
+            businessId={ctx.business.id}
+            brandColor={o.brand_color}
+            {...popupData}
+            lock={popupData.limit !== null ? <PlanLock addon="crm_vouchers" plans={plans} /> : null}
+          />
+        ) : null}
         {section === "display" ? (
           <DisplayForm outletId={outletId} initial={o.theme === "dark" ? "dark" : "light"} />
         ) : null}

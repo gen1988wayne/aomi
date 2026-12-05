@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition, type CSSProper
 import { setLocale } from "@/app/actions";
 import { ItemPicker } from "@/components/ItemPicker";
 import { CartLines, cartTotal, MenuList } from "@/components/customer/MenuParts";
+import { CustomerPopup } from "@/components/customer/PopupCard";
 import { LOCALE_LABELS, pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
 import { formatMoney } from "@/modules/money";
@@ -31,6 +32,7 @@ export function KioskScreen({ token, data }: { token: string; data: PublicMenu }
   const [takeaway, setTakeaway] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [picking, setPicking] = useState<PublicItem | null>(null);
+  const [cat, setCat] = useState("all");
   const [name, setName] = useState("");
   const [orderNo, setOrderNo] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +44,7 @@ export function KioskScreen({ token, data }: { token: string; data: PublicMenu }
     setPhase("start");
     setCart([]);
     setPicking(null);
+    setCat("all");
     setName("");
     setError(null);
     router.refresh(); // fresh menu (sold out, prices, hours) for the next customer
@@ -181,7 +184,20 @@ export function KioskScreen({ token, data }: { token: string; data: PublicMenu }
             {langs}
           </header>
           <main className="mx-auto w-full max-w-5xl grow pb-32 text-lg">
-            <MenuList data={data} onPick={setPicking} />
+            <MenuList data={data} onPick={setPicking} cat={cat} onCat={setCat} />
+          <CustomerPopup
+            outletId={data.outlet.id}
+            popups={data.popups.list.filter((p) => p.places.includes("kiosk"))}
+            today={data.popups.today} kiosk
+            onItem={(id) => {
+              const item = data.items.find((i) => i.id === id);
+              if (item) setPicking(item);
+            }}
+            onCategory={(id) => {
+              setCat(id);
+              document.getElementById("menu-tabs")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
           </main>
           {count ? (
             <div className="fixed bottom-4 left-1/2 z-20 w-[min(720px,calc(100%-32px))] -translate-x-1/2">

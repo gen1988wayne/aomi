@@ -24,6 +24,7 @@ export function PlansEditor({ initial, enforced, canEdit }: { initial: PlanSetti
   const [num, setNum] = useState({
     freeTables: String(initial.limits.freeTables),
     freeHistoryDays: String(initial.limits.freeHistoryDays),
+    freePopups: String(initial.limits.freePopups),
     addonDays: String(initial.trials.addonDays),
     proDays: String(initial.trials.proDays),
     slots: String(initial.founding.slots),
@@ -50,7 +51,7 @@ export function PlansEditor({ initial, enforced, canEdit }: { initial: PlanSetti
     const out = {
       addons: ad,
       pro: { monthly: pm, yearly: py },
-      limits: { freeTables: int(num.freeTables), freeHistoryDays: int(num.freeHistoryDays) },
+      limits: { freeTables: int(num.freeTables), freeHistoryDays: int(num.freeHistoryDays), freePopups: int(num.freePopups) },
       trials: { addonDays: int(num.addonDays), proDays: int(num.proDays) },
       founding: { slots: int(num.slots), discountPct: int(num.discountPct) },
     };
@@ -151,6 +152,7 @@ export function PlansEditor({ initial, enforced, canEdit }: { initial: PlanSetti
             [
               ["freeTables", t("freeTables")],
               ["freeHistoryDays", t("freeHistoryDays")],
+              ["freePopups", t("freePopups")],
               ["addonDays", t("addonTrial")],
               ["proDays", t("proTrial")],
               ["slots", t("foundingSlots")],

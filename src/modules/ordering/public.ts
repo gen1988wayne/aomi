@@ -5,6 +5,7 @@ import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
 import { priceCart, type CartLine, type PricedLine } from "./ordering";
 import { loadTiming, priceNow, promotionsNow } from "@/modules/menu/timed";
 import { readCustomerLanguages, readFeatures, type CustomerLanguages, type Features } from "@/modules/features/features";
+import { customerPopups, type CustomerPopups } from "@/modules/popups/data";
 
 export type PublicItem = {
   id: string;
@@ -43,6 +44,8 @@ export type PublicTable = {
   items: PublicItem[];
   /** Promotions running now (banner). */
   promotions: { name: string; name_ms: string; name_zh: string; percentBp: number; to: string }[];
+  /** Pop-ups running now (each page picks the ones for its place). */
+  popups: CustomerPopups;
 };
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,40}$/;
@@ -93,7 +96,7 @@ export async function loadPublicMenu(outletId: string): Promise<PublicMenu | nul
 
 async function menuFor(o: OutletRow): Promise<PublicMenu> {
   const db = createAdminClient()!;
-  const [cats, items, addon, timing] = await Promise.all([
+  const [cats, items, addon, timing, popupLimit] = await Promise.all([
     db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
     db
       .from("menu_items")
@@ -103,9 +106,17 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
       .order("sort"),
     db.rpc("has_addon", { p_outlet: o.id, p_addon: "remove_branding" }),
     loadTiming(db, o.id),
+    db.rpc("popup_limit", { p_outlet: o.id }),
   ]);
   // Menus by time of day and happy-hour prices, decided here (never on the phone).
   const now = priceNow((items.data ?? []).map((r) => ({ id: r.id, categoryId: r.category_id, price: r.price })), timing);
+  const shownItems = (items.data ?? []).filter((r) => now.get(r.id)?.available !== false);
+  const popups = await customerPopups(db, o.id, timing.timezone, {
+    items: new Set(shownItems.map((r) => r.id)),
+    categories: new Set(shownItems.map((r) => r.category_id).filter((c): c is string => !!c)),
+  });
+  // A lowered plan (e.g. All-in Pro ended) shows only as many as the plan allows.
+  if (typeof popupLimit.data === "number") popups.list = popups.list.slice(0, popupLimit.data);
   return {
     outlet: {
       id: o.id,
@@ -123,7 +134,8 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
     showPoweredBy: addon.data !== true,
     categories: cats.data ?? [],
     promotions: promotionsNow(timing).map((p) => ({ name: p.name, name_ms: p.name_ms, name_zh: p.name_zh, percentBp: p.percentBp, to: p.to })),
-    items: (items.data ?? []).filter((r) => now.get(r.id)?.available !== false).map((r) => ({
+    popups,
+    items: shownItems.map((r) => ({
       id: r.id,
       categoryId: r.category_id,
       name: r.name,

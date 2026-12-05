@@ -14,6 +14,7 @@ import type { CallKind, CustomerOrder, PublicItem, PublicTable } from "@/modules
 import { callStaff, placeQrOrder } from "./actions";
 import { ItemPicker } from "@/components/ItemPicker";
 import { CartLines, MenuHeader, MenuList } from "@/components/customer/MenuParts";
+import { CustomerPopup } from "@/components/customer/PopupCard";
 
 const EMPTY_CART: CartLine[] = [];
 
@@ -28,6 +29,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
 
   const [storedCart, setCart] = useLocalStore<CartLine[]>(cartKey, EMPTY_CART);
   const [picking, setPicking] = useState<PublicItem | null>(null);
+  const [cat, setCat] = useState("all");
   const [cartOpen, setCartOpen] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [calls, setCalls] = useState<CallKind[]>([]);
@@ -223,7 +225,20 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </section>
         ) : null}
 
-        <MenuList data={data} onPick={setPicking} />
+        <MenuList data={data} onPick={setPicking} cat={cat} onCat={setCat} />
+          <CustomerPopup
+            outletId={data.outlet.id}
+            popups={data.popups.list.filter((p) => p.places.includes("table"))}
+            today={data.popups.today}
+            onItem={(id) => {
+              const item = data.items.find((i) => i.id === id);
+              if (item) setPicking(item);
+            }}
+            onCategory={(id) => {
+              setCat(id);
+              document.getElementById("menu-tabs")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
       </div>
 
       {count ? (

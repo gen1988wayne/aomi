@@ -61,10 +61,13 @@ export function MenuHeader({ data, subtitle, action }: { data: PublicMenu; subti
 }
 
 /** Category tabs and the list of items; tapping an item calls onPick. */
-export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: PublicItem) => void }) {
+/** cat/onCat: optional outside control of the category tab (e.g. a pop-up's "See menu" button). */
+export function MenuList({ data, onPick, cat: outsideCat, onCat }: { data: PublicMenu; onPick: (item: PublicItem) => void; cat?: string; onCat?: (cat: string) => void }) {
   const t = useTranslations("customer");
   const locale = useLocale() as Locale;
-  const [cat, setCat] = useState<string>("all");
+  const [ownCat, setOwnCat] = useState<string>("all");
+  const cat = outsideCat ?? ownCat;
+  const setCat = onCat ?? setOwnCat;
   const cur = data.outlet.currency;
   const sections = data.categories.filter((c) => data.items.some((i) => i.categoryId === c.id));
   const loose = data.items.filter((i) => !i.categoryId || !data.categories.some((c) => c.id === i.categoryId));
@@ -80,7 +83,7 @@ export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: Pu
           ))}
         </div>
       ) : null}
-      <div role="tablist" className="sticky top-0 z-[5] flex gap-2 overflow-x-auto bg-bg px-[18px] pt-3.5 pb-1.5 [scrollbar-width:none]">
+      <div role="tablist" id="menu-tabs" className="sticky top-0 scroll-mt-2 z-[5] flex gap-2 overflow-x-auto bg-bg px-[18px] pt-3.5 pb-1.5 [scrollbar-width:none]">
         {[
           { id: "all", label: t("all") },
           ...sections.map((c) => ({ id: c.id, label: pickLocalized(c, "name", locale) })),

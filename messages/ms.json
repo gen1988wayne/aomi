@@ -592,6 +592,15 @@
         "s2": "Di luar waktu itu kategori hilang dari menu QR dan ambil sendiri. Juruwang melihatnya kelabu sebagai \"Bukan sekarang\" tetapi masih boleh menjualnya.",
         "s3": "Tab Menu → Happy hour & promosi → Tambah promosi: nama, % diskaun, kategori (tiada = semua), hari dan waktu.",
         "s4": "Semasa promosi, harga turun sendiri di menu QR, juruwang, ambil sendiri dan resit. Pelanggan melihat harga lama dipotong dan sepanduk dengan waktu tamat."
+      },
+      "popups": {
+        "title": "Pop-up untuk pelanggan",
+        "summary": "Tunjukkan promosi, item baharu atau notis sebaik sahaja pelanggan membuka menu anda.",
+        "s1": "Backend Portal → Pop-up → + Pop-up baharu. Pilih templat (Item baharu, Happy hour, Tutup hari ini, Perayaan, Ikuti kami) atau mula kosong.",
+        "s2": "Tambah gambar dan perkataan. Isi dalam bahasa Inggeris; tambah Melayu dan 中文 jika mahu (bahasa kosong menunjukkan bahasa Inggeris).",
+        "s3": "Pilih butang: tutup sahaja, buka item menu (pelanggan boleh terus pesan), buka kategori, atau buka pautan web.",
+        "s4": "Pilih di mana ia muncul (QR meja, ambil sendiri, kiosk), berapa kerap (setiap lawatan, sekali sehari, sekali sahaja) dan bila (tarikh, hari dan jam).",
+        "s5": "Simpan dan hidupkan. Guna suis untuk matikan bila-bila masa. Pelan percuma: 1 pop-up hidup pada satu masa; All-in Pro: tanpa had."
       }
     }
   },
@@ -1260,7 +1269,8 @@
       "loyalty": "Kesetiaan",
       "pickup": "Ambil sendiri",
       "scanner": "Pengimbas telefon",
-      "feedback": "Maklum balas"
+      "feedback": "Maklum balas",
+      "popups": "Pop-up"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -1939,7 +1949,8 @@
         "phones": "{n} telefon dipasangkan",
         "noPhone": "Pasangkan telefon untuk guna",
         "noGoogle": "Tambah pautan ulasan Google",
-        "screens": "{n} dipasangkan"
+        "screens": "{n} dipasangkan",
+        "popups": "{n} dihidupkan"
       },
       "f": {
         "callWaiter": {
@@ -1997,6 +2008,10 @@
         "kiosk": {
           "name": "Kiosk pesan sendiri",
           "hint": "Pelanggan pesan di tablet kaunter dan bayar di kaunter."
+        },
+        "popups": {
+          "name": "Pop-up",
+          "hint": "Tunjukkan gambar dan mesej apabila pelanggan membuka menu QR, halaman ambil sendiri atau kiosk."
         }
       }
     },
@@ -2751,7 +2766,8 @@
       "foundingDiscount": "Tawaran pengasas: % diskaun seumur hidup",
       "save": "Simpan pelan & harga",
       "saved": "Disimpan. Laman utama dan halaman Pelan pemilik kini papar ini.",
-      "checkNumbers": "Semak nombor: harga seperti 59 atau 59.90, hari dan bilangan nombor bulat."
+      "checkNumbers": "Semak nombor: harga seperti 59 atau 59.90, hari dan bilangan nombor bulat.",
+      "freePopups": "Pop-up percuma yang dihidupkan"
     },
     "voice": {
       "title": "Suara pemilik",
@@ -3140,7 +3156,8 @@
       "branding": "Jenama & bahasa",
       "plan": "Pelan & tambahan",
       "reports": "Laporan jualan",
-      "menu": "Menu & foto"
+      "menu": "Menu & foto",
+      "popups": "Pop-up"
     },
     "tile": {
       "features": "Hidupkan atau matikan ciri",
@@ -3151,7 +3168,8 @@
       "branding": "Logo, warna, bahasa",
       "reports": "Jualan, eksport, perakaunan",
       "plan": "Pelan dan tambahan anda",
-      "menu": "Item, harga, foto, habis"
+      "menu": "Item, harga, foto, habis",
+      "popups": "Promosi apabila pelanggan buka menu"
     },
     "cafe": {
       "choose": "Pilih cawangan",
@@ -3482,6 +3500,155 @@
       "exists": "Kaedah bayaran itu sudah ada dalam senarai.",
       "invalid": "Nilai itu nampak tidak betul. Sila semak dan tanya lagi.",
       "failed": "Tidak dapat simpan. Sila cuba lagi."
+    }
+  },
+  "popups": {
+    "title": "Pop-up",
+    "intro": "Pop-up muncul apabila pelanggan membuka menu QR, halaman ambil sendiri atau kiosk anda: gambar, mesej ringkas dan satu butang.",
+    "unlimited": "Pelan anda: pop-up tanpa had.",
+    "limit": "{on} daripada {n} pop-up dihidupkan (pelan percuma).",
+    "limitReached": "Anda sudah ada {n} pop-up dihidupkan. Simpan yang ini dalam keadaan mati, atau matikan yang lain dahulu.",
+    "emptyTitle": "Belum ada pop-up",
+    "emptyBody": "Beritahu pelanggan tentang minuman baharu, happy hour atau cuti sebaik sahaja mereka membuka menu anda.",
+    "new": "Pop-up baharu",
+    "chooseTitle": "Mula daripada",
+    "blank": "Kosong",
+    "blankHint": "Tulis sendiri.",
+    "cancel": "Batal",
+    "edit": "Ubah",
+    "delete": "Padam",
+    "deleteSure": "Ya, padam",
+    "moveUp": "Naik",
+    "moveDown": "Turun",
+    "switch": "Tunjukkan “{name}”",
+    "saved": "Disimpan.",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "saveOn": "Simpan dan hidupkan",
+    "saveOff": "Simpan, biar mati",
+    "status": {
+      "off": "Mati",
+      "ended": "Tamat",
+      "showing": "Sedang ditunjukkan",
+      "waiting": "Hidup · menunggu masanya"
+    },
+    "places": {
+      "table": "QR meja",
+      "pickup": "Ambil sendiri",
+      "kiosk": "Kiosk"
+    },
+    "frequency": {
+      "visit": "Setiap lawatan",
+      "day": "Sekali sehari",
+      "once": "Sekali sahaja"
+    },
+    "frequencyHint": {
+      "visit": "Setiap kali menu dibuka.",
+      "day": "Paling banyak sekali sehari bagi setiap telefon.",
+      "once": "Sekali bagi setiap telefon (sekali lagi selepas anda mengubahnya)."
+    },
+    "kioskNote": "Di kiosk, ia ditunjukkan kepada setiap pelanggan baharu.",
+    "picture": "Gambar",
+    "pictureHint": "Pilihan. Foto segi empat sama atau menegak paling cantik.",
+    "addPicture": "Tambah gambar",
+    "changePicture": "Tukar gambar",
+    "removePicture": "Buang",
+    "uploading": "Memuat naik…",
+    "words": "Perkataan",
+    "wordsLang": "Bahasa",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "Biarkan kosong untuk menunjukkan perkataan bahasa Inggeris.",
+    "titleLabel": "Tajuk",
+    "titlePlaceholder": "cth. Baharu: Matcha Latte",
+    "bodyLabel": "Mesej",
+    "buttonTitle": "Butang",
+    "actions": {
+      "close": "Tutup sahaja",
+      "item": "Pesan item",
+      "category": "Buka kategori",
+      "link": "Buka pautan"
+    },
+    "whichItem": "Item",
+    "itemHint": "Pelanggan tekan butang dan boleh terus tambah ke pesanan mereka.",
+    "whichCategory": "Kategori",
+    "linkLabel": "Pautan web",
+    "buttonText": "Perkataan butang ({lang})",
+    "whereTitle": "Di mana",
+    "howOften": "Berapa kerap",
+    "whenTitle": "Bila",
+    "startsOn": "Tarikh mula",
+    "endsOn": "Tarikh tamat",
+    "datesHint": "Biarkan tarikh kosong untuk berjalan sehingga anda mematikannya.",
+    "days": "Hari",
+    "day": {
+      "sun": "Ahd",
+      "mon": "Isn",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kha",
+      "fri": "Jum",
+      "sat": "Sab"
+    },
+    "allDay": "Sepanjang hari",
+    "from": "Dari",
+    "to": "Hingga",
+    "preview": "Pratonton",
+    "previewTitle": "Tajuk anda",
+    "previewHint": "Beginilah pelanggan melihatnya. Butang tertulis “{button}”.",
+    "errors": {
+      "notAllowed": "Buka Backend Portal dengan ID dan PIN anda untuk mengubah pop-up.",
+      "invalid": "Sila semak pop-up dan cuba lagi.",
+      "plan": "Pelan anda membenarkan {n} pop-up dihidupkan pada satu masa. Matikan satu dahulu, atau naik taraf ke All-in Pro.",
+      "link": "Sila masukkan pautan web, cth. instagram.com/kafeanda",
+      "failed": "Tidak dapat disimpan. Sila cuba lagi.",
+      "title": "Sila tulis tajuk dalam bahasa Inggeris.",
+      "upload": "Gambar tidak dapat dimuat naik. Sila cuba lagi.",
+      "read": "Fail itu bukan gambar yang boleh dibaca."
+    },
+    "customer": {
+      "close": "Tutup",
+      "button": {
+        "close": "OK",
+        "item": "Pesan sekarang",
+        "category": "Lihat menu",
+        "link": "Buka"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "Item baharu",
+        "hint": "Tonjolkan minuman atau hidangan baharu, dengan butang Pesan sekarang.",
+        "title": "Baharu dalam menu kami!",
+        "body": "Cubalah hari ini. Tekan di bawah untuk menambahnya ke pesanan anda."
+      },
+      "happyHour": {
+        "name": "Happy hour",
+        "hint": "Beritahu pelanggan tentang promosi bagi satu kategori.",
+        "title": "Happy hour sedang berlangsung!",
+        "body": "Minuman terpilih sedang dalam promosi sekarang."
+      },
+      "closed": {
+        "name": "Tutup / notis",
+        "hint": "Cuti umum, dapur tutup awal, atau notis habis dijual.",
+        "title": "Notis",
+        "body": "Kami tutup pada cuti umum. Jumpa lagi!"
+      },
+      "festive": {
+        "name": "Ucapan perayaan",
+        "hint": "Hari Raya, Tahun Baru Cina, Deepavali, Krismas…",
+        "title": "Selamat bercuti!",
+        "body": "Terima kasih kerana bersama kami. Semoga anda sekeluarga gembira dan sihat selalu."
+      },
+      "follow": {
+        "name": "Ikuti kami",
+        "hint": "Bawa pelanggan ke Instagram, TikTok atau Facebook anda.",
+        "title": "Ikuti kami",
+        "body": "Lihat minuman baharu dan promosi kami dahulu."
+      }
     }
   }
 }

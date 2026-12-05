@@ -592,6 +592,15 @@
         "s2": "Outside those hours the category disappears from the QR menu and self pickup. The cashier sees it greyed out as \"Not now\" but can still sell it.",
         "s3": "Menu tab → Happy hour & promotions → Add promotion: a name, % off, which categories (none = everything), days and hours.",
         "s4": "During the promotion, prices drop by themselves on the QR menu, cashier, self pickup and receipts. Customers see the old price crossed out and a banner with the end time."
+      },
+      "popups": {
+        "title": "Pop-ups for customers",
+        "summary": "Show a promotion, a new item or a notice the moment customers open your menu.",
+        "s1": "Backend Portal → Pop-ups → + New pop-up. Pick a template (New item, Happy hour, Closed today, Festive, Follow us) or start blank.",
+        "s2": "Add a picture and the words. Fill in English; add Malay and 中文 if you like (empty languages show the English).",
+        "s3": "Choose the button: just close, open a menu item (customers can order it at once), open a category, or open a web link.",
+        "s4": "Choose where it shows (table QR, self pickup, kiosk), how often (every visit, once a day, only once) and when (dates, days and hours).",
+        "s5": "Save and switch on. Use the switch to turn it off any time. Free plan: 1 pop-up on at a time; All-in Pro: unlimited."
       }
     }
   },
@@ -1260,7 +1269,8 @@
       "loyalty": "Loyalty",
       "pickup": "Self pickup",
       "scanner": "Phone scanner",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "popups": "Pop-ups"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1939,7 +1949,8 @@
         "phones": "{n} phone(s) paired",
         "noPhone": "Pair a phone to use it",
         "noGoogle": "Add your Google review link",
-        "screens": "{n} paired"
+        "screens": "{n} paired",
+        "popups": "{n} on"
       },
       "f": {
         "callWaiter": {
@@ -1997,6 +2008,10 @@
         "kiosk": {
           "name": "Self-order kiosk",
           "hint": "Customers order on a counter tablet and pay at the counter."
+        },
+        "popups": {
+          "name": "Pop-ups",
+          "hint": "Show a picture and a message when customers open the QR menu, pickup page or kiosk."
         }
       }
     },
@@ -2751,7 +2766,8 @@
       "foundingDiscount": "Founding offer: % off for life",
       "save": "Save plans & prices",
       "saved": "Saved. The homepage and owners' Plan pages now show these.",
-      "checkNumbers": "Check the numbers: prices like 59 or 59.90, days and counts as whole numbers."
+      "checkNumbers": "Check the numbers: prices like 59 or 59.90, days and counts as whole numbers.",
+      "freePopups": "Free pop-ups switched on"
     },
     "voice": {
       "title": "Owner voice",
@@ -3140,7 +3156,8 @@
       "branding": "Branding & languages",
       "plan": "Plan & add-ons",
       "reports": "Sales reports",
-      "menu": "Menu & photos"
+      "menu": "Menu & photos",
+      "popups": "Pop-ups"
     },
     "tile": {
       "features": "Switch features on or off",
@@ -3151,7 +3168,8 @@
       "branding": "Logo, colours, languages",
       "reports": "Sales, exports, accounting",
       "plan": "Your plan and add-ons",
-      "menu": "Items, prices, photos, sold out"
+      "menu": "Items, prices, photos, sold out",
+      "popups": "Promos when customers open the menu"
     },
     "cafe": {
       "choose": "Choose an outlet",
@@ -3482,6 +3500,155 @@
       "exists": "That payment method is already on your list.",
       "invalid": "That value doesn't look right. Please check and ask again.",
       "failed": "Couldn't save. Please try again."
+    }
+  },
+  "popups": {
+    "title": "Pop-ups",
+    "intro": "A pop-up appears when customers open your QR menu, self-pickup page or kiosk: a picture, a short message and one button.",
+    "unlimited": "Your plan: no limit on pop-ups.",
+    "limit": "{on} of {n} pop-up(s) switched on (free plan).",
+    "limitReached": "You already have {n} pop-up(s) switched on. Save this one switched off, or turn another one off first.",
+    "emptyTitle": "No pop-ups yet",
+    "emptyBody": "Tell customers about a new drink, happy hour or a holiday closing the moment they open your menu.",
+    "new": "New pop-up",
+    "chooseTitle": "Start from",
+    "blank": "Blank",
+    "blankHint": "Write your own.",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteSure": "Yes, delete",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "switch": "Show “{name}”",
+    "saved": "Saved.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saveOn": "Save and switch on",
+    "saveOff": "Save, keep off",
+    "status": {
+      "off": "Off",
+      "ended": "Ended",
+      "showing": "Showing now",
+      "waiting": "On · waiting for its time"
+    },
+    "places": {
+      "table": "Table QR",
+      "pickup": "Self pickup",
+      "kiosk": "Kiosk"
+    },
+    "frequency": {
+      "visit": "Every visit",
+      "day": "Once a day",
+      "once": "Only once"
+    },
+    "frequencyHint": {
+      "visit": "Each time the menu is opened.",
+      "day": "At most once a day per phone.",
+      "once": "Once per phone (again after you edit it)."
+    },
+    "kioskNote": "On a kiosk it shows to every new customer.",
+    "picture": "Picture",
+    "pictureHint": "Optional. A square or portrait photo looks best.",
+    "addPicture": "Add picture",
+    "changePicture": "Change picture",
+    "removePicture": "Remove",
+    "uploading": "Uploading…",
+    "words": "Words",
+    "wordsLang": "Language",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "Leave empty to show the English words.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. New: Matcha Latte",
+    "bodyLabel": "Message",
+    "buttonTitle": "Button",
+    "actions": {
+      "close": "Just close",
+      "item": "Order an item",
+      "category": "Open a category",
+      "link": "Open a link"
+    },
+    "whichItem": "Item",
+    "itemHint": "Customers tap the button and can add it straight to their order.",
+    "whichCategory": "Category",
+    "linkLabel": "Web link",
+    "buttonText": "Button words ({lang})",
+    "whereTitle": "Where",
+    "howOften": "How often",
+    "whenTitle": "When",
+    "startsOn": "Start date",
+    "endsOn": "End date",
+    "datesHint": "Leave the dates empty to run until you switch it off.",
+    "days": "Days",
+    "day": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "allDay": "All day",
+    "from": "From",
+    "to": "To",
+    "preview": "Preview",
+    "previewTitle": "Your title",
+    "previewHint": "This is how customers see it. The button says “{button}”.",
+    "errors": {
+      "notAllowed": "Open the Backend Portal with your ID and PIN to change pop-ups.",
+      "invalid": "Please check the pop-up and try again.",
+      "plan": "Your plan allows {n} pop-up(s) switched on at a time. Turn one off first, or upgrade to All-in Pro.",
+      "link": "Please enter a web link, e.g. instagram.com/yourcafe",
+      "failed": "Couldn't save. Please try again.",
+      "title": "Please write a title in English.",
+      "upload": "The picture couldn't be uploaded. Please try again.",
+      "read": "That file isn't a picture we can read."
+    },
+    "customer": {
+      "close": "Close",
+      "button": {
+        "close": "OK",
+        "item": "Order now",
+        "category": "See the menu",
+        "link": "Open"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "New item",
+        "hint": "Show off a new drink or dish, with an Order now button.",
+        "title": "New on our menu!",
+        "body": "Try it today. Tap below to add it to your order."
+      },
+      "happyHour": {
+        "name": "Happy hour",
+        "hint": "Tell customers about a promotion for a category.",
+        "title": "Happy hour is on!",
+        "body": "Selected drinks are on promotion right now."
+      },
+      "closed": {
+        "name": "Closed / notice",
+        "hint": "Holiday closing, kitchen closing early, or a sold-out notice.",
+        "title": "Notice",
+        "body": "We are closed on public holiday. See you again soon!"
+      },
+      "festive": {
+        "name": "Festive greeting",
+        "hint": "Hari Raya, Chinese New Year, Deepavali, Christmas…",
+        "title": "Happy holidays!",
+        "body": "Thank you for being with us. Wishing you and your family joy and good health."
+      },
+      "follow": {
+        "name": "Follow us",
+        "hint": "Send customers to your Instagram, TikTok or Facebook.",
+        "title": "Follow us",
+        "body": "See our new drinks and promotions first."
+      }
     }
   }
 }

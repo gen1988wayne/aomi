@@ -36,7 +36,7 @@ export default async function PortalOutletLayout({ children, params }: LayoutPro
     },
     { group: "menu", items: [{ key: "menu", icon: "📋", href: `/portal/o/${outletId}/menu` }] },
     { group: "people", items: isOwner && !ctx.business.isDemo ? [{ key: "staff", icon: "👥", href: st("staff") }] : [] },
-    { group: "brand", items: [{ key: "branding", icon: "🎨", href: st("branding") }, ...(isOwner ? [{ key: "plan", icon: "💎", href: st("plan") }] : [])] },
+    { group: "brand", items: [{ key: "branding", icon: "🎨", href: st("branding") }, { key: "popups", icon: "📣", href: st("popups") }, ...(isOwner ? [{ key: "plan", icon: "💎", href: st("plan") }] : [])] },
     { group: "numbers", items: [{ key: "reports", icon: "📊", href: `/portal/o/${outletId}/reports` }] },
   ].filter((g) => g.items.length);
   const allOutlets = businesses.flatMap((b) => b.outlets.map((o) => ({ ...o, business: b.name })));

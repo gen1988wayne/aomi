@@ -3,7 +3,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { pinDigest } from "@/modules/cafe/pin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
-import { DEMO_PAY_QR, demoMenuPayload } from "./menu";
+import { DEMO_PAY_QR, DEMO_POPUP_IMAGE, demoMenuPayload } from "./menu";
 
 /** The shared demo login. Its password is derived from a server secret and never shown. */
 export const DEMO_EMAIL = "demo@aomi-demo.my";
@@ -59,6 +59,25 @@ export async function prepareDemo(): Promise<string> {
     await admin
       .from("pickup_settings")
       .upsert({ outlet_id: outletId, business_id: biz.business_id, enabled: true, pay_qr_path: DEMO_PAY_QR, pay_note: "Demo only · do not pay" }, { onConflict: "outlet_id", ignoreDuplicates: true });
+    // A sample pop-up: "New: Matcha Latte → Order now" on the QR menu, pickup page and kiosk.
+    const { count } = await admin.from("popups").select("id", { count: "exact", head: true }).eq("outlet_id", outletId);
+    const { data: matcha } = await admin.from("menu_items").select("id").eq("outlet_id", outletId).ilike("name", "matcha%").limit(1).maybeSingle();
+    if (count === 0 && matcha) {
+      await admin.from("popups").insert({
+        business_id: biz.business_id,
+        outlet_id: outletId,
+        title: "New: Matcha Latte 🍵",
+        title_ms: "Baharu: Matcha Latte 🍵",
+        title_zh: "新品：抹茶拿铁 🍵",
+        body: "Smooth Japanese matcha with fresh milk. Try it today!",
+        body_ms: "Matcha Jepun yang lembut dengan susu segar. Cubalah hari ini!",
+        body_zh: "顺滑日本抹茶配鲜奶，今天就来试试！",
+        image_path: DEMO_POPUP_IMAGE,
+        action: "item",
+        item_id: matcha.id,
+        frequency: "day",
+      });
+    }
   }
   return outletId;
 }

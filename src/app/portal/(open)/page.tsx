@@ -19,6 +19,7 @@ const PORTAL_TILES: { key: string; icon: string; section?: PortalSection }[] = [
   { key: "payments", icon: "💳", section: "payments" },
   { key: "business", icon: "🏪", section: "business" },
   { key: "branding", icon: "🎨", section: "branding" },
+  { key: "popups", icon: "📣", section: "popups" },
   { key: "reports", icon: "📊" },
   { key: "plan", icon: "💎", section: "plan" },
 ];

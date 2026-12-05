@@ -24,6 +24,8 @@ export const PRO_TRIAL_DAYS = 30;
 export const FREE_PLAN = {
   maxTables: 5,
   reportHistoryDays: 31,
+  /** Pop-ups switched on at a time (All-in Pro: no limit). */
+  popups: 1,
 } as const;
 
 /** monthly: null = not sold on its own, only inside the All-in Pro Plan. */

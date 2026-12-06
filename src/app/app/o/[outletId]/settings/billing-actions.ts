@@ -23,6 +23,17 @@ async function ownerOnly(outletId: string) {
   return { ctx, stripe, db, origin };
 }
 
+/** The saved Stripe customer exists for this key (test and live mode have separate customers). */
+async function customerExists(stripe: NonNullable<ReturnType<typeof getStripe>>, id: string): Promise<boolean> {
+  try {
+    const c = await stripe.customers.retrieve(id);
+    return !("deleted" in c && c.deleted);
+  } catch (e) {
+    if ((e as { code?: string }).code === "resource_missing") return false;
+    throw e;
+  }
+}
+
 /** Stripe Checkout for All-in Pro (monthly / yearly) or a single add-on (monthly), with its free trial the first time. */
 export async function startCheckout(outletId: string, product: string, interval: BillingInterval): Promise<BillingResult> {
   const g = await ownerOnly(outletId);
@@ -40,6 +51,8 @@ export async function startCheckout(outletId: string, product: string, interval:
   try {
     const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).single();
     let customer = biz?.stripe_customer_id as string | null;
+    // A customer saved while Stripe was in test mode doesn't exist in live mode (and the other way round): start a new one.
+    if (customer && !(await customerExists(stripe, customer))) customer = null;
     if (!customer) {
       const user = await getCurrentUser();
       const c = await stripe.customers.create({ email: user?.email ?? undefined, name: ctx.business.name, metadata: { business_id: ctx.business.id } });
@@ -85,7 +98,7 @@ export async function openBillingPortal(outletId: string): Promise<BillingResult
   if ("error" in g) return { ok: false, error: g.error! };
   const { ctx, stripe, db, origin } = g;
   const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).single();
-  if (!biz?.stripe_customer_id) return { ok: false, error: "noCustomer" };
+  if (!biz?.stripe_customer_id || !(await customerExists(stripe, biz.stripe_customer_id))) return { ok: false, error: "noCustomer" };
   try {
     const s = await stripe.billingPortal.sessions.create({ customer: biz.stripe_customer_id, return_url: `${origin}/portal/o/${outletId}/settings?s=plan` });
     return { ok: true, url: s.url };

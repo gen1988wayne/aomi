@@ -36,13 +36,15 @@
       "features": "Features",
       "howItWorks": "How it works",
       "pricing": "Pricing",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "ai": "AOMI AI"
     },
     "badge": "Made in Malaysia · 0% commission",
     "trust": {
       "free": "Free forever plan",
       "noCard": "No credit card needed",
-      "langs": "English, Bahasa Melayu, 中文"
+      "langs": "English, Bahasa Melayu, 中文",
+      "noAds": "No ads, ever"
     },
     "mock": {
       "table": "Table 5",
@@ -53,6 +55,10 @@
       "order": "Place order",
       "kitchen": "Kitchen",
       "new": "New order"
+    },
+    "ads": {
+      "title": "No ads. Ever.",
+      "body": "Your QR menu shows only your food, your brand and your own promotions. AOMI never shows ads to you or your customers, and never sells their data."
     },
     "why": {
       "title": "Why cafes choose AOMI",
@@ -89,6 +95,22 @@
         "title": "Cashier closes the bill",
         "body": "Every order lands on the table's bill. Take payment and print the receipt."
       }
+    },
+    "ai": {
+      "badge": "New",
+      "title": "Meet AOMI AI, your setup helper",
+      "lead": "Ask anything about running your cafe in AOMI, in English, Bahasa Melayu or 中文. It answers in your language and can do the change for you.",
+      "p1": "Shows you exactly where to go, with a tap to open the right screen.",
+      "p2": "Does simple jobs for you, like marking an item sold out or setting SST, only after you tap \"Yes, do it\".",
+      "p3": "Can't answer? It passes your question to the AOMI team.",
+      "note": "Free on every plan, up to {n} questions a day.",
+      "q1": "Mark Nasi Lemak as sold out",
+      "a1": "I'll mark Nasi Lemak Ayam as sold out. It disappears from the QR menu right away.",
+      "yes": "Yes, do it",
+      "no": "Not now",
+      "q2": "Macam mana nak cetak QR meja?",
+      "a2": "Buka Meja & QR, kemudian tekan Cetak kod QR.",
+      "link": "Tables & QR →"
     },
     "features": {
       "title": "Everything to run your cafe, in one app",
@@ -191,7 +213,11 @@
       "q4": "Does AOMI take a commission on orders?",
       "a4": "No, 0% commission. You only pay your payment gateway's usual fee for card and e-wallet payments.",
       "q5": "What if the internet goes down?",
-      "a5": "The cashier and kitchen screens keep working offline. Orders and payments sync automatically when the connection is back."
+      "a5": "The cashier and kitchen screens keep working offline. Orders and payments sync automatically when the connection is back.",
+      "q6": "Will my customers see ads?",
+      "a6": "No. Your QR menu, pickup page and receipts never show ads. Customers only see your menu, your brand and your own promotions, and AOMI never sells their data.",
+      "q7": "What is AOMI AI?",
+      "a7": "A help chat inside AOMI for owners and managers. Ask in English, Bahasa Melayu or Chinese; it shows you where to go and can make simple changes after you confirm. It's free on every plan, up to {n} questions a day."
     },
     "final": {
       "title": "Ready to take your first QR order?",

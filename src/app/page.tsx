@@ -6,6 +6,7 @@ import { TopBar } from "@/components/TopBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { getPlans } from "@/modules/plans/server";
+import { AI_DAILY_LIMIT } from "@/config/ai";
 import {
   CashierScene,
   CoinsScene,
@@ -57,7 +58,7 @@ const FLOW = [
   ["s2", KitchenScene],
   ["s3", CashierScene],
 ] as const;
-const FAQ = [1, 2, 3, 4, 5] as const;
+const FAQ = [1, 2, 3, 4, 5, 6, 7] as const;
 
 /** Simple line icons (24px, stroke = currentColor). */
 const ICONS: Record<(typeof FEATURES)[number], ReactNode> = {
@@ -162,6 +163,36 @@ function SectionHead({ title, lead }: { title: string; lead?: string }) {
   );
 }
 
+/** CSS-only preview of an AOMI AI chat: an action to confirm, then a question in another language. */
+async function AiChatPreview() {
+  const t = await getTranslations("landing.ai");
+  const bubbleMe = "ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink";
+  const bubbleAi = "max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-bg px-4 py-2.5 text-sm";
+  return (
+    <div aria-hidden="true" className="mx-auto w-full max-w-[440px] select-none rounded-[24px] border border-line bg-card p-4 shadow-xl">
+      <div className="mb-4 flex items-center gap-2 border-b border-line pb-3">
+        <span className="grid size-8 place-items-center rounded-full bg-brand text-sm font-extrabold text-brand-ink">AI</span>
+        <b>AOMI AI</b>
+      </div>
+      <div className="grid gap-3">
+        <p className={bubbleMe}>{t("q1")}</p>
+        <div className={bubbleAi}>
+          <p>{t("a1")}</p>
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-brand-ink">{t("yes")}</span>
+            <span className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold">{t("no")}</span>
+          </div>
+        </div>
+        <p className={bubbleMe}>{t("q2")}</p>
+        <div className={bubbleAi}>
+          <p>{t("a2")}</p>
+          <span className="mt-2 inline-block rounded-full bg-soft px-3 py-1 text-xs font-bold text-brand">{t("link")}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** CSS-only preview: customer phone order page next to a kitchen ticket. */
 async function HeroPreview() {
   const t = await getTranslations("landing.mock");
@@ -211,7 +242,7 @@ async function HeroPreview() {
 export default async function Home() {
   const [tHome, t] = await Promise.all([getTranslations("home"), getTranslations("landing")]);
   const plans = await getPlans();
-  const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays };
+  const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays, n: AI_DAILY_LIMIT };
 
   return (
     <div className="site contents">
@@ -219,6 +250,9 @@ export default async function Home() {
         <nav className="hidden items-center gap-1 text-sm font-bold text-muted lg:flex">
           <a href="#why" className="px-2 hover:text-ink">
             {t("nav.why")}
+          </a>
+          <a href="#ai" className="px-2 hover:text-ink">
+            {t("nav.ai")}
           </a>
           <a href="#features" className="px-2 hover:text-ink">
             {t("nav.features")}
@@ -275,7 +309,7 @@ export default async function Home() {
               </a>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-muted">
-              {(["free", "noCard", "langs"] as const).map((k) => (
+              {(["free", "noCard", "noAds", "langs"] as const).map((k) => (
                 <li key={k} className="flex items-center gap-1.5">
                   <Check />
                   {t(`trust.${k}`)}
@@ -284,6 +318,14 @@ export default async function Home() {
             </ul>
           </div>
           <HeroPreview />
+        </div>
+
+        {/* No ads */}
+        <div className="bg-ink text-bg">
+          <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-2 px-[max(5vw,16px)] py-7 md:flex-row md:items-center md:gap-8">
+            <p className="shrink-0 text-[clamp(22px,3.2vw,30px)] font-extrabold">{t("ads.title")}</p>
+            <p className="max-w-[70ch] text-pretty opacity-85">{t("ads.body")}</p>
+          </div>
         </div>
 
         {/* Selling points */}
@@ -326,6 +368,27 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+        </Section>
+
+        {/* AOMI AI */}
+        <Section id="ai" className="bg-soft">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <span className="inline-block rounded-full bg-brand px-3 py-1 text-sm font-bold text-brand-ink">{t("ai.badge")}</span>
+              <h2 className="mt-4 text-[clamp(26px,4vw,38px)] leading-tight font-extrabold text-balance">{t("ai.title")}</h2>
+              <p className="mt-3 text-lg text-pretty text-muted">{t("ai.lead")}</p>
+              <ul className="mt-6 grid gap-3">
+                {(["p1", "p2", "p3"] as const).map((k) => (
+                  <li key={k} className="flex gap-2">
+                    <Check />
+                    <span className="text-pretty">{t(`ai.${k}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm font-semibold text-muted">{t("ai.note", { n: AI_DAILY_LIMIT })}</p>
+            </div>
+            <AiChatPreview />
+          </div>
         </Section>
 
         {/* Features */}

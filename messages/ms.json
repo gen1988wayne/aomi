@@ -36,13 +36,15 @@
       "features": "Ciri-ciri",
       "howItWorks": "Cara guna",
       "pricing": "Harga",
-      "faq": "Soalan lazim"
+      "faq": "Soalan lazim",
+      "ai": "AOMI AI"
     },
     "badge": "Buatan Malaysia · 0% komisen",
     "trust": {
       "free": "Pelan percuma selamanya",
       "noCard": "Tiada kad kredit diperlukan",
-      "langs": "English, Bahasa Melayu, 中文"
+      "langs": "English, Bahasa Melayu, 中文",
+      "noAds": "Tiada iklan, selamanya"
     },
     "mock": {
       "table": "Meja 5",
@@ -53,6 +55,10 @@
       "order": "Buat pesanan",
       "kitchen": "Dapur",
       "new": "Pesanan baharu"
+    },
+    "ads": {
+      "title": "Tiada iklan. Selamanya.",
+      "body": "Menu QR anda hanya memaparkan makanan, jenama dan promosi anda sendiri. AOMI tidak pernah memaparkan iklan kepada anda atau pelanggan anda, dan tidak pernah menjual data mereka."
     },
     "why": {
       "title": "Kenapa kafe memilih AOMI",
@@ -89,6 +95,22 @@
         "title": "Juruwang tutup bil",
         "body": "Setiap pesanan masuk ke bil meja. Terima bayaran dan cetak resit."
       }
+    },
+    "ai": {
+      "badge": "Baharu",
+      "title": "Kenali AOMI AI, pembantu persediaan anda",
+      "lead": "Tanya apa sahaja tentang menguruskan kafe anda dalam AOMI, dalam English, Bahasa Melayu atau 中文. Ia menjawab dalam bahasa anda dan boleh membuat perubahan untuk anda.",
+      "p1": "Menunjukkan tempat yang tepat, dengan satu ketik untuk membuka skrin yang betul.",
+      "p2": "Membuat kerja mudah untuk anda, seperti menanda item habis atau menetapkan SST, hanya selepas anda tekan \"Ya, buat\".",
+      "p3": "Tidak dapat menjawab? Ia menghantar soalan anda kepada pasukan AOMI.",
+      "note": "Percuma dalam setiap pelan, sehingga {n} soalan sehari.",
+      "q1": "Tanda Nasi Lemak sebagai habis",
+      "a1": "Saya akan tanda Nasi Lemak Ayam sebagai habis. Ia hilang dari menu QR serta-merta.",
+      "yes": "Ya, buat",
+      "no": "Bukan sekarang",
+      "q2": "How do I print the table QR codes?",
+      "a2": "Open Tables & QR, then tap Print QR codes.",
+      "link": "Meja & QR →"
     },
     "features": {
       "title": "Semua yang anda perlukan untuk kafe anda, dalam satu aplikasi",
@@ -191,7 +213,11 @@
       "q4": "Adakah AOMI mengambil komisen atas pesanan?",
       "a4": "Tidak, 0% komisen. Anda hanya bayar caj biasa gerbang pembayaran anda untuk bayaran kad dan e-dompet.",
       "q5": "Bagaimana jika internet terputus?",
-      "a5": "Skrin juruwang dan dapur terus berfungsi luar talian. Pesanan dan bayaran diselaraskan secara automatik apabila sambungan kembali."
+      "a5": "Skrin juruwang dan dapur terus berfungsi luar talian. Pesanan dan bayaran diselaraskan secara automatik apabila sambungan kembali.",
+      "q6": "Adakah pelanggan saya akan melihat iklan?",
+      "a6": "Tidak. Menu QR, halaman ambil sendiri dan resit anda tidak pernah memaparkan iklan. Pelanggan hanya melihat menu, jenama dan promosi anda sendiri, dan AOMI tidak pernah menjual data mereka.",
+      "q7": "Apakah AOMI AI?",
+      "a7": "Sembang bantuan dalam AOMI untuk pemilik dan pengurus. Tanya dalam English, Bahasa Melayu atau Cina; ia menunjukkan tempat yang perlu dituju dan boleh membuat perubahan mudah selepas anda sahkan. Percuma dalam setiap pelan, sehingga {n} soalan sehari."
     },
     "final": {
       "title": "Sedia menerima pesanan QR pertama anda?",

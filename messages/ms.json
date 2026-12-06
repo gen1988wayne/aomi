@@ -28,8 +28,8 @@
   },
   "landing": {
     "meta": {
-      "title": "AOMI Eats · Pesanan QR dan POS percuma untuk kafe",
-      "description": "Pelanggan memesan dari meja dengan kod QR, dapur nampak serta-merta dan juruwang menutup bil. Percuma selamanya sehingga {tables} meja, 0% komisen. English, Bahasa Melayu dan 中文."
+      "title": "AOMI Eats · Sistem POS & pesanan QR percuma untuk kafe di Malaysia",
+      "description": "POS percuma dengan pesanan QR di meja untuk kafe, restoran dan kedai kopi di Malaysia. Pelanggan memesan dari meja, dapur nampak serta-merta, juruwang menutup bil. Percuma sehingga {tables} meja, 0% komisen, tiada iklan. English, Bahasa Melayu dan 中文."
     },
     "nav": {
       "why": "Kenapa AOMI",
@@ -217,7 +217,13 @@
       "q6": "Adakah pelanggan saya akan melihat iklan?",
       "a6": "Tidak. Menu QR, halaman ambil sendiri dan resit anda tidak pernah memaparkan iklan. Pelanggan hanya melihat menu, jenama dan promosi anda sendiri, dan AOMI tidak pernah menjual data mereka.",
       "q7": "Apakah AOMI AI?",
-      "a7": "Sembang bantuan dalam AOMI untuk pemilik dan pengurus. Tanya dalam English, Bahasa Melayu atau Cina; ia menunjukkan tempat yang perlu dituju dan boleh membuat perubahan mudah selepas anda sahkan. Percuma dalam setiap pelan, sehingga {n} soalan sehari."
+      "a7": "Sembang bantuan dalam AOMI untuk pemilik dan pengurus. Tanya dalam English, Bahasa Melayu atau Cina; ia menunjukkan tempat yang perlu dituju dan boleh membuat perubahan mudah selepas anda sahkan. Percuma dalam setiap pelan, sehingga {n} soalan sehari.",
+      "q8": "Adakah AOMI mengira SST, caj perkhidmatan dan pembundaran?",
+      "a8": "Ya. Tetapkan SST dan caj perkhidmatan sekali sahaja. Setiap bil menambah caj perkhidmatan pada subjumlah, mengenakan SST atas subjumlah dan caj perkhidmatan, dan membundarkan bil tunai kepada 5 sen terdekat.",
+      "q9": "Bolehkah pelanggan memesan bungkus atau ambil sendiri?",
+      "a9": "Ya. Juruwang menerima pesanan kaunter dan bungkus, kiosk pesanan sendiri pada tablet menerima pesanan di kaunter, dan ahli boleh membuat pesanan awal untuk diambil sendiri dari telefon mereka.",
+      "q10": "Apa beza AOMI dengan GrabFood atau foodpanda?",
+      "a10": "Aplikasi penghantaran mengambil komisen atas setiap pesanan dan memiliki pelanggan. AOMI ialah sistem pesanan dan POS anda sendiri untuk pesanan makan di kedai, kaunter dan ambil sendiri: 0% komisen, jenama anda, dan pelanggan kekal milik anda."
     },
     "final": {
       "title": "Sedia menerima pesanan QR pertama anda?",

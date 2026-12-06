@@ -28,8 +28,8 @@
   },
   "landing": {
     "meta": {
-      "title": "AOMI Eats · Free QR ordering and POS for cafes",
-      "description": "Customers order from their table with a QR code, the kitchen sees it at once and the cashier closes the bill. Free forever for up to {tables} tables, 0% commission. English, Bahasa Melayu and 中文."
+      "title": "AOMI Eats · Free QR ordering & POS system for cafes in Malaysia",
+      "description": "Free POS with QR table ordering for cafes, restaurants and coffee shops in Malaysia. Customers order from their table, the kitchen sees it at once, the cashier closes the bill. Free for up to {tables} tables, 0% commission, no ads. English, Bahasa Melayu and 中文."
     },
     "nav": {
       "why": "Why AOMI",
@@ -217,7 +217,13 @@
       "q6": "Will my customers see ads?",
       "a6": "No. Your QR menu, pickup page and receipts never show ads. Customers only see your menu, your brand and your own promotions, and AOMI never sells their data.",
       "q7": "What is AOMI AI?",
-      "a7": "A help chat inside AOMI for owners and managers. Ask in English, Bahasa Melayu or Chinese; it shows you where to go and can make simple changes after you confirm. It's free on every plan, up to {n} questions a day."
+      "a7": "A help chat inside AOMI for owners and managers. Ask in English, Bahasa Melayu or Chinese; it shows you where to go and can make simple changes after you confirm. It's free on every plan, up to {n} questions a day.",
+      "q8": "Does AOMI calculate SST, service charge and rounding?",
+      "a8": "Yes. Set your SST and service charge once. Every bill adds the service charge to the subtotal, charges SST on the subtotal plus service charge, and rounds cash bills to the nearest 5 sen.",
+      "q9": "Can customers order takeaway or self pickup?",
+      "a9": "Yes. The cashier takes counter and takeaway orders, a self-order kiosk on a tablet takes orders at the counter, and members can order ahead for self pickup from their phone.",
+      "q10": "How is AOMI different from GrabFood or foodpanda?",
+      "a10": "Delivery apps take a commission on every order and own the customer. AOMI is your own ordering and POS system for dine-in, counter and pickup orders: 0% commission, your brand, and your customers stay yours."
     },
     "final": {
       "title": "Ready to take your first QR order?",

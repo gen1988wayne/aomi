@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { isLocale } from "@/modules/i18n/config";
+import { HREFLANG, languageAlternates, localizedPath, OG_LOCALE } from "@/modules/i18n/site-urls";
+import { StructuredData } from "@/components/landing/StructuredData";
 import { TopBar } from "@/components/TopBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
@@ -28,14 +31,16 @@ function price(amount: Minor | undefined, currency: CurrencyCode): string {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("landing.meta");
+  const [t, locale] = await Promise.all([getTranslations("landing.meta"), getLocale()]);
   const title = t("title");
   const description = t("description", { tables: (await getPlans()).limits.freeTables });
+  const lang = isLocale(locale) ? locale : "en";
+  const alternates = languageAlternates("/", lang);
   return {
     title,
     description,
-    alternates: { canonical: "/" },
-    openGraph: { title, description, url: "/", siteName: "AOMI Eats", type: "website" },
+    alternates,
+    openGraph: { title, description, url: alternates.canonical, siteName: "AOMI Eats", type: "website", locale: OG_LOCALE[lang] },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -58,7 +63,7 @@ const FLOW = [
   ["s2", KitchenScene],
   ["s3", CashierScene],
 ] as const;
-const FAQ = [1, 2, 3, 4, 5, 6, 7] as const;
+const FAQ = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 /** Simple line icons (24px, stroke = currentColor). */
 const ICONS: Record<(typeof FEATURES)[number], ReactNode> = {
@@ -243,9 +248,19 @@ export default async function Home() {
   const [tHome, t] = await Promise.all([getTranslations("home"), getTranslations("landing")]);
   const plans = await getPlans();
   const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays, n: AI_DAILY_LIMIT };
+  const locale = await getLocale();
+  const lang = isLocale(locale) ? locale : "en";
 
   return (
     <div className="site contents">
+      <StructuredData
+        path={localizedPath("/", lang)}
+        lang={HREFLANG[lang]}
+        name={t("meta.title")}
+        description={t("meta.description", limits)}
+        faq={FAQ.map((n) => ({ q: t(`faq.q${n}`), a: t(`faq.a${n}`, limits) }))}
+        plans={plans}
+      />
       <TopBar>
         <nav className="hidden items-center gap-1 text-sm font-bold text-muted lg:flex">
           <a href="#why" className="px-2 hover:text-ink">

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AomiWordmark } from "./AomiLogo";
+import { LOCALES, LOCALE_LABELS } from "@/modules/i18n/config";
+import { localizedPath } from "@/modules/i18n/site-urls";
 
 /** Footer of the public website (landing page, Privacy Policy, Terms). */
 export async function SiteFooter() {
-  const [t, tl] = await Promise.all([getTranslations("landing.footer"), getTranslations("legal")]);
+  const [t, tl, tc] = await Promise.all([getTranslations("landing.footer"), getTranslations("legal"), getTranslations("common")]);
   const links: [string, string][] = [
     ["/help", t("help")],
     ["/login?next=/app", t("signIn")],
@@ -27,7 +29,16 @@ export async function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <div>{t("rights", { year: new Date().getFullYear() })}</div>
+        <div className="flex flex-col gap-1 md:items-end">
+          <nav aria-label={tc("language")} className="flex gap-3 font-bold">
+            {LOCALES.map((l) => (
+              <a key={l} href={localizedPath("/", l)} hrefLang={l === "zh" ? "zh-Hans" : l} className="hover:text-ink">
+                {LOCALE_LABELS[l]}
+              </a>
+            ))}
+          </nav>
+          <div>{t("rights", { year: new Date().getFullYear() })}</div>
+        </div>
       </div>
     </footer>
   );

@@ -1,12 +1,28 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { LOCALE_COOKIE } from "@/modules/i18n/config";
+import { LOCALE_HEADER, parseLocalizedPath } from "@/modules/i18n/site-urls";
 
 // /crew pages send signed-out visitors to the crew login themselves.
 const SIGNED_IN_ONLY = ["/app", "/portal", "/onboarding"];
 
 /** Refreshes the Supabase session cookie and keeps signed-out users off owner pages. */
 export async function proxy(request: NextRequest) {
+  // /ms, /zh, /ms/privacy …: show the normal public page in that language
+  // (its own address, so search engines index every language) and remember
+  // the choice for the rest of the site. These pages need no session.
+  const localized = parseLocalizedPath(request.nextUrl.pathname);
+  if (localized) {
+    const url = request.nextUrl.clone();
+    url.pathname = localized.page;
+    const headers = new Headers(request.headers);
+    headers.set(LOCALE_HEADER, localized.locale);
+    const res = NextResponse.rewrite(url, { request: { headers } });
+    res.cookies.set(LOCALE_COOKIE, localized.locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    return res;
+  }
+
   const env = supabaseEnv();
   if (!env) return NextResponse.next({ request });
 

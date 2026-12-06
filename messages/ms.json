@@ -1249,7 +1249,52 @@
     "lockTitle": "Mula syif anda",
     "lockHint": "Kira duit dalam laci dan masukkan PIN untuk mula guna kaunter. Pesanan QR dan kiosk tetap masuk ke dapur.",
     "lockLast": "Syif lepas: {name} tinggalkan {amount} ({time}).",
-    "lockButton": "👋 Masuk syif"
+    "lockButton": "👋 Masuk syif",
+    "board": {
+      "kitchenCounts": "{new} baru · {cooking} dimasak · {ready} siap",
+      "kitchenIdle": "Semua dihidang",
+      "filterLabel": "Tunjuk meja",
+      "filter": {
+        "all": "Semua",
+        "busy": "Sibuk",
+        "free": "Kosong",
+        "needs": "Perlu anda"
+      },
+      "tables": "Meja",
+      "counter": "Kaunter & bungkus",
+      "tag": {
+        "waiter": "Panggil pelayan",
+        "bill": "Minta bil",
+        "ready": "Sedia dihidang",
+        "new": "{count} baru"
+      },
+      "orders": "{count, plural, =1 {1 pesanan} other {# pesanan}}",
+      "seated": "duduk {time}",
+      "since": "{time}",
+      "waiting": "menunggu {time}",
+      "free": "Kosong",
+      "freeCalling": "Memanggil anda",
+      "empty": {
+        "all": "Belum ada meja. Tambah di Meja & QR.",
+        "busy": "Tiada meja sibuk sekarang.",
+        "free": "Semua meja sibuk.",
+        "needs": "Tiada apa perlu anda sekarang. 👍"
+      },
+      "legend": {
+        "eating": "Sedang makan",
+        "ready": "Makanan siap",
+        "bill": "Minta bil",
+        "calling": "Panggil staf",
+        "bar": "Jalur = setiap pesanan: merah baru · kuning dimasak · hijau siap"
+      },
+      "paidSummary": "{count} resit",
+      "showList": "Tunjuk senarai",
+      "hideList": "Sembunyi senarai",
+      "dur": {
+        "min": "{min} min",
+        "hours": "{h} j {m} min"
+      }
+    }
   },
   "settings": {
     "title": "Tetapan",
@@ -2036,7 +2081,8 @@
       "sales": "Jualan",
       "receipts": "Resit",
       "orders": "Pesanan",
-      "average": "Purata bil"
+      "average": "Purata bil",
+      "openNow": "Bil terbuka sekarang ({count})"
     },
     "bestSellers": "Paling laris",
     "methods": "Cara bayaran",
@@ -2191,7 +2237,9 @@
       }
     },
     "showAll": "Tunjuk semua {total} langkah",
-    "showLess": "Tunjuk kurang"
+    "showLess": "Tunjuk kurang",
+    "barTitle": "Sedia beroperasi: {done} daripada {total} siap",
+    "barNext": "Seterusnya: {step}"
   },
   "member": {
     "title": "Ahli",

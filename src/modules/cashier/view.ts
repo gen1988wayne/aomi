@@ -75,3 +75,45 @@ export function cleanCounterName(raw: string): string | null {
   const v = raw.replace(/[^\p{L}\p{N} '&-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 30);
   return v || null;
 }
+
+/** What a table card shows first: a call beats the bill request beats food ready beats eating. */
+export type TableLook = "free" | "busy" | "ready" | "bill" | "waiter";
+
+export type TableCardInfo = {
+  look: TableLook;
+  /** Orders still waiting for the kitchen (status new). */
+  newCount: number;
+  /** One entry per order, oldest first (for the little status bar). */
+  steps: OrderStatus[];
+  /** Minutes since the first order. */
+  seatedMin: number;
+  /** Minutes the oldest unfinished (new / preparing) order has waited, or null. */
+  waitingMin: number | null;
+  /** The table needs staff: a call or food ready to serve. */
+  needsYou: boolean;
+};
+
+/** Waiting this long (minutes) for food shows the time in red. */
+export const LATE_MIN = 20;
+
+export function tableCard(bill: TableBill | null, calls: readonly { kind: "waiter" | "bill" }[], nowMs: number): TableCardInfo {
+  const mins = (iso: string) => Math.max(0, Math.floor((nowMs - Date.parse(iso)) / 60000));
+  const waiter = calls.some((c) => c.kind === "waiter");
+  const billCall = calls.some((c) => c.kind === "bill");
+  if (!bill) {
+    const look: TableLook = waiter ? "waiter" : billCall ? "bill" : "free";
+    return { look, newCount: 0, steps: [], seatedMin: 0, waitingMin: null, needsYou: waiter || billCall };
+  }
+  const steps = bill.orders.map((o) => o.status);
+  const unfinished = bill.orders.filter((o) => o.status === "new" || o.status === "preparing");
+  const ready = steps.includes("ready");
+  const look: TableLook = waiter ? "waiter" : billCall ? "bill" : ready ? "ready" : "busy";
+  return {
+    look,
+    newCount: steps.filter((s) => s === "new").length,
+    steps,
+    seatedMin: mins(bill.firstAt),
+    waitingMin: unfinished.length ? mins(unfinished[0].createdAt) : null,
+    needsYou: waiter || billCall || ready,
+  };
+}

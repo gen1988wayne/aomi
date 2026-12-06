@@ -42,6 +42,25 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
     loadFeedback(db, outletId, since),
   ]);
   const summary = summarize(bills, ctx.outlet.timezone, days);
+  // Today: bills still open at the tables (moved here from the cashier, where staff see the screen).
+  let openNow: { count: number; total: number } | null = null;
+  if (period === "today") {
+    const { data: open } = await db
+      .from("orders")
+      .select("table_label, order_lines ( unit_price, qty, bill_id )")
+      .eq("outlet_id", outletId)
+      .is("cancelled_at", null)
+      .gte("created_at", new Date(Date.parse(startOfToday(ctx.outlet.timezone)) - 2 * 24 * 3600 * 1000).toISOString());
+    const labels = new Set<string>();
+    let total = 0;
+    for (const o of open ?? []) {
+      const unpaid = (o.order_lines as { unit_price: number; qty: number; bill_id: string | null }[]).filter((l) => !l.bill_id);
+      if (!unpaid.length) continue;
+      labels.add(o.table_label);
+      total += unpaid.reduce((sum, l) => sum + l.unit_price * l.qty, 0);
+    }
+    openNow = { count: labels.size, total };
+  }
   const t = await getTranslations("reports");
   const tt = await getTranslations("tables");
   const tableName = (l: string) => (/^\d+$/.test(l) ? tt("tableN", { n: l }) : l);
@@ -59,6 +78,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
         />
       </div>
       <ReportsView
+        openNow={openNow}
         period={period}
         days={days}
         summary={summary}

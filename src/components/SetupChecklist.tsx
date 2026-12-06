@@ -11,7 +11,20 @@ type Local = { ticked: SetupStepId[]; hidden: boolean };
 const START: Local = { ticked: [], hidden: false };
 
 /** "Go live in 10 minutes": shown until everything is done (or hidden). */
-export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = false }: { outletId: string; facts: SetupFacts; alwaysShow?: boolean; narrow?: boolean }) {
+/** compact: one thin bar (progress + next step) that opens the full list when tapped. */
+export function SetupChecklist({
+  outletId,
+  facts,
+  alwaysShow = false,
+  narrow = false,
+  compact = false,
+}: {
+  outletId: string;
+  facts: SetupFacts;
+  alwaysShow?: boolean;
+  narrow?: boolean;
+  compact?: boolean;
+}) {
   const t = useTranslations("setup");
   const printer = usePrinter();
   const [local, setLocal] = useLocalStore<Local>(`aomi:setup:${outletId}`, START);
@@ -19,11 +32,33 @@ export function SetupChecklist({ outletId, facts, alwaysShow = false, narrow = f
   const [expanded, setExpanded] = useState(alwaysShow);
   // Finished: fold the list away (it stays one tap away).
   const [showDone, setShowDone] = useState(false);
+  // Compact bar opened into the full list.
+  const [opened, setOpened] = useState(false);
   const done = setupDone(facts, printer.settings.mode !== "dialog", local.ticked);
   const p = setupProgress(done);
   if (!alwaysShow && (p.complete || local.hidden)) return null;
   const next = SETUP_STEPS.find((s) => !done[s.id]);
   const folded = alwaysShow && p.complete && !showDone;
+
+  if (compact && !opened && next) {
+    return (
+      <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-card px-3.5 py-2 text-sm" data-testid="setup-bar">
+        <span aria-hidden>🚀</span>
+        <b className="whitespace-nowrap">{t("barTitle", { done: p.done, total: p.total })}</b>
+        <span className="hidden h-1.5 w-28 flex-none overflow-hidden rounded-full bg-soft sm:block" role="progressbar" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.done}>
+          <span className="block h-full rounded-full bg-ok" style={{ width: `${(p.done / p.total) * 100}%` }} />
+        </span>
+        <span className="hidden min-w-0 truncate text-muted md:inline">{t("barNext", { step: t(`steps.${next.id}.name`) })}</span>
+        <span className="grow" />
+        <Link href={screenHref(outletId, next.path)} className="font-bold whitespace-nowrap text-brand">
+          {t("open")} →
+        </Link>
+        <button className="px-1 text-muted" aria-label={t("showAll", { total: p.total })} aria-expanded={false} onClick={() => { setOpened(true); setExpanded(true); }}>
+          ▾
+        </button>
+      </div>
+    );
+  }
 
   return (
     <section className="card flex flex-col gap-3" aria-label={t("title")}>

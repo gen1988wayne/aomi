@@ -1249,7 +1249,52 @@
     "lockTitle": "Start your shift",
     "lockHint": "Count the money in the drawer and key in your PIN to start using the cashier. QR and kiosk orders still go to the kitchen.",
     "lockLast": "Last shift: {name} left {amount} ({time}).",
-    "lockButton": "👋 Shift in"
+    "lockButton": "👋 Shift in",
+    "board": {
+      "kitchenCounts": "{new} new · {cooking} cooking · {ready} ready",
+      "kitchenIdle": "All served",
+      "filterLabel": "Show tables",
+      "filter": {
+        "all": "All",
+        "busy": "Busy",
+        "free": "Free",
+        "needs": "Needs you"
+      },
+      "tables": "Tables",
+      "counter": "Counter & takeaway",
+      "tag": {
+        "waiter": "Waiter",
+        "bill": "Bill please",
+        "ready": "Ready to serve",
+        "new": "{count} new"
+      },
+      "orders": "{count, plural, =1 {1 order} other {# orders}}",
+      "seated": "seated {time}",
+      "since": "{time}",
+      "waiting": "waiting {time}",
+      "free": "Free",
+      "freeCalling": "Calling you",
+      "empty": {
+        "all": "No tables yet. Add them in Tables & QR.",
+        "busy": "No busy tables right now.",
+        "free": "Every table is busy.",
+        "needs": "Nothing needs you right now. 👍"
+      },
+      "legend": {
+        "eating": "Eating",
+        "ready": "Food ready",
+        "bill": "Wants the bill",
+        "calling": "Calling staff",
+        "bar": "Bar = each order: red new · amber cooking · green ready"
+      },
+      "paidSummary": "{count, plural, =1 {1 receipt} other {# receipts}}",
+      "showList": "Show list",
+      "hideList": "Hide list",
+      "dur": {
+        "min": "{min} min",
+        "hours": "{h} h {m} min"
+      }
+    }
   },
   "settings": {
     "title": "Settings",
@@ -2036,7 +2081,8 @@
       "sales": "Sales",
       "receipts": "Receipts",
       "orders": "Orders",
-      "average": "Average bill"
+      "average": "Average bill",
+      "openNow": "Open bills now ({count})"
     },
     "bestSellers": "Best sellers",
     "methods": "Payment methods",
@@ -2191,7 +2237,9 @@
       }
     },
     "showAll": "Show all {total} steps",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "barTitle": "Go live: {done} of {total} done",
+    "barNext": "Next: {step}"
   },
   "member": {
     "title": "Members",

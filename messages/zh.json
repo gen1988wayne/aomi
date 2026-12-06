@@ -1249,7 +1249,52 @@
     "lockTitle": "开始你的班",
     "lockHint": "数一数钱箱里的钱，输入 PIN 才能开始收银。QR 和自助点餐机的订单照样会送到厨房。",
     "lockLast": "上一班：{name} 留下 {amount}（{time}）。",
-    "lockButton": "👋 上班"
+    "lockButton": "👋 上班",
+    "board": {
+      "kitchenCounts": "{new} 新 · {cooking} 制作中 · {ready} 已好",
+      "kitchenIdle": "全部已上",
+      "filterLabel": "显示桌子",
+      "filter": {
+        "all": "全部",
+        "busy": "有客",
+        "free": "空桌",
+        "needs": "需要处理"
+      },
+      "tables": "桌子",
+      "counter": "柜台与外带",
+      "tag": {
+        "waiter": "叫服务员",
+        "bill": "要买单",
+        "ready": "可上菜",
+        "new": "{count} 新单"
+      },
+      "orders": "{count} 单",
+      "seated": "已坐 {time}",
+      "since": "{time}",
+      "waiting": "已等 {time}",
+      "free": "空桌",
+      "freeCalling": "在叫你",
+      "empty": {
+        "all": "还没有桌子。请到 桌子与QR 添加。",
+        "busy": "现在没有有客的桌子。",
+        "free": "所有桌子都有客。",
+        "needs": "现在没有需要处理的。👍"
+      },
+      "legend": {
+        "eating": "用餐中",
+        "ready": "菜已好",
+        "bill": "要买单",
+        "calling": "叫员工",
+        "bar": "色条 = 每张单：红 新单 · 黄 制作中 · 绿 已好"
+      },
+      "paidSummary": "{count} 张收据",
+      "showList": "显示列表",
+      "hideList": "收起列表",
+      "dur": {
+        "min": "{min} 分钟",
+        "hours": "{h} 小时 {m} 分"
+      }
+    }
   },
   "settings": {
     "title": "设置",
@@ -2036,7 +2081,8 @@
       "sales": "销售额",
       "receipts": "收据数",
       "orders": "订单数",
-      "average": "平均账单"
+      "average": "平均账单",
+      "openNow": "目前未结账单（{count}）"
     },
     "bestSellers": "畅销品",
     "methods": "付款方式",
@@ -2191,7 +2237,9 @@
       }
     },
     "showAll": "显示全部 {total} 个步骤",
-    "showLess": "收起"
+    "showLess": "收起",
+    "barTitle": "上线进度：{done}/{total} 已完成",
+    "barNext": "下一步：{step}"
   },
   "member": {
     "title": "会员",

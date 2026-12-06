@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { billsByTable, cleanCounterName, tableGrid, type OpenOrder } from "./view";
+import { billsByTable, cleanCounterName, tableCard, tableGrid, type OpenOrder } from "./view";
 
 const line = (unitPrice: number, qty: number) => ({ id: `${unitPrice}-${qty}`, name: "x", name_zh: "", options: [], note: "", unitPrice, qty });
 const order = (id: string, label: string, status: OpenOrder["status"], at: string, lines = [line(990, 1)]): OpenOrder => ({
@@ -43,5 +43,27 @@ describe("cleanCounterName", () => {
     expect(cleanCounterName("<script>")).toBe("script");
     expect(cleanCounterName("!!!")).toBeNull();
     expect(cleanCounterName("x".repeat(40))).toHaveLength(30);
+  });
+});
+
+describe("tableCard", () => {
+  const now = Date.parse("2026-12-06T10:30:00Z");
+  const o = (id: string, status: OpenOrder["status"], at: string): OpenOrder => ({
+    id, orderNo: id, tableLabel: "1", tableId: "t1", customerName: null, status, createdAt: at, source: "qr",
+    lines: [{ id: id + "l", name: "Latte", name_zh: "", options: [], note: "", unitPrice: 1000, qty: 1 }],
+  });
+  it("free table, and a free table calling staff", () => {
+    expect(tableCard(null, [], now)).toMatchObject({ look: "free", needsYou: false });
+    expect(tableCard(null, [{ kind: "waiter" }], now)).toMatchObject({ look: "waiter", needsYou: true });
+  });
+  it("eating: counts new orders and waiting time of the oldest unfinished order", () => {
+    const bill = billsByTable([o("a", "served", "2026-12-06T10:00:00Z"), o("b", "new", "2026-12-06T10:18:00Z"), o("c", "preparing", "2026-12-06T10:25:00Z")]).get("1")!;
+    expect(tableCard(bill, [], now)).toEqual({ look: "busy", newCount: 1, steps: ["served", "new", "preparing"], seatedMin: 30, waitingMin: 12, needsYou: false });
+  });
+  it("ready beats eating; bill request beats ready; waiter call beats everything", () => {
+    const bill = billsByTable([o("a", "ready", "2026-12-06T10:10:00Z")]).get("1")!;
+    expect(tableCard(bill, [], now)).toMatchObject({ look: "ready", needsYou: true, waitingMin: null });
+    expect(tableCard(bill, [{ kind: "bill" }], now).look).toBe("bill");
+    expect(tableCard(bill, [{ kind: "bill" }, { kind: "waiter" }], now).look).toBe("waiter");
   });
 });

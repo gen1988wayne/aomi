@@ -1,11 +1,12 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { Sheet } from "@/components/Sheet";
+import { Sheet, Switch } from "@/components/Sheet";
+import { PrintTableQr } from "@/components/PrintTableQr";
 import { formatMoney } from "@/modules/money";
-import { addTable, deleteTable, renameTable, resetTableQr, type TableResult } from "./actions";
+import { addTable, deleteTable, renameTable, resetTableQr, setPermanentQr, type TableResult } from "./actions";
 
-export type TableCard = { id: string; label: string; link: string; svg: string };
+export type TableCard = { id: string; label: string; link: string; svg: string; activeUntil: string | null };
 
 type Props = {
   outletId: string;
@@ -16,6 +17,9 @@ type Props = {
   canEdit: boolean;
   addonPrice: number;
   allInPrice: number;
+  logoUrl: string | null;
+  permanentQr: boolean;
+  canPrint: boolean;
 };
 
 export function useTableName() {
@@ -23,7 +27,7 @@ export function useTableName() {
   return (label: string) => (/^\d+$/.test(label) ? t("tableN", { n: label }) : label);
 }
 
-export function TablesManager({ outletId, businessName, tables, limit, freeLimit, canEdit, addonPrice, allInPrice }: Props) {
+export function TablesManager({ outletId, businessName, tables, limit, freeLimit, canEdit, addonPrice, allInPrice, logoUrl, permanentQr, canPrint }: Props) {
   const t = useTranslations("tables");
   const tc = useTranslations("common");
   const name = useTableName();
@@ -32,6 +36,9 @@ export function TablesManager({ outletId, businessName, tables, limit, freeLimit
   const [upgrade, setUpgrade] = useState(false);
   const [editing, setEditing] = useState<TableCard | null>(null);
   const [confirm, setConfirm] = useState<{ kind: "delete" | "reset"; table: TableCard } | null>(null);
+  const [printing, setPrinting] = useState<TableCard | null>(null);
+  const tq = useTranslations("tableQr");
+  const fmt = useFormatter();
   const atLimit = tables.length >= limit;
 
   const run = (p: Promise<TableResult>, okText?: string, after?: () => void) =>
@@ -66,6 +73,13 @@ export function TablesManager({ outletId, businessName, tables, limit, freeLimit
         </button>
         <span className="text-sm text-muted">{t("count", { count: tables.length })}</span>
       </div>
+      <section className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-card p-3 print:hidden" data-testid="permanent-qr">
+        <div className="min-w-0 grow basis-64">
+          <b className="block">{tq("permTitle")}</b>
+          <span className="text-[13px] text-muted">{permanentQr ? tq("permOn") : tq("permOff")}</span>
+        </div>
+        {canEdit ? <Switch on={permanentQr} label={tq("permTitle")} disabled={pending} onChange={(v) => run(setPermanentQr(outletId, v), v ? tq("permOnSaved") : tq("permOffSaved"))} /> : null}
+      </section>
       {limit <= freeLimit ? (
         <div className="mb-3.5 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm print:hidden">
           {t.rich("freeBanner", { limit: freeLimit, price: formatMoney(addonPrice, "MYR"), b: (c) => <b>{c}</b> })}
@@ -89,9 +103,20 @@ export function TablesManager({ outletId, businessName, tables, limit, freeLimit
               dangerouslySetInnerHTML={{ __html: tb.svg }}
             />
             <span className="hidden text-sm print:block">{t("scanToOrder")}</span>
+            {!permanentQr ? <span className="text-xs font-bold text-warn print:hidden">{tq("permOffBadge")}</span> : null}
+            {tb.activeUntil ? (
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--ok)_15%,transparent)] px-2.5 py-0.5 text-xs font-bold text-ok print:hidden" data-testid="timed-badge">
+                ⏱ {tq("badge", { time: fmt.dateTime(new Date(tb.activeUntil), { hour: "numeric", minute: "2-digit" }) })}
+              </span>
+            ) : null}
             <code className="text-xs break-all text-muted print:hidden">{tb.link}</code>
             <div className="flex flex-wrap justify-center gap-2 print:hidden">
-              <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => copy(tb.link)}>
+              {canPrint ? (
+                <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => setPrinting(tb)} data-testid="print-qr">
+                  🖨 {tq("button")}
+                </button>
+              ) : null}
+              <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={() => copy(tb.link)}>
                 {t("copyLink")}
               </button>
               <a className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" href={tb.link} target="_blank" rel="noreferrer">
@@ -116,6 +141,17 @@ export function TablesManager({ outletId, businessName, tables, limit, freeLimit
       </div>
       <p className="text-[13px] text-muted print:hidden">{t("printHint")}</p>
 
+      {printing ? (
+        <PrintTableQr
+          outletId={outletId}
+          table={printing}
+          tableName={name(printing.label)}
+          businessName={businessName}
+          logoUrl={logoUrl}
+          activeUntil={tables.find((x) => x.id === printing.id)?.activeUntil ?? null}
+          onClose={() => setPrinting(null)}
+        />
+      ) : null}
       {editing ? (
         <RenameSheet
           table={editing}

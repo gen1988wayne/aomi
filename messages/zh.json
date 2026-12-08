@@ -9,7 +9,7 @@
     "cancel": "取消",
     "save": "保存",
     "helpCentre": "帮助",
-    "demoBanner": "示范咖啡馆：共用，每天重置。示例会员的 PIN 是 {pin}。",
+    "demoBanner": "示范店：共用并每天重置。示范会员、经理 PIN 和后台（ID demo）都用 PIN {pin}。",
     "demoSignup": "免费创建你自己的咖啡馆 →"
   },
   "home": {
@@ -23,21 +23,28 @@
     "getStarted": "免费开始",
     "haveAccount": "已经在使用 AOMI？",
     "signIn": "登录",
-    "tryDemo": "试用示范"
+    "tryDemo": "试用示范",
+    "portal": "后台"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · 咖啡馆免费扫码点餐和收银系统",
+      "description": "顾客在桌上扫码点餐，厨房立即看到，收银台完成结账。最多 {tables} 张桌永久免费，0% 佣金。支持英文、马来文和中文。"
+    },
     "nav": {
       "why": "为什么选 AOMI",
       "features": "功能",
       "howItWorks": "使用步骤",
       "pricing": "价格",
-      "faq": "常见问题"
+      "faq": "常见问题",
+      "ai": "AOMI AI"
     },
     "badge": "马来西亚制造 · 0% 佣金",
     "trust": {
       "free": "永久免费方案",
       "noCard": "无需信用卡",
-      "langs": "English, Bahasa Melayu, 中文"
+      "langs": "English, Bahasa Melayu, 中文",
+      "noAds": "永不显示广告"
     },
     "mock": {
       "table": "5 号桌",
@@ -48,6 +55,10 @@
       "order": "下单",
       "kitchen": "厨房",
       "new": "新订单"
+    },
+    "ads": {
+      "title": "没有广告，永远没有。",
+      "body": "您的扫码菜单只显示您的菜品、品牌和您自己的优惠活动。AOMI 从不向您或您的顾客展示广告，也从不出售他们的资料。"
     },
     "why": {
       "title": "咖啡馆为什么选择 AOMI",
@@ -84,6 +95,22 @@
         "title": "收银台结账",
         "body": "每张订单都记在该桌账单上。收款并打印收据。"
       }
+    },
+    "ai": {
+      "badge": "新功能",
+      "title": "认识 AOMI AI，您的设置助手",
+      "lead": "用英文、马来文或中文询问任何关于在 AOMI 经营咖啡馆的问题。它用您的语言回答，还能帮您完成更改。",
+      "p1": "告诉您该去哪里，一键打开正确的页面。",
+      "p2": "帮您完成简单的工作，例如把菜品标记为售罄或设置 SST，但只有在您点击“好，执行”之后才会进行。",
+      "p3": "答不上来？它会把您的问题转给 AOMI 团队。",
+      "note": "所有方案免费使用，每天最多 {n} 个问题。",
+      "q1": "把椰浆饭标记为售罄",
+      "a1": "我会把椰浆饭配鸡标记为售罄，它会立即从扫码菜单上消失。",
+      "yes": "好，执行",
+      "no": "暂时不要",
+      "q2": "Macam mana nak cetak QR meja?",
+      "a2": "Buka Meja & QR, kemudian tekan Cetak kod QR.",
+      "link": "桌号和二维码 →"
     },
     "features": {
       "title": "经营咖啡馆所需的一切，尽在一个应用",
@@ -186,7 +213,11 @@
       "q4": "AOMI 会对订单抽佣吗？",
       "a4": "不会，0% 佣金。您只需为刷卡和电子钱包付款支付网关的常规手续费。",
       "q5": "断网了怎么办？",
-      "a5": "收银和厨房屏幕可离线继续工作。恢复联网后，订单和付款会自动同步。"
+      "a5": "收银和厨房屏幕可离线继续工作。恢复联网后，订单和付款会自动同步。",
+      "q6": "我的顾客会看到广告吗？",
+      "a6": "不会。您的扫码菜单、自取页面和收据都不会显示广告。顾客只会看到您的菜单、品牌和您自己的优惠活动，AOMI 也从不出售他们的资料。",
+      "q7": "AOMI AI 是什么？",
+      "a7": "AOMI 内置的帮助聊天，供店主和经理使用。用英文、马来文或中文提问；它会告诉您该去哪里，并在您确认后完成简单的更改。所有方案免费使用，每天最多 {n} 个问题。"
     },
     "final": {
       "title": "准备好接收第一张扫码订单了吗？",
@@ -198,12 +229,13 @@
       "help": "帮助中心",
       "signIn": "登录",
       "signUp": "注册",
-      "rights": "© {year} AOMI。马来西亚制造。"
+      "rights": "© {year} AOMI。马来西亚制造。",
+      "portal": "后台（店主）"
     }
   },
   "auth": {
-    "signInTitle": "登录 AOMI",
-    "signUpTitle": "创建您的 AOMI 账户",
+    "signInTitle": "店主登录",
+    "signUpTitle": "创建 AOMI 账号",
     "email": "电子邮箱",
     "password": "密码",
     "passwordHint": "至少 8 个字符",
@@ -211,16 +243,55 @@
     "signUp": "创建账户",
     "noAccount": "第一次使用 AOMI？",
     "haveAccount": "已有账户？",
-    "checkEmail": "请查看您的邮箱，点击链接确认账户。",
+    "checkEmail": "快完成了！我们已寄链接到 {email}。点击确认电邮后就可以登录。",
     "errors": {
-      "invalid": "邮箱或密码错误。",
+      "invalid": "电邮或密码错误。",
       "emailInvalid": "请输入有效的邮箱。",
       "weakPassword": "密码至少需要 8 个字符。",
       "generic": "出了点问题，请重试。",
       "notConfigured": "此服务器尚未设置登录功能。",
       "disabled": "此登录账号已被停用，请联系老板。",
-      "tooMany": "尝试次数过多，请等待15分钟后再试。"
-    }
+      "phoneInvalid": "请输入正确的手机号码，例如 012-345 6789。",
+      "phoneTaken": "这个手机号码已有 AOMI 账号，请直接登录。",
+      "emailTaken": "这个电邮已有 AOMI 账号，请直接登录。",
+      "nameRequired": "请输入你的名字。",
+      "wrongPassword": "密码错误，请再试一次。",
+      "notConfirmed": "请先确认你的电邮：点击我们寄给你的链接。",
+      "resetLink": "这个重设链接已过期或已用过，请重新申请。",
+      "confirmLink": "这个确认链接已过期或已用过。登录后可重新寄出。",
+      "mismatch": "两次输入的密码不一样。",
+      "samePassword": "请设置与旧密码不同的密码。",
+      "tooMany": "刚才寄出太多邮件，请等几分钟再试。",
+      "tooManyTries": "尝试次数过多，请等待15分钟后再试。"
+    },
+    "portalName": "AOMI 后台",
+    "name": "你的名字",
+    "remembered": "此设备会保持登录。",
+    "signedInAs": "已登录：",
+    "cafeTitle": "登录你的店",
+    "toPortal": "店主？前往后台",
+    "toCafe": "改为打开店面屏幕",
+    "alreadyTitle": "你已经登录了",
+    "noCafeYet": "这个账号还没有店。要打开你的店，请用当初设置店铺的账号登录。",
+    "otherAccount": "用另一个账号登录",
+    "continueCafe": "继续进入店面屏幕",
+    "setUpCafe": "用这个账号设置新店",
+    "businessEmail": "店铺电邮",
+    "portalStep": "接下来输入店主或经理的 ID 和 PIN。",
+    "forgot": "忘记密码？",
+    "forgotTitle": "忘记密码？",
+    "forgotLead": "输入你的店铺电邮，我们会寄一个链接给你设置新密码。",
+    "sendLink": "寄重设链接给我",
+    "backToLogin": "返回登录",
+    "resetSent": "如果 {email} 有 AOMI 账号，重设链接已寄出。请查看收件箱（和垃圾邮件）。链接只能用一次。",
+    "resetTitle": "设置新密码",
+    "resetLead": "账号 {email}。已登录的设备继续可用；新设备需要新密码。",
+    "newPassword": "新密码",
+    "newPasswordAgain": "再输入一次",
+    "savePassword": "保存新密码",
+    "resendConfirm": "重新寄出确认邮件",
+    "confirmSent": "已重新寄到 {email}。请查看收件箱（和垃圾邮件）。",
+    "noEmail": "没收到邮件？请查看垃圾邮件，或重新寄出。"
   },
   "onboarding": {
     "title": "设置您的生意",
@@ -237,7 +308,9 @@
       "nameRequired": "请输入商家名称（最多 80 个字符）。",
       "outletTooLong": "分店名称最多 80 个字符。",
       "tooMany": "您今天已创建了很多商家。请明天再试，或联系 AOMI 客服。"
-    }
+    },
+    "styleQuestion": "你如何服务顾客？",
+    "styleLater": "之后可随时在 设置 → 功能 更改。"
   },
   "dashboard": {
     "title": "您的商家",
@@ -253,7 +326,28 @@
       "printer": "连接打印机和钱箱",
       "kitchen": "配对厨房屏幕"
     },
-    "comingSoon": "即将推出"
+    "comingSoon": "即将推出",
+    "today": "今日销售",
+    "morning": "早安，{name}",
+    "afternoon": "午安，{name}",
+    "evening": "晚上好，{name}",
+    "lead": "在下面选择分店。要点单和收款，请点「打开收银台」。",
+    "todayLine": "今天：{amount} · {bills} 张账单",
+    "openLine": "{n} 桌未结",
+    "openCashier": "打开收银台",
+    "openScreen": "打开{screen}",
+    "tileHint": {
+      "cashier": "点单和收款",
+      "menu": "品项、价格和照片",
+      "tables": "打印桌子二维码",
+      "kitchen": "厨房和吧台屏幕",
+      "members": "积分、优惠券、生日",
+      "reports": "销售和导出",
+      "settings": "打印机、税务、品牌"
+    },
+    "helpTitle": "第一次用 AOMI？",
+    "helpText": "每个画面都有简短教学。在任何画面点 ? 按钮就能打开该画面的教学。",
+    "startGuide": "新手入门"
   },
   "roles": {
     "owner": "老板",
@@ -278,7 +372,11 @@
       "members": "会员"
     },
     "comingSoonTitle": "即将推出",
-    "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。"
+    "comingSoonBody": "这个页面正在开发中。您可以先设置菜单。",
+    "today": "今日销售",
+    "todayTitle": "在手机查看今日销售",
+    "portal": "后台",
+    "portalTitle": "店主设置：员工、税、功能"
   },
   "help": {
     "centreTitle": "帮助中心",
@@ -376,13 +474,13 @@
         "s4": "所有删除、取消和作废都会列在桌子下方，并显示原因。"
       },
       "shift": {
-        "title": "开班和交班",
-        "summary": "开班现金、放入/取出现金和每日点算。",
-        "s1": "每天开始：点「开班」，点算钱箱里的现金（按纸币点算，或直接输入总额）。",
-        "s2": "当天放入或取出钱（从银行换零钱、付供应商）：点 班次 → 放入现金 或 取出现金，并写原因。",
-        "s3": "每天结束：点 班次 → 交班，再点算一次钱箱。",
-        "s4": "AOMI 会显示钱箱里应有多少钱，以及多出还是短少。需要的话加备注。",
-        "s5": "打印交班报告。以往的报告在 报表 → 以往班次。"
+        "title": "班次与柜台",
+        "summary": "上班、存入/取出现金、交班和关柜台 — 每一步都用你自己的 PIN。",
+        "s1": "开始上班：收银画面会显示“开始你的班”。点上班，数一数钱箱的钱，输入你自己的 PIN。",
+        "s2": "放钱进去或拿钱出来（银行换零钱、付供应商）：点 🧾 柜台 → 存入现金或取出现金，输入金额、备注和 PIN。",
+        "s3": "交给另一位员工：🧾 柜台 → 交班，数钱箱并输入 PIN。下一位员工用自己的 PIN 和点钱上班。",
+        "s4": "AOMI 会显示钱箱应有多少、多了还是少了，如果下一位点的钱不一样也会提醒。",
+        "s5": "打烊：🧾 柜台 → 关柜台。先点钱，然后显示日报，列出每一班和值班的人。"
       },
       "customer-qr": {
         "title": "顾客在扫码页面看到什么",
@@ -436,12 +534,12 @@
         "s4": "添加自己的付款方式（例如 ShopeePay、Boost、银行转账）。自己添加的可以删除。"
       },
       "staff": {
-        "title": "员工登录和经理密码",
-        "summary": "给每位员工自己的登录账号。",
-        "s1": "设置 → 员工（仅限老板）：点「+ 添加员工」，输入名字、电邮和密码，并选择角色。",
-        "s2": "角色：经理（除员工管理外都可以）、收银员、服务员和厨房。",
-        "s3": "设置 → 经理密码：老板和经理各自设置 4–6 位数字密码。收银员删除菜品、取消订单和作废时需要它。",
-        "s4": "有人离职？点「移除」。他的登录会失效；以往的销售仍保留在报表中。"
+        "title": "登录、员工 ID 和 PIN",
+        "summary": "店面屏幕用店铺电邮；后台用 ID + PIN。",
+        "s1": "店面平板用店铺电邮和密码登录一次，店面屏幕就直接打开。",
+        "s2": "点「后台」。第一次请创建店主 ID 和 PIN。在你自己的手机上：先用店铺电邮登录一次，之后用 ID + PIN。",
+        "s3": "后台 → 员工：用名字、员工 ID、职位和 PIN 添加每个人。经理可以打开后台（员工和配套除外），他们的 PIN 可批准作废。",
+        "s4": "有人离职？在「员工」移除。他们的 ID 和 PIN 立即失效；以前的销售仍保留在报表。"
       },
       "features": {
         "title": "打开或关闭功能",
@@ -459,11 +557,11 @@
         "s4": "设置 → 显示：选择日间（白色）或深色模式。厨房屏幕始终是深色。"
       },
       "settings": {
-        "title": "设置总览",
-        "summary": "商家资料、收据、税务等。",
-        "s1": "商家：公司名称、注册号、地址、电话和收据页脚。",
-        "s2": "税务和付款：SST、服务费、四舍五入和付款方式。",
-        "s3": "还有：功能、员工、经理密码、品牌、显示、方案与附加功能和打印机。在任何部分点「?」即可查看相关帮助。"
+        "title": "后台与店面设置",
+        "summary": "店主设置在后台；店面屏幕保留日常设置。",
+        "s1": "后台（ID + PIN）：店铺资料、税、付款方式、菜单与照片、功能、员工、品牌、配套和报表。",
+        "s2": "店面屏幕 → 设置：打印机和日间/夜间显示。",
+        "s3": "在任何部分点 ? 查看帮助。"
       },
       "members": {
         "title": "会员、积分和优惠券",
@@ -498,6 +596,39 @@
         "s2": "会员 → 🎂 生日 会列出本月生日的会员（以及下个月的，可以提前准备）。",
         "s3": "点 WhatsApp：会打开聊天并填好祝福，按发送即可。会员会收到生日优惠券，并标记为已祝福。",
         "s4": "点「修改信息」可以写自己的祝福，预览会显示效果。只有同意接收信息的会员才有 WhatsApp 按钮。"
+      },
+      "queue-display": {
+        "title": "叫号屏幕（电视）",
+        "summary": "在柜台电视显示订单号码：制作中和可取餐，并有提示音。",
+        "s1": "厨房页面 → 叫号屏幕：输入名称（例如：柜台电视），选择要显示的订单，点「添加屏幕」。",
+        "s2": "在电视或平板的浏览器打开屏幕链接（或扫描二维码），设为全屏。点一下屏幕开启声音。",
+        "s3": "厨房点「完成」时，订单号码会以大大的绿色数字移到「已完成，请取餐」，并响提示音。号码印在顾客收据上，也显示在顾客手机上。",
+        "s4": "顾客取餐后，在厨房屏幕点「已上菜」，号码就会从电视消失。已完成的号码 30 分钟后也会自动消失。"
+      },
+      "feedback": {
+        "title": "反馈与 Google 评价",
+        "summary": "顾客付款后评分。满意的邀请到 Google，不满意的私下告诉你。",
+        "s1": "设置 → 反馈：开启「邀请顾客反馈」，贴上你的 Google 评价链接（Google 商家资料 → 索取评价 → 复制链接）。",
+        "s2": "桌子的账单付清后，顾客手机会显示「一切都还好吗？」和 5 颗星。外带顾客可以扫描柜台反馈二维码。",
+        "s3": "4–5 星：大大的「在 Google 给我们评价」按钮。1–3 星：先私下留言给你（按 Google 规定，仍会提供 Google 选项）。",
+        "s4": "1–2 星时收银台会响提醒并显示桌号和留言，让员工及时处理。报表显示平均分、各星数量和每条留言。"
+      },
+      "menu-times": {
+        "title": "菜单时段与欢乐时光",
+        "summary": "早餐只在早上显示，欢乐时光自动降价。",
+        "s1": "菜单页面 → 菜单时段：在分类旁点「更改」，开启「只在特定时间」，选择星期和时间，然后保存。",
+        "s2": "时段外该分类会从二维码菜单和自取中消失。收银台会显示为灰色的「非供应时段」，但仍然可以卖。",
+        "s3": "菜单页面 → 欢乐时光与促销 → 添加促销：名称、折扣 %、分类（不选 = 全部）、星期和时间。",
+        "s4": "促销期间，二维码菜单、收银台、自取和收据的价格会自动降低。顾客会看到划掉的原价和显示结束时间的横幅。"
+      },
+      "popups": {
+        "title": "顾客弹窗",
+        "summary": "顾客一打开菜单，就看到你的促销、新品或通知。",
+        "s1": "后台 → 弹窗 → + 新增弹窗。选择模板（新品、欢乐时光、今日休息、节日、关注我们）或从空白开始。",
+        "s2": "加入图片和文字。先填英文；可再加马来文和中文（没填的语言会显示英文）。",
+        "s3": "选择按钮：仅关闭、打开某个菜品（顾客可直接下单）、打开某个分类，或打开网页链接。",
+        "s4": "选择在哪里显示（餐桌二维码、自取、自助点餐机）、多久一次（每次打开、每天一次、只显示一次）以及时间（日期、星期和时段）。",
+        "s5": "保存并开启。随时用开关关闭。免费方案：同时开启 1 个弹窗；All-in Pro：不限。"
       }
     }
   },
@@ -613,7 +744,48 @@
     },
     "photo": "照片",
     "removePhoto": "移除照片",
-    "uploading": "上传中…"
+    "uploading": "上传中…",
+    "times": {
+      "hoursTitle": "菜单时段",
+      "hoursHint": "让分类只在特定时间显示，例如早餐 07:00–11:00。时段外会从二维码菜单和自取中隐藏；收银台仍然可以卖。",
+      "noCategories": "请先在菜单添加分类。",
+      "allDay": "全天，每天",
+      "change": "更改",
+      "limited": "只在特定时间",
+      "days": "星期",
+      "from": "从",
+      "to": "到",
+      "everyDay": "每天",
+      "weekdays": "周一至周五",
+      "weekends": "周六至周日",
+      "day": {
+        "0": "日",
+        "1": "一",
+        "2": "二",
+        "3": "三",
+        "4": "四",
+        "5": "五",
+        "6": "六"
+      },
+      "promoTitle": "欢乐时光与促销",
+      "promoHint": "在指定时间给品项打折，例如平日 15:00–17:00 饮料 8 折。二维码菜单、收银台和收据的价格会自动改变。",
+      "addPromo": "添加促销",
+      "noPromos": "还没有促销。",
+      "allItems": "全部品项",
+      "active": "开启",
+      "promoName": "名称",
+      "promoNamePh": "例如：欢乐时光",
+      "percent": "折扣 %",
+      "which": "哪些分类",
+      "noneMeansAll": "不选 = 全部品项。",
+      "promoRule": "折扣只算在品项价格上，加料保持原价。两个促销重叠时用折扣较大的。结束时间早于开始时间表示跨过午夜。",
+      "save": "保存",
+      "cancel": "取消",
+      "delete": "删除",
+      "saved": "已保存。",
+      "deleted": "已删除。",
+      "failed": "保存失败，请再试一次。"
+    }
   },
   "tables": {
     "title": "桌号与二维码",
@@ -691,6 +863,7 @@
       "failed": "订单未发送，请检查网络后重试。",
       "tooManyCalls": "您已呼叫多次，请向店员招手。",
       "callFailed": "无法通知店员，请检查网络后再试。",
+      "expired": "这个二维码已过期，请向员工索取新的。",
       "busy": "此网络下单次数过多，请稍等几分钟或询问我们的员工。"
     },
     "promotion": "促销 {n}",
@@ -700,7 +873,16 @@
     "billOnTheWay": "✓ 已请求结账",
     "waiterCalled": "已通知店员，很快会有人到您的桌前。",
     "billRequested": "已通知店员，账单马上送到。",
-    "memberButton": "⭐ 会员"
+    "memberButton": "⭐ 会员",
+    "feedbackAsk": "已付款，谢谢！一切都还好吗？",
+    "feedbackStars": "{n} 星",
+    "feedbackLater": "稍后再说",
+    "promoLine": "{name}：{pct}% 折扣至 {until}",
+    "expiredTitle": "这个二维码已过期",
+    "expiredBody": "请向我们的员工索取 {table} 的新二维码。谢谢！· {business}",
+    "permanentOffBody": "{business} 每次来店都会打印新的二维码。请向员工索取 {table} 的新二维码。",
+    "qrUntil": "二维码有效至 {time}",
+    "qrUntilPaid": "二维码有效至付款（最迟 {time}）"
   },
   "kitchen": {
     "title": "厨房",
@@ -762,18 +944,6 @@
       "hint": "在厨房这里的打印机上打印每张新订单。这台平板会记住自己的打印机。",
       "none": "还没有打印机。",
       "forget": "移除打印机",
-      "usbTitle": "USB 打印机（安卓平板）",
-      "usbHint": "用 USB-C（OTG）线把打印机接到这台平板，然后点连接。",
-      "connectUsb": "连接 USB 打印机",
-      "noUsb": "USB 需要安卓平板上的 Chrome。iPad 请使用下面的 Epson 网络打印机。",
-      "connected": "打印机已连接。请打开自动打印，再点测试打印。",
-      "connectFailed": "无法连接。请拔掉线再插回去，然后再试。",
-      "epsonTitle": "Epson Wi-Fi / LAN（iPad 也可以）",
-      "epsonHint": "输入打印机的 IP 地址（在状态单上），保存，然后点一次「信任打印机」，选择「高级」→「继续前往」。",
-      "ip": "打印机 IP 地址",
-      "save": "保存",
-      "ipSaved": "已保存：{ip}。请点一次「信任打印机」，再测试打印。",
-      "trust": "信任打印机",
       "auto": "自动打印新订单",
       "autoHint": "每张订单只打印一次，只包含这个屏幕的菜品。屏幕上已有的订单不会打印。",
       "paper": "纸张",
@@ -784,6 +954,51 @@
       "problem": "打印机有问题",
       "reprint": "再打印一次",
       "reprintMark": "重印"
+    },
+    "queue": {
+      "title": "叫号屏幕（电视）",
+      "hint": "在柜台的电视或平板显示订单号码：「制作中」和「已完成，请取餐」。厨房点「完成」时会响提示音。在电视浏览器打开链接（或扫描二维码），然后点一下屏幕开启声音。",
+      "name": "屏幕名称",
+      "namePh": "例如：柜台电视",
+      "add": "添加屏幕",
+      "showLabel": "显示哪些订单",
+      "show": {
+        "counter": "只显示柜台、外带和自取",
+        "all": "全部订单（包括堂食桌）"
+      },
+      "qr": "{name} 的二维码",
+      "lastSeen": "上次连线：{when}",
+      "notSeen": "还没打开",
+      "open": "打开",
+      "copy": "复制链接",
+      "copied": "已复制",
+      "remove": "移除",
+      "removeConfirm": "确定移除",
+      "added": "已添加屏幕，请在电视打开它的链接。",
+      "removed": "已移除屏幕。",
+      "saved": "已保存。",
+      "failed": "保存失败，请再试一次。"
+    },
+    "kiosk": {
+      "title": "自助点餐机",
+      "hint": "放在柜台的平板，顾客自己点餐，到柜台付款。订单编号为 K（K001），在收银台显示为柜台账单，并送到厨房和叫号屏幕。",
+      "how1": "输入名称（例如 门口自助机），点「添加自助机」。",
+      "how2": "在自助机平板上打开链接或扫描二维码，然后添加到主屏幕并保持充电。",
+      "how3": "顾客自己点餐；收银台会看到「K012 · Ali 🥡」并收款。",
+      "name": "自助机名称",
+      "namePh": "例如 门口自助机",
+      "add": "添加自助机",
+      "added": "已添加。请在自助机平板上打开它的链接。",
+      "open": "打开自助机",
+      "copy": "复制链接",
+      "copied": "已复制",
+      "remove": "移除",
+      "removeConfirm": "确定移除",
+      "removed": "已移除，它的链接已失效。",
+      "lastSeen": "最近订单 {when}",
+      "notSeen": "尚未使用",
+      "qr": "{name} 的自助机二维码",
+      "failed": "保存失败，请再试一次。"
     }
   },
   "cashier": {
@@ -943,8 +1158,8 @@
       "qty": "请检查数量。",
       "pinWrong": "密码错误，请重试。",
       "pinRequired": "此操作需要经理密码。",
-      "pinLocked": "密码错误次数太多，请 10 分钟后再试。",
-      "noManagerPin": "还没有设置经理密码。请老板在 设置 → 经理密码 中设置。",
+      "pinLocked": "错误 PIN 次数过多。请等 10 分钟（多次错误后需等到明天），或请老板或经理用自己的账号批准。",
+      "noManagerPin": "还没有设置经理 PIN。请店主在 后台 → 员工 设置。",
       "shiftOpen": "此分店已经有一个班次在进行中。",
       "shiftClosed": "此班次已经结束。",
       "amount": "请输入有效的金额。",
@@ -1006,7 +1221,7 @@
     "paymentTitle": "付款 · {table}",
     "orderedItems": "已点菜品",
     "printerProblem": {
-      "noPrinter": "这台平板找不到 USB 打印机。请检查线已插好、打印机已开机。如果还是不能打印，请到 设置 → 打印机，再点一次「连接 USB 打印机」。",
+      "noPrinter": "这台平板找不到 USB 打印机。请检查线已插好、打印机已开机，然后点收银画面上方的「连接打印机」。",
       "busy": "打印机正被另一个 AOMI 分页或应用使用。请关闭平板上其他的 AOMI 分页（只保留一个），然后再试。",
       "noAnswer": "USB 打印机没有回应。请检查打印机已开机、有纸、盖子已盖好，然后再试。"
     },
@@ -1051,6 +1266,63 @@
       "back": "返回",
       "accepted": "自取订单已接受并发送到厨房。收据在「今日已付」里。",
       "rejected": "自取订单已拒绝，顾客已收到通知。"
+    },
+    "feedback": {
+      "counter": "柜台",
+      "seen": "已看到"
+    },
+    "notNow": "非供应时段",
+    "tableQr": "桌子二维码",
+    "closeCounter": "关柜台",
+    "counterBtn": "柜台",
+    "lockTitle": "开始你的班",
+    "lockHint": "数一数钱箱里的钱，输入 PIN 才能开始收银。QR 和自助点餐机的订单照样会送到厨房。",
+    "lockLast": "上一班：{name} 留下 {amount}（{time}）。",
+    "lockButton": "👋 上班",
+    "board": {
+      "kitchenCounts": "{new} 新 · {cooking} 制作中 · {ready} 已好",
+      "kitchenIdle": "全部已上",
+      "filterLabel": "显示桌子",
+      "filter": {
+        "all": "全部",
+        "busy": "有客",
+        "free": "空桌",
+        "needs": "需要处理"
+      },
+      "tables": "桌子",
+      "counter": "柜台与外带",
+      "tag": {
+        "waiter": "叫服务员",
+        "bill": "要买单",
+        "ready": "可上菜",
+        "new": "{count} 新单"
+      },
+      "orders": "{count} 单",
+      "seated": "已坐 {time}",
+      "since": "{time}",
+      "waiting": "已等 {time}",
+      "free": "空桌",
+      "freeCalling": "在叫你",
+      "empty": {
+        "all": "还没有桌子。请到 桌子与QR 添加。",
+        "busy": "现在没有有客的桌子。",
+        "free": "所有桌子都有客。",
+        "needs": "现在没有需要处理的。👍"
+      },
+      "legend": {
+        "eating": "用餐中",
+        "ready": "菜已好",
+        "bill": "要买单",
+        "calling": "叫员工",
+        "bar": "色条 = 每张单：红 新单 · 黄 制作中 · 绿 已好"
+      },
+      "paidSummary": "{count} 张收据",
+      "showList": "显示列表",
+      "hideList": "收起列表",
+      "dur": {
+        "min": "{min} 分钟",
+        "hours": "{h} 小时 {m} 分"
+      }
     }
   },
   "settings": {
@@ -1070,7 +1342,9 @@
       "features": "功能",
       "loyalty": "会员奖励",
       "pickup": "自取",
-      "scanner": "手机扫描器"
+      "scanner": "手机扫描器",
+      "feedback": "反馈",
+      "popups": "弹窗"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -1079,7 +1353,8 @@
       "failed": "无法保存，请重试。",
       "duplicate": "有两个付款方式名称相同。",
       "needCash": "现金必须保留在列表中。",
-      "needQr": "请先上传收款二维码，再打开自取。"
+      "needQr": "请先上传收款二维码，再打开自取。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
     },
     "business": {
       "title": "商家与收据资料",
@@ -1155,7 +1430,7 @@
       "off": "未开启",
       "allInPrice": "All-in Pro 方案：以下全部功能，每月 {month} 或每年 {year}（每月 {usd}）。",
       "trial": "All-in Pro 可免费试用 {proDays} 天。每个单项附加功能可免费试用 {days} 天。可随时取消。",
-      "soon": "在线订阅即将推出。试用期间，请联系 AOMI 开启附加功能。",
+      "soon": "在线订阅尚未开启。试行期间请联系 AOMI 开启附加功能。",
       "addons": {
         "unlimited_tables": "无限桌号二维码",
         "takeaway": "外带 / 自取订单",
@@ -1165,12 +1440,48 @@
         "remove_branding": "移除“由 AOMI 提供”",
         "custom_domain": "自定义域名"
       },
-      "proOnly": "仅包含在 All-in Pro 中"
+      "proOnly": "仅包含在 All-in Pro 中",
+      "pilot": "试点期：目前所有功能免费开放（「移除 Powered by AOMI」和自订网域除外）。",
+      "proIncludes": "全部功能：无限二维码桌、外带与自取、会员与优惠券、无限历史、员工管理、去除“Powered by AOMI”、自定义域名。",
+      "billingPeriod": "计费周期",
+      "monthly": "按月",
+      "yearly": "按年",
+      "save2": "免 2 个月",
+      "perMonthShort": "月",
+      "perYearShort": "年",
+      "startTrial": "开始 {days} 天免费试用",
+      "tryDays": "免费试用 {days} 天",
+      "subscribe": "订阅",
+      "trialNote": "免费 {days} 天。试用结束前随时添加卡片即可继续；随时可取消。",
+      "addonsTitle": "附加功能",
+      "inPro": "已含在 All-in Pro",
+      "pilotOn": "试行期免费",
+      "trialing": "免费试用中",
+      "active": "使用中",
+      "trialUntil": "免费试用至 {date}",
+      "renewsOn": "使用中 · {date} 续订",
+      "endsOn": "使用至 {date}（已取消）",
+      "byAomi": "由 AOMI 开启",
+      "manageTitle": "账单",
+      "manageHint": "更换卡片、查看发票、切换按月/按年或取消（Stripe 安全页面）。",
+      "manage": "管理账单",
+      "stripeNote": "付款由 Stripe 安全处理，AOMI 不会看到你的卡号。",
+      "flash": {
+        "success": "谢谢！订阅正在设置，一分钟内会显示在这里。",
+        "cancel": "已取消付款，没有扣款。"
+      },
+      "errors": {
+        "notAllowed": "请用店主 ID 打开后台来管理配套。",
+        "notReady": "在线订阅尚未开启。",
+        "notSold": "这项不单独出售。",
+        "already": "这家分店已开启此功能。",
+        "demo": "示范店不能订阅。请创建你自己的免费店铺来试用。",
+        "noCustomer": "还没有账单账户：请先订阅。",
+        "failed": "无法打开付款页面，请再试一次。"
+      }
     },
     "printer": {
       "title": "这台平板的打印机",
-      "deviceHint": "每台平板会记住自己的打印机。请在收银平板上设置。",
-      "usingDialog": "还没有设置收据打印机。收据会打开打印对话框。",
       "forget": "移除打印机",
       "mode": {
         "dialog": "打印对话框",
@@ -1199,30 +1510,6 @@
       "useRawbt": "在这台平板使用 RawBT",
       "rawbtSaved": "这台平板现在通过 RawBT 打印。请点「测试打印」。",
       "androidOnly": "RawBT 应用适用于安卓平板。请在安卓平板的 Chrome 中打开此页面。",
-      "setupTitle": "设置打印机",
-      "howConnect": "你的打印机怎样连接这台平板？",
-      "flow": {
-        "usb": {
-          "name": "USB 线",
-          "where": "安卓平板 · 任何品牌",
-          "intro": "大多数打印机最简单的方式，包括 Xprinter、Zywell 和 Epson。需要安卓平板上的 Chrome，以及 USB-C（OTG）线或转接器。"
-        },
-        "epson": {
-          "name": "Epson Wi-Fi / LAN",
-          "where": "任何平板，包括 iPad",
-          "intro": "适用于 Epson TM 打印机（TM-m30III、TM-T82X-II、TM-T82IV、TM-T20IV…）。打印机连上店里的网络，平板不需要接线。"
-        },
-        "rawbt": {
-          "name": "其他品牌 Wi-Fi / LAN / 蓝牙",
-          "where": "安卓平板 · 免费桥接应用",
-          "intro": "适用于经济型打印机（Xprinter、Zywell、Aiyin、Caysn、Posmac…）的网络或蓝牙接口。免费应用 RawBT 会把收据传给打印机。"
-        },
-        "builtIn": {
-          "name": "内置打印机",
-          "where": "Sunmi、iMin · 即将推出",
-          "intro": "内置打印机的平板（Sunmi、iMin）将通过即将推出的 AOMI 安卓应用使用。在此之前，请连接 USB 打印机。"
-        }
-      },
       "art": {
         "power": {
           "title": "开机",
@@ -1295,6 +1582,26 @@
         "pdHub": {
           "title": "让平板保持充电",
           "text": "平板只有一个 USB-C 口。请用带 PD 充电的 USB-C 扩展坞（Ugreen、Baseus、Orico…）：充电器插扩展坞的 PD 口，打印机插 USB-A 口，扩展坞插平板。先插充电器，并确认电池显示正在充电。"
+        },
+        "rawbtUsb": {
+          "title": "在 RawBT 选择打印机",
+          "text": "打开 RawBT → Settings → Connection → USB，选择你的打印机。安卓询问权限时勾选「Always」并确定。在 RawBT 点 Test，应会打印一页。"
+        },
+        "btPair": {
+          "title": "配对打印机",
+          "text": "打开打印机。在平板上：设置 → 蓝牙 → 选择打印机（PIN 通常是 0000 或 1234）。"
+        },
+        "rawbtBt": {
+          "title": "在 RawBT 选择它",
+          "text": "打开 RawBT → Settings → Connection → Bluetooth，选择你的打印机。在 RawBT 点 Test，应会打印一页。"
+        },
+        "pcDriver": {
+          "title": "在电脑上安装打印机",
+          "text": "连接打印机，从厂商网站安装驱动，然后打印 Windows/Mac 测试页确认可用。"
+        },
+        "pcDialog": {
+          "title": "通过打印对话框打印",
+          "text": "点「使用打印对话框」。每张收据会打开打印对话框：选择收据打印机，纸张 80 mm，边距「无」。浏览器若提供「记住」请勾选。"
         }
       },
       "recommendTitle": "推荐打印机",
@@ -1316,11 +1623,6 @@
         "mobile": "员工随身携带、户外活动"
       },
       "kitchenNote": "厨房和吧台打印机：在平板上打开厨房 / 吧台屏幕，点 🖨 打印机，选择 USB、网线 / Wi-Fi 的 Epson 或 RawBT（见上面的表格），然后打开自动打印。完全不需要平板的云打印即将推出。",
-      "group": {
-        "shopee": "Shopee 容易买到",
-        "pro": "专业打印机"
-      },
-      "setUpThis": "设置",
       "findShopee": "在 Shopee 找",
       "notes": {
         "cheapest": "最便宜。58 mm 窄纸、没有自动切纸：适合小档口。",
@@ -1329,22 +1631,87 @@
         "network": "也可在 iPad 上通过 Wi-Fi / LAN 使用。"
       },
       "findHub": "在 Shopee 找 PD 扩展坞",
-      "works": {
-        "title": "哪种打印机适合我的平板？",
-        "intro": "收银台和厨房 / 吧台屏幕的打印方式相同：显示该屏幕的平板把单子发送到它的打印机。每台平板需要分别设置。",
-        "colHow": "打印机连接方式",
-        "colAndroid": "安卓平板",
-        "colIpad": "iPad",
-        "usb": "USB 线接到平板",
-        "epson": "Epson 用网线或 Wi-Fi（同一个路由器）",
-        "other": "其他品牌（Xprinter、Zywell…）用网线或 Wi-Fi",
-        "bt": "蓝牙",
-        "yes": "✓ 可以",
-        "viaRawbt": "✓ 用免费的 RawBT 应用",
-        "no": "✗ 不行",
-        "ipadNote": "iPad：苹果不允许网页使用 USB 或蓝牙打印机。用 iPad 的话，请买带网口或 Wi-Fi 的 Epson（例如 TM-T82X、TM-m30）。Xprinter 暂时无法从 iPad 打印（云打印推出后可以）。",
-        "lanNote": "厨房或吧台打印机用网线：网线插到路由器，不是插到平板。厨房平板只要连同一个 Wi-Fi 就可以，平板和打印机之间不需要线。",
-        "awakeNote": "要自动打印，请让厨房 / 吧台屏幕一直在平板上打开，屏幕保持亮着，平板保持充电。"
+      "wiz": {
+        "change": "更换打印机",
+        "notSet": "尚未设置：此设备用浏览器的打印对话框打印。请回答下面 2–3 个简单问题。",
+        "dialogMode": "打印对话框（打印机已安装在此设备）",
+        "back": "返回",
+        "close": "关闭",
+        "thisDevice": "此设备",
+        "recommended": "推荐",
+        "next": "下一步",
+        "done": "完成",
+        "allSet": "🎉 设置完成！收据现在会从这台打印机打印。",
+        "stepOf": "第 {n} 步，共 {total} 步",
+        "buyTitle": "需要打印机？查看可用型号",
+        "useDialog": "使用打印对话框",
+        "dialogSaved": "完成。收据会打开打印对话框，在那里选择你的打印机。",
+        "q": {
+          "device": "这是什么设备？",
+          "printer": "你用的是哪种打印机？",
+          "method": "你想怎样连接？"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "可使用店内 Wi-Fi / LAN 上的 Epson 打印机。"
+          },
+          "android": {
+            "name": "安卓平板",
+            "hint": "可使用 USB、Wi-Fi / LAN 和蓝牙打印机。"
+          },
+          "computer": {
+            "name": "电脑",
+            "hint": "柜台的 Windows 或 Mac。"
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "USB 线打印机",
+            "hint": "Xprinter、Rongta、Zywell… 插在平板上。"
+          },
+          "epson": {
+            "name": "Wi-Fi / LAN 的 Epson",
+            "hint": "TM-m30III、TM-T82X… 插在路由器上。"
+          },
+          "lanOther": {
+            "name": "其他品牌 Wi-Fi / LAN",
+            "hint": "有 LAN 口的平价打印机，通过免费 RawBT 应用。"
+          },
+          "bluetooth": {
+            "name": "蓝牙打印机",
+            "hint": "小型便携打印机，通过免费 RawBT 应用。"
+          },
+          "builtIn": {
+            "name": "平板内置打印机",
+            "hint": "Sunmi、iMin：即将推出。"
+          },
+          "pcDriver": {
+            "name": "电脑上已安装的打印机",
+            "hint": "任何已装驱动的打印机，通过打印对话框打印。"
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "RawBT 应用",
+            "good": "即使平板休眠也不用重新连接。",
+            "note": "只需安装一次免费应用。"
+          },
+          "usbChrome": {
+            "name": "直接用 Chrome",
+            "good": "不需要应用。",
+            "note": "平板休眠后，在收银画面点「连接打印机」。"
+          }
+        },
+        "ipad": {
+          "title": "iPad 打印到店内网络上的 Epson 打印机",
+          "lead": "Apple 不允许网页使用 USB 或蓝牙打印机，所以 iPad 请用插在路由器（LAN）或连 Wi-Fi 的 Epson。以下型号可用：",
+          "models": "LAN / Wi-Fi · 支持 iPad",
+          "anyEpson": "大部分有 LAN 或 Wi-Fi 口的 Epson TM 收据打印机也可以（TM-T82IV、TM-T20IV…）。",
+          "haveOne": "我有：教我怎么设置",
+          "noEpson": "没有 Epson？",
+          "airprint": "你仍可通过 iPad 的打印对话框打印（AirPrint 打印机），但钱箱不会自动打开。若用 USB 打印机，请在柜台使用安卓平板。"
+        }
       }
     },
     "pin": {
@@ -1359,13 +1726,14 @@
       "saved": "密码已保存。请不要告诉收银员。",
       "failed": "无法保存，请重试。",
       "set": "设置密码",
-      "change": "修改密码"
+      "change": "修改密码",
+      "taken": "这个 PIN 已有人使用，请换一个。"
     },
     "staff": {
       "title": "员工",
       "add": "添加员工",
       "addButton": "添加",
-      "hint": "为每位员工设置自己的登录账号。之后收银员和服务员移除菜品、取消订单或作废收据时，需要您的经理密码。",
+      "hint": "给每个人一个 ID 和 PIN。店主和经理用 ID + PIN 打开后台，他们的 PIN 也用来在收银台批准作废。",
       "you": "您",
       "allOutlets": "所有分店",
       "roleFor": "{name}的角色",
@@ -1384,7 +1752,7 @@
       "newPassword": "新密码",
       "role": "角色",
       "outlets": "可使用的分店",
-      "added": "{name} 现在可以登录了。",
+      "added": "已添加 {name}。",
       "passwordReset": "已更改 {name} 的密码。",
       "removed": "已移除 {name}。",
       "resetTitle": "{name}的新密码",
@@ -1393,7 +1761,7 @@
       "removeBodyLogin": "对方将无法再进入，您为对方创建的登录账号会被停用。对方以往的订单会保留在记录中。",
       "rolesTitle": "各角色可以做什么",
       "roleInfo": {
-        "manager": "除员工和订阅以外的所有功能。其密码可以批准作废。",
+        "manager": "可使用后台全部功能（员工和配套除外）。他们的 PIN 可批准作废。",
         "cashier": "接单和收款。移除菜品、取消订单和作废收据需要经理密码。",
         "kitchen": "只能看到厨房屏幕。",
         "waiter": "在桌边点单，并可将菜品设为售罄。"
@@ -1407,8 +1775,26 @@
         "emailInvalid": "请输入邮箱，例如 ali@leafylane.my。",
         "nameRequired": "请输入姓名。",
         "pickOutlet": "请至少选择一个分店。",
-        "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。"
-      }
+        "ownAccount": "此人使用自己的账号登录，只有本人可以更改密码。",
+        "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。",
+        "pinFormat": "请用 4 到 6 位数字。",
+        "pinTaken": "这个 PIN 已有人使用，请换一个。",
+        "codeFormat": "请用 2–20 个字母或数字（可用 . _ -）。",
+        "codeTaken": "团队里已有人使用这个 ID。"
+      },
+      "pin": "PIN（4–6 位数字）",
+      "pinHint": "他们在店面平板上输入这个。每人的 PIN 必须不同。",
+      "pinSet": "已设 PIN",
+      "pinNone": "没有 PIN",
+      "newPin": "新 PIN（4–6 位数字）",
+      "staffId": "员工 ID",
+      "staffIdPh": "例如 ali",
+      "staffIdHint": "2–20 个字母或数字。经理用它打开后台。",
+      "noId": "没有 ID",
+      "loginTitle": "{name} 的 ID 和 PIN",
+      "newPinOptional": "新 PIN（留空则保持不变）",
+      "loginSaved": "已保存 {name} 的 ID 和 PIN。",
+      "pinOnly": "员工 ID 登录"
     },
     "features": {
       "title": "功能",
@@ -1448,6 +1834,10 @@
       "phoneScanner": {
         "name": "手机扫描器",
         "hint": "用店里的手机为收银台扫描会员卡和优惠券。"
+      },
+      "feedback": {
+        "name": "付款后的反馈",
+        "hint": "顾客为用餐评分；满意的邀请到 Google。"
       }
     },
     "languages": {
@@ -1559,6 +1949,151 @@
       "removeConfirm": "确定移除",
       "added": "已添加手机，请用那部手机扫描二维码。",
       "removed": "已移除手机，它的链接已失效。"
+    },
+    "feedback": {
+      "title": "付款后的反馈",
+      "hint": "付款后，顾客在桌子二维码页面（或柜台反馈链接）为这次用餐评分。",
+      "on": "邀请顾客反馈",
+      "how1": "满意的顾客（4–5 ★）会看到在 Google 评价的按钮。",
+      "how2": "不满意的顾客（1–3 ★）可以先私下留言给你。1–2 ★ 时收银台会收到提醒，员工可以马上处理。",
+      "how3": "在报表里查看平均分和每条留言。",
+      "googleTitle": "你的 Google 评价链接",
+      "googleHint": "满意的顾客会去这里写评价。",
+      "googleLabel": "Google 评价链接",
+      "googleFind": "在 Google 商家资料里找：登录后在 Google 搜索你的店名 →「索取评价」→ 复制链接。看起来像 https://g.page/r/…/review。",
+      "googleRule": "Google 的规定：每位顾客都必须可以自由在 Google 评价。AOMI 会先给不满意的顾客私下留言，再显示较小的「或在 Google 评价」链接，让你符合规定。",
+      "linkTitle": "柜台反馈链接",
+      "linkHint": "给外带和柜台顾客：把这个二维码印在小卡片上，或把链接加到收据底部。",
+      "copy": "复制链接",
+      "copied": "已复制",
+      "open": "打开"
+    },
+    "hub": {
+      "styleTitle": "你如何服务顾客？",
+      "styleHint": "选择最接近你店的方式，会帮你开关下面的功能。之后仍可自行更改任何一项。",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "简单就好",
+          "hint": "只有点单和收款，之后再开更多。"
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "堂食服务",
+          "hint": "二维码桌、呼叫服务员、请求结账、分单和换桌。"
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "柜台与外带",
+          "hint": "顾客在柜台点单取餐，不需要桌子功能。"
+        },
+        "both": {
+          "icon": "✨",
+          "name": "两者都有",
+          "hint": "堂食加柜台：全部开启。"
+        }
+      },
+      "current": "你目前的方式",
+      "ownMix": "自定义组合：你自己改过一些开关。",
+      "confirm": "切换到「{style}」？下面的功能开关会改变（菜单、桌子和资料不变）。",
+      "apply": "确定切换",
+      "cancel": "取消",
+      "styleApplied": "完成，功能已更新。",
+      "group": {
+        "ordering": "点单",
+        "cashier": "收银台",
+        "customers": "顾客与会员",
+        "kitchen": "厨房与显示"
+      },
+      "state": {
+        "on": "开启",
+        "off": "关闭",
+        "setup": "需要设置"
+      },
+      "setUp": "设置",
+      "saved": "已保存。",
+      "failed": "保存失败，请再试一次。",
+      "voteLabel": "这对你有用吗？",
+      "useful": "对我有用",
+      "notForMe": "不适合我",
+      "voteHint": "👍 / 👎 让 AOMI 团队知道哪些功能有用，我们会持续改进对的功能。",
+      "note": {
+        "pickupQr": "上传收款二维码即可完成",
+        "menuTimes": "{promos} 个促销开启 · {cats} 个分类时段",
+        "phones": "已配对 {n} 部手机",
+        "noPhone": "配对手机后即可使用",
+        "noGoogle": "添加 Google 评价链接",
+        "screens": "已配对 {n} 个",
+        "popups": "已开启 {n} 个"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "呼叫服务员按钮",
+          "hint": "顾客在二维码菜单点按钮呼叫员工。"
+        },
+        "requestBill": {
+          "name": "请求结账按钮",
+          "hint": "顾客用手机请求结账。"
+        },
+        "pickup": {
+          "name": "会员自取",
+          "hint": "会员提前点单，扫描电子钱包付款后取餐。"
+        },
+        "menuTimes": {
+          "name": "菜单时段与欢乐时光",
+          "hint": "早餐只在早上供应；指定时间打折。"
+        },
+        "splitByItem": {
+          "name": "按品项分单",
+          "hint": "每位顾客付自己点的。"
+        },
+        "splitEqual": {
+          "name": "平均分单",
+          "hint": "把账单平分给 2–20 人。"
+        },
+        "moveTable": {
+          "name": "换桌 / 并桌",
+          "hint": "把账单移到别桌或合并两桌。"
+        },
+        "shifts": {
+          "name": "交班",
+          "hint": "开班现金、现金进出、日结点算。"
+        },
+        "phoneScanner": {
+          "name": "手机扫描器",
+          "hint": "店里的手机扫描会员卡和优惠券。"
+        },
+        "members": {
+          "name": "会员、积分与优惠券",
+          "hint": "顾客用手机号码加入并累积积分。"
+        },
+        "feedback": {
+          "name": "反馈与 Google 评价",
+          "hint": "付款后邀请评分；满意的去 Google。"
+        },
+        "kitchenScreens": {
+          "name": "厨房与吧台屏幕",
+          "hint": "订单出现在厨房或吧台的平板上。"
+        },
+        "queueDisplay": {
+          "name": "叫号电视",
+          "hint": "在柜台显示制作中和可取餐的号码。"
+        },
+        "kiosk": {
+          "name": "自助点餐机",
+          "hint": "顾客在柜台平板上点餐，到柜台付款。"
+        },
+        "popups": {
+          "name": "弹窗",
+          "hint": "顾客打开扫码菜单、自取页面或自助点餐机时，显示图片和信息。"
+        }
+      }
+    },
+    "portalNote": {
+      "title": "店主设置在后台",
+      "owner": "税、付款方式、员工、功能、品牌和配套都在后台设置（用手机号码登录）。",
+      "staff": "税、付款、员工和功能由店主在 AOMI 后台设置。",
+      "open": "打开后台"
     }
   },
   "reports": {
@@ -1575,7 +2110,8 @@
       "sales": "销售额",
       "receipts": "收据数",
       "orders": "订单数",
-      "average": "平均账单"
+      "average": "平均账单",
+      "openNow": "目前未结账单（{count}）"
     },
     "bestSellers": "畅销品",
     "methods": "付款方式",
@@ -1617,6 +2153,14 @@
       "voided": "已作废",
       "split": "分单",
       "discount": "折扣"
+    },
+    "feedback": {
+      "title": "顾客反馈",
+      "none": "这段期间还没有评分。请在 设置 → 反馈 开启。",
+      "count": "{n} 个评分",
+      "google": "{n} 人打开了 Google 评价",
+      "counterLink": "柜台链接",
+      "contact": "联系方式：{contact}"
     }
   },
   "shift": {
@@ -1722,7 +2266,9 @@
       }
     },
     "showAll": "显示全部 {total} 个步骤",
-    "showLess": "收起"
+    "showLess": "收起",
+    "barTitle": "上线进度：{done}/{total} 已完成",
+    "barNext": "下一步：{step}"
   },
   "member": {
     "title": "会员",
@@ -1773,6 +2319,7 @@
       "points": "积分还不够。",
       "off": "这里暂时没有会员功能。",
       "failed": "出了点问题，请再试一次。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。",
       "tooMany": "此网络尝试次数过多，请等待15分钟，或询问我们的员工。"
     },
     "orderPickup": "提前点单自取"
@@ -1842,7 +2389,8 @@
       "invalid": "请检查数字。",
       "points": "积分不够扣除。",
       "reason": "请填写原因。",
-      "failed": "无法保存，请再试一次。"
+      "failed": "无法保存，请再试一次。",
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
     },
     "views": "会员视图",
     "allMembers": "全部会员",
@@ -2011,6 +2559,1176 @@
       "off": "手机扫描器已在设置里关闭。",
       "rate": "扫描太频繁，请稍等。",
       "failed": "发送失败，请检查 Wi-Fi 再试。"
+    }
+  },
+  "admin": {
+    "title": "AOMI Crew",
+    "nav": {
+      "overview": "总览",
+      "businesses": "商家",
+      "audit": "操作记录",
+      "team": "Crew",
+      "plans": "方案与价格",
+      "voice": "店主心声"
+    },
+    "roles": {
+      "founder": "创始人",
+      "crew": "Crew"
+    },
+    "overview": {
+      "title": "总览",
+      "businesses": "商家",
+      "newThisWeek": "本周新增 {n}",
+      "outlets": "分店",
+      "active7d": "{n} 家在 7 天内有订单",
+      "ordersToday": "今日订单",
+      "salesToday": "今日销售 (RM)",
+      "sales30d": "30 天销售 (RM)",
+      "gmvHint": "所有店家通过 AOMI",
+      "members": "会员",
+      "pro": "All-in Pro 分店",
+      "paidAddons": "付费附加功能",
+      "adminAddons": "+ {n} 由 AOMI 赠送",
+      "trialsEnding": "7 天内试用到期",
+      "suspended": "已停用",
+      "note": "不包括示范店。销售额只计算以 RM 付款的账单，不含作废。"
+    },
+    "businesses": {
+      "title": "商家",
+      "search": "商家名称或店主邮箱",
+      "find": "搜索",
+      "none": "找不到商家。",
+      "suspended": "已停用",
+      "demo": "示范",
+      "trial": "试用",
+      "planPro": "All-in Pro",
+      "planAddons": "{n} 个附加功能",
+      "planFree": "免费",
+      "filters": {
+        "all": "全部",
+        "pro": "All-in Pro",
+        "paid": "付费 / 赠送",
+        "free": "免费",
+        "suspended": "已停用",
+        "demo": "示范"
+      },
+      "col": {
+        "name": "商家",
+        "owner": "店主",
+        "plan": "方案",
+        "outlets": "分店",
+        "orders30d": "30 天订单",
+        "sales30d": "30 天销售",
+        "lastOrder": "最后订单",
+        "joined": "加入日期"
+      }
+    },
+    "business": {
+      "back": "全部商家",
+      "demo": "示范",
+      "suspended": "已停用",
+      "owner": "店主",
+      "joined": "加入日期",
+      "orders30d": "订单（30 天）",
+      "sales30d": "销售（30 天）",
+      "lastOrder": "最后订单",
+      "members": "会员",
+      "tables": "桌子",
+      "menuItems": "菜单品项",
+      "staff": "员工登录",
+      "history": "AOMI 记录",
+      "since": "自 {date}",
+      "plan": "方案与附加功能",
+      "on": "开启",
+      "off": "关闭",
+      "stateOn": "开启",
+      "stateTrial": "免费试用",
+      "stateEnded": "已结束",
+      "stateOff": "未开启",
+      "until": "到 {date}",
+      "noEnd": "没有到期日",
+      "byAomi": "AOMI 赠送",
+      "byBilling": "已付费",
+      "change": "更改",
+      "states": {
+        "active": "开启",
+        "trialing": "免费试用",
+        "off": "关闭"
+      },
+      "for": "期限",
+      "days": "{n} 天",
+      "forever": "不限期",
+      "notePh": "备注（例如：试点店、创始优惠、退款）",
+      "save": "保存",
+      "cancel": "取消",
+      "saved": "已保存。",
+      "features": "功能开关",
+      "featuresHint": "和店主在 设置 → 功能 看到的开关一样，更改立即生效。",
+      "saveFeatures": "保存开关",
+      "featureNames": {
+        "members": "会员与积分",
+        "callWaiter": "呼叫服务员",
+        "requestBill": "请求结账",
+        "splitByItem": "按品项分单",
+        "splitEqual": "平均分单",
+        "moveTable": "换桌",
+        "shifts": "交班",
+        "phoneScanner": "手机扫描器",
+        "feedback": "反馈"
+      },
+      "account": "账户",
+      "activeHint": "正常使用中，店主和员工可以照常使用 AOMI。",
+      "suspend": "停用这个商家…",
+      "suspendWhy": "原因（例如：未付款、滥用、店主要求）",
+      "suspendHint": "店主后台会显示通知，顾客二维码和自取页面会停止接单。不会删除任何资料。",
+      "suspendConfirm": "停用",
+      "suspendedDone": "商家已停用。",
+      "suspendedSince": "自 {date} 起停用",
+      "reactivate": "重新启用",
+      "reactivated": "商家已重新启用。",
+      "notes": "内部备注",
+      "notePlaceholder": "只有 AOMI 团队看得到这些备注",
+      "addNote": "添加备注",
+      "noteAdded": "已添加备注。",
+      "noNotes": "还没有备注。",
+      "viaPro": "已包含在 All-in Pro"
+    },
+    "audit": {
+      "title": "操作记录",
+      "hint": "AOMI 团队做过的每一项更改，最新的在前。",
+      "none": "暂无记录。",
+      "actions": {
+        "addon_set": "方案 / 附加功能已更改",
+        "addon_off": "方案 / 附加功能已关闭",
+        "features_set": "功能开关已更改",
+        "business_suspend": "商家已停用",
+        "business_reactivate": "商家已重新启用",
+        "team_set": "已添加 / 更改 AOMI 团队成员",
+        "team_remove": "已移除 AOMI 团队成员",
+        "plans_set": "方案与价格已更改",
+        "team_reset2fa": "两步登录已重置",
+        "crew_login": "Crew 登录",
+        "crew_create": "已建立 crew 登录",
+        "crew_update": "已更改 crew 权限",
+        "crew_disable": "已停用 crew 登录",
+        "crew_enable": "已启用 crew 登录",
+        "crew_resetPassword": "已重置 crew 密码",
+        "crew_reset2fa": "已重置 crew 两步登录",
+        "crew_remove": "已移除 crew",
+        "crew_changePassword": "Crew 更改了自己的密码"
+      }
+    },
+    "team": {
+      "title": "AOMI crew",
+      "hint": "为每位 crew 建立登录，并勾选他们可以做的事。他们在 /crew/login 用 Crew ID 登录，设置自己的密码，再设置两步登录。",
+      "you": "你",
+      "founder": "创始人",
+      "founderAll": "全部权限（创始人）",
+      "disabled": "已停用",
+      "locked": "锁定 15 分钟",
+      "twoStepOn": "已开启两步",
+      "twoStepOff": "未设置两步",
+      "crewIdIs": "Crew ID：{id}",
+      "lastLogin": "上次登录 {when}",
+      "neverLoggedIn": "从未登录",
+      "edit": "修改权限",
+      "resetPassword": "重置密码",
+      "reset2fa": "重置两步登录",
+      "disable": "停用",
+      "enable": "启用",
+      "remove": "移除",
+      "removeConfirm": "确定移除",
+      "newPasswordHint": "把这个新的临时密码交给对方，下次登录时他们会设置自己的密码。",
+      "setPassword": "设置密码",
+      "tempPassword": "临时密码",
+      "addTitle": "添加 crew",
+      "name": "名字",
+      "namePh": "例如：Ali Hassan",
+      "crewId": "Crew ID",
+      "crewIdRule": "3–30 个字符：小写字母、数字、点、短横或下划线（例如 ali、mei.ling）。",
+      "create": "建立 crew 登录",
+      "presets": "快速选择：",
+      "preset": {
+        "viewer": "只读",
+        "support": "客服",
+        "sales": "销售",
+        "manager": "经理"
+      },
+      "perm": {
+        "view": {
+          "name": "查看商家",
+          "hint": "总览、商家列表和详情（一定开启）"
+        },
+        "plans": {
+          "name": "方案与附加功能",
+          "hint": "给试用、开关附加功能"
+        },
+        "features": {
+          "name": "功能开关",
+          "hint": "帮店家更改功能开关"
+        },
+        "suspend": {
+          "name": "停用商家",
+          "hint": "暂停或重新启用店家"
+        },
+        "notes": {
+          "name": "内部备注",
+          "hint": "在商家上写备注"
+        },
+        "audit": {
+          "name": "操作记录",
+          "hint": "查看大家改了什么"
+        },
+        "pricing": {
+          "name": "方案与价格",
+          "hint": "更改价格和执行方案"
+        }
+      },
+      "handOver": "已建立 crew 登录。请当面或用 WhatsApp 交给对方：",
+      "handOverLink": "登录网址",
+      "handOverHint": "对方第一次登录时必须更改密码，然后用验证器应用设置两步登录。",
+      "created": "已建立 crew 登录。",
+      "saved": "已保存。",
+      "reset2faDone": "已重置两步登录，对方下次登录时设置新的验证器。",
+      "passwordResetDone": "新的临时密码：{password}",
+      "disabledDone": "已停用 crew 登录。",
+      "enabledDone": "已启用 crew 登录。",
+      "removed": "已从 crew 移除。",
+      "errors": {
+        "notAllowed": "只有创始人可以管理 crew。",
+        "invalid": "请检查名字和 Crew ID。",
+        "crewIdTaken": "这个 Crew ID 已被使用，请换一个。",
+        "password": "密码至少需要 10 个字符。",
+        "founder": "创始人不能在这里更改。",
+        "self": "不能更改自己的权限。",
+        "notFound": "找不到，请刷新页面。",
+        "failed": "保存失败，请再试一次。"
+      },
+      "generate": "生成密码"
+    },
+    "errors": {
+      "notAllowed": "你的角色不能做这个操作。",
+      "invalid": "有些资料不正确。",
+      "notFound": "找不到，请刷新页面。",
+      "noAccount": "没有这个邮箱的 AOMI 账号，请对方先注册。",
+      "self": "不能移除自己。",
+      "lastSuper": "至少要保留一位超级管理员。",
+      "failed": "保存失败，请再试一次。"
+    },
+    "plans": {
+      "title": "方案与价格",
+      "readOnly": "只有超级管理员可以更改。",
+      "enforce": "执行方案",
+      "enforcedOff": "关闭：试点模式，所有店家都能用全部功能",
+      "enforcedOn": "开启：功能需要对应的方案或附加功能",
+      "enforceHint": "关闭时，所有附加功能对每个店家免费，除了 {paid} 仍需付费。正式推出前请开启。",
+      "gate": {
+        "pickup": "自取 → 外带 / 自取点单",
+        "crm": "优惠券、积分兑换和生日祝福 → CRM 与优惠券（积分和会员仍然免费）",
+        "staff": "店主以外的员工登录 → 员工管理",
+        "tables": "超过免费数量的桌子 → 无限 QR 桌",
+        "history": "超过免费期限的报表 → 无限销售记录"
+      },
+      "enforceWarn": "保存后，没有这些附加功能的店家会立刻失去它们。请先给试点店家 All-in Pro（商家 → 店家 → 方案与附加功能）。",
+      "proTitle": "All-in Pro 方案",
+      "monthly": "月付",
+      "yearly": "年付",
+      "addonsTitle": "附加功能（每分店每月）",
+      "addonsHint": "取消勾选「单独出售」，该附加功能就只包含在 All-in Pro 里。",
+      "soldAlone": "单独出售",
+      "limitsTitle": "免费方案、试用和创始优惠",
+      "limitsHint": "会显示在首页和每位店主的方案页面。",
+      "freeTables": "免费桌数",
+      "freeHistoryDays": "免费报表期限（天）",
+      "addonTrial": "附加功能试用（天）",
+      "proTrial": "All-in Pro 试用（天）",
+      "foundingSlots": "创始优惠：前 N 家",
+      "foundingDiscount": "创始优惠：终身折扣 %",
+      "save": "保存方案与价格",
+      "saved": "已保存。首页和店主的方案页面会显示新的内容。",
+      "checkNumbers": "请检查数字：价格如 59 或 59.90，天数和数量用整数。",
+      "freePopups": "免费可开启的弹窗数"
+    },
+    "voice": {
+      "title": "店主心声",
+      "hint": "店主真正使用和喜欢的功能：各店的开关（不含示范店）、设置 → 功能里的 👍 / 👎，以及「告诉 AOMI」的留言。",
+      "feature": "功能",
+      "switchedOn": "开启比例",
+      "setupBased": "在各自页面设置",
+      "messages": "留言",
+      "noMessages": "还没有留言。",
+      "aiTitle": "AOMI AI 问题",
+      "aiHint": "店主问 AOMI AI 的问题（最近 7 天，不含演示店）。答不出的问题标记 🙋 — 可以用来写帮助主题或简化画面。",
+      "aiToday": "最近 24 小时",
+      "aiWeek": "7 天",
+      "aiHandoffs": "答不出",
+      "aiScreens": "最常问的画面",
+      "aiNone": "还没有问题。",
+      "aiHandoff": "需要团队"
+    }
+  },
+  "suspended": {
+    "title": "这个商家已暂停",
+    "text": "AOMI 团队已暂停这个账户，收银和顾客点单暂时关闭。资料没有被删除。请联系 AOMI 客服重新启用。"
+  },
+  "legal": {
+    "privacyLink": "隐私政策",
+    "termsLink": "服务条款",
+    "updated": "最后更新：{date}",
+    "onThisPage": "本页内容",
+    "agreeSignup": "注册即表示您同意<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
+    "agreeMember": "本店会按照<privacy>隐私政策</privacy>所述使用您的资料。",
+    "privacy": {
+      "title": "隐私政策",
+      "intro": "本政策说明 AOMI Eats 收集哪些个人资料、收集的原因，以及您有哪些选择。本政策遵循马来西亚《2010年个人资料保护法》(PDPA)。本服务由 {company}（“AOMI”、“我们”）运营。",
+      "sections": [
+        {
+          "h": "谁负责",
+          "p": [
+            "对于咖啡馆店主和员工的账户，由 AOMI 决定资料的使用方式。",
+            "对于咖啡馆顾客和会员的资料（例如电话号码、生日、订单和积分），由该咖啡馆决定使用方式。AOMI 仅代表咖啡馆处理这些资料，用于运行服务。如果您是会员，可以先询问该咖啡馆；我们会协助他们回答。"
+          ]
+        },
+        {
+          "h": "我们收集什么",
+          "p": [
+            "店主和员工账户：姓名、电子邮箱、密码（只以加密形式保存，称为哈希值）、角色、可使用的分店，以及经理 PIN（如已设置，同样以哈希值保存）。",
+            "商家资料：商家和分店名称、公司注册号和 SST 注册号、地址、电话、标志、照片、菜单、价格、税务设置和付款方式。",
+            "订单和销售：菜品、桌号或柜台名称、时间、金额、付款方式、收据、作废和取消记录及其原因，以及交班现金清点。",
+            "扫码桌边点餐：顾客无需注册账户。我们保存订单，并在顾客的浏览器中保存一个随机代码，方便他们查看订单状态。",
+            "会员（如咖啡馆使用此功能）：电话号码、姓名、生日（可选）、会员自设的 PIN（只以哈希值保存）、是否同意接收优惠信息，以及积分、印章、优惠券和到店记录。",
+            "自取订单：会员的姓名、电话号码、订单，以及上传的付款截图，只有该咖啡馆的员工可以查看。",
+            "技术资料：下文列出的 Cookie 和设备存储，以及托管服务商为安全而保存的基本服务器日志（例如 IP 地址和浏览器类型）。"
+          ]
+        },
+        {
+          "h": "我们为什么使用",
+          "p": [
+            "为了运行服务：接收和显示订单、计算金额、打印收据、记录积分和优惠券，以及显示报表。",
+            "为了保护账户安全、防止滥用（例如限制重复下单和错误 PIN）以及修复问题。",
+            "为了提供支持。AOMI 员工只会为了帮助该商家、管理其方案或维护服务安全而查看商家的设置和记录，每次操作都会被记录。",
+            "为了通知店主服务的重要变更。",
+            "AOMI 不会向咖啡馆的会员发送营销信息。只有咖啡馆可以联系自己的会员，例如咖啡馆用自己的 WhatsApp 发送生日祝福。",
+            "我们不出售个人资料，也不展示广告。"
+          ]
+        },
+        {
+          "h": "我们与谁分享",
+          "p": [
+            "您点餐或加入会员的咖啡馆及其员工。",
+            "为我们运行 AOMI 系统的公司：Supabase（数据库、登录和文件存储）和 Vercel（网站托管）。他们只按照我们的指示处理资料。他们的服务器可能位于马来西亚境外，例如新加坡。",
+            "法律要求时的政府机构。",
+            "如果 AOMI 被合并或出售，新的所有者必须继续遵守本政策。"
+          ]
+        },
+        {
+          "h": "您设备上的 Cookie 和存储",
+          "p": [
+            "aomi_locale 记住您选择的语言，最长 1 年。",
+            "登录 Cookie 让店主和员工保持登录。",
+            "会员登录 Cookie 让会员在该咖啡馆保持登录，最长 180 天。其中不包含 PIN。",
+            "收银和厨房平板会把订单和设置保存在设备上，以便在没有网络时继续工作，恢复联网后再上传。",
+            "在我们的公开网站页面（首页、帮助、注册和本政策页面）上，Vercel Web Analytics 会统计页面访问量。它不使用 Cookie，不会识别您的身份，也不会接触咖啡馆、餐桌或会员页面。",
+            "我们不使用广告或追踪 Cookie。"
+          ]
+        },
+        {
+          "h": "我们保存多久",
+          "p": [
+            "店主、员工和商家资料在账户开启期间保存。根据税务和会计法律，销售记录可能需要保存更久；每家咖啡馆须自行负责保存自己的记录。",
+            "会员资料会保存到会员要求删除、咖啡馆将其删除，或咖啡馆关闭账户为止。",
+            "账户关闭后，我们会删除其资料或将其匿名化，但法律要求保留的除外。"
+          ]
+        },
+        {
+          "h": "我们如何保护资料",
+          "p": [
+            "所有资料都通过加密连接 (HTTPS) 传输。",
+            "数据库访问规则将每个商家的资料分开，一家咖啡馆无法看到另一家咖啡馆的资料。",
+            "密码和 PIN 只以哈希值保存，多次输入错误的 PIN 会暂时锁定。",
+            "没有任何系统是绝对安全的。如果资料泄露可能造成损害，我们会按照 PDPA 的要求通知受影响的咖啡馆和有关当局。"
+          ]
+        },
+        {
+          "h": "您的权利",
+          "p": [
+            "您可以要求查看我们保存的您的个人资料、要求我们更正，或撤回同意并要求我们删除。",
+            "会员也可以直接询问咖啡馆；店主可以在 AOMI 中修改或删除会员记录。",
+            "请发送电邮至 {email}。我们会在 21 天内回复。",
+            "某些资料是功能运作所必需的（例如加入会员需要电话号码）。如果您选择不提供，我们就无法提供该功能。"
+          ]
+        },
+        {
+          "h": "变更和联系方式",
+          "p": [
+            "任何变更都会公布在本页，并更新上方的日期。如有重要变更，我们也会通过应用内通知或电邮告知店主。",
+            "{company}，{regNo}，{address}。电邮：{email}。",
+            "本政策提供英文、马来文和中文版本。如各版本有出入，以英文版本为准。"
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "服务条款",
+      "intro": "本条款是 {company}（“AOMI”、“我们”）与注册使用 AOMI Eats 的商家（“您”）之间的协议。创建账户或使用 AOMI Eats，即表示您接受本条款。",
+      "sections": [
+        {
+          "h": "服务内容",
+          "p": [
+            "AOMI Eats 是一套收银 (POS) 系统，包括扫码桌边点餐、厨房屏幕、会员、报表及相关工具，通过网页浏览器使用。",
+            "部分功能免费。其他功能为付费附加功能或包含在 All-in Pro 方案中，详见我们的价格页面。"
+          ]
+        },
+        {
+          "h": "您的账户",
+          "p": [
+            "请提供正确的资料并保持更新。",
+            "请对密码和 PIN 保密。您须对您添加的员工以及使用您账户进行的操作负责。",
+            "如果您认为有人滥用您的账户，请尽快通知我们。"
+          ]
+        },
+        {
+          "h": "方案、价格和免费试用",
+          "p": [
+            "免费方案永久免费，但有价格页面所示的限制（例如二维码桌数和销售记录天数）。",
+            "付费附加功能和 All-in Pro 方案按分店收费，按月或按年计费，价格以您订阅时显示的为准。",
+            "All-in Pro 方案可免费试用 {proDays} 天，每个单项附加功能可免费试用 {days} 天。",
+            "您可以随时取消。付费功能会持续到已付费期间结束。除非法律要求，否则不足一期的费用不予退还。",
+            "我们可能会调整价格，并至少提前 30 天通知；新价格从您的下一个计费期开始生效。如果付款失败，付费功能会关闭，免费功能继续可用。"
+          ]
+        },
+        {
+          "h": "0% 佣金",
+          "p": [
+            "AOMI 不会从您的销售额中抽取佣金。",
+            "支付服务商（电子钱包、刷卡机、支付网关）会根据其自身条款收取手续费。"
+          ]
+        },
+        {
+          "h": "您作为商家的责任",
+          "p": [
+            "您的菜单、价格、过敏原资讯、食品安全以及对顾客的服务。",
+            "收取正确的税费（例如 SST 和服务费），在需要时开具收据和电子发票 (LHDN MyInvois)，并自行保存记录。",
+            "确认款项确实已收到。AOMI 记录您员工选择的付款方式；对于自取订单，请在接受订单前核对每张付款截图。",
+            "您的顾客和会员资料：告知他们您如何使用这些资料，发送优惠信息前征得同意，遵守 PDPA，并只以他们同意的方式联系会员。"
+          ]
+        },
+        {
+          "h": "可接受的使用",
+          "p": [
+            "不得利用 AOMI 违反法律，或上传误导性、冒犯性或您无权使用的内容。",
+            "不得尝试访问其他商家的资料、使服务超载或攻击服务、复制或逆向工程服务，或在未经我们书面同意的情况下转售服务。",
+            "如账户违反本条款或危及服务或他人，我们可能会暂停该账户。除非法律或安全原因不允许，我们会告知原因。"
+          ]
+        },
+        {
+          "h": "您的内容和资料",
+          "p": [
+            "您拥有您的菜单、照片、销售记录和顾客资料。",
+            "您允许 AOMI 仅为运行、支持和改进服务而保存和使用这些内容。",
+            "您可以导出报表。关闭账户后，我们会按照隐私政策所述删除您的资料。"
+          ]
+        },
+        {
+          "h": "服务可用性和离线使用",
+          "p": [
+            "我们努力让 AOMI 随时运行，但无法保证服务永不中断。",
+            "收银和厨房屏幕在没有网络时可继续工作，稍后同步。请准备备用的接单和收款方式。",
+            "我们可能会更改或改进功能。移除重要功能前，我们会提前通知您。"
+          ]
+        },
+        {
+          "h": "责任",
+          "p": [
+            "在法律允许的范围内，AOMI 按“现状”提供。",
+            "AOMI 不对间接损失负责，例如利润损失、资料丢失或营业中断。",
+            "我们对任何索赔的总责任，以索赔前 12 个月内您支付给 AOMI 的金额为上限。",
+            "本条款不排除根据马来西亚法律不能排除的权利或责任。"
+          ]
+        },
+        {
+          "h": "终止协议",
+          "p": [
+            "您可以随时停止使用 AOMI 并关闭账户。",
+            "如有严重或多次违反本条款的情况，我们可能在通知后关闭账户。"
+          ]
+        },
+        {
+          "h": "变更、适用法律和联系方式",
+          "p": [
+            "变更会公布在本页，并更新上方的日期。如有重要变更，我们会至少提前 30 天通过应用内通知或电邮告知店主。变更后继续使用 AOMI 即表示您接受变更。",
+            "本条款受马来西亚法律管辖，任何争议由马来西亚法院处理。",
+            "{company}，{regNo}，{address}。电邮：{email}。",
+            "本条款提供英文、马来文和中文版本。如各版本有出入，以英文版本为准。"
+          ]
+        }
+      ]
+    }
+  },
+  "planLock": {
+    "title": "这个分店的方案不包含「{name}」",
+    "addonOrPro": "可单独加购 {price}/月，或用 All-in Pro（{pro}/月）获得全部功能。",
+    "proOnly": "这是 All-in Pro 方案（{pro}/月）的一部分。",
+    "trial": "免费试用 {days} 天。请联系 AOMI 开启。"
+  },
+  "adminMfa": {
+    "setupTitle": "设置两步登录",
+    "verifyTitle": "输入 6 位数验证码",
+    "signedInAs": "AOMI Crew ·",
+    "otherAccount": "登出并使用其他账号",
+    "step1": "在手机安装验证器应用：Google Authenticator 或 Microsoft Authenticator（免费）。",
+    "step2": "在应用里点 +，选择扫描二维码，扫描下面的二维码。",
+    "step3": "输入应用显示的 6 位数验证码，开启两步登录。",
+    "verifyHint": "打开验证器应用，输入 AOMI 的 6 位数验证码。",
+    "qrAlt": "验证器应用的二维码",
+    "cantScan": "无法扫描？在应用里输入这个密钥：",
+    "code": "6 位数验证码",
+    "turnOn": "开启并继续",
+    "continue": "继续",
+    "checking": "检查中…",
+    "lostPhone": "手机丢了？请创始人重置你的两步登录。",
+    "errors": {
+      "notReady": "这个项目还没开启两步登录。在 Supabase：Authentication → Multi-Factor → 开启 Authenticator app (TOTP)，然后刷新。",
+      "noFactor": "这个登录没有验证器，请刷新页面设置。",
+      "sixDigits": "请输入应用里的 6 位数字。",
+      "wrongCode": "验证码不正确。验证码每 30 秒更换一次，请输入当前的验证码，并确认手机时间是自动设置的。"
+    }
+  },
+  "today": {
+    "title": "今日销售",
+    "updated": "更新于 {time} · 每分钟刷新",
+    "back": "全部商家",
+    "none": "没有可显示的分店。只有店主和经理能看到销售。",
+    "allOutlets": "今天全部分店",
+    "sendWhatsapp": "发送到 WhatsApp",
+    "reports": "报表",
+    "noCompare": "上周同一时间没有销售",
+    "up": "▲ 比上周 +{pct}%",
+    "down": "▼ 比上周 -{pct}%",
+    "receipts": "张账单",
+    "average": "平均账单",
+    "openTables": "未结桌",
+    "openAmount": "未结桌尚未付款：{amount}",
+    "top": "热卖：",
+    "methods": "付款方式：",
+    "tip": "提示：把这个页面添加到手机主屏幕，一键查看销售。",
+    "wa": {
+      "head": "📊 {name} · {day} {time}",
+      "sales": "💰 销售：{amount}（{n} 张账单）",
+      "change": "📈 {text}",
+      "top": "⭐ 热卖：{items}",
+      "methods": "💳 {list}",
+      "open": "🍽 未结桌：{n}（{amount} 尚未付款）",
+      "foot": "由 AOMI 发送"
+    },
+    "lastWeek": "上周同一时间：{amount}"
+  },
+  "queue": {
+    "preparing": "制作中",
+    "ready": "已完成，请取餐",
+    "tapForSound": "点一下屏幕开启声音",
+    "removed": "这个屏幕已被移除，请在「厨房」页面重新配对。",
+    "footer": "你的订单号码在收据和手机上。"
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "团队后台 · 非店家使用",
+    "staffOnly": "仅限 AOMI 团队。店家请在 AOMI 网站登录。",
+    "login": {
+      "title": "AOMI Crew 登录",
+      "login": "Crew ID",
+      "loginPh": "例如：ali（创始人可用邮箱）",
+      "password": "密码",
+      "submit": "登录",
+      "checking": "检查中…",
+      "forgot": "忘记密码？请创始人帮你重置。",
+      "notCrewSignedIn": "你目前在 AOMI 登录的是 {email}，这不是 crew 账号。请在下面用你的 Crew ID 登录。",
+      "errors": {
+        "invalid": "请输入 Crew ID（3–30 个字母或数字）和密码。",
+        "wrong": "Crew ID 或密码错误。",
+        "locked": "密码错误太多次，这个 Crew ID 被锁定 15 分钟。忘记密码请找创始人。",
+        "disabled": "这个 crew 账号已停用，请找创始人。",
+        "notCrew": "这个账号不属于 AOMI crew。",
+        "failed": "登录失败，请再试一次。"
+      }
+    },
+    "password": {
+      "title": "欢迎，{name}！请设置你自己的密码",
+      "hint": "你用了创始人给的临时密码登录。请设置只有你知道的新密码（至少 10 个字符）。",
+      "new": "新密码",
+      "again": "再输入一次",
+      "save": "保存并继续",
+      "saving": "保存中…",
+      "errors": {
+        "short": "至少需要 10 个字符。",
+        "mismatch": "两次输入的密码不一样。",
+        "failed": "保存失败，请再试一次。"
+      }
+    }
+  },
+  "feedback": {
+    "rateLabel": "你的评分",
+    "stars": "{n} 星",
+    "question": "这次用餐体验如何？",
+    "tapStar": "点星星评分",
+    "thanksHappy": "谢谢！很高兴你喜欢。",
+    "googleAsk": "如果你愿意在 Google 分享，我们会非常感激，这能帮助更多人找到我们。",
+    "googleButton": "在 Google 给我们评价",
+    "googleSmall": "或在 Google 评价",
+    "commentOptional": "想对我们说些什么吗？（可选）",
+    "send": "发送",
+    "sentHappy": "谢谢，已收到你的留言！",
+    "sorry": "很抱歉这次体验不好。",
+    "whatWrong": "哪里做得不好？只有店主会看到。",
+    "contact": "你的电话或邮箱（可选，需要回复时）",
+    "contactPh": "例如：012-345 6789",
+    "sendPrivate": "发送给店主",
+    "privateNote": "私密：这会发给店主，不会发到 Google。",
+    "sentUnhappy": "谢谢你告诉我们，店主会看到。",
+    "backToMenu": "返回菜单",
+    "errors": {
+      "invalid": "出了点问题，请再试一次。",
+      "off": "现在不提供反馈。",
+      "tooMany": "目前留言太多，请几分钟后再试。",
+      "failed": "发送失败，请检查网络再试。"
+    }
+  },
+  "voice": {
+    "title": "告诉 AOMI",
+    "hint": "你喜欢什么？缺少什么或哪里让你困惑？AOMI 团队会看每一条留言。",
+    "rate": "你给 AOMI 的评分",
+    "stars": "{n} 星",
+    "placeholder": "例如：收银很好用，但我找不到…",
+    "send": "发送给 AOMI",
+    "thanks": "谢谢！AOMI 团队会看到。",
+    "failed": "发送失败，请再试一次。"
+  },
+  "portal": {
+    "name": "后台",
+    "lead": "在这里设置店铺怎么运作：功能、员工、税、付款方式和品牌。日常工作（点单、菜单、打印机）在店面屏幕进行。",
+    "menu": "后台菜单",
+    "outlet": "分店",
+    "switchOutlet": "切换分店",
+    "openCafe": "打开店面屏幕",
+    "nav": {
+      "home": "首页",
+      "today": "今日销售",
+      "account": "登录"
+    },
+    "group": {
+      "business": "店铺",
+      "features": "功能",
+      "people": "人员",
+      "brand": "外观与配套",
+      "numbers": "数据",
+      "menu": "菜单"
+    },
+    "item": {
+      "business": "店铺资料",
+      "taxes": "税与收据",
+      "payments": "付款方式",
+      "features": "功能开关",
+      "pickup": "会员自取",
+      "loyalty": "会员积分与优惠券",
+      "feedback": "顾客反馈",
+      "scanner": "手机扫描器",
+      "staff": "员工",
+      "branding": "品牌与语言",
+      "plan": "配套与附加功能",
+      "reports": "销售报表",
+      "menu": "菜单与照片",
+      "popups": "弹窗"
+    },
+    "tile": {
+      "features": "开启或关闭功能",
+      "staff": "登录、职位和 PIN",
+      "taxes": "SST、服务费、凑整",
+      "payments": "现金、电子钱包、卡",
+      "business": "名称、地址、收据",
+      "branding": "标志、颜色、语言",
+      "reports": "销售、导出、会计",
+      "plan": "你的配套和附加功能",
+      "menu": "品项、价格、照片、售罄",
+      "popups": "顾客打开菜单时的促销"
+    },
+    "cafe": {
+      "choose": "选择分店",
+      "portal": "后台"
+    },
+    "account": {
+      "title": "登录",
+      "lead": "团队如何登录。",
+      "businessLogin": "店铺登录（店面屏幕）",
+      "email": "电邮",
+      "businessLoginHint": "在店面平板和你自己的手机上用这个电邮和密码登录（每台设备一次）。",
+      "portalLogin": "后台 ID",
+      "youAre": "你以 {name} 的身份打开了后台。",
+      "portalLoginHint": "店主和经理的 ID 和 PIN 在「员工」管理。",
+      "openStaff": "打开员工",
+      "passwordTitle": "更改店铺密码",
+      "passwordLead": "已登录的设备继续可用；新设备需要新密码。",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "passwordHint": "至少 8 个字符",
+      "savePassword": "更改密码",
+      "saved": "已保存。",
+      "errors": {
+        "notAllowed": "只有店主可以更改。请用店主 ID 打开后台。",
+        "wrongPassword": "密码错误。",
+        "weakPassword": "密码至少 8 个字符（且不能与旧密码相同）。",
+        "failed": "保存失败，请再试一次。"
+      }
+    },
+    "lock": "锁定"
+  },
+  "printerLink": {
+    "title": "打印机未连接",
+    "hint": "平板与 {name} 断开了（平板休眠或数据线被拔出）。点「连接打印机」，在列表中选择它并点「连接」。",
+    "connect": "连接打印机",
+    "failed": "未连接。请确认打印机已开机、数据线已插好，然后再点「连接打印机」。",
+    "ready": "{name} 已就绪。"
+  },
+  "unlock": {
+    "portal": "后台",
+    "title": "输入你的 ID 和 PIN",
+    "lead": "店主和经理用自己的 ID 和 PIN 打开后台。",
+    "id": "你的 ID",
+    "pin": "PIN",
+    "open": "打开后台",
+    "who": "只有店主和经理可以打开后台。忘记 ID 或 PIN 请问店主。",
+    "cafeLogin": "店铺登录：",
+    "otherAccount": "用另一个账号登录",
+    "wrongLeft": "ID 或 PIN 错误，还剩 {left} 次。",
+    "demoHint": "示范店：ID demo，PIN 1234",
+    "createTitle": "创建店主 ID 和 PIN",
+    "createLead": "第一次进入 {business} 的后台。请设置店主 ID 和 PIN，之后在这台设备或你自己的手机上用它们打开后台。",
+    "yourName": "你的名字",
+    "ownerId": "店主 ID",
+    "ownerIdPh": "例如 heiya.boss",
+    "idHint": "2–20 个字母或数字（可用 . _ -），容易记住就好。",
+    "newPin": "PIN（4–6 位数字）",
+    "pinAgain": "再输入一次 PIN",
+    "pinHint": "不要告诉员工。你的 PIN 也用来在收银台批准作废。",
+    "create": "保存并打开后台",
+    "errors": {
+      "wrong": "ID 或 PIN 错误。",
+      "locked": "PIN 错误太多次，请 10 分钟后再试。",
+      "noAccess": "这个 ID 不能打开后台，只有店主和经理可以。",
+      "login": "请先用店铺电邮登录。",
+      "mismatch": "两次输入的 PIN 不一样。",
+      "codeFormat": "请用 2–20 个字母或数字（可用 . _ -）。",
+      "codeTaken": "团队里已有人使用这个 ID。",
+      "pinFormat": "请用 4 到 6 位数字。",
+      "pinTaken": "团队里已有人使用这个 PIN，请换一个。",
+      "failed": "保存失败，请再试一次。"
+    }
+  },
+  "tableQr": {
+    "button": "打印二维码",
+    "title": "打印 {table} 的二维码",
+    "howLong": "这个二维码有效多久？",
+    "d": {
+      "h1": "1 小时",
+      "h2": "2 小时",
+      "h3": "3 小时",
+      "day": "1 天",
+      "paid": "直到付款",
+      "perm": "永久"
+    },
+    "dh": {
+      "h1": "快速喝饮料",
+      "h2": "一般用餐",
+      "h3": "长时间或团体",
+      "day": "24 小时",
+      "paid": "账单付款后失效（最多 12 小时）",
+      "perm": "桌子的固定二维码"
+    },
+    "format": "打印在",
+    "f": {
+      "slip": "收据打印机",
+      "card": "卡片（A4 / 任何打印机）"
+    },
+    "noPrinter": "这台平板没有收据打印机，将打印成卡片。请到 设置 → 打印机 设置。",
+    "wifi": "添加 Wi-Fi 资料（可选）",
+    "wifiName": "Wi-Fi 名称",
+    "wifiPass": "Wi-Fi 密码",
+    "wifiHint": "打印在二维码下方。只保存在这台平板。",
+    "password": "密码",
+    "print": "打印",
+    "close": "关闭",
+    "endNow": "立即结束限时二维码",
+    "ended": "限时二维码已结束，这桌的旧打印不能再点单。",
+    "activeNow": "这桌的限时二维码有效至 {time}。打印新的会结束它。",
+    "scan": "Scan to order · Imbas untuk pesan · 扫码点餐",
+    "validUntil": "有效至 {time}",
+    "validPaid": "有效至付款（最迟 {time}）",
+    "printedTimed": "已打印，这个二维码有效至 {time}。",
+    "printedPerm": "已打印桌子的永久二维码。",
+    "slipFailed": "收据打印机打印失败。请检查打印机，或选择卡片。",
+    "popupBlocked": "浏览器阻止了打印窗口。请允许 AOMI 的弹出窗口后再试。",
+    "badge": "限时二维码至 {time}",
+    "permTitle": "桌子永久二维码",
+    "permOn": "开启：每桌的固定二维码可以点单。想让二维码过期时，打印限时二维码。",
+    "permOff": "关闭：只有新打印的限时二维码可以点单。旧的或被拍照的二维码会显示“请向员工索取新二维码”。",
+    "permOnSaved": "永久二维码已开启。",
+    "permOffSaved": "永久二维码已关闭。请为每桌客人打印限时二维码。",
+    "permOffBadge": "固定二维码已关闭 · 请打印限时二维码",
+    "errors": {
+      "notAllowed": "这个登录不能打印二维码。",
+      "invalid": "这张桌子有问题，请刷新后再试。",
+      "saveFailed": "无法创建二维码，请再试一次。"
+    }
+  },
+  "kiosk": {
+    "tapToOrder": "点击点餐",
+    "payAtCounter": "在这里点餐，到柜台付款",
+    "language": "语言",
+    "whereEat": "在哪里用餐？",
+    "dineIn": "堂食",
+    "takeaway": "外带",
+    "cancel": "返回",
+    "startOver": "重新开始",
+    "review": "查看订单（{count}）",
+    "yourOrder": "你的订单",
+    "total": "总计",
+    "yourName": "你的名字（可选）",
+    "namePh": "方便我们叫你",
+    "nameHint": "餐点好了我们会叫这个名字和号码。",
+    "addMore": "继续点",
+    "placeOrder": "下单",
+    "sending": "发送中…",
+    "thanks": "谢谢！",
+    "yourNumber": "你的号码",
+    "goPay": "请到柜台付款。",
+    "watchScreen": "请留意屏幕上的号码。此页面会自动重新开始。",
+    "newOrder": "新订单",
+    "errors": {
+      "soldOut": "抱歉，{name} 刚刚售罄，已从订单中移除。",
+      "changed": "{name} 有变动，请再检查订单。",
+      "tooMany": "现在订单很多，请到柜台询问。",
+      "notFound": "这台自助机已关闭，请到柜台点餐。",
+      "invalid": "出了点问题，请再试一次。",
+      "failed": "订单发送失败，请再试或到柜台点餐。"
+    }
+  },
+  "daily": {
+    "closeTitle": "关柜台",
+    "closeLead": "{date} 日结。我们会检查账单、点算现金并显示今日报表。",
+    "unpaid": "还有 {count} 桌未付款",
+    "unpaidHint": "这些账单会留到明天。可以照样关柜台，或先返回收款。",
+    "allPaid": "所有账单都已付款。",
+    "stepCount": "点算钱箱现金",
+    "stepReport": "查看今日日报表",
+    "stepPrint": "选择是否打印（之后也可在报表打印）",
+    "nextCount": "下一步：点算现金",
+    "closeAnyway": "照样关柜台",
+    "closeNow": "关柜台",
+    "countTitle": "点算钱箱现金",
+    "countHint": "点算钱箱里的纸币和硬币（或直接输入总额）。",
+    "note": "备注（可选）",
+    "notePh": "例如：用了 RM 2 硬币找零",
+    "title": "日报表 · {date}",
+    "closed": "柜台已关闭。这是今日报表。",
+    "askPrint": "要打印日报表吗？",
+    "print": "打印",
+    "noPrint": "不用了",
+    "done": "完成",
+    "laterInReports": "之后可在 报表 → 日报表 打印。",
+    "printed": "已发送到打印机。",
+    "close": "关闭",
+    "cashExact": "钱箱：刚好 ✓",
+    "cashOver": "钱箱：多出 {amount}",
+    "cashShort": "钱箱：短少 {amount}",
+    "reportsTitle": "日报表（日结）",
+    "reportsHint": "查看或打印任何一天的报表：销售、付款方式、税、作废、热销品和现金点算。",
+    "pickDay": "日期",
+    "today": "今天",
+    "viewPrint": "查看并打印",
+    "p": {
+      "title": "日报表",
+      "date": "日期",
+      "printedAt": "打印时间",
+      "sales": "总销售",
+      "receipts": "收据",
+      "orders": "订单",
+      "average": "平均账单",
+      "subtotal": "小计",
+      "discount": "折扣",
+      "service": "服务费",
+      "sst": "SST",
+      "rounding": "凑整",
+      "byMethod": "按付款方式",
+      "bestSellers": "热销品",
+      "voids": "作废收据",
+      "receiptRange": "收据",
+      "cash": "钱箱",
+      "openingCash": "开班现金",
+      "cashSales": "现金销售",
+      "cashIn": "现金存入",
+      "cashOut": "现金取出",
+      "expected": "应有",
+      "counted": "点算",
+      "over": "多出",
+      "short": "短少",
+      "exact": "刚好",
+      "noSales": "今天没有销售",
+      "shifts": "班次"
+    }
+  },
+  "counter": {
+    "title": "柜台",
+    "pin": "你的 PIN",
+    "pinHint": "输入你自己的员工 PIN — 系统会记录是谁操作。",
+    "pinWrong": "PIN 错误，请再试。",
+    "pinLocked": "错误 PIN 次数过多。请等 10 分钟（多次错误后需等到明天），或请老板或经理用自己的账号批准。",
+    "remarkNeeded": "请填写备注。",
+    "cashIn": "存入现金",
+    "cashOut": "取出现金",
+    "save": "保存",
+    "savedIn": "已存入 {amount}。",
+    "savedOut": "已取出 {amount}。",
+    "amount": "金额（{symbol}）",
+    "remark": "备注（必填）",
+    "remarkInPh": "例：银行换零钱",
+    "remarkOutPh": "例：付冰块供应商",
+    "quick": {
+      "float": "备用零钱",
+      "change": "银行换零钱",
+      "topUp": "老板补钱",
+      "supplier": "付供应商",
+      "bank": "存银行",
+      "petty": "零用金",
+      "refund": "退款给顾客"
+    },
+    "shiftIn": "上班",
+    "shiftOut": "交班",
+    "shiftedIn": "已上班，柜台交给你了。",
+    "startShift": "👋 开始我的班",
+    "endShift": "🔄 结束我的班",
+    "shiftInHint": "数一数钱箱里的钱，然后输入你的 PIN。",
+    "shiftOutHint": "交班前先数一数钱箱里的钱。",
+    "handover": "{name} 在 {time} 留下 {amount}。",
+    "handoverNoCount": "上一班在 {time} 结束，没有点钱。",
+    "handoverOver": "你点到的钱比上一班留下的多 {amount}。",
+    "handoverShort": "你点到的钱比上一班留下的少 {amount}，请和上一位员工核对。",
+    "note": "备注（可选）",
+    "onShift": "👤 {name} 从 {time} 开始值班 · 钱箱应有 {amount}",
+    "noOne": "目前没有人值班。请先上班才能使用收银。",
+    "closeCounter": "关柜台",
+    "hint": {
+      "in": "把钱放进钱箱",
+      "out": "从钱箱拿钱出来",
+      "shiftOut": "点钱并交班",
+      "shiftIn": "点钱并开始",
+      "close": "结束营业 + 日报"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "问我怎么在 AOMI 做任何事",
+    "close": "关闭",
+    "clear": "新对话",
+    "hello": "你好！我是 AOMI AI 👋 问我怎么在 AOMI 做任何事 — 我会带你去那里，或者帮你设置好。",
+    "placeholder": "输入问题…",
+    "send": "发送",
+    "thinking": "思考中…",
+    "doIt": "好，帮我做",
+    "notNow": "暂时不要",
+    "done": "完成！已保存。",
+    "skipped": "好的，没有更改。",
+    "askTeam": "问 AOMI 团队",
+    "teamSent": "已发送给 AOMI 团队，我们会回复你。",
+    "openPortal": "打开后台",
+    "disclaimer": "AOMI AI 可能会出错，保存前请检查。",
+    "left": "今天还剩 {n} 个问题",
+    "refused": "抱歉，这个我帮不上忙。你可以问 AOMI 团队。",
+    "suggest": {
+      "shift": "怎么上班和交班？",
+      "split": "怎么分单？",
+      "void": "怎么作废收据？",
+      "soldOut": "把一个品项设为售完",
+      "options": "怎么加大小杯和加料？",
+      "bulk": "用 Excel 上传菜单",
+      "qr": "顾客怎么扫 QR 点餐？",
+      "printQr": "打印 3 小时的桌子 QR",
+      "kitchen": "怎么设置厨房屏幕？",
+      "kiosk": "自助点餐机怎么用？",
+      "daily": "日报在哪里？",
+      "export": "把销售导出到 Excel",
+      "printer": "帮我连接打印机",
+      "dark": "换成暗色模式",
+      "next": "下一步应该设置什么？",
+      "staff": "怎么加员工？",
+      "sst": "怎么设置 SST 和服务费？"
+    },
+    "places": {
+      "portalMenu": "菜单（后台）",
+      "portalReports": "报表（后台）"
+    },
+    "errors": {
+      "off": "AOMI AI 还没开启。",
+      "limit": "今天的 AOMI AI 问题已用完。明天再试，或使用帮助中心。",
+      "invalid": "请输入短一点的问题。",
+      "failed": "AOMI AI 现在无法回答，请再试一次。"
+    },
+    "run": {
+      "portal": "这个设置在后台。请先用你的 ID + PIN 打开后台，再点一次“好”。",
+      "notAllowed": "你的登录不能更改这个设置。",
+      "notFound": "在你的列表里找不到这个。请检查名字再问一次。",
+      "many": "有多个品项符合，请说出完整品名。",
+      "exists": "这个付款方式已经在列表里了。",
+      "invalid": "这个数值看起来不对，请检查后再问。",
+      "failed": "无法保存，请再试一次。"
+    }
+  },
+  "popups": {
+    "title": "弹窗",
+    "intro": "顾客打开扫码菜单、自取页面或自助点餐机时会看到弹窗：一张图片、一段简短信息和一个按钮。",
+    "unlimited": "你的方案：弹窗不限数量。",
+    "limit": "已开启 {on} / {n} 个弹窗（免费方案）。",
+    "limitReached": "你已开启 {n} 个弹窗。请先保存为关闭，或先关掉另一个。",
+    "emptyTitle": "还没有弹窗",
+    "emptyBody": "顾客一打开菜单，就告诉他们新饮品、欢乐时光或假期休息。",
+    "new": "新增弹窗",
+    "chooseTitle": "从这里开始",
+    "blank": "空白",
+    "blankHint": "自己写。",
+    "cancel": "取消",
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteSure": "确定删除",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "switch": "显示“{name}”",
+    "saved": "已保存。",
+    "save": "保存",
+    "saving": "保存中…",
+    "saveOn": "保存并开启",
+    "saveOff": "保存，先不开启",
+    "status": {
+      "off": "已关闭",
+      "ended": "已结束",
+      "showing": "正在显示",
+      "waiting": "已开启 · 等待时间到"
+    },
+    "places": {
+      "table": "餐桌二维码",
+      "pickup": "自取",
+      "kiosk": "自助点餐机"
+    },
+    "frequency": {
+      "visit": "每次打开",
+      "day": "每天一次",
+      "once": "只显示一次"
+    },
+    "frequencyHint": {
+      "visit": "每次打开菜单都会显示。",
+      "day": "每部手机每天最多一次。",
+      "once": "每部手机一次（你编辑后会再显示）。"
+    },
+    "kioskNote": "在自助点餐机上，每位新顾客都会看到。",
+    "picture": "图片",
+    "pictureHint": "可不加。正方形或竖直的照片最好看。",
+    "addPicture": "加入图片",
+    "changePicture": "更换图片",
+    "removePicture": "移除",
+    "uploading": "上传中…",
+    "words": "文字",
+    "wordsLang": "语言",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "留空则显示英文。",
+    "titleLabel": "标题",
+    "titlePlaceholder": "例如：新品：抹茶拿铁",
+    "bodyLabel": "信息",
+    "buttonTitle": "按钮",
+    "actions": {
+      "close": "仅关闭",
+      "item": "点某个菜品",
+      "category": "打开分类",
+      "link": "打开链接"
+    },
+    "whichItem": "菜品",
+    "itemHint": "顾客点按钮后可直接加入订单。",
+    "whichCategory": "分类",
+    "linkLabel": "网页链接",
+    "buttonText": "按钮文字（{lang}）",
+    "whereTitle": "在哪里",
+    "howOften": "多久一次",
+    "whenTitle": "什么时候",
+    "startsOn": "开始日期",
+    "endsOn": "结束日期",
+    "datesHint": "日期留空，就会一直显示到你关掉为止。",
+    "days": "星期",
+    "day": {
+      "sun": "日",
+      "mon": "一",
+      "tue": "二",
+      "wed": "三",
+      "thu": "四",
+      "fri": "五",
+      "sat": "六"
+    },
+    "allDay": "全天",
+    "from": "从",
+    "to": "到",
+    "preview": "预览",
+    "previewTitle": "你的标题",
+    "previewHint": "顾客看到的就是这样。按钮写着“{button}”。",
+    "errors": {
+      "notAllowed": "请用你的 ID 和 PIN 打开后台，才能修改弹窗。",
+      "invalid": "请检查弹窗内容后再试。",
+      "plan": "你的方案同时只能开启 {n} 个弹窗。请先关掉一个，或升级到 All-in Pro。",
+      "link": "请输入网页链接，例如 instagram.com/yourcafe",
+      "failed": "保存失败，请再试一次。",
+      "title": "请填写英文标题。",
+      "upload": "图片上传失败，请再试一次。",
+      "read": "这个文件不是可读取的图片。"
+    },
+    "customer": {
+      "close": "关闭",
+      "button": {
+        "close": "好的",
+        "item": "立即下单",
+        "category": "查看菜单",
+        "link": "打开"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "新品",
+        "hint": "展示新饮品或新菜，附“立即下单”按钮。",
+        "title": "菜单新品上市！",
+        "body": "今天就来试试。点下面按钮加入你的订单。"
+      },
+      "happyHour": {
+        "name": "欢乐时光",
+        "hint": "告诉顾客某个分类正在促销。",
+        "title": "欢乐时光进行中！",
+        "body": "指定饮品现在正在促销。"
+      },
+      "closed": {
+        "name": "休息 / 通知",
+        "hint": "公共假期休息、厨房提早关闭或售完通知。",
+        "title": "通知",
+        "body": "我们公共假期休息，下次见！"
+      },
+      "festive": {
+        "name": "节日祝福",
+        "hint": "开斋节、农历新年、屠妖节、圣诞节…",
+        "title": "节日快乐！",
+        "body": "感谢一直以来的支持，祝你和家人快乐健康。"
+      },
+      "follow": {
+        "name": "关注我们",
+        "hint": "带顾客到你的 Instagram、TikTok 或 Facebook。",
+        "title": "关注我们",
+        "body": "第一时间看到我们的新饮品和促销。"
+      }
     }
   }
 }

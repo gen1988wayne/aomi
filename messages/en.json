@@ -9,7 +9,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "helpCentre": "Help",
-    "demoBanner": "Demo cafe: shared and reset every day. Sample members use PIN {pin}.",
+    "demoBanner": "Demo cafe: shared and reset every day. Sample members, manager PIN and Backend Portal (ID demo) all use PIN {pin}.",
     "demoSignup": "Create your own free cafe →"
   },
   "home": {
@@ -22,22 +22,29 @@
     "shopSub": "AOMI Shop, coming later",
     "getStarted": "Get started free",
     "haveAccount": "Already using AOMI?",
-    "signIn": "Sign in",
-    "tryDemo": "Try the demo"
+    "signIn": "Log in",
+    "tryDemo": "Try the demo",
+    "portal": "Backend Portal"
   },
   "landing": {
+    "meta": {
+      "title": "AOMI Eats · Free QR ordering and POS for cafes",
+      "description": "Customers order from their table with a QR code, the kitchen sees it at once and the cashier closes the bill. Free forever for up to {tables} tables, 0% commission. English, Bahasa Melayu and 中文."
+    },
     "nav": {
       "why": "Why AOMI",
       "features": "Features",
       "howItWorks": "How it works",
       "pricing": "Pricing",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "ai": "AOMI AI"
     },
     "badge": "Made in Malaysia · 0% commission",
     "trust": {
       "free": "Free forever plan",
       "noCard": "No credit card needed",
-      "langs": "English, Bahasa Melayu, 中文"
+      "langs": "English, Bahasa Melayu, 中文",
+      "noAds": "No ads, ever"
     },
     "mock": {
       "table": "Table 5",
@@ -48,6 +55,10 @@
       "order": "Place order",
       "kitchen": "Kitchen",
       "new": "New order"
+    },
+    "ads": {
+      "title": "No ads. Ever.",
+      "body": "Your QR menu shows only your food, your brand and your own promotions. AOMI never shows ads to you or your customers, and never sells their data."
     },
     "why": {
       "title": "Why cafes choose AOMI",
@@ -84,6 +95,22 @@
         "title": "Cashier closes the bill",
         "body": "Every order lands on the table's bill. Take payment and print the receipt."
       }
+    },
+    "ai": {
+      "badge": "New",
+      "title": "Meet AOMI AI, your setup helper",
+      "lead": "Ask anything about running your cafe in AOMI, in English, Bahasa Melayu or 中文. It answers in your language and can do the change for you.",
+      "p1": "Shows you exactly where to go, with a tap to open the right screen.",
+      "p2": "Does simple jobs for you, like marking an item sold out or setting SST, only after you tap \"Yes, do it\".",
+      "p3": "Can't answer? It passes your question to the AOMI team.",
+      "note": "Free on every plan, up to {n} questions a day.",
+      "q1": "Mark Nasi Lemak as sold out",
+      "a1": "I'll mark Nasi Lemak Ayam as sold out. It disappears from the QR menu right away.",
+      "yes": "Yes, do it",
+      "no": "Not now",
+      "q2": "Macam mana nak cetak QR meja?",
+      "a2": "Buka Meja & QR, kemudian tekan Cetak kod QR.",
+      "link": "Tables & QR →"
     },
     "features": {
       "title": "Everything to run your cafe, in one app",
@@ -186,7 +213,11 @@
       "q4": "Does AOMI take a commission on orders?",
       "a4": "No, 0% commission. You only pay your payment gateway's usual fee for card and e-wallet payments.",
       "q5": "What if the internet goes down?",
-      "a5": "The cashier and kitchen screens keep working offline. Orders and payments sync automatically when the connection is back."
+      "a5": "The cashier and kitchen screens keep working offline. Orders and payments sync automatically when the connection is back.",
+      "q6": "Will my customers see ads?",
+      "a6": "No. Your QR menu, pickup page and receipts never show ads. Customers only see your menu, your brand and your own promotions, and AOMI never sells their data.",
+      "q7": "What is AOMI AI?",
+      "a7": "A help chat inside AOMI for owners and managers. Ask in English, Bahasa Melayu or Chinese; it shows you where to go and can make simple changes after you confirm. It's free on every plan, up to {n} questions a day."
     },
     "final": {
       "title": "Ready to take your first QR order?",
@@ -196,22 +227,23 @@
     "footer": {
       "tagline": "Free POS and QR table ordering for cafes and restaurants.",
       "help": "Help Centre",
-      "signIn": "Sign in",
+      "signIn": "Log in",
       "signUp": "Sign up",
-      "rights": "© {year} AOMI. Made in Malaysia."
+      "rights": "© {year} AOMI. Made in Malaysia.",
+      "portal": "Backend Portal (owners)"
     }
   },
   "auth": {
-    "signInTitle": "Sign in to AOMI",
+    "signInTitle": "Owner log in",
     "signUpTitle": "Create your AOMI account",
     "email": "Email",
     "password": "Password",
     "passwordHint": "At least 8 characters",
-    "signIn": "Sign in",
+    "signIn": "Log in",
     "signUp": "Create account",
     "noAccount": "New to AOMI?",
     "haveAccount": "Already have an account?",
-    "checkEmail": "Check your email and tap the link to confirm your account.",
+    "checkEmail": "Almost done! We emailed a link to {email}. Tap it to confirm your email, then you can log in.",
     "errors": {
       "invalid": "Wrong email or password.",
       "emailInvalid": "Please enter a valid email.",
@@ -219,8 +251,47 @@
       "generic": "Something went wrong. Please try again.",
       "notConfigured": "Sign-in is not set up on this server yet.",
       "disabled": "This login has been switched off. Please ask the owner.",
-      "tooMany": "Too many tries. Please wait 15 minutes and try again."
-    }
+      "phoneInvalid": "Please enter a valid phone number, e.g. 012-345 6789.",
+      "phoneTaken": "This phone number already has an AOMI account. Please log in.",
+      "emailTaken": "This email already has an AOMI account. Please log in.",
+      "nameRequired": "Please enter your name.",
+      "wrongPassword": "Wrong password. Please try again.",
+      "notConfirmed": "Please confirm your email first: tap the link we emailed you.",
+      "resetLink": "This reset link has expired or was already used. Ask for a new one.",
+      "confirmLink": "This confirmation link has expired or was already used. Log in to send a new one.",
+      "mismatch": "The two passwords are different.",
+      "samePassword": "Choose a password different from your old one.",
+      "tooMany": "Too many emails just now. Please wait a few minutes and try again.",
+      "tooManyTries": "Too many tries. Please wait 15 minutes and try again."
+    },
+    "portalName": "AOMI Backend Portal",
+    "name": "Your name",
+    "remembered": "You stay logged in on this device.",
+    "signedInAs": "Logged in as",
+    "cafeTitle": "Log in to your café",
+    "toPortal": "Owner? Go to the Backend Portal",
+    "toCafe": "Open the café screen instead",
+    "alreadyTitle": "You're already logged in",
+    "noCafeYet": "This account has no café yet. To open your café, log in with the account you used to set it up.",
+    "otherAccount": "Log in with another account",
+    "continueCafe": "Continue to the café screen",
+    "setUpCafe": "Set up a new café with this account",
+    "businessEmail": "Business email",
+    "portalStep": "Next you'll enter your owner or manager ID and PIN.",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Forgot your password?",
+    "forgotLead": "Type your business email. We'll email you a link to choose a new password.",
+    "sendLink": "Email me a reset link",
+    "backToLogin": "Back to log in",
+    "resetSent": "If {email} has an AOMI account, a reset link is on its way. Check your inbox (and spam). The link works once.",
+    "resetTitle": "Choose a new password",
+    "resetLead": "For {email}. Every device keeps working; new devices need the new password.",
+    "newPassword": "New password",
+    "newPasswordAgain": "Type it again",
+    "savePassword": "Save new password",
+    "resendConfirm": "Send the confirmation email again",
+    "confirmSent": "Sent again to {email}. Check your inbox (and spam).",
+    "noEmail": "Didn't get the email? Check spam, or send it again."
   },
   "onboarding": {
     "title": "Set up your business",
@@ -237,7 +308,9 @@
       "nameRequired": "Please enter your business name (up to 80 characters).",
       "outletTooLong": "Outlet name can be up to 80 characters.",
       "tooMany": "You've created many businesses today. Please try again tomorrow, or contact AOMI support."
-    }
+    },
+    "styleQuestion": "How do you serve customers?",
+    "styleLater": "You can change this any time in Settings → Features."
   },
   "dashboard": {
     "title": "Your businesses",
@@ -253,7 +326,28 @@
       "printer": "Connect printer and cash drawer",
       "kitchen": "Pair the kitchen screen"
     },
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "today": "Today's sales",
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}",
+    "lead": "Choose an outlet below. To take orders and payments, tap Open cashier.",
+    "todayLine": "Today: {amount} · {bills, plural, one {# bill} other {# bills}}",
+    "openLine": "{n, plural, one {# table open} other {# tables open}}",
+    "openCashier": "Open cashier",
+    "openScreen": "Open {screen}",
+    "tileHint": {
+      "cashier": "Take orders and payments",
+      "menu": "Items, prices and photos",
+      "tables": "Print table QR codes",
+      "kitchen": "Kitchen and bar screens",
+      "members": "Points, vouchers, birthdays",
+      "reports": "Sales and exports",
+      "settings": "Printer, taxes, branding"
+    },
+    "helpTitle": "New to AOMI?",
+    "helpText": "Short how-to guides for every screen. Tap the ? button on any screen to open its guide.",
+    "startGuide": "Getting started"
   },
   "roles": {
     "owner": "Owner",
@@ -278,7 +372,11 @@
       "members": "Members"
     },
     "comingSoonTitle": "Coming soon",
-    "comingSoonBody": "This screen is being built next. Set up your menu in the meantime."
+    "comingSoonBody": "This screen is being built next. Set up your menu in the meantime.",
+    "today": "Today's sales",
+    "todayTitle": "Today's sales on your phone",
+    "portal": "Backend Portal",
+    "portalTitle": "Owner settings: staff, taxes, features"
   },
   "help": {
     "centreTitle": "Help Centre",
@@ -376,13 +474,13 @@
         "s4": "All removals, cancellations and voids are listed under the tables, with their reasons."
       },
       "shift": {
-        "title": "Open and close a shift",
-        "summary": "Opening cash, cash in and out, and the end-of-day count.",
-        "s1": "Start of the day: tap Open shift and count the cash in the drawer (note by note, or type the total).",
-        "s2": "Money added or taken out during the day (change from the bank, paying a supplier): tap Shift → Cash in or Cash out, with a reason.",
-        "s3": "End of the day: tap Shift → Close shift and count the drawer again.",
-        "s4": "AOMI shows what should be in the drawer and whether you're over or short. Add a note if needed.",
-        "s5": "Print the shift report. Past reports are in Reports → Past shifts."
+        "title": "Shifts and the Counter",
+        "summary": "Shift in, cash in/out, shift out and close counter — each with your own PIN.",
+        "s1": "Start of a shift: the cashier shows “Start your shift”. Tap Shift in, count the cash in the drawer and key in your own PIN.",
+        "s2": "Money added or taken out (change from the bank, paying a supplier): tap 🧾 Counter → Cash in or Cash out, type the amount, a remark and your PIN.",
+        "s3": "Handing over to another staff: 🧾 Counter → Shift out, count the drawer and key in your PIN. The next person then shifts in with their own PIN and count.",
+        "s4": "AOMI shows what should be in the drawer and whether you're over or short, and warns the next person if their count is different.",
+        "s5": "End of the day: 🧾 Counter → Close counter. It counts the drawer, then shows the daily report with every shift and who worked it."
       },
       "customer-qr": {
         "title": "What customers see on the QR page",
@@ -436,12 +534,12 @@
         "s4": "Add your own methods (e.g. ShopeePay, Boost, Bank transfer). You can delete the ones you added."
       },
       "staff": {
-        "title": "Staff logins and Manager PIN",
-        "summary": "Give each staff member their own login.",
-        "s1": "Settings → Staff (owners only): tap + Add staff, type their name, email and a password, and choose a role.",
-        "s2": "Roles: Manager (everything except staff), Cashier, Waiter and Kitchen.",
-        "s3": "Settings → Manager PIN: owners and managers each set a 4–6 digit PIN. Cashiers need it to remove items, cancel orders and void.",
-        "s4": "Someone leaves? Tap Remove. Their login stops working; their past sales stay in your reports."
+        "title": "Logins, staff IDs and PINs",
+        "summary": "Business email on the café screen; ID + PIN for the Backend Portal.",
+        "s1": "The café tablet logs in once with your business email and password. The café screen opens straight away.",
+        "s2": "Tap Backend Portal. The first time, create your Owner ID and PIN. On your own phone: log in with the business email once, then your ID + PIN.",
+        "s3": "Backend Portal → Staff: add each person with a name, Staff ID, role and PIN. Managers can open the Backend Portal (not Staff or Plan) and their PIN approves voids.",
+        "s4": "Someone leaves? Remove them in Staff. Their ID and PIN stop working; their past sales stay in your reports."
       },
       "features": {
         "title": "Turn features on or off",
@@ -459,11 +557,11 @@
         "s4": "Settings → Display: choose Day (white) or Dark mode. Kitchen screens always stay dark."
       },
       "settings": {
-        "title": "Settings overview",
-        "summary": "Business details, receipts, taxes and more.",
-        "s1": "Business: company name, registration no., address, phone and receipt footer.",
-        "s2": "Taxes and Payments: SST, service charge, rounding and payment methods.",
-        "s3": "Also: Features, Staff, Manager PIN, Branding, Display, Plan & add-ons and Printer. Tap ? on any section for help with it."
+        "title": "Backend Portal and café settings",
+        "summary": "Owner settings live in the Backend Portal; the café screen keeps daily ones.",
+        "s1": "Backend Portal (ID + PIN): business details, taxes, payment methods, menu & photos, features, staff, branding, plan and reports.",
+        "s2": "Café screen → Settings: printer and Day/Dark display.",
+        "s3": "Tap ? on any section for help with it."
       },
       "members": {
         "title": "Members, points and vouchers",
@@ -498,6 +596,39 @@
         "s2": "Members tab → 🎂 Birthdays shows members with a birthday this month (and next month, to plan ahead).",
         "s3": "Tap WhatsApp: a chat opens with the greeting ready; just press send. The member gets the birthday voucher and is marked as greeted.",
         "s4": "Tap Edit message to write your own greeting; the preview shows how it looks. Only members who agreed to messages get a WhatsApp button."
+      },
+      "queue-display": {
+        "title": "Queue number display (TV)",
+        "summary": "Show order numbers on a TV at the counter: preparing and ready to collect, with a chime.",
+        "s1": "Kitchen tab → Queue number display: type a name (e.g. Counter TV), choose which orders to show, and tap Add display.",
+        "s2": "On the TV or tablet, open the display's link in the browser (or scan its QR code) and set it to full screen. Tap the screen once to turn on the sound.",
+        "s3": "When the kitchen taps Ready, the order number moves to \"Ready, please collect\" in big green numbers and a chime rings. The number is on the customer's receipt and phone.",
+        "s4": "When the customer collects, tap Served on the kitchen screen and the number leaves the TV. Ready numbers also leave by themselves after 30 minutes."
+      },
+      "feedback": {
+        "title": "Feedback and Google reviews",
+        "summary": "Customers rate their visit after paying. Happy ones are invited to Google, unhappy ones tell you privately.",
+        "s1": "Settings → Feedback: switch on \"Ask for feedback\" and paste your Google review link (Google Business Profile → Ask for reviews → Copy link).",
+        "s2": "After a table's bill is paid, the customer's phone shows \"How was everything?\" with 5 stars. Takeaway customers can scan the counter feedback QR.",
+        "s3": "4–5 stars: a big \"Review us on Google\" button. 1–3 stars: a private message to you first (Google is still offered, as Google requires).",
+        "s4": "1–2 stars ring an alert on the cashier with the table and comment, so staff can make it right. Reports shows the average, star counts and every comment."
+      },
+      "menu-times": {
+        "title": "Menu hours and happy hour",
+        "summary": "Show breakfast only in the morning, and drop prices automatically during happy hour.",
+        "s1": "Menu tab → Menu hours: tap Change next to a category, switch on \"Only at certain times\", pick the days and hours, and Save.",
+        "s2": "Outside those hours the category disappears from the QR menu and self pickup. The cashier sees it greyed out as \"Not now\" but can still sell it.",
+        "s3": "Menu tab → Happy hour & promotions → Add promotion: a name, % off, which categories (none = everything), days and hours.",
+        "s4": "During the promotion, prices drop by themselves on the QR menu, cashier, self pickup and receipts. Customers see the old price crossed out and a banner with the end time."
+      },
+      "popups": {
+        "title": "Pop-ups for customers",
+        "summary": "Show a promotion, a new item or a notice the moment customers open your menu.",
+        "s1": "Backend Portal → Pop-ups → + New pop-up. Pick a template (New item, Happy hour, Closed today, Festive, Follow us) or start blank.",
+        "s2": "Add a picture and the words. Fill in English; add Malay and 中文 if you like (empty languages show the English).",
+        "s3": "Choose the button: just close, open a menu item (customers can order it at once), open a category, or open a web link.",
+        "s4": "Choose where it shows (table QR, self pickup, kiosk), how often (every visit, once a day, only once) and when (dates, days and hours).",
+        "s5": "Save and switch on. Use the switch to turn it off any time. Free plan: 1 pop-up on at a time; All-in Pro: unlimited."
       }
     }
   },
@@ -613,7 +744,48 @@
     },
     "photo": "Photo",
     "removePhoto": "Remove photo",
-    "uploading": "Uploading…"
+    "uploading": "Uploading…",
+    "times": {
+      "hoursTitle": "Menu hours",
+      "hoursHint": "Show a category only at certain times, e.g. Breakfast 07:00–11:00. Outside its hours it's hidden from the QR menu and self pickup; the cashier can still sell it.",
+      "noCategories": "Add categories to your menu first.",
+      "allDay": "All day, every day",
+      "change": "Change",
+      "limited": "Only at certain times",
+      "days": "Days",
+      "from": "From",
+      "to": "To",
+      "everyDay": "every day",
+      "weekdays": "Mon–Fri",
+      "weekends": "Sat–Sun",
+      "day": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      },
+      "promoTitle": "Happy hour & promotions",
+      "promoHint": "Take a % off item prices at set times, e.g. drinks 20% off on weekdays 15:00–17:00. Prices change by themselves on the QR menu, cashier and receipts.",
+      "addPromo": "Add promotion",
+      "noPromos": "No promotions yet.",
+      "allItems": "all items",
+      "active": "On",
+      "promoName": "Name",
+      "promoNamePh": "e.g. Happy hour",
+      "percent": "% off",
+      "which": "Which categories",
+      "noneMeansAll": "None picked = every item.",
+      "promoRule": "The discount is on the item price; add-ons keep their price. If two promotions overlap, the bigger one is used. An end time earlier than the start runs past midnight.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "saved": "Saved.",
+      "deleted": "Deleted.",
+      "failed": "Couldn't save. Please try again."
+    }
   },
   "tables": {
     "title": "Tables & QR",
@@ -691,6 +863,7 @@
       "failed": "Order not sent. Please check your connection and try again.",
       "tooManyCalls": "You've called many times. Please wave to the staff.",
       "callFailed": "Couldn't reach the staff. Please check your internet and try again.",
+      "expired": "This QR code has expired. Please ask staff for a new one.",
       "busy": "Too many orders from this network. Please wait a few minutes or ask our staff."
     },
     "promotion": "Promotion {n}",
@@ -700,7 +873,16 @@
     "billOnTheWay": "✓ Bill requested",
     "waiterCalled": "We've told the staff. Someone will come to your table soon.",
     "billRequested": "We've told the staff. Your bill is on the way.",
-    "memberButton": "⭐ Members"
+    "memberButton": "⭐ Members",
+    "feedbackAsk": "All paid, thank you! How was everything?",
+    "feedbackStars": "{n, plural, one {# star} other {# stars}}",
+    "feedbackLater": "Not now",
+    "promoLine": "{name}: {pct}% off until {until}",
+    "expiredTitle": "This QR code has expired",
+    "expiredBody": "Please ask our staff for a new QR code for {table}. Thank you! · {business}",
+    "permanentOffBody": "{business} uses QR codes printed for each visit. Please ask our staff for a new QR code for {table}.",
+    "qrUntil": "QR works until {time}",
+    "qrUntilPaid": "QR works until paid (latest {time})"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -762,18 +944,6 @@
       "hint": "Print each new order on a printer here in the kitchen. This tablet remembers its own printer.",
       "none": "No printer yet.",
       "forget": "Forget printer",
-      "usbTitle": "USB printer (Android tablet)",
-      "usbHint": "Plug the printer into this tablet with a USB-C (OTG) cable, then tap Connect.",
-      "connectUsb": "Connect USB printer",
-      "noUsb": "USB needs Chrome on an Android tablet. On iPad, use an Epson network printer below.",
-      "connected": "Printer connected. Switch on auto-print and tap Test print.",
-      "connectFailed": "Could not connect. Unplug and plug the cable back in, then try again.",
-      "epsonTitle": "Epson on Wi-Fi / LAN (also iPad)",
-      "epsonHint": "Type the printer's IP address (from its status sheet), Save, then tap Trust printer once and choose Advanced → Proceed.",
-      "ip": "Printer IP address",
-      "save": "Save",
-      "ipSaved": "Saved: {ip}. Tap Trust printer once, then Test print.",
-      "trust": "Trust printer",
       "auto": "Print new orders automatically",
       "autoHint": "Each order prints once, with only this screen's items. Orders already on screen are not printed.",
       "paper": "Paper",
@@ -784,6 +954,51 @@
       "problem": "Printer problem",
       "reprint": "Print again",
       "reprintMark": "REPRINT"
+    },
+    "queue": {
+      "title": "Queue number display (TV)",
+      "hint": "Show order numbers on a TV or spare tablet at the counter: \"Preparing\" and \"Ready, please collect\". A chime rings when the kitchen taps Ready. Open the link on the TV's browser (or scan the QR), then tap the screen once to turn on sound.",
+      "name": "Display name",
+      "namePh": "e.g. Counter TV",
+      "add": "Add display",
+      "showLabel": "Which orders",
+      "show": {
+        "counter": "Counter, takeaway & pickup only",
+        "all": "All orders (incl. tables)"
+      },
+      "qr": "QR code for {name}",
+      "lastSeen": "Last seen {when}",
+      "notSeen": "Not opened yet",
+      "open": "Open",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "added": "Display added. Open its link on the TV.",
+      "removed": "Display removed.",
+      "saved": "Saved.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "kiosk": {
+      "title": "Self-order kiosks",
+      "hint": "A tablet at the counter where customers order by themselves and pay at the counter. Orders get a K number (K001), show up in the cashier as a counter bill and go to the kitchen and queue screen.",
+      "how1": "Type a name (e.g. Front kiosk) and tap Add kiosk.",
+      "how2": "On the kiosk tablet, open its link or scan its QR code. Then add it to the home screen and keep it plugged in.",
+      "how3": "Customers tap their order; the cashier sees \"K012 · Ali 🥡\" and takes payment.",
+      "name": "Kiosk name",
+      "namePh": "e.g. Front kiosk",
+      "add": "Add kiosk",
+      "added": "Kiosk added. Open its link on the kiosk tablet.",
+      "open": "Open kiosk",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "removed": "Kiosk removed. Its link stops working.",
+      "lastSeen": "Last order {when}",
+      "notSeen": "Not used yet",
+      "qr": "Kiosk QR for {name}",
+      "failed": "Couldn't save. Please try again."
     }
   },
   "cashier": {
@@ -943,8 +1158,8 @@
       "qty": "Please check the quantities.",
       "pinWrong": "Wrong PIN. Please try again.",
       "pinRequired": "A manager's PIN is needed for this.",
-      "pinLocked": "Too many wrong PINs. Try again in 10 minutes.",
-      "noManagerPin": "No manager PIN is set yet. Ask the owner to set one in Settings → Manager PIN.",
+      "pinLocked": "Too many wrong PINs. Wait 10 minutes (or until tomorrow after many tries), or ask the owner or a manager to approve on their own login.",
+      "noManagerPin": "No manager PIN is set yet. The owner sets PINs in Backend Portal → Staff.",
       "shiftOpen": "A shift is already open on this outlet.",
       "shiftClosed": "This shift is already closed.",
       "amount": "Please enter a valid amount.",
@@ -1006,7 +1221,7 @@
     "paymentTitle": "Payment · {table}",
     "orderedItems": "Items ordered",
     "printerProblem": {
-      "noPrinter": "This tablet can't find the USB printer. Check the cable is plugged in and the printer is on. If it still doesn't print, go to Settings → Printer and tap Connect USB printer again.",
+      "noPrinter": "This tablet can't find the USB printer. Check the cable is plugged in and the printer is on, then tap Connect printer at the top of the cashier screen.",
       "busy": "The printer is being used by another AOMI tab or app. Close other AOMI tabs on this tablet (keep only one open) and try again.",
       "noAnswer": "The USB printer didn't answer. Check the printer is switched on, has paper and the lid is closed, then try again."
     },
@@ -1051,6 +1266,63 @@
       "back": "Back",
       "accepted": "Pickup accepted and sent to the kitchen. The receipt is in Paid today.",
       "rejected": "Pickup rejected. The customer has been told."
+    },
+    "feedback": {
+      "counter": "Counter",
+      "seen": "Seen"
+    },
+    "notNow": "Not now",
+    "tableQr": "Table QR",
+    "closeCounter": "Close counter",
+    "counterBtn": "Counter",
+    "lockTitle": "Start your shift",
+    "lockHint": "Count the money in the drawer and key in your PIN to start using the cashier. QR and kiosk orders still go to the kitchen.",
+    "lockLast": "Last shift: {name} left {amount} ({time}).",
+    "lockButton": "👋 Shift in",
+    "board": {
+      "kitchenCounts": "{new} new · {cooking} cooking · {ready} ready",
+      "kitchenIdle": "All served",
+      "filterLabel": "Show tables",
+      "filter": {
+        "all": "All",
+        "busy": "Busy",
+        "free": "Free",
+        "needs": "Needs you"
+      },
+      "tables": "Tables",
+      "counter": "Counter & takeaway",
+      "tag": {
+        "waiter": "Waiter",
+        "bill": "Bill please",
+        "ready": "Ready to serve",
+        "new": "{count} new"
+      },
+      "orders": "{count, plural, =1 {1 order} other {# orders}}",
+      "seated": "seated {time}",
+      "since": "{time}",
+      "waiting": "waiting {time}",
+      "free": "Free",
+      "freeCalling": "Calling you",
+      "empty": {
+        "all": "No tables yet. Add them in Tables & QR.",
+        "busy": "No busy tables right now.",
+        "free": "Every table is busy.",
+        "needs": "Nothing needs you right now. 👍"
+      },
+      "legend": {
+        "eating": "Eating",
+        "ready": "Food ready",
+        "bill": "Wants the bill",
+        "calling": "Calling staff",
+        "bar": "Bar = each order: red new · amber cooking · green ready"
+      },
+      "paidSummary": "{count, plural, =1 {1 receipt} other {# receipts}}",
+      "showList": "Show list",
+      "hideList": "Hide list",
+      "dur": {
+        "min": "{min} min",
+        "hours": "{h} h {m} min"
+      }
     }
   },
   "settings": {
@@ -1070,7 +1342,9 @@
       "features": "Features",
       "loyalty": "Loyalty",
       "pickup": "Self pickup",
-      "scanner": "Phone scanner"
+      "scanner": "Phone scanner",
+      "feedback": "Feedback",
+      "popups": "Pop-ups"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -1079,7 +1353,8 @@
       "failed": "Could not save. Please try again.",
       "duplicate": "Two payment methods have the same name.",
       "needCash": "Cash must stay in the list.",
-      "needQr": "Upload your payment QR first, then switch Self pickup on."
+      "needQr": "Upload your payment QR first, then switch Self pickup on.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
     },
     "business": {
       "title": "Business and receipt details",
@@ -1155,7 +1430,7 @@
       "off": "Off",
       "allInPrice": "All-in Pro Plan: everything below for {month}/month or {year}/year ({usd}/month).",
       "trial": "All-in Pro has a {proDays}-day free trial. Each single add-on has a {days}-day free trial. Cancel anytime.",
-      "soon": "Online subscription is coming soon. During the pilot, contact AOMI to turn on an add-on.",
+      "soon": "Online subscription isn't switched on yet. During the pilot, contact AOMI to turn on an add-on.",
       "addons": {
         "unlimited_tables": "Unlimited QR tables",
         "takeaway": "Takeaway / self-pickup ordering",
@@ -1165,12 +1440,48 @@
         "remove_branding": "Remove \"Powered by AOMI\"",
         "custom_domain": "Custom domain"
       },
-      "proOnly": "Included in All-in Pro only"
+      "proOnly": "Included in All-in Pro only",
+      "pilot": "Pilot: all features are on for free for now (except \"Remove Powered by AOMI\" and custom domain).",
+      "proIncludes": "Everything: unlimited QR tables, takeaway & self pickup, CRM & vouchers, unlimited history, staff management, no \"Powered by AOMI\", custom domain.",
+      "billingPeriod": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "save2": "2 months free",
+      "perMonthShort": "month",
+      "perYearShort": "year",
+      "startTrial": "Start {days}-day free trial",
+      "tryDays": "Try {days} days free",
+      "subscribe": "Subscribe",
+      "trialNote": "Free for {days} days. Add a card any time before the trial ends to keep it; cancel anytime.",
+      "addonsTitle": "Add-ons",
+      "inPro": "In All-in Pro",
+      "pilotOn": "Free in pilot",
+      "trialing": "Free trial",
+      "active": "Active",
+      "trialUntil": "Free trial until {date}",
+      "renewsOn": "Active · renews {date}",
+      "endsOn": "Active until {date} (cancelled)",
+      "byAomi": "Turned on by AOMI",
+      "manageTitle": "Billing",
+      "manageHint": "Change card, see invoices, switch monthly/yearly or cancel (Stripe's secure page).",
+      "manage": "Manage billing",
+      "stripeNote": "Payments are handled securely by Stripe. AOMI never sees your card number.",
+      "flash": {
+        "success": "Thank you! Your subscription is being set up; it shows here within a minute.",
+        "cancel": "Checkout was cancelled. Nothing was charged."
+      },
+      "errors": {
+        "notAllowed": "Open the Backend Portal with your Owner ID to manage the plan.",
+        "notReady": "Online subscription isn't switched on yet.",
+        "notSold": "This isn't sold on its own.",
+        "already": "This is already on for this outlet.",
+        "demo": "The demo café can't subscribe. Create your own free café to try it.",
+        "noCustomer": "No billing account yet: subscribe first.",
+        "failed": "Couldn't open the payment page. Please try again."
+      }
     },
     "printer": {
       "title": "Printer on this tablet",
-      "deviceHint": "Each tablet remembers its own printer. Set this up on the cashier tablet.",
-      "usingDialog": "No receipt printer set up yet. Receipts open the print dialog.",
       "forget": "Forget printer",
       "mode": {
         "dialog": "Print dialog",
@@ -1199,30 +1510,6 @@
       "useRawbt": "Use RawBT on this tablet",
       "rawbtSaved": "This tablet now prints through RawBT. Tap Test print.",
       "androidOnly": "The RawBT app is for Android tablets. Open this page in Chrome on the Android tablet.",
-      "setupTitle": "Set up a printer",
-      "howConnect": "How does your printer connect to this tablet?",
-      "flow": {
-        "usb": {
-          "name": "USB cable",
-          "where": "Android tablet · any brand",
-          "intro": "Easiest for most printers, including Xprinter, Zywell and Epson. You need Chrome on an Android tablet and a USB-C (OTG) cable or hub."
-        },
-        "epson": {
-          "name": "Epson on Wi-Fi / LAN",
-          "where": "Any tablet, also iPad",
-          "intro": "For Epson TM printers (TM-m30III, TM-T82X-II, TM-T82IV, TM-T20IV…). The printer joins your shop network, so the tablet needs no cable."
-        },
-        "rawbt": {
-          "name": "Other brand on Wi-Fi / LAN / Bluetooth",
-          "where": "Android tablet · free bridge app",
-          "intro": "For budget printers (Xprinter, Zywell, Aiyin, Caysn, Posmac…) using their network or Bluetooth port. A free app called RawBT passes receipts to the printer."
-        },
-        "builtIn": {
-          "name": "Built-in printer",
-          "where": "Sunmi, iMin · coming soon",
-          "intro": "Tablets with a printer inside (Sunmi, iMin) will work with the AOMI Android app, coming soon. Until then, connect a USB printer."
-        }
-      },
       "art": {
         "power": {
           "title": "Power on",
@@ -1295,6 +1582,26 @@
         "pdHub": {
           "title": "Keep the tablet charging",
           "text": "The tablet has one USB-C port. Use a USB-C hub with PD charging (Ugreen, Baseus, Orico…): charger into the hub's PD port, printer into its USB-A port, hub into the tablet. Plug the charger in first and check the battery shows charging."
+        },
+        "rawbtUsb": {
+          "title": "Choose your printer in RawBT",
+          "text": "Open RawBT → Settings → Connection → USB, and pick your printer. If Android asks to allow access, tick \"Always\" and OK. Tap Test in RawBT: a page should print."
+        },
+        "btPair": {
+          "title": "Pair the printer",
+          "text": "Switch the printer on. On the tablet: Settings → Bluetooth → choose the printer (PIN is often 0000 or 1234)."
+        },
+        "rawbtBt": {
+          "title": "Choose it in RawBT",
+          "text": "Open RawBT → Settings → Connection → Bluetooth, and pick your printer. Tap Test in RawBT: a page should print."
+        },
+        "pcDriver": {
+          "title": "Install the printer on the computer",
+          "text": "Connect the printer and install its driver from the maker's website, then print a Windows/Mac test page to check it works."
+        },
+        "pcDialog": {
+          "title": "Print through the print dialog",
+          "text": "Tap Use the print dialog. Each receipt opens the print dialog: choose your receipt printer, paper 80 mm, margins None. Tick \"Remember\" if your browser offers it."
         }
       },
       "recommendTitle": "Recommended printers",
@@ -1316,11 +1623,6 @@
         "mobile": "Carried by staff, outdoor events"
       },
       "kitchenNote": "Kitchen and bar printers: open the kitchen / bar screen on its tablet, tap 🖨 Printer, choose USB, Epson on LAN / Wi-Fi, or RawBT (see the table above) and switch on auto-print. Printing without any tablet (cloud printing) is coming.",
-      "group": {
-        "shopee": "Easy to buy on Shopee",
-        "pro": "Pro printers"
-      },
-      "setUpThis": "Set up",
       "findShopee": "Find on Shopee",
       "notes": {
         "cheapest": "Cheapest. Narrow 58 mm paper and no auto-cutter: fine for small stalls.",
@@ -1329,22 +1631,87 @@
         "network": "Also works on iPad over Wi-Fi / LAN."
       },
       "findHub": "Find a PD hub on Shopee",
-      "works": {
-        "title": "Which printer works with my tablet?",
-        "intro": "The cashier and the kitchen / bar screen print the same way: the tablet showing the screen sends the ticket to its printer. Set up each tablet on its own.",
-        "colHow": "Printer connects by",
-        "colAndroid": "Android tablet",
-        "colIpad": "iPad",
-        "usb": "USB cable into the tablet",
-        "epson": "Epson on LAN cable or Wi-Fi (same router)",
-        "other": "Other brands (Xprinter, Zywell…) on LAN cable or Wi-Fi",
-        "bt": "Bluetooth",
-        "yes": "✓ Yes",
-        "viaRawbt": "✓ With the free RawBT app",
-        "no": "✗ No",
-        "ipadNote": "iPad: Apple doesn't let web pages use USB or Bluetooth printers. With iPads, buy an Epson that has LAN or Wi-Fi (e.g. TM-T82X, TM-m30). An Xprinter can't print from an iPad yet (coming with cloud printing).",
-        "lanNote": "Kitchen or bar printer on a LAN cable: plug the cable into the router, not into the tablet. The kitchen tablet only needs to be on the same Wi-Fi. No cable between tablet and printer.",
-        "awakeNote": "For auto-print, keep the kitchen / bar screen open on its tablet, with the screen on and the tablet charging."
+      "wiz": {
+        "change": "Change printer",
+        "notSet": "Not set up yet: this device prints with the browser's print dialog. Answer 2–3 quick questions below.",
+        "dialogMode": "Print dialog (printer installed on this device)",
+        "back": "Back",
+        "close": "Close",
+        "thisDevice": "This device",
+        "recommended": "Recommended",
+        "next": "Next",
+        "done": "Done, all set",
+        "allSet": "🎉 All set! Receipts now print on this printer.",
+        "stepOf": "Step {n} of {total}",
+        "buyTitle": "Need a printer? See models that work",
+        "useDialog": "Use the print dialog",
+        "dialogSaved": "Done. Receipts open the print dialog; choose your printer there.",
+        "q": {
+          "device": "Which device is this?",
+          "printer": "Which printer do you have?",
+          "method": "How do you want to connect it?"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "Works with Epson printers on your shop Wi-Fi / LAN."
+          },
+          "android": {
+            "name": "Android tablet",
+            "hint": "Works with USB, Wi-Fi / LAN and Bluetooth printers."
+          },
+          "computer": {
+            "name": "Computer",
+            "hint": "Windows or Mac at the counter."
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "USB cable printer",
+            "hint": "Xprinter, Rongta, Zywell… plugged into the tablet."
+          },
+          "epson": {
+            "name": "Epson on Wi-Fi / LAN",
+            "hint": "TM-m30III, TM-T82X… plugged into your router."
+          },
+          "lanOther": {
+            "name": "Other brand on Wi-Fi / LAN",
+            "hint": "Budget printers with a LAN port, via the free RawBT app."
+          },
+          "bluetooth": {
+            "name": "Bluetooth printer",
+            "hint": "Small portable printers, via the free RawBT app."
+          },
+          "builtIn": {
+            "name": "Printer inside the tablet",
+            "hint": "Sunmi, iMin: coming soon."
+          },
+          "pcDriver": {
+            "name": "Printer installed on this computer",
+            "hint": "Any printer with its driver installed. Prints through the print dialog."
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "RawBT app",
+            "good": "Never needs reconnecting, even after the tablet sleeps.",
+            "note": "Install one free app once."
+          },
+          "usbChrome": {
+            "name": "Directly in Chrome",
+            "good": "No app needed.",
+            "note": "After the tablet sleeps, tap \"Connect printer\" on the cashier screen."
+          }
+        },
+        "ipad": {
+          "title": "iPad prints to Epson printers on your shop network",
+          "lead": "Apple doesn't let websites use USB or Bluetooth printers, so on iPad use an Epson that plugs into your router (LAN) or joins your Wi-Fi. These work:",
+          "models": "LAN / Wi-Fi · works with iPad",
+          "anyEpson": "Most Epson TM receipt printers with a LAN or Wi-Fi port work too (TM-T82IV, TM-T20IV…).",
+          "haveOne": "I have one: show me how",
+          "noEpson": "Don't have an Epson?",
+          "airprint": "You can still print receipts through the iPad's print dialog (AirPrint printers), but the cash drawer won't open by itself. For a USB printer, use an Android tablet at the counter."
+        }
       }
     },
     "pin": {
@@ -1359,13 +1726,14 @@
       "saved": "PIN saved. Don't share it with cashiers.",
       "failed": "Could not save. Please try again.",
       "set": "Set PIN",
-      "change": "Change PIN"
+      "change": "Change PIN",
+      "taken": "Someone else already uses this PIN. Choose another."
     },
     "staff": {
       "title": "Staff",
       "add": "Add staff",
       "addButton": "Add",
-      "hint": "Give each staff member their own login. Cashiers and waiters then need your Manager PIN to remove items, cancel orders or void receipts.",
+      "hint": "Give everyone an ID and PIN. Owners and managers open the Backend Portal with their ID + PIN, and their PIN approves voids at the cashier.",
       "you": "you",
       "allOutlets": "All outlets",
       "roleFor": "Role for {name}",
@@ -1384,7 +1752,7 @@
       "newPassword": "New password",
       "role": "Role",
       "outlets": "Outlets they can use",
-      "added": "{name} can now sign in.",
+      "added": "{name} added.",
       "passwordReset": "Password changed for {name}.",
       "removed": "{name} removed.",
       "resetTitle": "New password for {name}",
@@ -1393,7 +1761,7 @@
       "removeBodyLogin": "They lose access, and the login you created for them is switched off. Their past orders stay in your records.",
       "rolesTitle": "What each role can do",
       "roleInfo": {
-        "manager": "everything except staff and billing. Their PIN can approve voids.",
+        "manager": "everything in the Backend Portal except Staff and Plan. Their PIN approves voids.",
         "cashier": "takes orders and payments. Removing items, cancelling and voiding need a Manager PIN.",
         "kitchen": "sees the kitchen screen only.",
         "waiter": "takes orders at the table and switches items sold out."
@@ -1407,8 +1775,26 @@
         "emailInvalid": "Please enter an email like ali@leafylane.my.",
         "nameRequired": "Please enter a name.",
         "pickOutlet": "Choose at least one outlet.",
-        "ownAccount": "This person signs in with their own account, so only they can change its password."
-      }
+        "ownAccount": "This person signs in with their own account, so only they can change its password.",
+        "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan.",
+        "pinFormat": "Use 4 to 6 digits.",
+        "pinTaken": "Someone else already uses this PIN. Choose another.",
+        "codeFormat": "Use 2–20 letters or numbers (. _ - allowed).",
+        "codeTaken": "Someone in your team already uses this ID."
+      },
+      "pin": "PIN (4–6 digits)",
+      "pinHint": "They type this on the café tablet. Each person needs a different PIN.",
+      "pinSet": "PIN set",
+      "pinNone": "No PIN",
+      "newPin": "New PIN (4–6 digits)",
+      "staffId": "Staff ID",
+      "staffIdPh": "e.g. ali",
+      "staffIdHint": "2–20 letters or numbers. Managers use it to open the Backend Portal.",
+      "noId": "No ID",
+      "loginTitle": "ID and PIN for {name}",
+      "newPinOptional": "New PIN (leave empty to keep the current one)",
+      "loginSaved": "Saved ID and PIN for {name}.",
+      "pinOnly": "Staff ID login"
     },
     "features": {
       "title": "Features",
@@ -1448,6 +1834,10 @@
       "phoneScanner": {
         "name": "Phone scanner",
         "hint": "Use the cafe's phone to scan member cards and vouchers for the cashier."
+      },
+      "feedback": {
+        "name": "Feedback after payment",
+        "hint": "Customers rate their visit; happy ones are invited to Google."
       }
     },
     "languages": {
@@ -1559,6 +1949,151 @@
       "removeConfirm": "Yes, remove",
       "added": "Phone added. Scan its QR with the phone.",
       "removed": "Phone removed. Its link no longer works."
+    },
+    "feedback": {
+      "title": "Feedback after payment",
+      "hint": "After paying, customers rate their visit from the table QR page (or your counter feedback link).",
+      "on": "Ask for feedback",
+      "how1": "Happy customers (4–5 ★) see a button to review you on Google.",
+      "how2": "Unhappy customers (1–3 ★) can send you a private message first. The cashier gets an alert for 1–2 ★ so staff can fix it right away.",
+      "how3": "See the average and every comment in Reports.",
+      "googleTitle": "Your Google review link",
+      "googleHint": "Where happy customers go to post a review.",
+      "googleLabel": "Google review link",
+      "googleFind": "Find it in your Google Business Profile: search your cafe name on Google while logged in → \"Ask for reviews\" (or \"Get more reviews\") → Copy link. It looks like https://g.page/r/…/review.",
+      "googleRule": "Google's rules: every customer must be free to review you on Google. AOMI shows unhappy customers the private message first, with a smaller \"Or review us on Google\" link, so you stay within the rules.",
+      "linkTitle": "Counter feedback link",
+      "linkHint": "For takeaway and counter customers: print this QR on a small card or add the link to your receipt footer.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "open": "Open"
+    },
+    "hub": {
+      "styleTitle": "How do you serve customers?",
+      "styleHint": "Pick the style closest to your shop. It switches the features below on or off for you. You can still change any of them.",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "Keep it simple",
+          "hint": "Just orders and payments. Turn on more later."
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "Table service",
+          "hint": "QR tables, call waiter, request bill, split and move tables."
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "Counter & takeaway",
+          "hint": "Customers order and collect at the counter. No table tools."
+        },
+        "both": {
+          "icon": "✨",
+          "name": "Both",
+          "hint": "Tables and counter: everything on."
+        }
+      },
+      "current": "Your current style",
+      "ownMix": "Your own mix: you changed some switches yourself.",
+      "confirm": "Switch to \"{style}\"? The feature switches below will change (your menu, tables and data stay the same).",
+      "apply": "Yes, switch",
+      "cancel": "Cancel",
+      "styleApplied": "Done. Features updated.",
+      "group": {
+        "ordering": "Ordering",
+        "cashier": "At the cashier",
+        "customers": "Customers & loyalty",
+        "kitchen": "Kitchen & display"
+      },
+      "state": {
+        "on": "On",
+        "off": "Off",
+        "setup": "Needs setup"
+      },
+      "setUp": "Set up",
+      "saved": "Saved.",
+      "failed": "Couldn't save. Please try again.",
+      "voteLabel": "Is this useful for you?",
+      "useful": "Useful for me",
+      "notForMe": "Not for me",
+      "voteHint": "👍 / 👎 tell the AOMI team which features you find useful, so we keep improving the right ones.",
+      "note": {
+        "pickupQr": "Upload your payment QR to finish",
+        "menuTimes": "{promos} promotion(s) on · {cats} category hour(s)",
+        "phones": "{n} phone(s) paired",
+        "noPhone": "Pair a phone to use it",
+        "noGoogle": "Add your Google review link",
+        "screens": "{n} paired",
+        "popups": "{n} on"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "Call waiter button",
+          "hint": "Customers tap a button on the QR menu to call staff."
+        },
+        "requestBill": {
+          "name": "Request bill button",
+          "hint": "Customers ask for the bill from their phone."
+        },
+        "pickup": {
+          "name": "Self pickup for members",
+          "hint": "Members order ahead, pay your e-wallet QR, and collect."
+        },
+        "menuTimes": {
+          "name": "Menu hours & happy hour",
+          "hint": "Breakfast only in the morning; % off at set times."
+        },
+        "splitByItem": {
+          "name": "Split bill by item",
+          "hint": "Each customer pays for what they had."
+        },
+        "splitEqual": {
+          "name": "Split bill equally",
+          "hint": "Divide the bill between 2–20 people."
+        },
+        "moveTable": {
+          "name": "Move / merge tables",
+          "hint": "Move a bill to another table or join two."
+        },
+        "shifts": {
+          "name": "Shift close",
+          "hint": "Opening cash, cash in/out, end-of-day count."
+        },
+        "phoneScanner": {
+          "name": "Phone scanner",
+          "hint": "The cafe's phone scans member cards and vouchers."
+        },
+        "members": {
+          "name": "Members, points & vouchers",
+          "hint": "Customers join with their phone and collect points."
+        },
+        "feedback": {
+          "name": "Feedback & Google reviews",
+          "hint": "Ask for a rating after payment; happy customers go to Google."
+        },
+        "kitchenScreens": {
+          "name": "Kitchen & bar screens",
+          "hint": "Orders appear on a tablet in the kitchen or bar."
+        },
+        "queueDisplay": {
+          "name": "Queue number TV",
+          "hint": "Show numbers preparing and ready at the counter."
+        },
+        "kiosk": {
+          "name": "Self-order kiosk",
+          "hint": "Customers order on a counter tablet and pay at the counter."
+        },
+        "popups": {
+          "name": "Pop-ups",
+          "hint": "Show a picture and a message when customers open the QR menu, pickup page or kiosk."
+        }
+      }
+    },
+    "portalNote": {
+      "title": "Owner settings are in the Backend Portal",
+      "owner": "Taxes, payment methods, staff, features, branding and your plan are set up in the Backend Portal (log in with your phone number).",
+      "staff": "Taxes, payments, staff and features are set up by the owner in the AOMI Backend Portal.",
+      "open": "Open Backend Portal"
     }
   },
   "reports": {
@@ -1575,7 +2110,8 @@
       "sales": "Sales",
       "receipts": "Receipts",
       "orders": "Orders",
-      "average": "Average bill"
+      "average": "Average bill",
+      "openNow": "Open bills now ({count})"
     },
     "bestSellers": "Best sellers",
     "methods": "Payment methods",
@@ -1617,6 +2153,14 @@
       "voided": "Voided",
       "split": "Split",
       "discount": "Discount"
+    },
+    "feedback": {
+      "title": "Customer feedback",
+      "none": "No ratings in this period yet. Turn on feedback in Settings → Feedback.",
+      "count": "{n, plural, one {# rating} other {# ratings}}",
+      "google": "{n} opened Google reviews",
+      "counterLink": "Counter link",
+      "contact": "Contact: {contact}"
     }
   },
   "shift": {
@@ -1722,7 +2266,9 @@
       }
     },
     "showAll": "Show all {total} steps",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "barTitle": "Go live: {done} of {total} done",
+    "barNext": "Next: {step}"
   },
   "member": {
     "title": "Members",
@@ -1773,6 +2319,7 @@
       "points": "Not enough points yet.",
       "off": "Membership is not available here.",
       "failed": "Something went wrong. Please try again.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan.",
       "tooMany": "Too many tries from this network. Please wait 15 minutes, or ask our staff."
     },
     "orderPickup": "Order ahead for self pickup"
@@ -1842,7 +2389,8 @@
       "invalid": "Please check the numbers.",
       "points": "Not enough points to take away.",
       "reason": "Please give a reason.",
-      "failed": "Could not save. Please try again."
+      "failed": "Could not save. Please try again.",
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
     },
     "views": "Member views",
     "allMembers": "All members",
@@ -2011,6 +2559,1176 @@
       "off": "The phone scanner is switched off in Settings.",
       "rate": "Too many scans. Wait a moment.",
       "failed": "Couldn't send. Check the Wi-Fi and try again."
+    }
+  },
+  "admin": {
+    "title": "AOMI Crew",
+    "nav": {
+      "overview": "Overview",
+      "businesses": "Businesses",
+      "audit": "Audit log",
+      "team": "Crew",
+      "plans": "Plans & prices",
+      "voice": "Owner voice"
+    },
+    "roles": {
+      "founder": "Founder",
+      "crew": "Crew"
+    },
+    "overview": {
+      "title": "Overview",
+      "businesses": "Businesses",
+      "newThisWeek": "{n} new this week",
+      "outlets": "Outlets",
+      "active7d": "{n} took orders in the last 7 days",
+      "ordersToday": "Orders today",
+      "salesToday": "Sales today (RM)",
+      "sales30d": "Sales, 30 days (RM)",
+      "gmvHint": "Through AOMI, all cafes",
+      "members": "Members",
+      "pro": "All-in Pro outlets",
+      "paidAddons": "Paid add-ons",
+      "adminAddons": "+ {n} given by AOMI",
+      "trialsEnding": "Trials ending in 7 days",
+      "suspended": "Suspended",
+      "note": "The demo cafe is left out. Sales count paid bills in RM, without voids."
+    },
+    "businesses": {
+      "title": "Businesses",
+      "search": "Business name or owner email",
+      "find": "Find",
+      "none": "No businesses found.",
+      "suspended": "Suspended",
+      "demo": "Demo",
+      "trial": "trial",
+      "planPro": "All-in Pro",
+      "planAddons": "{n, plural, one {# add-on} other {# add-ons}}",
+      "planFree": "Free",
+      "filters": {
+        "all": "All",
+        "pro": "All-in Pro",
+        "paid": "Paying / given",
+        "free": "Free",
+        "suspended": "Suspended",
+        "demo": "Demo"
+      },
+      "col": {
+        "name": "Business",
+        "owner": "Owner",
+        "plan": "Plan",
+        "outlets": "Outlets",
+        "orders30d": "Orders 30d",
+        "sales30d": "Sales 30d",
+        "lastOrder": "Last order",
+        "joined": "Joined"
+      }
+    },
+    "business": {
+      "back": "All businesses",
+      "demo": "Demo",
+      "suspended": "Suspended",
+      "owner": "Owner",
+      "joined": "Joined",
+      "orders30d": "Orders (30 days)",
+      "sales30d": "Sales (30 days)",
+      "lastOrder": "Last order",
+      "members": "Members",
+      "tables": "Tables",
+      "menuItems": "Menu items",
+      "staff": "Staff logins",
+      "history": "AOMI history",
+      "since": "since {date}",
+      "plan": "Plan & add-ons",
+      "on": "On",
+      "off": "Off",
+      "stateOn": "On",
+      "stateTrial": "Free trial",
+      "stateEnded": "Ended",
+      "stateOff": "Not on",
+      "until": "until {date}",
+      "noEnd": "no end date",
+      "byAomi": "given by AOMI",
+      "byBilling": "paid",
+      "change": "Change",
+      "states": {
+        "active": "Turn on",
+        "trialing": "Free trial",
+        "off": "Turn off"
+      },
+      "for": "For",
+      "days": "{n} days",
+      "forever": "No end",
+      "notePh": "Note (e.g. Pilot cafe, founding offer, refund)",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "features": "Feature switches",
+      "featuresHint": "The same switches the owner sees in Settings → Features. Changes apply right away.",
+      "saveFeatures": "Save switches",
+      "featureNames": {
+        "members": "Members & points",
+        "callWaiter": "Call waiter",
+        "requestBill": "Request bill",
+        "splitByItem": "Split by item",
+        "splitEqual": "Split equally",
+        "moveTable": "Move table",
+        "shifts": "Shift close",
+        "phoneScanner": "Phone scanner",
+        "feedback": "Feedback"
+      },
+      "account": "Account",
+      "activeHint": "Active. The owner and staff can use AOMI normally.",
+      "suspend": "Suspend this business…",
+      "suspendWhy": "Reason (e.g. unpaid, abuse, owner asked)",
+      "suspendHint": "The owner app shows a notice, and customer QR and pickup pages stop taking orders. Nothing is deleted.",
+      "suspendConfirm": "Suspend",
+      "suspendedDone": "Business suspended.",
+      "suspendedSince": "Suspended since {date}",
+      "reactivate": "Reactivate",
+      "reactivated": "Business reactivated.",
+      "notes": "Internal notes",
+      "notePlaceholder": "Only the AOMI team sees these notes",
+      "addNote": "Add note",
+      "noteAdded": "Note added.",
+      "noNotes": "No notes yet.",
+      "viaPro": "Included in All-in Pro"
+    },
+    "audit": {
+      "title": "Audit log",
+      "hint": "Every change made by the AOMI team, newest first.",
+      "none": "Nothing yet.",
+      "actions": {
+        "addon_set": "Plan / add-on changed",
+        "addon_off": "Plan / add-on turned off",
+        "features_set": "Feature switches changed",
+        "business_suspend": "Business suspended",
+        "business_reactivate": "Business reactivated",
+        "team_set": "AOMI team member added / changed",
+        "team_remove": "AOMI team member removed",
+        "plans_set": "Plans & prices changed",
+        "team_reset2fa": "Two-step login reset",
+        "crew_login": "Crew logged in",
+        "crew_create": "Crew login created",
+        "crew_update": "Crew access changed",
+        "crew_disable": "Crew login turned off",
+        "crew_enable": "Crew login turned on",
+        "crew_resetPassword": "Crew password reset",
+        "crew_reset2fa": "Crew two-step reset",
+        "crew_remove": "Crew member removed",
+        "crew_changePassword": "Crew changed own password"
+      }
+    },
+    "team": {
+      "title": "AOMI crew",
+      "hint": "Create a login for each crew member and tick what they may do. They log in at /crew/login with their crew ID, choose their own password, then set up two-step login.",
+      "you": "you",
+      "founder": "Founder",
+      "founderAll": "Full access (founder)",
+      "disabled": "Turned off",
+      "locked": "Blocked 15 min",
+      "twoStepOn": "2-step on",
+      "twoStepOff": "2-step not set up",
+      "crewIdIs": "Crew ID: {id}",
+      "lastLogin": "last login {when}",
+      "neverLoggedIn": "never logged in",
+      "edit": "Edit access",
+      "resetPassword": "Reset password",
+      "reset2fa": "Reset 2-step",
+      "disable": "Turn off",
+      "enable": "Turn on",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove",
+      "newPasswordHint": "Give them this new temporary password. They choose their own at next login.",
+      "setPassword": "Set password",
+      "tempPassword": "Temporary password",
+      "addTitle": "Add a crew member",
+      "name": "Name",
+      "namePh": "e.g. Ali Hassan",
+      "crewId": "Crew ID",
+      "crewIdRule": "3–30 characters: small letters, numbers, dot, dash or underscore (e.g. ali, mei.ling).",
+      "create": "Create crew login",
+      "presets": "Quick pick:",
+      "preset": {
+        "viewer": "Viewer",
+        "support": "Support",
+        "sales": "Sales",
+        "manager": "Manager"
+      },
+      "perm": {
+        "view": {
+          "name": "View businesses",
+          "hint": "Overview, business list and details (always on)"
+        },
+        "plans": {
+          "name": "Plans & add-ons",
+          "hint": "Give trials, turn add-ons on or off"
+        },
+        "features": {
+          "name": "Feature switches",
+          "hint": "Change a café's switches to help them"
+        },
+        "suspend": {
+          "name": "Suspend businesses",
+          "hint": "Pause or reactivate a café"
+        },
+        "notes": {
+          "name": "Internal notes",
+          "hint": "Write notes on businesses"
+        },
+        "audit": {
+          "name": "Audit log",
+          "hint": "See what everyone changed"
+        },
+        "pricing": {
+          "name": "Plans & prices",
+          "hint": "Change prices and Enforce plans"
+        }
+      },
+      "handOver": "Crew login created. Give these to them in person or by WhatsApp:",
+      "handOverLink": "Log in at",
+      "handOverHint": "They must change the password at first login, then set up two-step login with an authenticator app.",
+      "created": "Crew login created.",
+      "saved": "Saved.",
+      "reset2faDone": "Two-step login reset. They set up a new authenticator at next login.",
+      "passwordResetDone": "New temporary password set: {password}",
+      "disabledDone": "Crew login turned off.",
+      "enabledDone": "Crew login turned on.",
+      "removed": "Removed from the crew.",
+      "errors": {
+        "notAllowed": "Only the founder can manage the crew.",
+        "invalid": "Check the name and crew ID.",
+        "crewIdTaken": "That crew ID is already used. Pick another.",
+        "password": "The password needs at least 10 characters.",
+        "founder": "The founder can't be changed here.",
+        "self": "You can't change your own access.",
+        "notFound": "Not found. Refresh the page.",
+        "failed": "Couldn't save. Please try again."
+      },
+      "generate": "Make a password"
+    },
+    "errors": {
+      "notAllowed": "Your role can't do this.",
+      "invalid": "Some details are not valid.",
+      "notFound": "Not found. Refresh the page.",
+      "noAccount": "No AOMI login with that email. Ask them to sign up first.",
+      "self": "You can't remove yourself.",
+      "lastSuper": "Keep at least one super admin.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "plans": {
+      "title": "Plans & prices",
+      "readOnly": "Only a super admin can change these.",
+      "enforce": "Enforce plans",
+      "enforcedOff": "Off: pilot mode, every cafe gets every feature",
+      "enforcedOn": "On: features need their plan or add-on",
+      "enforceHint": "While this is off, all add-ons are free for every cafe except {paid}, which stay paid. Turn it on before the public launch.",
+      "gate": {
+        "pickup": "Self pickup → Takeaway / self-pickup ordering",
+        "crm": "Vouchers, points swaps and birthday messages → CRM & vouchers (points and membership stay free)",
+        "staff": "More staff logins than the owner → Staff management",
+        "tables": "More tables than the free limit → Unlimited QR tables",
+        "history": "Reports older than the free history → Unlimited sales history"
+      },
+      "enforceWarn": "After you save, cafes without these add-ons lose them at once. Give your pilot cafes All-in Pro first (Businesses → cafe → Plan & add-ons).",
+      "proTitle": "All-in Pro Plan",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "addonsTitle": "Add-ons (per outlet, per month)",
+      "addonsHint": "Untick \"Sold alone\" to offer an add-on only inside All-in Pro.",
+      "soldAlone": "Sold alone",
+      "limitsTitle": "Free plan, trials and founding offer",
+      "limitsHint": "Shown on the homepage and every owner's Plan page.",
+      "freeTables": "Free tables",
+      "freeHistoryDays": "Free report history (days)",
+      "addonTrial": "Add-on free trial (days)",
+      "proTrial": "All-in Pro free trial (days)",
+      "foundingSlots": "Founding offer: first N cafes",
+      "foundingDiscount": "Founding offer: % off for life",
+      "save": "Save plans & prices",
+      "saved": "Saved. The homepage and owners' Plan pages now show these.",
+      "checkNumbers": "Check the numbers: prices like 59 or 59.90, days and counts as whole numbers.",
+      "freePopups": "Free pop-ups switched on"
+    },
+    "voice": {
+      "title": "Owner voice",
+      "hint": "What café owners actually use and like: switches across cafés (demo left out), 👍 / 👎 from Settings → Features, and messages from \"Tell AOMI\".",
+      "feature": "Feature",
+      "switchedOn": "Switched on",
+      "setupBased": "set up in its own page",
+      "messages": "Messages",
+      "noMessages": "No messages yet.",
+      "aiTitle": "AOMI AI questions",
+      "aiHint": "What owners ask AOMI AI (last 7 days, demo left out). Questions it couldn't answer are marked 🙋 — good ideas for help topics or simpler screens.",
+      "aiToday": "Last 24 h",
+      "aiWeek": "7 days",
+      "aiHandoffs": "Couldn't answer",
+      "aiScreens": "Asked most on",
+      "aiNone": "No questions yet.",
+      "aiHandoff": "needs the team"
+    }
+  },
+  "suspended": {
+    "title": "This business is paused",
+    "text": "The AOMI team has paused this account, so the cashier and customer ordering are off for now. Nothing has been deleted. Please contact AOMI support to turn it back on."
+  },
+  "legal": {
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Service",
+    "updated": "Last updated: {date}",
+    "onThisPage": "On this page",
+    "agreeSignup": "By signing up, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "agreeMember": "Your details are used by this cafe as described in the <privacy>Privacy Policy</privacy>.",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what personal data AOMI Eats collects, why we collect it, and the choices you have. It follows Malaysia's Personal Data Protection Act 2010 (PDPA). The service is run by {company} (\"AOMI\", \"we\").",
+      "sections": [
+        {
+          "h": "Who is responsible",
+          "p": [
+            "For the accounts of cafe owners and staff, AOMI decides how that data is used.",
+            "For data about a cafe's customers and members (such as phone numbers, birthdays, orders and points), the cafe decides how it is used. AOMI processes that data on the cafe's behalf, only to run the service. If you are a member, you can ask the cafe first; we will help them answer."
+          ]
+        },
+        {
+          "h": "What we collect",
+          "p": [
+            "Owner and staff accounts: name, email address, password (stored only in scrambled form, called a hash), role, which outlets you can use, and a manager PIN if you set one (also stored as a hash).",
+            "Business details: business and outlet names, company and SST registration numbers, address, phone, logo, photos, menu, prices, tax settings and payment methods.",
+            "Orders and sales: items, table or counter name, times, amounts, payment method, receipts, voids and cancellations with their reasons, and shift cash counts.",
+            "QR table orders: customers do not need an account. We keep the order, and a random code in the customer's browser so they can follow their order status.",
+            "Members (if the cafe uses them): phone number, name, birthday (optional), a PIN the member chooses (stored only as a hash), whether they agreed to receive promotions, and their points, stamps, vouchers and visits.",
+            "Self-pickup orders: the member's name, phone number, the order, and the payment screenshot they upload, which only that cafe's staff can see.",
+            "Technical data: the cookies and device storage listed below, and basic server logs (such as IP address and browser type) kept by our hosting providers for security."
+          ]
+        },
+        {
+          "h": "Why we use it",
+          "p": [
+            "To run the service: take and show orders, calculate totals, print receipts, keep points and vouchers, and show reports.",
+            "To keep accounts secure, stop abuse (for example, limits on repeated orders and wrong PINs) and fix problems.",
+            "To give support. AOMI staff can open a business's settings and records only to help that business, manage its plan or keep the service safe, and each such action is logged.",
+            "To tell owners about important changes to the service.",
+            "AOMI does not send marketing to a cafe's members. Only the cafe can contact its members, for example a birthday greeting the cafe sends from its own WhatsApp.",
+            "We do not sell personal data and we do not show advertising."
+          ]
+        },
+        {
+          "h": "Who we share it with",
+          "p": [
+            "The cafe you order from or join as a member, and its staff.",
+            "Companies that run AOMI's systems for us: Supabase (database, logins and file storage) and Vercel (website hosting). They handle data only on our instructions. Their servers may be outside Malaysia, for example in Singapore.",
+            "Government authorities, when the law requires it.",
+            "If AOMI is merged or sold, the new owner, who must keep following this policy."
+          ]
+        },
+        {
+          "h": "Cookies and storage on your device",
+          "p": [
+            "aomi_locale remembers your language for up to 1 year.",
+            "Login cookies keep owners and staff signed in.",
+            "A member sign-in cookie keeps a member signed in at that cafe for up to 180 days. It does not contain the PIN.",
+            "Cashier and kitchen tablets save orders and settings on the device so they keep working without internet, then send them when back online.",
+            "On our public website pages (home, help, sign-up and these policies), Vercel Web Analytics counts page visits. It uses no cookies, does not identify you, and never sees cafe, table or member pages.",
+            "We do not use advertising or tracking cookies."
+          ]
+        },
+        {
+          "h": "How long we keep it",
+          "p": [
+            "Owner, staff and business data is kept while the account is open. Sales records may need to be kept longer under tax and accounting laws; each cafe is responsible for its own records.",
+            "Member data is kept until the member asks for it to be deleted, the cafe deletes it, or the cafe closes its account.",
+            "When an account is closed, we delete or anonymise its data, except what we must keep by law."
+          ]
+        },
+        {
+          "h": "How we protect it",
+          "p": [
+            "All data travels over encrypted connections (HTTPS).",
+            "Database access rules keep each business's data separate, so one cafe cannot see another cafe's data.",
+            "Passwords and PINs are stored only as hashes, and repeated wrong PINs lock entry for a while.",
+            "No system is perfectly secure. If a data breach is likely to cause harm, we will inform affected cafes and the authorities as the PDPA requires."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can ask to see the personal data we hold about you, ask us to correct it, or withdraw your consent and ask us to delete it.",
+            "Members can also ask the cafe directly; owners can edit or delete member records in AOMI.",
+            "Email {email}. We reply within 21 days.",
+            "Some details are needed for a feature to work (for example, a phone number to join as a member). If you choose not to give them, we cannot provide that feature."
+          ]
+        },
+        {
+          "h": "Changes and contact",
+          "p": [
+            "We will post any changes on this page and update the date above. For important changes we will also tell owners in the app or by email.",
+            "{company}, {regNo}, {address}. Email: {email}.",
+            "This policy is available in English, Bahasa Melayu and Chinese. If the versions differ, the English version applies."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These terms are an agreement between {company} (\"AOMI\", \"we\") and the business that signs up for AOMI Eats (\"you\"). By creating an account or using AOMI Eats, you accept them.",
+      "sections": [
+        {
+          "h": "The service",
+          "p": [
+            "AOMI Eats is a point-of-sale system with QR table ordering, kitchen screens, members, reports and related tools, used in a web browser.",
+            "Some features are free. Others are paid add-ons or part of the All-in Pro Plan, as shown on our pricing page."
+          ]
+        },
+        {
+          "h": "Your account",
+          "p": [
+            "Give correct details and keep them up to date.",
+            "Keep passwords and PINs secret. You are responsible for the staff you add and for what is done with your account.",
+            "Tell us quickly if you think someone is misusing your account."
+          ]
+        },
+        {
+          "h": "Plans, prices and free trials",
+          "p": [
+            "The free plan is free, with the limits shown on the pricing page (for example, the number of QR tables and days of sales history).",
+            "Paid add-ons and the All-in Pro Plan are charged per outlet, monthly or yearly, at the price shown when you subscribe.",
+            "The All-in Pro Plan has a {proDays}-day free trial, and each single add-on has a {days}-day free trial.",
+            "You can cancel anytime. A paid feature stays on until the end of the period you paid for. We do not refund part periods unless the law requires it.",
+            "We may change prices with at least 30 days' notice; new prices apply from your next period. If a payment fails, paid features switch off and free features keep working."
+          ]
+        },
+        {
+          "h": "0% commission",
+          "p": [
+            "AOMI does not take a commission on your sales.",
+            "Payment providers (e-wallets, card terminals, payment gateways) charge their own fees under their own terms."
+          ]
+        },
+        {
+          "h": "Your responsibilities as a business",
+          "p": [
+            "Your menu, prices, allergen information, food safety and service to customers.",
+            "Charging the correct taxes (such as SST and service charge), issuing receipts and e-invoices (LHDN MyInvois) where required, and keeping your own records.",
+            "Checking that payments are really received. AOMI records the payment method your staff choose; for self-pickup orders, check each payment screenshot before accepting the order.",
+            "Your customers' and members' data: tell them how you use it, ask their consent before sending promotions, follow the PDPA, and contact members only in the ways they agreed to."
+          ]
+        },
+        {
+          "h": "Acceptable use",
+          "p": [
+            "Do not use AOMI to break the law, or to upload content that is misleading, offensive or that you have no right to use.",
+            "Do not try to access other businesses' data, overload or attack the service, copy or reverse-engineer it, or resell it without our written agreement.",
+            "We may suspend an account that breaks these terms or puts the service or other people at risk. We will tell you why, unless the law or safety prevents it."
+          ]
+        },
+        {
+          "h": "Your content and data",
+          "p": [
+            "You own your menus, photos, sales records and customer data.",
+            "You allow AOMI to store and use them only to run, support and improve the service.",
+            "You can export your reports. When you close your account, we delete your data as described in the Privacy Policy."
+          ]
+        },
+        {
+          "h": "Availability and offline use",
+          "p": [
+            "We work to keep AOMI running at all times, but we cannot promise it will never be interrupted.",
+            "The cashier and kitchen screens keep working without internet and sync later. Keep a backup way to take orders and payments.",
+            "We may change or improve features. We will tell you in advance before removing an important feature."
+          ]
+        },
+        {
+          "h": "Liability",
+          "p": [
+            "As far as the law allows, AOMI is provided \"as is\".",
+            "AOMI is not liable for indirect losses, such as lost profits, lost data or business interruption.",
+            "Our total liability for any claim is limited to the amount you paid AOMI in the 12 months before the claim.",
+            "Nothing in these terms removes rights or liability that cannot be excluded under Malaysian law."
+          ]
+        },
+        {
+          "h": "Ending the agreement",
+          "p": [
+            "You can stop using AOMI and close your account at any time.",
+            "We may close an account after notice for serious or repeated breaches of these terms."
+          ]
+        },
+        {
+          "h": "Changes, law and contact",
+          "p": [
+            "We will post changes on this page and update the date above. For important changes we will give owners at least 30 days' notice in the app or by email. Using AOMI after a change means you accept it.",
+            "These terms are governed by the laws of Malaysia, and the courts of Malaysia handle any dispute.",
+            "{company}, {regNo}, {address}. Email: {email}.",
+            "These terms are available in English, Bahasa Melayu and Chinese. If the versions differ, the English version applies."
+          ]
+        }
+      ]
+    }
+  },
+  "planLock": {
+    "title": "{name} is not in this outlet's plan",
+    "addonOrPro": "Add it for {price}/month, or get everything with All-in Pro ({pro}/month).",
+    "proOnly": "It is part of the All-in Pro Plan ({pro}/month).",
+    "trial": "Free trial: {days} days. Contact AOMI to turn it on."
+  },
+  "adminMfa": {
+    "setupTitle": "Set up two-step login",
+    "verifyTitle": "Enter your 6-digit code",
+    "signedInAs": "AOMI Crew ·",
+    "otherAccount": "Sign out and use another account",
+    "step1": "Install an authenticator app on your phone: Google Authenticator or Microsoft Authenticator (free).",
+    "step2": "In the app tap +, then Scan a QR code, and scan the code below.",
+    "step3": "Type the 6-digit code the app shows to turn on two-step login.",
+    "verifyHint": "Open your authenticator app and type the 6-digit code for AOMI.",
+    "qrAlt": "QR code for your authenticator app",
+    "cantScan": "Can't scan? Type this key in the app instead:",
+    "code": "6-digit code",
+    "turnOn": "Turn on and continue",
+    "continue": "Continue",
+    "checking": "Checking…",
+    "lostPhone": "Lost your phone? Ask the founder to reset your two-step login.",
+    "errors": {
+      "notReady": "Two-step login isn't switched on for this project yet. In Supabase: Authentication → Multi-Factor → enable Authenticator app (TOTP), then refresh.",
+      "noFactor": "No authenticator found for this login. Refresh the page to set one up.",
+      "sixDigits": "Type the 6 digits from the app.",
+      "wrongCode": "That code didn't work. Codes change every 30 seconds: type the current one. Also check your phone's time is set automatically."
+    }
+  },
+  "today": {
+    "title": "Today's sales",
+    "updated": "Updated {time} · refreshes every minute",
+    "back": "All businesses",
+    "none": "No outlets to show. Only owners and managers see sales.",
+    "allOutlets": "All outlets today",
+    "sendWhatsapp": "Send to WhatsApp",
+    "reports": "Reports",
+    "noCompare": "no sales same time last week",
+    "up": "▲ {pct}% vs last week",
+    "down": "▼ {pct}% vs last week",
+    "receipts": "bills",
+    "average": "average bill",
+    "openTables": "open tables",
+    "openAmount": "Not paid yet on open tables: {amount}",
+    "top": "Top:",
+    "methods": "Paid by:",
+    "tip": "Tip: add this page to your phone's home screen to check sales in one tap.",
+    "wa": {
+      "head": "📊 {name} · {day}, {time}",
+      "sales": "💰 Sales: {amount} ({n} bills)",
+      "change": "📈 {text}",
+      "top": "⭐ Top: {items}",
+      "methods": "💳 {list}",
+      "open": "🍽 Open tables: {n} ({amount} not paid yet)",
+      "foot": "Sent from AOMI"
+    },
+    "lastWeek": "Same time last week: {amount}"
+  },
+  "queue": {
+    "preparing": "Preparing",
+    "ready": "Ready, please collect",
+    "tapForSound": "Tap the screen to turn on sound",
+    "removed": "This screen was removed. Pair it again from the Kitchen tab.",
+    "footer": "Your order number is on your receipt and on your phone."
+  },
+  "crew": {
+    "brand": "AOMI Crew",
+    "tagline": "Team console · not for café owners",
+    "staffOnly": "For the AOMI team only. Café owners log in at the AOMI website.",
+    "login": {
+      "title": "AOMI Crew Log in",
+      "login": "Crew ID",
+      "loginPh": "e.g. ali (the founder can use their email)",
+      "password": "Password",
+      "submit": "Log in",
+      "checking": "Checking…",
+      "forgot": "Forgot your password? Ask the founder to reset it.",
+      "notCrewSignedIn": "You're signed in to AOMI as {email}, which isn't a crew login. Log in below with your crew ID.",
+      "errors": {
+        "invalid": "Type your crew ID (3–30 letters or numbers) and password.",
+        "wrong": "Crew ID or password is wrong.",
+        "locked": "Too many wrong passwords. This crew ID is blocked for 15 minutes. Ask the founder if you forgot it.",
+        "disabled": "This crew login is turned off. Ask the founder.",
+        "notCrew": "That login isn't on the AOMI crew.",
+        "failed": "Couldn't log in. Please try again."
+      }
+    },
+    "password": {
+      "title": "Welcome, {name}! Choose your own password",
+      "hint": "You logged in with a temporary password from the founder. Choose a new one that only you know (at least 10 characters).",
+      "new": "New password",
+      "again": "Type it again",
+      "save": "Save and continue",
+      "saving": "Saving…",
+      "errors": {
+        "short": "Use at least 10 characters.",
+        "mismatch": "The two passwords are different.",
+        "failed": "Couldn't save. Please try again."
+      }
+    }
+  },
+  "feedback": {
+    "rateLabel": "Your rating",
+    "stars": "{n, plural, one {# star} other {# stars}}",
+    "question": "How was your visit?",
+    "tapStar": "Tap a star",
+    "thanksHappy": "Thank you! We're so glad you enjoyed it.",
+    "googleAsk": "It would mean a lot if you shared it on Google. It helps other people find us.",
+    "googleButton": "Review us on Google",
+    "googleSmall": "Or review us on Google",
+    "commentOptional": "Anything to tell us? (optional)",
+    "send": "Send",
+    "sentHappy": "Thanks, we got your message!",
+    "sorry": "We're sorry it wasn't great.",
+    "whatWrong": "What went wrong? Only the owner sees this.",
+    "contact": "Your phone or email (optional, if you'd like a reply)",
+    "contactPh": "e.g. 012-345 6789",
+    "sendPrivate": "Send to the owner",
+    "privateNote": "Private: this goes to the owner, not to Google.",
+    "sentUnhappy": "Thank you for telling us. The owner will read it.",
+    "backToMenu": "Back to the menu",
+    "errors": {
+      "invalid": "Something was wrong with that. Please try again.",
+      "off": "Feedback isn't available right now.",
+      "tooMany": "Too many messages right now. Please try again in a few minutes.",
+      "failed": "Couldn't send. Check your internet and try again."
+    }
+  },
+  "voice": {
+    "title": "Tell AOMI",
+    "hint": "What do you like? What's missing or confusing? The AOMI team reads every message.",
+    "rate": "Your rating of AOMI",
+    "stars": "{n} stars",
+    "placeholder": "e.g. The cashier is easy, but I can't find…",
+    "send": "Send to AOMI",
+    "thanks": "Thank you! The AOMI team will read it.",
+    "failed": "Couldn't send. Please try again."
+  },
+  "portal": {
+    "name": "Backend Portal",
+    "lead": "Set up how your business runs here: features, staff, taxes, payments and branding. Daily work (orders, menu, printer) happens on the café screen.",
+    "menu": "Portal menu",
+    "outlet": "Outlet",
+    "switchOutlet": "Switch outlet",
+    "openCafe": "Open café screen",
+    "nav": {
+      "home": "Home",
+      "today": "Today's sales",
+      "account": "Logins"
+    },
+    "group": {
+      "business": "Business",
+      "features": "Features",
+      "people": "People",
+      "brand": "Look & plan",
+      "numbers": "Numbers",
+      "menu": "Menu"
+    },
+    "item": {
+      "business": "Business details",
+      "taxes": "Taxes & receipt",
+      "payments": "Payment methods",
+      "features": "Features on/off",
+      "pickup": "Self pickup",
+      "loyalty": "Loyalty & vouchers",
+      "feedback": "Feedback",
+      "scanner": "Phone scanner",
+      "staff": "Staff",
+      "branding": "Branding & languages",
+      "plan": "Plan & add-ons",
+      "reports": "Sales reports",
+      "menu": "Menu & photos",
+      "popups": "Pop-ups"
+    },
+    "tile": {
+      "features": "Switch features on or off",
+      "staff": "Logins, roles and PINs",
+      "taxes": "SST, service charge, rounding",
+      "payments": "Cash, e-wallets, cards",
+      "business": "Name, address, receipt",
+      "branding": "Logo, colours, languages",
+      "reports": "Sales, exports, accounting",
+      "plan": "Your plan and add-ons",
+      "menu": "Items, prices, photos, sold out",
+      "popups": "Promos when customers open the menu"
+    },
+    "cafe": {
+      "choose": "Choose an outlet",
+      "portal": "Backend Portal"
+    },
+    "account": {
+      "title": "Logins",
+      "lead": "How your team gets in.",
+      "businessLogin": "Business login (café screen)",
+      "email": "Email",
+      "businessLoginHint": "Use this email and password to log in on the café tablet and on your own phone (once per device).",
+      "portalLogin": "Backend Portal IDs",
+      "youAre": "You opened the portal as {name}.",
+      "portalLoginHint": "Owner and manager IDs and PINs are managed in Staff.",
+      "openStaff": "Open Staff",
+      "passwordTitle": "Change business password",
+      "passwordLead": "Every device logged in with the business email keeps working; new devices need the new password.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters",
+      "savePassword": "Change password",
+      "saved": "Saved.",
+      "errors": {
+        "notAllowed": "Only the owner can change this. Open the portal with the Owner ID.",
+        "wrongPassword": "Wrong password.",
+        "weakPassword": "Password must be at least 8 characters (and different from the old one).",
+        "failed": "Couldn't save. Please try again."
+      }
+    },
+    "lock": "Lock"
+  },
+  "printerLink": {
+    "title": "Printer not connected",
+    "hint": "The tablet lost {name} (it slept, or the cable was unplugged). Tap Connect printer, choose it in the list and tap Connect.",
+    "connect": "Connect printer",
+    "failed": "Not connected. Check the printer is on and the cable is plugged in, then tap Connect printer again.",
+    "ready": "{name} is ready."
+  },
+  "unlock": {
+    "portal": "Backend Portal",
+    "title": "Enter your ID and PIN",
+    "lead": "Owners and managers open the Backend Portal with their own ID and PIN.",
+    "id": "Your ID",
+    "pin": "PIN",
+    "open": "Open Backend Portal",
+    "who": "Only the owner and managers can open the Backend Portal. Ask the owner if you forgot your ID or PIN.",
+    "cafeLogin": "Business login:",
+    "otherAccount": "Log in with another account",
+    "wrongLeft": "Wrong ID or PIN. {left, plural, one {# try left} other {# tries left}}.",
+    "demoHint": "Demo café: ID demo, PIN 1234",
+    "createTitle": "Create your Owner ID and PIN",
+    "createLead": "First time in the Backend Portal for {business}. Choose your Owner ID and a PIN. You'll use them to open the portal, on this device or your own phone.",
+    "yourName": "Your name",
+    "ownerId": "Owner ID",
+    "ownerIdPh": "e.g. heiya.boss",
+    "idHint": "2–20 letters or numbers (you can use . _ -). Easy for you to remember.",
+    "newPin": "PIN (4–6 digits)",
+    "pinAgain": "Type the PIN again",
+    "pinHint": "Don't share it with staff. Your PIN also approves voids at the cashier.",
+    "create": "Save and open Backend Portal",
+    "errors": {
+      "wrong": "Wrong ID or PIN.",
+      "locked": "Too many wrong PINs. Try again in 10 minutes.",
+      "noAccess": "This ID can't open the Backend Portal. Only the owner and managers can.",
+      "login": "Please log in with the business email first.",
+      "mismatch": "The two PINs are different.",
+      "codeFormat": "Use 2–20 letters or numbers (. _ - allowed).",
+      "codeTaken": "Someone in your team already uses this ID.",
+      "pinFormat": "Use 4 to 6 digits.",
+      "pinTaken": "Someone in your team already uses this PIN. Choose another.",
+      "failed": "Couldn't save. Please try again."
+    }
+  },
+  "tableQr": {
+    "button": "Print QR",
+    "title": "Print QR for {table}",
+    "howLong": "How long should this QR work?",
+    "d": {
+      "h1": "1 hour",
+      "h2": "2 hours",
+      "h3": "3 hours",
+      "day": "1 day",
+      "paid": "Until paid",
+      "perm": "Permanent"
+    },
+    "dh": {
+      "h1": "Quick drinks",
+      "h2": "A normal meal",
+      "h3": "Long lunch or group",
+      "day": "24 hours",
+      "paid": "Ends when the bill is paid (max 12 h)",
+      "perm": "The table's fixed QR"
+    },
+    "format": "Print on",
+    "f": {
+      "slip": "Receipt printer",
+      "card": "Card (A4 / any printer)"
+    },
+    "noPrinter": "No receipt printer on this tablet: it prints as a card. Set the printer up in Settings → Printer.",
+    "wifi": "Add Wi-Fi details (optional)",
+    "wifiName": "Wi-Fi name",
+    "wifiPass": "Wi-Fi password",
+    "wifiHint": "Printed under the QR. Saved on this tablet only.",
+    "password": "Password",
+    "print": "Print",
+    "close": "Close",
+    "endNow": "End timed QR now",
+    "ended": "Timed QR ended. Old prints for this table no longer take orders.",
+    "activeNow": "A timed QR for this table works until {time}. Printing a new one ends it.",
+    "scan": "Scan to order · Imbas untuk pesan · 扫码点餐",
+    "validUntil": "Valid until {time}",
+    "validPaid": "Valid until the bill is paid (latest {time})",
+    "printedTimed": "Printed. This QR works until {time}.",
+    "printedPerm": "Printed the table's permanent QR.",
+    "slipFailed": "Couldn't print on the receipt printer. Check it, or choose Card.",
+    "popupBlocked": "Your browser blocked the print window. Allow pop-ups for AOMI and try again.",
+    "badge": "Timed QR until {time}",
+    "permTitle": "Permanent table QR codes",
+    "permOn": "On: the fixed QR on each table takes orders. Print timed QR codes when you want them to expire.",
+    "permOff": "Off: only freshly printed timed QR codes take orders. Old printed or photographed codes show \"ask staff for a new QR\".",
+    "permOnSaved": "Permanent QR codes are on.",
+    "permOffSaved": "Permanent QR codes are off. Print a timed QR for each table you seat.",
+    "permOffBadge": "Fixed QR is off · print a timed QR",
+    "errors": {
+      "notAllowed": "You can't print QR codes with this login.",
+      "invalid": "Something is wrong with this table. Refresh and try again.",
+      "saveFailed": "Couldn't create the QR. Please try again."
+    }
+  },
+  "kiosk": {
+    "tapToOrder": "Tap to order",
+    "payAtCounter": "Order here, pay at the counter",
+    "language": "Language",
+    "whereEat": "Where will you eat?",
+    "dineIn": "Eat here",
+    "takeaway": "Take away",
+    "cancel": "Back",
+    "startOver": "Start over",
+    "review": "Review order ({count})",
+    "yourOrder": "Your order",
+    "total": "Total",
+    "yourName": "Your name (optional)",
+    "namePh": "So we can call you",
+    "nameHint": "We call this name with your number when it's ready.",
+    "addMore": "Add more",
+    "placeOrder": "Place order",
+    "sending": "Sending…",
+    "thanks": "Thank you!",
+    "yourNumber": "Your number",
+    "goPay": "Please pay at the counter.",
+    "watchScreen": "Watch the screen for your number. This page starts over by itself.",
+    "newOrder": "New order",
+    "errors": {
+      "soldOut": "Sorry, {name} just sold out. We took it out of your order.",
+      "changed": "{name} changed. Please check your order again.",
+      "tooMany": "Lots of orders right now. Please ask at the counter.",
+      "notFound": "This kiosk was switched off. Please order at the counter.",
+      "invalid": "Something went wrong. Please try again.",
+      "failed": "Couldn't send your order. Please try again or order at the counter."
+    }
+  },
+  "daily": {
+    "closeTitle": "Close counter",
+    "closeLead": "End of day for {date}. We'll check the bills, count the cash and show today's report.",
+    "unpaid": "{count, plural, one {# table still has an unpaid bill} other {# tables still have unpaid bills}}",
+    "unpaidHint": "They stay open for tomorrow. Close anyway, or go back and take payment first.",
+    "allPaid": "All bills are paid.",
+    "stepCount": "Count the cash drawer",
+    "stepReport": "See today's daily report",
+    "stepPrint": "Print it, or not (you can print it later in Reports)",
+    "nextCount": "Next: count cash",
+    "closeAnyway": "Close anyway",
+    "closeNow": "Close counter",
+    "countTitle": "Count the cash drawer",
+    "countHint": "Count the notes and coins in the drawer (or type the total).",
+    "note": "Note (optional)",
+    "notePh": "e.g. RM 2 coins given as change for a 50",
+    "title": "Daily report · {date}",
+    "closed": "Counter closed. Here is today's report.",
+    "askPrint": "Print the daily report?",
+    "print": "Print",
+    "noPrint": "No, thanks",
+    "done": "Done",
+    "laterInReports": "You can print it later in Reports → Daily report.",
+    "printed": "Sent to the printer.",
+    "close": "Close",
+    "cashExact": "Cash drawer: exact ✓",
+    "cashOver": "Cash drawer: {amount} over",
+    "cashShort": "Cash drawer: {amount} short",
+    "reportsTitle": "Daily report (end of day)",
+    "reportsHint": "View or print any day's report: sales, payment methods, taxes, voids, best sellers and the cash count.",
+    "pickDay": "Day",
+    "today": "Today",
+    "viewPrint": "View & print",
+    "p": {
+      "title": "DAILY REPORT",
+      "date": "Date",
+      "printedAt": "Printed",
+      "sales": "Total sales",
+      "receipts": "Receipts",
+      "orders": "Orders",
+      "average": "Average bill",
+      "subtotal": "Subtotal",
+      "discount": "Discounts",
+      "service": "Service charge",
+      "sst": "SST",
+      "rounding": "Rounding",
+      "byMethod": "By payment method",
+      "bestSellers": "Best sellers",
+      "voids": "Voided receipts",
+      "receiptRange": "Receipts",
+      "cash": "CASH DRAWER",
+      "openingCash": "Opening cash",
+      "cashSales": "Cash sales",
+      "cashIn": "Cash in",
+      "cashOut": "Cash out",
+      "expected": "Expected",
+      "counted": "Counted",
+      "over": "Over",
+      "short": "Short",
+      "exact": "Exact",
+      "noSales": "No sales today",
+      "shifts": "Shifts"
+    }
+  },
+  "counter": {
+    "title": "Counter",
+    "pin": "Your PIN",
+    "pinHint": "Your own staff PIN — it records who did this.",
+    "pinWrong": "Wrong PIN. Try again.",
+    "pinLocked": "Too many wrong PINs. Wait 10 minutes (or until tomorrow after many tries), or ask the owner or a manager to approve on their own login.",
+    "remarkNeeded": "Please write a remark.",
+    "cashIn": "Cash in",
+    "cashOut": "Cash out",
+    "save": "Save",
+    "savedIn": "Cash in {amount} saved.",
+    "savedOut": "Cash out {amount} saved.",
+    "amount": "Amount ({symbol})",
+    "remark": "Remark (required)",
+    "remarkInPh": "e.g. Change from bank",
+    "remarkOutPh": "e.g. Paid ice supplier",
+    "quick": {
+      "float": "Float / change",
+      "change": "Change from bank",
+      "topUp": "Owner top-up",
+      "supplier": "Paid supplier",
+      "bank": "Bank in",
+      "petty": "Petty cash",
+      "refund": "Refund to customer"
+    },
+    "shiftIn": "Shift in",
+    "shiftOut": "Shift out",
+    "shiftedIn": "Shift started. The counter is yours.",
+    "startShift": "👋 Start my shift",
+    "endShift": "🔄 End my shift",
+    "shiftInHint": "Count the money in the drawer, then key in your PIN.",
+    "shiftOutHint": "Count the money in the drawer before you hand over.",
+    "handover": "{name} left {amount} in the drawer at {time}.",
+    "handoverNoCount": "Last shift ended at {time} without a count.",
+    "handoverOver": "You counted {amount} more than the last shift left.",
+    "handoverShort": "You counted {amount} less than the last shift left. Check with the last staff.",
+    "note": "Note (optional)",
+    "onShift": "👤 {name} on shift since {time} · {amount} should be in the drawer",
+    "noOne": "No one is on shift. Shift in to start using the cashier.",
+    "closeCounter": "Close counter",
+    "hint": {
+      "in": "Put money into the drawer",
+      "out": "Take money out of the drawer",
+      "shiftOut": "Count the drawer and hand over",
+      "shiftIn": "Count the drawer and start",
+      "close": "End of day + daily report"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "Ask how to do anything in AOMI",
+    "close": "Close",
+    "clear": "New chat",
+    "hello": "Hi! I'm AOMI AI 👋 Ask me how to do anything in AOMI — I'll show you where it is, or set it up for you.",
+    "placeholder": "Ask a question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "doIt": "Yes, do it",
+    "notNow": "Not now",
+    "done": "Done! Saved.",
+    "skipped": "Okay, nothing changed.",
+    "askTeam": "Ask the AOMI team",
+    "teamSent": "Sent to the AOMI team. We'll get back to you.",
+    "openPortal": "Open Backend Portal",
+    "disclaimer": "AOMI AI can make mistakes. Check before you save.",
+    "left": "{n} questions left today",
+    "refused": "Sorry, I can't help with that. You can ask the AOMI team instead.",
+    "suggest": {
+      "shift": "How do I shift in and out?",
+      "split": "How do I split a bill?",
+      "void": "How do I void a receipt?",
+      "soldOut": "Mark an item as sold out",
+      "options": "How do I add sizes and add-ons?",
+      "bulk": "Upload my menu from Excel",
+      "qr": "How do customers order by QR?",
+      "printQr": "Print a table QR for 3 hours",
+      "kitchen": "How do I set up the kitchen screen?",
+      "kiosk": "How does the self-order kiosk work?",
+      "daily": "Where is the daily report?",
+      "export": "Export sales to Excel",
+      "printer": "Help me connect my printer",
+      "dark": "Switch to dark mode",
+      "next": "What should I set up next?",
+      "staff": "How do I add staff?",
+      "sst": "How do I set SST and service charge?"
+    },
+    "places": {
+      "portalMenu": "Menu (Backend Portal)",
+      "portalReports": "Reports (Backend Portal)"
+    },
+    "errors": {
+      "off": "AOMI AI isn't switched on yet.",
+      "limit": "You've used today's AOMI AI questions. Try again tomorrow, or use the Help Centre.",
+      "invalid": "Please type a shorter question.",
+      "failed": "AOMI AI couldn't answer just now. Please try again."
+    },
+    "run": {
+      "portal": "This setting is in the Backend Portal. Open it with your ID + PIN first, then tap Yes again.",
+      "notAllowed": "Your login can't change this setting.",
+      "notFound": "I couldn't find that on your list. Check the name and ask again.",
+      "many": "More than one item matches. Please say the full item name.",
+      "exists": "That payment method is already on your list.",
+      "invalid": "That value doesn't look right. Please check and ask again.",
+      "failed": "Couldn't save. Please try again."
+    }
+  },
+  "popups": {
+    "title": "Pop-ups",
+    "intro": "A pop-up appears when customers open your QR menu, self-pickup page or kiosk: a picture, a short message and one button.",
+    "unlimited": "Your plan: no limit on pop-ups.",
+    "limit": "{on} of {n} pop-up(s) switched on (free plan).",
+    "limitReached": "You already have {n} pop-up(s) switched on. Save this one switched off, or turn another one off first.",
+    "emptyTitle": "No pop-ups yet",
+    "emptyBody": "Tell customers about a new drink, happy hour or a holiday closing the moment they open your menu.",
+    "new": "New pop-up",
+    "chooseTitle": "Start from",
+    "blank": "Blank",
+    "blankHint": "Write your own.",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteSure": "Yes, delete",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "switch": "Show “{name}”",
+    "saved": "Saved.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saveOn": "Save and switch on",
+    "saveOff": "Save, keep off",
+    "status": {
+      "off": "Off",
+      "ended": "Ended",
+      "showing": "Showing now",
+      "waiting": "On · waiting for its time"
+    },
+    "places": {
+      "table": "Table QR",
+      "pickup": "Self pickup",
+      "kiosk": "Kiosk"
+    },
+    "frequency": {
+      "visit": "Every visit",
+      "day": "Once a day",
+      "once": "Only once"
+    },
+    "frequencyHint": {
+      "visit": "Each time the menu is opened.",
+      "day": "At most once a day per phone.",
+      "once": "Once per phone (again after you edit it)."
+    },
+    "kioskNote": "On a kiosk it shows to every new customer.",
+    "picture": "Picture",
+    "pictureHint": "Optional. A square or portrait photo looks best.",
+    "addPicture": "Add picture",
+    "changePicture": "Change picture",
+    "removePicture": "Remove",
+    "uploading": "Uploading…",
+    "words": "Words",
+    "wordsLang": "Language",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "Leave empty to show the English words.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. New: Matcha Latte",
+    "bodyLabel": "Message",
+    "buttonTitle": "Button",
+    "actions": {
+      "close": "Just close",
+      "item": "Order an item",
+      "category": "Open a category",
+      "link": "Open a link"
+    },
+    "whichItem": "Item",
+    "itemHint": "Customers tap the button and can add it straight to their order.",
+    "whichCategory": "Category",
+    "linkLabel": "Web link",
+    "buttonText": "Button words ({lang})",
+    "whereTitle": "Where",
+    "howOften": "How often",
+    "whenTitle": "When",
+    "startsOn": "Start date",
+    "endsOn": "End date",
+    "datesHint": "Leave the dates empty to run until you switch it off.",
+    "days": "Days",
+    "day": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "allDay": "All day",
+    "from": "From",
+    "to": "To",
+    "preview": "Preview",
+    "previewTitle": "Your title",
+    "previewHint": "This is how customers see it. The button says “{button}”.",
+    "errors": {
+      "notAllowed": "Open the Backend Portal with your ID and PIN to change pop-ups.",
+      "invalid": "Please check the pop-up and try again.",
+      "plan": "Your plan allows {n} pop-up(s) switched on at a time. Turn one off first, or upgrade to All-in Pro.",
+      "link": "Please enter a web link, e.g. instagram.com/yourcafe",
+      "failed": "Couldn't save. Please try again.",
+      "title": "Please write a title in English.",
+      "upload": "The picture couldn't be uploaded. Please try again.",
+      "read": "That file isn't a picture we can read."
+    },
+    "customer": {
+      "close": "Close",
+      "button": {
+        "close": "OK",
+        "item": "Order now",
+        "category": "See the menu",
+        "link": "Open"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "New item",
+        "hint": "Show off a new drink or dish, with an Order now button.",
+        "title": "New on our menu!",
+        "body": "Try it today. Tap below to add it to your order."
+      },
+      "happyHour": {
+        "name": "Happy hour",
+        "hint": "Tell customers about a promotion for a category.",
+        "title": "Happy hour is on!",
+        "body": "Selected drinks are on promotion right now."
+      },
+      "closed": {
+        "name": "Closed / notice",
+        "hint": "Holiday closing, kitchen closing early, or a sold-out notice.",
+        "title": "Notice",
+        "body": "We are closed on public holiday. See you again soon!"
+      },
+      "festive": {
+        "name": "Festive greeting",
+        "hint": "Hari Raya, Chinese New Year, Deepavali, Christmas…",
+        "title": "Happy holidays!",
+        "body": "Thank you for being with us. Wishing you and your family joy and good health."
+      },
+      "follow": {
+        "name": "Follow us",
+        "hint": "Send customers to your Instagram, TikTok or Facebook.",
+        "title": "Follow us",
+        "body": "See our new drinks and promotions first."
+      }
     }
   }
 }

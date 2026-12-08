@@ -9,7 +9,8 @@ import { isNetworkError } from "@/modules/offline/outbox";
 import { moveTicket } from "./actions";
 import { readLocal, useLocalStore } from "@/lib/local-store";
 import { AUTO_PRINT_OFF, enableAutoPrint, kitchenTicketLines, markPrinted, ticketsToPrint, type AutoPrintState } from "@/modules/kitchen/autoprint";
-import { usePrinter } from "@/modules/printing/usePrinter";
+import { printerName, usePrinter } from "@/modules/printing/usePrinter";
+import { PrinterLinkBanner } from "@/components/PrinterLinkBanner";
 import { KitchenPrinter } from "./KitchenPrinter";
 
 const POLL_MS = 3000;
@@ -201,6 +202,11 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
           <LanguageSwitcher />
         </div>
       </div>
+      {printer.link.linked === false ? (
+        <div className="mb-3">
+          <PrinterLinkBanner link={printer.link} name={printerName(printer.settings)} dark />
+        </div>
+      ) : null}
       {printProblem ? (
         <p role="alert" className="mt-0 mb-3 rounded-xl bg-[#c2362b] p-3 font-semibold text-white">
           {printProblem}
@@ -209,6 +215,7 @@ export function KitchenBoard({ token, screen, initial }: { token: string; screen
       {printerOpen ? (
         <KitchenPrinter
           printer={printer}
+          wizKey={`aomi:kprinter-wizard:${token}`}
           autoOn={!!auto.enabledAt}
           onAuto={(on) => setAuto(on ? enableAutoPrint(new Date()) : AUTO_PRINT_OFF)}
           onTest={() =>

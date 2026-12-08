@@ -11,6 +11,7 @@ import { MAX_EQUAL_SHARES } from "@/modules/money";
 import { normalizePhone } from "@/modules/members/phone";
 import { MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { cartSchema, priceCart, type CartLine } from "@/modules/ordering/ordering";
+import { loadTiming, priceNow } from "@/modules/menu/timed";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
@@ -59,10 +60,15 @@ export async function sendToKitchen(
     return { ok: false, error: "invalid" };
   }
   const ids = [...new Set(parsed.data.map((l) => l.itemId))];
-  const { data: items } = await g.db.from("menu_items").select("id, price, sold_out, option_groups").eq("outlet_id", outletId).in("id", ids);
+  const [{ data: items }, timing] = await Promise.all([
+    g.db.from("menu_items").select("id, category_id, price, sold_out, option_groups").eq("outlet_id", outletId).in("id", ids),
+    loadTiming(g.db, outletId),
+  ]);
+  // Happy-hour prices apply at the cashier too (staff may still sell items outside their menu hours).
+  const now = priceNow((items ?? []).map((i) => ({ id: i.id, categoryId: i.category_id, price: i.price })), timing);
   const priced = priceCart(
     parsed.data,
-    (items ?? []).map((i) => ({ id: i.id, price: i.price, soldOut: i.sold_out, optionGroups: optionGroupsSchema.catch([]).parse(i.option_groups) })),
+    (items ?? []).map((i) => ({ id: i.id, price: now.get(i.id)?.price ?? i.price, soldOut: i.sold_out, optionGroups: optionGroupsSchema.catch([]).parse(i.option_groups) })),
   );
   if (!priced.ok) return { ok: false, error: priced.error === "soldOut" ? "soldOut" : "changed" };
   const admin = createAdminClient();
@@ -86,6 +92,8 @@ export async function removeLine(outletId: string, lineId: string, qty: number, 
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(lineId).success || !reasonSchema.safeParse(reason).success || !Number.isInteger(qty) || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("remove_order_line", { p_line: lineId, p_qty: qty, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }
@@ -94,6 +102,8 @@ export async function cancelOrder(outletId: string, orderId: string, reason: str
   const g = await guard(outletId, "orders.cancel");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(orderId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("cancel_order", { p_order: orderId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }
@@ -165,39 +175,14 @@ export async function voidBill(outletId: string, billId: string, reason: string,
   const g = await guard(outletId, "payments.void");
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(billId).success || !reasonSchema.safeParse(reason).success || !pinSchema.safeParse(pin).success) return { ok: false, error: "invalid" };
+  // The café screen runs on the business login: a manager's PIN is always needed here.
+  if (!pin) return { ok: false, error: "pinRequired" };
   const { data, error } = await g.db.rpc("void_bill", { p_bill: billId, p_reason: reason, p_note: noteSchema.parse(note), p_pin: pin });
   return error ? fail(error) : (approved(data) ?? done(outletId));
 }
 
 // ------------------------------------------------------------------ shifts
 const amountSchema = z.number().int().min(0).max(100_000_000);
-
-export async function openShift(outletId: string, openingCash: number): Promise<CashierResult> {
-  const g = await guard(outletId, "payments.take");
-  if (!g) return { ok: false, error: "notAllowed" };
-  if (!amountSchema.safeParse(openingCash).success) return { ok: false, error: "invalid" };
-  const { error } = await g.db.rpc("open_shift", { p_outlet: outletId, p_opening_cash: openingCash });
-  return error ? fail(error.hint === "shiftOpen" ? { hint: "shiftOpen" } : error) : done(outletId);
-}
-
-export async function addCashMovement(outletId: string, shiftId: string, kind: "in" | "out", amount: number, reason: string): Promise<CashierResult> {
-  const g = await guard(outletId, "payments.take");
-  if (!g) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(shiftId).success || (kind !== "in" && kind !== "out") || !amountSchema.min(1).safeParse(amount).success || !z.string().trim().min(1).max(120).safeParse(reason).success) {
-    return { ok: false, error: "invalid" };
-  }
-  const { error } = await g.db.rpc("add_cash_movement", { p_shift: shiftId, p_kind: kind, p_amount: amount, p_reason: reason });
-  return error ? fail(error) : done(outletId);
-}
-
-export async function closeShift(outletId: string, shiftId: string, counted: number, note: string): Promise<CashierResult<ShiftSummary>> {
-  const g = await guard(outletId, "payments.take");
-  if (!g) return { ok: false, error: "notAllowed" };
-  if (!uuid.safeParse(shiftId).success || !amountSchema.safeParse(counted).success) return { ok: false, error: "invalid" };
-  const { data, error } = await g.db.rpc("close_shift", { p_shift: shiftId, p_counted: counted, p_note: noteSchema.parse(note) });
-  if (error) return fail(error);
-  return done(outletId, data as ShiftSummary);
-}
 
 /** Staff handled a customer's "Call waiter" / "Request bill". */
 export async function finishCall(outletId: string, callId: string): Promise<CashierResult> {
@@ -351,4 +336,43 @@ export async function takeScan(outletId: string): Promise<string | null> {
   if (!g) return null;
   const { data } = await g.db.rpc("take_scan", { p_outlet: outletId });
   return typeof data === "string" ? data : null;
+}
+
+// ------------------------------------------------------------------ counter (staff PIN)
+const pinOk = z.string().regex(/^[0-9]{4,6}$/);
+
+/** Shift in: a team member's PIN + the counted opening cash. */
+export async function shiftIn(outletId: string, openingCash: number, pin: string): Promise<CashierResult> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!amountSchema.safeParse(openingCash).success) return { ok: false, error: "invalid" };
+  if (!pinOk.safeParse(pin).success) return { ok: false, error: "pinWrong" };
+  const { data, error } = await g.db.rpc("shift_in", { p_outlet: outletId, p_opening_cash: openingCash, p_pin: pin });
+  if (error) return fail(error);
+  if ((data as { error?: string } | null)?.error === "pinWrong") return { ok: false, error: "pinWrong" };
+  return done(outletId);
+}
+
+/** Cash in / out: amount + remark + PIN. */
+export async function cashMove(outletId: string, shiftId: string, kind: "in" | "out", amount: number, reason: string, pin: string): Promise<CashierResult> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(shiftId).success || (kind !== "in" && kind !== "out") || !amountSchema.min(1).safeParse(amount).success) return { ok: false, error: "invalid" };
+  if (!z.string().trim().min(1).max(120).safeParse(reason).success) return { ok: false, error: "reason" };
+  if (!pinOk.safeParse(pin).success) return { ok: false, error: "pinWrong" };
+  const { data, error } = await g.db.rpc("cash_move", { p_shift: shiftId, p_kind: kind, p_amount: amount, p_reason: reason, p_pin: pin });
+  if (error) return fail(error);
+  return approved(data) ?? done(outletId);
+}
+
+/** Shift out: PIN + counted cash; returns the shift's figures for its report. */
+export async function shiftOut(outletId: string, shiftId: string, counted: number, note: string, pin: string): Promise<CashierResult<ShiftSummary>> {
+  const g = await guard(outletId, "payments.take");
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(shiftId).success || !amountSchema.safeParse(counted).success) return { ok: false, error: "invalid" };
+  if (!pinOk.safeParse(pin).success) return { ok: false, error: "pinWrong" };
+  const { data, error } = await g.db.rpc("shift_out", { p_shift: shiftId, p_counted: counted, p_note: noteSchema.parse(note), p_pin: pin });
+  if (error) return fail(error);
+  if ((data as { error?: string } | null)?.error === "pinWrong") return { ok: false, error: "pinWrong" };
+  return done(outletId, data as ShiftSummary);
 }

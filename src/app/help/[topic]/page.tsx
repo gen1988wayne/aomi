@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { screenHref } from "@/modules/portal/links";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
@@ -76,7 +77,7 @@ export default async function HelpTopicPage({ params, searchParams }: PageProps<
             ))}
           </ol>
           {outlet && topic.screen ? (
-            <Link className="btn w-fit" href={`/app/o/${outlet}/${topic.screen}`}>
+            <Link className="btn w-fit" href={screenHref(outlet, topic.screen)}>
               {t("openScreen")} →
             </Link>
           ) : null}

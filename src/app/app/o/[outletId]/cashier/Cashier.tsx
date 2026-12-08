@@ -7,6 +7,7 @@ import type { BillRow, CashierData, PaymentMethod, TableCall } from "@/modules/c
 import { playSound, unlockAudio } from "@/modules/kitchen/sounds";
 import { readFeatures } from "@/modules/features/features";
 import { billsByTable, tableGrid, type TableBill } from "@/modules/cashier/view";
+import { TableBoard } from "./TableBoard";
 import { pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
 import type { Category, MenuItem } from "@/modules/menu/data";
@@ -17,14 +18,18 @@ import { useLocalStore } from "@/lib/local-store";
 import { applyOutbox, offlineRef, type OrderOp, type PayOp } from "@/modules/offline/outbox";
 import { useOnline, useOutbox, type Outcome, type Runner } from "@/modules/offline/useOutbox";
 import { priceCart } from "@/modules/ordering/ordering";
-import { usePrinter } from "@/modules/printing/usePrinter";
+import { printerName, usePrinter } from "@/modules/printing/usePrinter";
+import { PrinterLinkBanner } from "@/components/PrinterLinkBanner";
+import { PrintTableQr } from "@/components/PrintTableQr";
 import type { Line } from "@/modules/printing/layout";
 import { finishCall, pay, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
 import type { ShiftSummary } from "@/modules/cashier/shift";
-import { OpenShiftSheet, ShiftReportSheet, ShiftSheet } from "./ShiftSheets";
+import { ShiftReportSheet } from "./ShiftSheets";
+import { CounterSheet as TillSheet, type CounterAction } from "./CounterSheet";
+import { CloseCounterSheet } from "./CloseCounter";
 import { PickupSheet } from "./PickupSheet";
 import { useFitToScreen } from "@/lib/use-fit-to-screen";
 import { SetupChecklist } from "@/components/SetupChecklist";
@@ -38,8 +43,8 @@ export type Sheet =
   | { kind: "move" }
   | { kind: "counter" }
   | { kind: "receipt"; doc: ReceiptDoc; more?: ReceiptDoc[]; autoPrint: boolean }
-  | { kind: "openShift" }
-  | { kind: "shift" }
+  | { kind: "till"; start?: CounterAction }
+  | { kind: "closeCounter" }
   | { kind: "shiftReport"; shift: ShiftSummary }
   | { kind: "pickup"; id: string };
 
@@ -110,7 +115,6 @@ export function Cashier({
   menu: { categories: Category[]; items: MenuItem[] };
 }) {
   const t = useTranslations("cashier");
-  const tk = useTranslations("customer.status");
   const f = useFormatter();
   const locale = useLocale() as Locale;
   const router = useRouter();
@@ -119,6 +123,7 @@ export function Cashier({
   const [picking, setPicking] = useState<MenuItem | null>(null);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [q, setQ] = useState("");
+  const [qrOpen, setQrOpen] = useState(false);
   const [cat, setCat] = useState("all");
   const [leaveWarned, setLeaveWarned] = useState(false);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -234,6 +239,40 @@ export function Cashier({
       } catch {}
     }
   }, [pickups]);
+  // Unhappy customers (1–2 stars): ring once, show until a staff member taps "Seen".
+  const lowFeedback = useMemo(() => data.lowFeedback ?? [], [data.lowFeedback]);
+  const [seenFeedback, setSeenFeedback] = useLocalStore<string[]>(`aomi:fb-seen:${outletId}`, []);
+  const openFeedback = lowFeedback.filter((x) => !seenFeedback.includes(x.id));
+  const heardFeedback = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (heardFeedback.current === null) {
+      heardFeedback.current = new Set(lowFeedback.map((x) => x.id));
+      return;
+    }
+    const fresh = lowFeedback.filter((x) => !heardFeedback.current!.has(x.id));
+    fresh.forEach((x) => heardFeedback.current!.add(x.id));
+    if (fresh.length) {
+      try {
+        playSound("chime");
+      } catch {}
+    }
+  }, [lowFeedback]);
+  const feedbackList = openFeedback.length ? (
+    <div role="alert" className="flex flex-col gap-1.5 rounded-xl border-2 border-bad bg-[color-mix(in_srgb,var(--bad)_10%,transparent)] p-3" data-testid="feedback-alerts">
+      {openFeedback.map((x) => (
+        <div key={x.id} className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-bold">
+            😟 {x.tableLabel ? text.tableName(x.tableLabel) : t("feedback.counter")} · {"★".repeat(x.rating)}
+            {x.comment ? <span className="ml-1.5 font-normal">“{x.comment}”</span> : null}
+          </span>
+          <button className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" onClick={() => setSeenFeedback((s) => [...s, x.id].slice(-50))}>
+            {t("feedback.seen")}
+          </button>
+        </div>
+      ))}
+    </div>
+  ) : null;
+
   const pickupList = waitingPickups.length ? (
     <div role="alert" className="flex flex-col gap-1.5 rounded-xl border-2 border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3" data-testid="pickup-alerts">
       {waitingPickups.map((p) => (
@@ -255,6 +294,9 @@ export function Cashier({
   const openOrders = useMemo(() => applyOutbox(data.open, outbox.ops), [data.open, outbox.ops]);
   const bills = useMemo(() => billsByTable(openOrders), [openOrders]);
   const grid = useMemo(() => tableGrid(data.tables, bills), [data.tables, bills]);
+  const tableLabels = useMemo(() => new Set(data.tables.map((x) => x.label)), [data.tables]);
+  // With shifts on, the cashier is locked until someone shifts in (PIN + drawer count).
+  const locked = feat.shifts && !data.shift && online;
   const bill: TableBill | null = sel ? (bills.get(sel.label) ?? null) : null;
   const itemsById = useMemo(() => new Map(menu.items.map((i) => [i.id, i])), [menu.items]);
   // Without any item photos, tiles drop the picture box so twice as many fit.
@@ -337,7 +379,9 @@ export function Cashier({
 
   const submitPay = useCallback((op: PayOp) => outbox.submit<BillRow>(op) as Promise<Outcome<BillRow>>, [outbox]);
 
-  const banner =
+  // USB printer lost by Chrome (unplugged, tablet slept): one-tap "Connect printer".
+  const printerBanner = printer.link.linked === false ? <PrinterLinkBanner link={printer.link} name={printerName(printer.settings)} /> : null;
+  const syncBanner =
     !online || outbox.pending || outbox.failed.length ? (
       <div role="status" className={`flex flex-col gap-1.5 rounded-xl p-3 text-sm ${online ? "bg-soft" : "bg-[color-mix(in_srgb,var(--warn)_16%,transparent)]"}`}>
         {!online ? <b>{t("offlineBanner")}</b> : null}
@@ -360,6 +404,13 @@ export function Cashier({
             </button>
           </span>
         ))}
+      </div>
+    ) : null;
+  const banner =
+    printerBanner || syncBanner ? (
+      <div className="flex flex-col gap-2">
+        {printerBanner}
+        {syncBanner}
       </div>
     ) : null;
 
@@ -419,29 +470,26 @@ export function Cashier({
           }}
         />
       ) : null}
-      {sheet?.kind === "openShift" ? (
-        <OpenShiftSheet
+      {sheet?.kind === "till" ? (
+        <TillSheet
           outletId={outletId}
-          currency={cur}
-          onClose={() => setSheet(null)}
-          onDone={() => {
-            setSheet(null);
-            setMsg({ text: t("shiftOpened") });
-            router.refresh();
-          }}
-        />
-      ) : null}
-      {sheet?.kind === "shift" && data.shift ? (
-        <ShiftSheet
-          outletId={outletId}
-          shift={data.shift}
           currency={cur}
           methods={data.methods}
+          shift={data.shift}
+          shiftStaff={data.shiftStaff ?? null}
+          lastShift={data.lastShift ?? null}
+          start={sheet.start}
           onClose={() => setSheet(null)}
-          onClosed={(s) => {
+          onDone={(m) => {
+            setSheet(null);
+            setMsg({ text: m });
+            router.refresh();
+          }}
+          onShiftReport={(s) => {
             setSheet({ kind: "shiftReport", shift: s });
             router.refresh();
           }}
+          onCloseCounter={() => setSheet({ kind: "closeCounter" })}
         />
       ) : null}
       {sheet?.kind === "pickup" && pickups.some((p) => p.id === sheet.id) ? (
@@ -467,6 +515,20 @@ export function Cashier({
           }}
         />
       ) : null}
+      {sheet?.kind === "closeCounter" ? (
+        <CloseCounterSheet
+          outletId={outletId}
+          currency={cur}
+          methods={data.methods}
+          shift={feat.shifts ? data.shift : null}
+          unpaid={grid.filter((g) => g.bill).map((g) => ({ label: g.label, subtotal: g.bill!.subtotal }))}
+          outletName={data.receipt.outletName}
+          logoPath={data.receipt.logoPath}
+          tableName={text.tableName}
+          onClose={() => setSheet(null)}
+          onFinished={() => router.refresh()}
+        />
+      ) : null}
       {sheet?.kind === "shiftReport" ? (
         <ShiftReportSheet shift={sheet.shift} outletName={data.receipt.outletName} currency={cur} methods={data.methods} onClose={() => setSheet(null)} />
       ) : null}
@@ -485,128 +547,124 @@ export function Cashier({
   // ---------------------------------------------------------------- grid view
   if (!sel) {
     const paid = data.paidToday;
+    const paidCount = paid.filter((b) => !b.voidedAt).length;
     const waiting = outbox.ops.filter((o): o is PayOp & { error?: string } => o.kind === "pay" && !o.error);
     return (
       <div className="flex flex-col gap-3.5">
         {head ? <div className="-mb-3.5">{head}</div> : null}
-        {setup ? <SetupChecklist outletId={outletId} facts={setup} /> : null}
+        {setup ? <SetupChecklist outletId={outletId} facts={setup} compact /> : null}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <p className="m-0 text-sm text-muted">{t("gridHint")}</p>
-          <div className="flex flex-wrap gap-2.5">
+          <p className="m-0 hidden text-sm text-muted md:block">{t("gridHint")}</p>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-2.5">
+            <button className="btn btn-sec" disabled={!online} onClick={() => setSheet({ kind: "closeCounter" })} data-testid="close-counter">
+              🔒 {t("closeCounter")}
+            </button>
             {feat.shifts ? (
-              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet(data.shift ? { kind: "shift" } : { kind: "openShift" })}>
-                {data.shift ? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) }) : t("openShift")}
+              <button className="btn btn-sec" disabled={!online} onClick={() => setSheet({ kind: "till" })} data-testid="counter-button">
+                🧾 {t("counterBtn")}
+                {data.shift ? <span className="ml-1 hidden font-normal text-muted sm:inline">· 👤 {data.shiftStaff ?? t("shiftSince", { time: f.dateTime(new Date(data.shift.openedAt), { timeStyle: "short" }) })}</span> : null}
               </button>
             ) : null}
-            <button className="btn" onClick={() => setSheet({ kind: "counter" })}>
+            <button className="btn col-span-2" disabled={locked} onClick={() => setSheet({ kind: "counter" })} data-testid="counter-order">
               + {t("counterOrder")}
             </button>
           </div>
         </div>
         {banner}
+        {feedbackList}
         {pickupList}
         {callList(waitingCalls)}
-        {feat.shifts && !data.shift && online ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3 text-sm">
-            <span>{t("noShift")}</span>
-            <button className="btn min-h-9 px-3 py-1.5 text-sm" onClick={() => setSheet({ kind: "openShift" })}>
-              {t("openShift")}
+        {locked ? (
+          <section className="flex flex-col items-center gap-3 rounded-2xl border-2 border-brand bg-[color-mix(in_srgb,var(--brand)_8%,transparent)] p-6 text-center" data-testid="shift-lock">
+            <span className="text-5xl" aria-hidden>
+              👋
+            </span>
+            <h2 className="text-2xl font-extrabold">{t("lockTitle")}</h2>
+            <p className="m-0 max-w-md text-muted">{t("lockHint")}</p>
+            {data.lastShift ? (
+              <p className="m-0 text-sm">
+                {data.lastShift.counted != null
+                  ? t("lockLast", { name: data.lastShift.staff ?? "—", amount: formatMoney(data.lastShift.counted, cur), time: f.dateTime(new Date(data.lastShift.closedAt), { dateStyle: "medium", timeStyle: "short" }) })
+                  : null}
+              </p>
+            ) : null}
+            <button className="btn min-h-14 px-8 text-lg" onClick={() => setSheet({ kind: "till", start: "shiftIn" })} data-testid="lock-shift-in">
+              {t("lockButton")}
             </button>
-          </div>
+          </section>
         ) : null}
         {message}
-        <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
-          {grid.map((g) => (
-            <button
-              key={g.label}
-              onClick={() => open({ label: g.label, tableId: g.tableId })}
-              className={`flex min-h-24 flex-col gap-1 rounded-[14px] border bg-card p-3.5 text-left ${g.bill ? "border-brand shadow-[inset_0_0_0_1px_var(--brand)]" : "border-line"}`}
-            >
-              <span className="flex items-start justify-between gap-1">
-                <b>{text.tableName(g.label)}</b>
-                {waitingCalls.some((c) => c.tableLabel === g.label) ? (
-                  <span className="rounded-full bg-warn px-2 py-0.5 text-xs font-bold whitespace-nowrap text-[#1f1a17]">
-                    {waitingCalls.filter((c) => c.tableLabel === g.label).map((c) => (c.kind === "waiter" ? "🔔" : "🧾")).join(" ")}
-                  </span>
-                ) : null}
-              </span>
-              {g.bill ? (
-                <>
-                  <span className="font-bold tabular-nums">{formatMoney(g.bill.subtotal, cur)}</span>
-                  <span className="text-[13px]">
-                    {t("orderCount", { count: g.bill.orders.length })} · {f.dateTime(new Date(g.bill.firstAt), { timeStyle: "short" })}
-                  </span>
-                  <StatusPill status={g.bill.status} label={tk(g.bill.status)} />
-                </>
-              ) : (
-                <span className="text-[13px] opacity-60">{t("freeTable")}</span>
-              )}
-            </button>
-          ))}
-        </div>
+        <TableBoard
+          grid={grid}
+          tableLabels={tableLabels}
+          calls={waitingCalls}
+          now={Date.parse(data.loadedAt)}
+          currency={cur}
+          disabled={locked}
+          onOpen={(g) => open({ label: g.label, tableId: g.tableId })}
+          tableName={text.tableName}
+        />
 
-        <section className="card">
-          <h2 className="mb-2 text-[17px] font-bold">{t("paidToday")}</h2>
+        <details className="card group p-0" data-testid="paid-today">
+          <summary className="flex cursor-pointer list-none items-center gap-2.5 px-4 py-3 font-bold [&::-webkit-details-marker]:hidden">
+            <span aria-hidden>✅</span>
+            <span className="grow">
+              {t("paidToday")}
+              <span className="ml-1.5 font-semibold text-muted tabular-nums">
+                · {t("board.paidSummary", { count: paidCount })}
+              </span>
+            </span>
+            {waiting.length ? <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-bold">{t("waitingSync")}</span> : null}
+            <span className="text-sm text-brand group-open:hidden">{t("board.showList")} ▾</span>
+            <span className="hidden text-sm text-brand group-open:inline">{t("board.hideList")} ▴</span>
+          </summary>
+          <div className="border-t border-line px-2 pb-2">
           {paid.length || waiting.length ? (
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr className="text-left text-[13px] text-muted">
-                    <th className="border-b border-line px-2.5 py-2">{t("col.receipt")}</th>
-                    <th className="border-b border-line px-2.5 py-2">{t("col.table")}</th>
-                    <th className="border-b border-line px-2.5 py-2">{t("col.time")}</th>
-                    <th className="border-b border-line px-2.5 py-2">{t("col.method")}</th>
-                    <th className="border-b border-line px-2.5 py-2 text-right">{t("col.total")}</th>
-                    <th className="border-b border-line px-2.5 py-2" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {waiting.map((w) => (
-                    <tr key={w.ref} className="text-muted">
-                      <td className="border-b border-line px-2.5 py-2 whitespace-nowrap">
-                        {offlineRef(w.ref)}
-                        <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold">{t("waitingSync")}</span>
-                      </td>
-                      <td className="border-b border-line px-2.5 py-2">{text.tableName(w.tableLabel)}</td>
-                      <td className="border-b border-line px-2.5 py-2">{f.dateTime(new Date(w.at), { timeStyle: "short" })}</td>
-                      <td className="border-b border-line px-2.5 py-2">{text.methodName(w.methodId)}</td>
-                      <td className="border-b border-line px-2.5 py-2 text-right font-bold tabular-nums">{formatMoney(w.totals.total, cur)}</td>
-                      <td className="border-b border-line px-2.5 py-2" />
-                    </tr>
-                  ))}
-                  {paid.map((b) => (
-                    <tr key={b.id} className={b.voidedAt ? "text-muted line-through" : ""}>
-                      <td className="border-b border-line px-2.5 py-2 whitespace-nowrap">
-                        {b.receiptNo}
-                        {b.split ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold no-underline">{b.shareNo ? `${t("split")} ${b.shareNo}/${b.shareCount}` : t("split")}</span> : null}
-                        {b.voidedAt ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-bad">{t("voided")}</span> : null}
-                      </td>
-                      <td className="border-b border-line px-2.5 py-2">{text.tableName(b.tableLabel)}</td>
-                      <td className="border-b border-line px-2.5 py-2">{f.dateTime(new Date(b.paidAt), { timeStyle: "short" })}</td>
-                      <td className="border-b border-line px-2.5 py-2">{text.methodName(b.methodId, b.methodName)}</td>
-                      <td className="border-b border-line px-2.5 py-2 text-right font-bold tabular-nums">{formatMoney(b.total, cur)}</td>
-                      <td className="border-b border-line px-2.5 py-2 text-right whitespace-nowrap no-underline">
-                        <button
-                          className="btn btn-sec min-h-8 px-2.5 py-1 text-[13px]"
-                          onClick={() => setSheet({ kind: "receipt", doc: billToDoc(b, text.tableName(b.tableLabel), text.methodName(b.methodId, b.methodName)), autoPrint: true })}
-                        >
-                          {t("reprint")}
-                        </button>{" "}
-                        {!b.voidedAt ? (
-                          <button className="px-2 text-[13px] font-bold text-bad disabled:opacity-40" disabled={!online} title={online ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "reason", target: { kind: "void", bill: b } })}>
-                            {t("void")}
-                          </button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="m-0 list-none p-0">
+              {waiting.map((w) => (
+                <li key={w.ref} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-2 py-2.5 text-sm text-muted last:border-0">
+                  <span className="grow">
+                    <b className="whitespace-nowrap">{offlineRef(w.ref)}</b>
+                    <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold">{t("waitingSync")}</span>
+                    <span className="block text-[13px]">
+                      {text.tableName(w.tableLabel)} · {f.dateTime(new Date(w.at), { timeStyle: "short" })} · {text.methodName(w.methodId)}
+                    </span>
+                  </span>
+                  <b className="tabular-nums">{formatMoney(w.totals.total, cur)}</b>
+                </li>
+              ))}
+              {paid.map((b) => (
+                <li key={b.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line px-2 py-2.5 text-sm last:border-0">
+                  <span className={`min-w-0 grow ${b.voidedAt ? "text-muted" : ""}`}>
+                    <b className={`whitespace-nowrap ${b.voidedAt ? "line-through" : ""}`}>{b.receiptNo}</b>
+                    {b.split ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold">{b.shareNo ? `${t("split")} ${b.shareNo}/${b.shareCount}` : t("split")}</span> : null}
+                    {b.voidedAt ? <span className="ml-1.5 rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-bad">{t("voided")}</span> : null}
+                    <span className="block text-[13px] text-muted">
+                      {text.tableName(b.tableLabel)} · {f.dateTime(new Date(b.paidAt), { timeStyle: "short" })} · {text.methodName(b.methodId, b.methodName)}
+                    </span>
+                  </span>
+                  <b className={`tabular-nums ${b.voidedAt ? "text-muted line-through" : ""}`}>{formatMoney(b.total, cur)}</b>
+                  <span className="flex items-center gap-1 whitespace-nowrap">
+                    <button
+                      className="btn btn-sec min-h-9 px-3 py-1 text-[13px]"
+                      onClick={() => setSheet({ kind: "receipt", doc: billToDoc(b, text.tableName(b.tableLabel), text.methodName(b.methodId, b.methodName)), autoPrint: true })}
+                    >
+                      {t("reprint")}
+                    </button>
+                    {!b.voidedAt ? (
+                      <button className="min-h-9 px-2 text-[13px] font-bold text-bad disabled:opacity-40" disabled={!online} title={online ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "reason", target: { kind: "void", bill: b } })}>
+                        {t("void")}
+                      </button>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
           ) : (
-            <p className="m-0 text-sm text-muted">{t("noPayments")}</p>
+            <p className="m-0 px-2 py-3 text-sm text-muted">{t("noPayments")}</p>
           )}
-        </section>
+          </div>
+        </details>
 
         {data.cancelledToday.length || data.removedToday.length ? (
           <section className="card">
@@ -693,6 +751,11 @@ export function Cashier({
           {help}
         </div>
         <div className="flex flex-wrap gap-2.5">
+          {sel.tableId && online ? (
+            <button className="btn btn-sec" onClick={() => setQrOpen(true)} data-testid="cashier-print-qr">
+              🖨 {t("tableQr")}
+            </button>
+          ) : null}
           {feat.moveTable ? (
             <button className="btn btn-sec" disabled={!bill || !onlineOnlyOk} title={onlineOnlyOk ? undefined : t("needsInternet")} onClick={() => setSheet({ kind: "move" })}>
               {t("moveTable")}
@@ -705,6 +768,16 @@ export function Cashier({
           ) : null}
         </div>
       </div>
+      {qrOpen && sel.tableId ? (
+        <PrintTableQr
+          outletId={outletId}
+          table={{ id: sel.tableId, label: sel.label }}
+          tableName={text.tableName(sel.label)}
+          businessName={data.receipt.businessName}
+          logoUrl={mediaUrl(data.receipt.logoPath)}
+          onClose={() => setQrOpen(false)}
+        />
+      ) : null}
       {banner ? <div className="mb-3">{banner}</div> : null}
       {waitingCalls.some((c) => c.tableLabel === sel.label) ? <div className="mb-3">{callList(waitingCalls.filter((c) => c.tableLabel === sel.label))}</div> : null}
       {message ? <div className="mb-3">{message}</div> : null}
@@ -732,16 +805,21 @@ export function Cashier({
                     key={i.id}
                     disabled={i.soldOut}
                     onClick={() => tapItem(i)}
-                    className="card flex flex-col gap-1.5 p-2.5 text-left disabled:opacity-45"
+                    className={`card flex flex-col gap-1.5 p-2.5 text-left disabled:opacity-45 ${i.notNow ? "opacity-60" : ""}`}
                   >
                     {withPhotos ? (
                       <span className="h-[84px] w-full rounded-[10px] bg-soft bg-cover bg-center" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
                     ) : null}
                     <b className="text-[15px] leading-tight">{pickLocalized(i, "name", locale)}</b>
                     <span className="flex w-full items-center justify-between">
-                      <span className="text-[13px] font-bold tabular-nums">{formatMoney(i.price, cur)}</span>
+                      <span className="text-[13px] font-bold tabular-nums">
+                        {i.basePrice ? <s className="mr-1 font-normal text-muted">{formatMoney(i.basePrice, cur)}</s> : null}
+                        <span className={i.basePrice ? "text-ok" : ""}>{formatMoney(i.price, cur)}</span>
+                      </span>
                       {i.soldOut ? (
                         <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-muted">{t("soldOut")}</span>
+                      ) : i.notNow ? (
+                        <span className="rounded-full bg-soft px-2 py-0.5 text-xs font-bold text-muted">{t("notNow")}</span>
                       ) : i.optionGroups.length ? (
                         <span className="text-xs text-muted">{t("options")}</span>
                       ) : null}

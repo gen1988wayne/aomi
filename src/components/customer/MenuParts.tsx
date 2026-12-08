@@ -61,17 +61,29 @@ export function MenuHeader({ data, subtitle, action }: { data: PublicMenu; subti
 }
 
 /** Category tabs and the list of items; tapping an item calls onPick. */
-export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: PublicItem) => void }) {
+/** cat/onCat: optional outside control of the category tab (e.g. a pop-up's "See menu" button). */
+export function MenuList({ data, onPick, cat: outsideCat, onCat }: { data: PublicMenu; onPick: (item: PublicItem) => void; cat?: string; onCat?: (cat: string) => void }) {
   const t = useTranslations("customer");
   const locale = useLocale() as Locale;
-  const [cat, setCat] = useState<string>("all");
+  const [ownCat, setOwnCat] = useState<string>("all");
+  const cat = outsideCat ?? ownCat;
+  const setCat = onCat ?? setOwnCat;
   const cur = data.outlet.currency;
   const sections = data.categories.filter((c) => data.items.some((i) => i.categoryId === c.id));
   const loose = data.items.filter((i) => !i.categoryId || !data.categories.some((c) => c.id === i.categoryId));
   const shown = cat === "all" ? data.items : cat === "none" ? loose : data.items.filter((i) => i.categoryId === cat);
   return (
     <>
-      <div role="tablist" className="sticky top-0 z-[5] flex gap-2 overflow-x-auto bg-bg px-[18px] pt-3.5 pb-1.5 [scrollbar-width:none]">
+      {data.promotions.length ? (
+        <div className="mx-[18px] mt-3.5 flex flex-col gap-1 rounded-xl bg-[color-mix(in_srgb,var(--ok)_14%,transparent)] p-3" data-testid="promo-banner">
+          {data.promotions.map((p, i) => (
+            <b key={i} className="text-sm">
+              🎉 {t("promoLine", { name: pickLocalized(p, "name", locale), pct: p.percentBp / 100, until: p.to })}
+            </b>
+          ))}
+        </div>
+      ) : null}
+      <div role="tablist" id="menu-tabs" className="sticky top-0 scroll-mt-2 z-[5] flex gap-2 overflow-x-auto bg-bg px-[18px] pt-3.5 pb-1.5 [scrollbar-width:none]">
         {[
           { id: "all", label: t("all") },
           ...sections.map((c) => ({ id: c.id, label: pickLocalized(c, "name", locale) })),
@@ -102,7 +114,10 @@ export function MenuList({ data, onPick }: { data: PublicMenu; onPick: (item: Pu
                 <b>{nm}</b>
                 {nm !== i.name ? <div className="text-[13px] text-muted">{i.name}</div> : null}
                 {i.description ? <div className="text-[13px] text-muted">{i.description}</div> : null}
-                <div className="mt-1.5 font-bold tabular-nums">{formatMoney(i.price, cur)}</div>
+                <div className="mt-1.5 font-bold tabular-nums">
+                  {i.basePrice ? <s className="mr-1.5 font-normal text-muted">{formatMoney(i.basePrice, cur)}</s> : null}
+                  <span className={i.basePrice ? "text-ok" : ""}>{formatMoney(i.price, cur)}</span>
+                </div>
               </div>
               {photo ? <div className="size-24 rounded-[14px] bg-soft bg-cover bg-center" style={{ backgroundImage: `url("${photo}")` }} /> : null}
             </button>

@@ -33,7 +33,7 @@ export const getOutletContext = cache(async (outletId: string): Promise<OutletCo
   const [{ data: outlet }, { data: member }] = await Promise.all([
     supabase
       .from("outlets")
-      .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name, is_demo )")
+      .select("id, name, currency, timezone, brand_color, theme, business_id, businesses ( id, name, is_demo, suspended_at )")
       .eq("id", outletId)
       .maybeSingle(),
     supabase.from("business_members").select("role, business_id").eq("user_id", user.id),
@@ -41,7 +41,9 @@ export const getOutletContext = cache(async (outletId: string): Promise<OutletCo
   if (!outlet) notFound();
   const membership = (member ?? []).find((m) => m.business_id === outlet.business_id);
   if (!membership || !isRole(membership.role)) notFound();
-  const biz = outlet.businesses as unknown as { id: string; name: string; is_demo?: boolean };
+  const biz = outlet.businesses as unknown as { id: string; name: string; is_demo?: boolean; suspended_at?: string | null };
+  // Suspended by the AOMI team: the owner app is closed until it is reactivated.
+  if (biz.suspended_at) redirect("/suspended");
   return {
     userId: user.id,
     role: membership.role,

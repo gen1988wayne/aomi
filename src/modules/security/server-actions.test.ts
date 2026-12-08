@@ -22,6 +22,13 @@ const GUARDS = [
   /\boutletFor\(outletId\)/, // member page: outlet with members on; actions then need the signed member cookie
   /\bpickupContext\(outletId\)/, // pickup page: same, plus pickup switched on
   /\ballowRate(ForIp)?\(/, // sign-in, sign-up, demo: rate limited, Supabase Auth checks the password
+  /\bgetOutletContext\(outletId\)/, // signed in with access to this outlet (low-risk actions on the person's own data; RLS checks again)
+  /\badminFor\("\w+"\)/, // AOMI crew console: crew member with this permission, two-step login done
+  /\bgetAdmin\(\)[\s\S]{0,40}if \(!admin\)/, // crew member (changing their own password)
+  /\bownerOnly\(outletId\)/, // billing: the outlet's owner
+  /\bloadKiosk\(token\)/, // kiosk tablet: secret kiosk token
+  /\bloadFeedbackOutlet\(outletId\)[\s\S]{0,200}allowRateForIp/, // feedback page: feedback switched on + rate limited
+  /\bgetCurrentUser\(\)[\s\S]{0,300}(readPortalSession|listMyBusinesses|if \(!user)/, // portal: business login (+ portal session / own businesses)
 ];
 
 /** Actions that need no guard, and why. */
@@ -30,7 +37,12 @@ const OPEN: Record<string, string> = {
   "actions.ts#signOut": "signs the visitor's own browser out",
   "member/[outletId]/actions.ts#logoutMember": "deletes the visitor's own member cookie",
   "app/o/[outletId]/menu/actions.ts#loadSampleMenu": "calls importItems, which has the menu.edit guard",
-};
+  "(auth)/actions.ts#switchAccount": "signs the visitor's own browser out",
+  "(auth)/actions.ts#setNewPassword": "changes the password of the login the emailed reset link signed in (Supabase checks the link)",
+  "crew/login/actions.ts#crewLogout": "signs the visitor's own browser out",
+  "portal/unlock/actions.ts#lockPortal": "closes the visitor's own portal session",
+  "f/[outletId]/actions.ts#markGoogleOpened": "only sets 'opened Google' on a feedback row found by its unguessable id",
+}
 
 function serverFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -47,7 +59,7 @@ function actions() {
     return found.map((m, i) => {
       const end = i + 1 < found.length ? found[i + 1].index : src.length;
       // The first part of the body: the guard must come before any real work.
-      const head = src.slice(m.index, Math.min(end, m.index + 900));
+      const head = src.slice(m.index, Math.min(end, m.index + 1400));
       return { id: `${relative(join(ROOT, "app"), file)}#${m[1]}`, head };
     });
   });

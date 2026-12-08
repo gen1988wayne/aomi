@@ -73,7 +73,7 @@ export async function loadMemberAccount(memberId: string, businessId: string): P
   const { data: m } = await db.from("members").select("id, name, phone, points, stamps").eq("id", memberId).eq("business_id", businessId).maybeSingle();
   if (!m) return null;
   await db.rpc("ensure_birthday_vouchers", { p_member: memberId });
-  const [vouchers, options, loyalty] = await Promise.all([
+  const [vouchers, options, loyalty, crm] = await Promise.all([
     db
       .from("member_vouchers")
       .select("id, code, expires_at, used_at, vouchers ( name, kind, value, min_spend )")
@@ -83,6 +83,7 @@ export async function loadMemberAccount(memberId: string, businessId: string): P
       .order("expires_at"),
     db.from("vouchers").select("id, name, kind, value, min_spend, points_cost").eq("business_id", businessId).eq("source", "points").eq("active", true).order("points_cost"),
     db.from("loyalty_settings").select("points_on, points_per_unit, stamps_on, stamps_needed").eq("business_id", businessId).maybeSingle(),
+    db.rpc("business_has_addon", { p_business: businessId, p_addon: "crm_vouchers" }),
   ]);
   return {
     id: m.id,
@@ -91,7 +92,8 @@ export async function loadMemberAccount(memberId: string, businessId: string): P
     points: m.points,
     stamps: m.stamps,
     vouchers: (vouchers.data ?? []).map((v) => ({ id: v.id, code: v.code, expiresAt: v.expires_at, usedAt: v.used_at, ...info(v.vouchers as unknown as VRow) })),
-    redeem: (options.data ?? []).map((v) => ({ id: v.id, pointsCost: v.points_cost ?? 0, ...info(v) })),
+    // Swapping points for vouchers is part of CRM & vouchers.
+    redeem: crm.data !== true ? [] : (options.data ?? []).map((v) => ({ id: v.id, pointsCost: v.points_cost ?? 0, ...info(v) })),
     loyalty: toLoyalty(loyalty.data),
   };
 }

@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { TopBar } from "@/components/TopBar";
-import { FREE_PLAN, PRO_TRIAL_DAYS, TRIAL_DAYS } from "@/config/pricing";
-import { AomiWordmark } from "@/components/AomiLogo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { getPlans } from "@/modules/plans/server";
+import { AI_DAILY_LIMIT } from "@/config/ai";
 import {
   CashierScene,
   CoinsScene,
@@ -24,6 +27,19 @@ function price(amount: Minor | undefined, currency: CurrencyCode): string {
   return formatMoney(amount ?? 0, currency).replace(/\.00$/, "");
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("landing.meta");
+  const title = t("title");
+  const description = t("description", { tables: (await getPlans()).limits.freeTables });
+  return {
+    title,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/", siteName: "AOMI Eats", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
 const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;
 const STEPS = [
   ["s1", SignupScene],
@@ -42,7 +58,7 @@ const FLOW = [
   ["s2", KitchenScene],
   ["s3", CashierScene],
 ] as const;
-const FAQ = [1, 2, 3, 4, 5] as const;
+const FAQ = [1, 2, 3, 4, 5, 6, 7] as const;
 
 /** Simple line icons (24px, stroke = currentColor). */
 const ICONS: Record<(typeof FEATURES)[number], ReactNode> = {
@@ -147,6 +163,36 @@ function SectionHead({ title, lead }: { title: string; lead?: string }) {
   );
 }
 
+/** CSS-only preview of an AOMI AI chat: an action to confirm, then a question in another language. */
+async function AiChatPreview() {
+  const t = await getTranslations("landing.ai");
+  const bubbleMe = "ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink";
+  const bubbleAi = "max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-bg px-4 py-2.5 text-sm";
+  return (
+    <div aria-hidden="true" className="mx-auto w-full max-w-[440px] select-none rounded-[24px] border border-line bg-card p-4 shadow-xl">
+      <div className="mb-4 flex items-center gap-2 border-b border-line pb-3">
+        <span className="grid size-8 place-items-center rounded-full bg-brand text-sm font-extrabold text-brand-ink">AI</span>
+        <b>AOMI AI</b>
+      </div>
+      <div className="grid gap-3">
+        <p className={bubbleMe}>{t("q1")}</p>
+        <div className={bubbleAi}>
+          <p>{t("a1")}</p>
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-brand-ink">{t("yes")}</span>
+            <span className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold">{t("no")}</span>
+          </div>
+        </div>
+        <p className={bubbleMe}>{t("q2")}</p>
+        <div className={bubbleAi}>
+          <p>{t("a2")}</p>
+          <span className="mt-2 inline-block rounded-full bg-soft px-3 py-1 text-xs font-bold text-brand">{t("link")}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** CSS-only preview: customer phone order page next to a kitchen ticket. */
 async function HeroPreview() {
   const t = await getTranslations("landing.mock");
@@ -195,14 +241,18 @@ async function HeroPreview() {
 
 export default async function Home() {
   const [tHome, t] = await Promise.all([getTranslations("home"), getTranslations("landing")]);
-  const limits = { tables: FREE_PLAN.maxTables, days: FREE_PLAN.reportHistoryDays };
+  const plans = await getPlans();
+  const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays, n: AI_DAILY_LIMIT };
 
   return (
-    <>
+    <div className="site contents">
       <TopBar>
         <nav className="hidden items-center gap-1 text-sm font-bold text-muted lg:flex">
           <a href="#why" className="px-2 hover:text-ink">
             {t("nav.why")}
+          </a>
+          <a href="#ai" className="px-2 hover:text-ink">
+            {t("nav.ai")}
           </a>
           <a href="#features" className="px-2 hover:text-ink">
             {t("nav.features")}
@@ -217,7 +267,10 @@ export default async function Home() {
             {t("nav.faq")}
           </a>
         </nav>
-        <Link href="/login" className="btn btn-sec min-h-9 px-3 py-1.5 text-sm">
+        <Link href="/login?next=/portal" className="hidden px-2 text-sm font-bold text-muted hover:text-ink sm:inline" data-testid="landing-portal">
+          🔐 {tHome("portal")}
+        </Link>
+        <Link href="/login?next=/app" className="btn btn-sec min-h-9 px-3 py-1.5 text-sm" data-testid="landing-login">
           {tHome("signIn")}
         </Link>
         <Link href="/signup" className="btn hidden min-h-9 px-3 py-1.5 text-sm sm:inline-flex">
@@ -233,7 +286,7 @@ export default async function Home() {
             <h1 className="mt-4 text-[clamp(32px,5.5vw,56px)] leading-[1.08] font-extrabold tracking-tight text-balance">
               {tHome("title")}
             </h1>
-            <p className="mt-4 max-w-[52ch] text-lg text-pretty text-muted">{tHome("lead", { tables: FREE_PLAN.maxTables })}</p>
+            <p className="mt-4 max-w-[52ch] text-lg text-pretty text-muted">{tHome("lead", { tables: plans.limits.freeTables })}</p>
 
             <h2 className="mt-7 mb-2 text-sm font-semibold text-muted">{tHome("chooseLabel")}</h2>
             <div className="grid max-w-xl gap-3 sm:grid-cols-2">
@@ -251,12 +304,12 @@ export default async function Home() {
               <Link href="/signup" className="btn min-h-14 rounded-[14px] px-6 text-lg">
                 {tHome("getStarted")}
               </Link>
-              <Link href="/demo" className="btn btn-sec min-h-14 rounded-[14px] px-6 text-lg">
-                {tHome("tryDemo")}
-              </Link>
+              <a href="#how" className="btn btn-sec min-h-14 rounded-[14px] px-6 text-lg">
+                {t("nav.howItWorks")}
+              </a>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-muted">
-              {(["free", "noCard", "langs"] as const).map((k) => (
+              {(["free", "noCard", "noAds", "langs"] as const).map((k) => (
                 <li key={k} className="flex items-center gap-1.5">
                   <Check />
                   {t(`trust.${k}`)}
@@ -265,6 +318,14 @@ export default async function Home() {
             </ul>
           </div>
           <HeroPreview />
+        </div>
+
+        {/* No ads */}
+        <div className="bg-ink text-bg">
+          <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-2 px-[max(5vw,16px)] py-7 md:flex-row md:items-center md:gap-8">
+            <p className="shrink-0 text-[clamp(22px,3.2vw,30px)] font-extrabold">{t("ads.title")}</p>
+            <p className="max-w-[70ch] text-pretty opacity-85">{t("ads.body")}</p>
+          </div>
         </div>
 
         {/* Selling points */}
@@ -307,6 +368,27 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+        </Section>
+
+        {/* AOMI AI */}
+        <Section id="ai" className="bg-soft">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <span className="inline-block rounded-full bg-brand px-3 py-1 text-sm font-bold text-brand-ink">{t("ai.badge")}</span>
+              <h2 className="mt-4 text-[clamp(26px,4vw,38px)] leading-tight font-extrabold text-balance">{t("ai.title")}</h2>
+              <p className="mt-3 text-lg text-pretty text-muted">{t("ai.lead")}</p>
+              <ul className="mt-6 grid gap-3">
+                {(["p1", "p2", "p3"] as const).map((k) => (
+                  <li key={k} className="flex gap-2">
+                    <Check />
+                    <span className="text-pretty">{t(`ai.${k}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm font-semibold text-muted">{t("ai.note", { n: AI_DAILY_LIMIT })}</p>
+            </div>
+            <AiChatPreview />
+          </div>
         </Section>
 
         {/* Features */}
@@ -353,8 +435,8 @@ export default async function Home() {
 
         {/* Pricing */}
         <Section id="pricing">
-          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: TRIAL_DAYS, proDays: PRO_TRIAL_DAYS })} />
-          <Pricing />
+          <SectionHead title={t("pricing.title")} lead={t("pricing.lead", { days: plans.trials.addonDays, proDays: plans.trials.proDays })} />
+          <Pricing plans={plans} />
         </Section>
 
         {/* FAQ */}
@@ -379,40 +461,19 @@ export default async function Home() {
         <Section>
           <div className="rounded-[28px] bg-brand px-6 py-12 text-center text-brand-ink">
             <h2 className="text-[clamp(26px,4vw,38px)] leading-tight font-extrabold text-balance">{t("final.title")}</h2>
-            <p className="mt-3 text-lg opacity-90">{t("final.body")}</p>
+            <p className="mt-3 text-lg">{t("final.body")}</p>
             <Link
               href="/signup"
               className="mt-7 inline-flex min-h-14 items-center rounded-[14px] bg-white px-7 text-lg font-bold text-[#1f1a17]"
             >
               {t("final.cta")}
             </Link>
-            <Link href="/demo" className="mt-4 block font-bold underline underline-offset-4">
-              {tHome("tryDemo")} →
-            </Link>
           </div>
         </Section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-[max(5vw,16px)] py-8 text-sm text-muted md:flex-row md:items-center">
-          <div className="grow">
-            <AomiWordmark product="Eats" className="mb-1 text-base text-ink" />
-            <p>{t("footer.tagline")}</p>
-          </div>
-          <nav className="flex flex-wrap gap-4 font-bold">
-            <Link href="/help" className="hover:text-ink">
-              {t("footer.help")}
-            </Link>
-            <Link href="/login" className="hover:text-ink">
-              {t("footer.signIn")}
-            </Link>
-            <Link href="/signup" className="hover:text-ink">
-              {t("footer.signUp")}
-            </Link>
-          </nav>
-          <div>{t("footer.rights", { year: new Date().getFullYear() })}</div>
-        </div>
-      </footer>
-    </>
+      <SiteFooter />
+      <SiteAnalytics />
+    </div>
   );
 }

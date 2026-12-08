@@ -7,7 +7,7 @@ import { allowRateForIp } from "@/modules/security/rate-limit";
 
 export type PlaceOrderResult =
   | { ok: true; orderNo: string }
-  | { ok: false; error: "invalid" | "notFound" | "soldOut" | "changed" | "tooMany" | "busy" | "failed"; itemId?: string };
+  | { ok: false; error: "invalid" | "notFound" | "soldOut" | "changed" | "tooMany" | "busy" | "failed" | "expired"; itemId?: string };
 
 /** Customer places an order from the table's QR page. Prices come from the server menu. */
 export async function placeQrOrder(token: string, session: string, cart: CartLine[]): Promise<PlaceOrderResult> {
@@ -17,6 +17,8 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
   const pub = await loadPublicTable(token);
   const db = createAdminClient();
   if (!pub || !db) return { ok: false, error: "notFound" };
+  // Timed QR ran out (or permanent QR codes are switched off): ask staff for a new one.
+  if (pub.qr.expired) return { ok: false, error: "expired" };
   if (!(await allowRateForIp("qrOrderIp"))) return { ok: false, error: "busy" };
 
   const priced = await priceCustomerCart(pub, parsedCart.data);
@@ -41,7 +43,7 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
   return { ok: true, orderNo: row.order_no };
 }
 
-export type CallStaffResult = { ok: true } | { ok: false; error: "invalid" | "notFound" | "tooMany" | "failed" };
+export type CallStaffResult = { ok: true } | { ok: false; error: "invalid" | "notFound" | "tooMany" | "failed" | "expired" };
 
 /** Customer taps "Call waiter" or "Request bill". Repeated taps reuse the waiting call. */
 export async function callStaff(token: string, kind: "waiter" | "bill"): Promise<CallStaffResult> {
@@ -49,6 +51,7 @@ export async function callStaff(token: string, kind: "waiter" | "bill"): Promise
   const pub = await loadPublicTable(token);
   const db = createAdminClient();
   if (!pub || !db) return { ok: false, error: "notFound" };
+  if (pub.qr.expired) return { ok: false, error: "expired" };
   if (!pub.outlet.features[kind === "waiter" ? "callWaiter" : "requestBill"]) return { ok: false, error: "invalid" };
   if (!(await allowRateForIp("callStaffIp"))) return { ok: false, error: "tooMany" };
   const { error } = await db.rpc("call_table", { p_table: pub.table.id, p_kind: kind });

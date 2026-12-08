@@ -56,7 +56,7 @@ export function MembersView({
       {!featureOn ? (
         <p className="m-0 rounded-xl bg-[color-mix(in_srgb,var(--warn)_14%,transparent)] p-3 text-sm font-semibold">
           {t("featureOff")}{" "}
-          <Link className="text-brand underline" href={`/app/o/${outletId}/settings?s=features`}>
+          <Link className="text-brand underline" href={`/portal/o/${outletId}/settings?s=features`}>
             {t("turnOn")}
           </Link>
         </p>
@@ -65,7 +65,7 @@ export function MembersView({
         <section className="card flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t("count", { count: total })}</h2>
-            <Link className="text-sm font-bold text-brand" href={`/app/o/${outletId}/settings?s=loyalty`}>
+            <Link className="text-sm font-bold text-brand" href={`/portal/o/${outletId}/settings?s=loyalty`}>
               {t("loyaltySettings")} →
             </Link>
           </div>

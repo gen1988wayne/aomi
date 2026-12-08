@@ -93,9 +93,10 @@ function errorText(t: ReturnType<typeof useTranslations>, r: MemberResult) {
 
 export function JoinOrLogin({ outletId }: { outletId: string }) {
   const t = useTranslations("member");
+  const tl = useTranslations("legal");
   const router = useRouter();
   const [mode, setMode] = useState<"join" | "login">("join");
-  const [f, setF] = useState({ name: "", phone: "", birthday: "", pin: "", pin2: "", marketing: true });
+  const [f, setF] = useState({ name: "", phone: "", birthday: "", pin: "", pin2: "", marketing: false });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -160,6 +161,15 @@ export function JoinOrLogin({ outletId }: { outletId: string }) {
               <input type="checkbox" className="mt-1 size-4 accent-[var(--brand)]" checked={f.marketing} onChange={(e) => setF({ ...f, marketing: e.target.checked })} />
               <span>{t("marketing")}</span>
             </label>
+            <p className="m-0 text-[13px] text-muted">
+              {tl.rich("agreeMember", {
+                privacy: (c) => (
+                  <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-brand underline underline-offset-2">
+                    {c}
+                  </a>
+                ),
+              })}
+            </p>
           </>
         ) : (
           <p className="m-0 text-[13px] text-muted">{t("forgotPin")}</p>

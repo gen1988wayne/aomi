@@ -1,14 +1,17 @@
 import "server-only";
-import { createHmac } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
+import { pinDigest } from "@/modules/cafe/pin";
 import { signingKey } from "@/modules/security/secrets";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
-import { DEMO_PAY_QR, demoMenuPayload } from "./menu";
+import { DEMO_PAY_QR, DEMO_POPUP_IMAGE, demoMenuPayload } from "./menu";
 
 /** The shared demo login. Its password is derived from a server secret and never shown. */
 export const DEMO_EMAIL = "demo@aomi-demo.my";
 /** PIN of the sample members (shown in the demo banner so visitors can try logging in). */
 export const DEMO_MEMBER_PIN = "1234";
+/** ID for the demo Backend Portal (PIN: DEMO_MEMBER_PIN). */
+export const DEMO_PORTAL_ID = "demo";
 
 export const isDemoEmail = (email: string | null | undefined) => (email ?? "").toLowerCase() === DEMO_EMAIL;
 
@@ -58,9 +61,31 @@ export async function prepareDemo(): Promise<string> {
   // Self pickup is on in the demo, with a sample QR (rebuilt with the cafe each day).
   const { data: biz } = await admin.from("outlets").select("business_id").eq("id", outletId).single();
   if (biz) {
+    // Visitors open the demo Backend Portal (and approve voids) with ID "demo", PIN 1234.
+    const salt = randomBytes(16).toString("hex");
+    await admin.from("business_members").update({ staff_code: DEMO_PORTAL_ID, pin_salt: salt, pin_hash: pinDigest(salt, DEMO_MEMBER_PIN) }).eq("business_id", biz.business_id).eq("user_id", owner);
     await admin
       .from("pickup_settings")
       .upsert({ outlet_id: outletId, business_id: biz.business_id, enabled: true, pay_qr_path: DEMO_PAY_QR, pay_note: "Demo only · do not pay" }, { onConflict: "outlet_id", ignoreDuplicates: true });
+    // A sample pop-up: "New: Matcha Latte → Order now" on the QR menu, pickup page and kiosk.
+    const { count } = await admin.from("popups").select("id", { count: "exact", head: true }).eq("outlet_id", outletId);
+    const { data: matcha } = await admin.from("menu_items").select("id").eq("outlet_id", outletId).ilike("name", "matcha%").limit(1).maybeSingle();
+    if (count === 0 && matcha) {
+      await admin.from("popups").insert({
+        business_id: biz.business_id,
+        outlet_id: outletId,
+        title: "New: Matcha Latte 🍵",
+        title_ms: "Baharu: Matcha Latte 🍵",
+        title_zh: "新品：抹茶拿铁 🍵",
+        body: "Smooth Japanese matcha with fresh milk. Try it today!",
+        body_ms: "Matcha Jepun yang lembut dengan susu segar. Cubalah hari ini!",
+        body_zh: "顺滑日本抹茶配鲜奶，今天就来试试！",
+        image_path: DEMO_POPUP_IMAGE,
+        action: "item",
+        item_id: matcha.id,
+        frequency: "day",
+      });
+    }
   }
   return outletId;
 }

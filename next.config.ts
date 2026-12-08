@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   // Pickup payment screenshots are uploaded through a server action (shrunk in the browser first).
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
   poweredByHeader: false,
+  // The AOMI team console moved from /admin to /crew.
+  async redirects() {
+    return [
+      { source: "/admin", destination: "/crew", permanent: false },
+      { source: "/admin/:path*", destination: "/crew/:path*", permanent: false },
+    ];
+  },
   async headers() {
     return [
       // Security headers on every route; the CSP is per request (src/proxy.ts).

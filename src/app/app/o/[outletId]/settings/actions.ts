@@ -5,22 +5,34 @@ import { createClient } from "@/lib/supabase/server";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
 import { DEMO_PAY_QR } from "@/modules/demo/menu";
+import { cleanReviewUrl } from "@/modules/feedback/feedback";
+import { presetFeatures, SERVICE_STYLES, type ServiceStyle } from "@/modules/features/presets";
+import { CATALOG_IDS } from "@/modules/features/catalog";
 import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
 import { isLocale } from "@/modules/i18n/config";
 import { percentToBp } from "@/modules/money";
+import { businessHas, outletHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
+import { portalFor } from "@/modules/accounts/portal-access";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
-export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" };
+export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" };
 
-async function guard(outletId: string, permission: Permission = "outlet.settings") {
+/**
+ * Portal settings (the default) need the Backend Portal open for this
+ * business (owner's or manager's ID + PIN). Café settings (display) follow the
+ * login's permission.
+ */
+async function guard(outletId: string, area: "portal" | "cafe" = "portal", permission: Permission = "outlet.settings") {
   const ctx = await getOutletContext(outletId);
   if (!can(ctx.role, permission)) return null;
+  if (area === "portal" && !(await portalFor(ctx.business.id))) return null;
   return { ctx, db: (await createClient())! };
 }
 
 function done(outletId: string): SettingsResult {
   revalidatePath(`/app/o/${outletId}`, "layout");
+  revalidatePath(`/portal/o/${outletId}`, "layout");
   return { ok: true };
 }
 
@@ -122,18 +134,10 @@ export async function saveBranding(outletId: string, input: z.input<typeof brand
 }
 
 export async function saveTheme(outletId: string, theme: "light" | "dark"): Promise<SettingsResult> {
-  const g = await guard(outletId);
+  const g = await guard(outletId, "cafe");
   if (!g) return { ok: false, error: "notAllowed" };
   if (theme !== "light" && theme !== "dark") return { ok: false, error: "invalid" };
   const { error } = await g.db.from("outlets").update({ theme }).eq("id", outletId);
-  return error ? { ok: false, error: "failed" } : done(outletId);
-}
-
-export async function setMyPin(outletId: string, pin: string): Promise<SettingsResult | { ok: false; error: "pinFormat" }> {
-  const g = await guard(outletId);
-  if (!g) return { ok: false, error: "notAllowed" };
-  if (!/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
-  const { error } = await g.db.rpc("set_my_pin", { p_business: g.ctx.business.id, p_pin: pin });
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
 
@@ -203,6 +207,7 @@ const voucherSchema = z
 export async function saveVoucher(outletId: string, id: string | null, input: z.input<typeof voucherSchema>): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const p = voucherSchema.safeParse(input);
   if (!p.success || (id !== null && !z.uuid().safeParse(id).success)) return { ok: false, error: "invalid" };
   const row = {
@@ -224,6 +229,7 @@ export async function setVoucherActive(outletId: string, id: string, active: boo
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  if (active && !(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const { error } = await g.db.from("vouchers").update({ active: !!active }).eq("id", id).eq("business_id", g.ctx.business.id);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
@@ -241,6 +247,7 @@ export async function savePickup(outletId: string, input: z.input<typeof pickupS
   const demoQr = g.ctx.business.isDemo && d.payQrPath === DEMO_PAY_QR;
   if (d.payQrPath && !demoQr && !isMediaPathFor(d.payQrPath, g.ctx.business.id, outletId)) return { ok: false, error: "invalid" };
   if (d.enabled && !d.payQrPath) return { ok: false, error: "needQr" };
+  if (d.enabled && !(await outletHas(outletId, "takeaway"))) return { ok: false, error: "plan" };
   const { data: cur } = await g.db.from("pickup_settings").select("pay_qr_path").eq("outlet_id", outletId).maybeSingle();
   const { error } = await g.db
     .from("pickup_settings")
@@ -276,4 +283,36 @@ export async function removeScannerPhone(outletId: string, id: string): Promise<
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "invalid" };
   const { error } = await g.db.from("scanner_devices").delete().eq("id", id).eq("outlet_id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
+}
+
+// ------------------------------------------------------------------ feedback & Google reviews
+/** Feedback on/off and the cafe's Google review link. */
+export async function saveFeedbackSettings(outletId: string, input: { on: boolean; googleUrl: string }): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  const url = cleanReviewUrl(String(input?.googleUrl ?? ""));
+  if (url === "invalid" || typeof input?.on !== "boolean") return { ok: false, error: "invalid" };
+  const { error } = await g.db.from("outlets").update({ google_review_url: url }).eq("id", outletId);
+  if (error) return { ok: false, error: "failed" };
+  return saveOutletOptions(g.db, outletId, { feedback: input.on });
+}
+
+// ------------------------------------------------------------------ features hub
+/** "How do you serve customers?": set all feature switches for that style. */
+export async function applyServiceStyle(outletId: string, style: string): Promise<SettingsResult> {
+  const g = await guard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!(SERVICE_STYLES as readonly string[]).includes(style)) return { ok: false, error: "invalid" };
+  return saveOutletOptions(g.db, outletId, presetFeatures(style as ServiceStyle));
+}
+
+/** 👍 (1), 👎 (-1) or clear (0) a feature: tells the AOMI team what owners find useful. */
+export async function voteFeature(outletId: string, feature: string, vote: number): Promise<SettingsResult> {
+  const ctx = await getOutletContext(outletId);
+  const db = (await createClient())!;
+  if (!CATALOG_IDS.includes(feature) || ![1, -1, 0].includes(vote)) return { ok: false, error: "invalid" };
+  const { error } = vote === 0
+    ? await db.from("feature_votes").delete().eq("business_id", ctx.business.id).eq("user_id", ctx.userId).eq("feature", feature)
+    : await db.from("feature_votes").upsert({ business_id: ctx.business.id, user_id: ctx.userId, feature, vote, updated_at: new Date().toISOString() });
+  return error ? { ok: false, error: "failed" } : { ok: true };
 }

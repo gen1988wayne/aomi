@@ -3,10 +3,11 @@ import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin, memberCookieName, PIN_LOCK_MINUTES, PIN_MAX_FAILS, readMemberSession, signMemberSession, verifyPin } from "@/modules/members/auth";
 import { loadMemberOutlet } from "@/modules/members/data";
+import { businessHas } from "@/modules/plans/server";
 import { normalizePhone, PIN_RE } from "@/modules/members/phone";
 import { allowRateForIp } from "@/modules/security/rate-limit";
 
-export type MemberResult = { ok: true } | { ok: false; error: "invalid" | "phone" | "pin" | "name" | "phoneTaken" | "wrong" | "locked" | "points" | "off" | "tooMany" | "failed" };
+export type MemberResult = { ok: true } | { ok: false; error: "invalid" | "phone" | "pin" | "name" | "phoneTaken" | "wrong" | "locked" | "points" | "off" | "plan" | "tooMany" | "failed" };
 
 async function setSession(memberId: string, businessId: string) {
   const s = signMemberSession(memberId, businessId);
@@ -84,6 +85,7 @@ export async function redeemPoints(outletId: string, voucherId: string): Promise
   if (!o || !db) return { ok: false, error: "off" };
   const memberId = readMemberSession((await cookies()).get(memberCookieName(o.businessId))?.value, o.businessId);
   if (!memberId || !/^[0-9a-f-]{36}$/i.test(voucherId)) return { ok: false, error: "invalid" };
+  if (!(await businessHas(o.businessId, "crm_vouchers"))) return { ok: false, error: "plan" };
   const { error } = await db.rpc("redeem_points", { p_member: memberId, p_voucher: voucherId });
   if (error) return { ok: false, error: error.hint === "points" ? "points" : "failed" };
   return { ok: true };

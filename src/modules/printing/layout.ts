@@ -78,7 +78,9 @@ export type Line =
   | { kind: "center"; text: string; bold?: boolean; big?: boolean; muted?: boolean }
   | { kind: "pair"; left: string; right: string; bold?: boolean; big?: boolean }
   | { kind: "note"; text: string }
-  | { kind: "rule" };
+  | { kind: "rule" }
+  /** A QR code of `text` (e.g. a table's order link), centred, `size` = share of the paper width. */
+  | { kind: "qr"; text: string; size?: number };
 
 const pct = (bp: number) => `${bp / 100}%`;
 

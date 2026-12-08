@@ -75,6 +75,8 @@ export function Paper({ lines, logoUrl }: { lines: Line[]; logoUrl?: string | nu
             return logoUrl ? <img key={i} src={logoUrl} alt="" className="mx-auto mb-1.5 block max-h-[70px] max-w-[110px]" /> : null;
           case "rule":
             return <hr key={i} className="my-2 border-0 border-t border-dashed border-[#999]" />;
+          case "qr":
+            return null;
           case "center":
             return (
               <div key={i} className={`text-center whitespace-pre-line ${l.bold ? "font-bold" : ""} ${l.big ? "text-[15px]" : ""} ${l.muted ? "text-[#777]" : ""}`}>

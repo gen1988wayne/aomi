@@ -2,11 +2,13 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { createBusiness } from "./actions";
+import { SERVICE_STYLES } from "@/modules/features/presets";
 import { CURRENCY_CODES } from "@/modules/money";
 import { LOCALES, LOCALE_LABELS } from "@/modules/i18n/config";
 
 export function OnboardingForm() {
   const t = useTranslations("onboarding");
+  const th = useTranslations("settings.hub");
   const tc = useTranslations("currency");
   const tAuth = useTranslations("auth.errors");
   const locale = useLocale();
@@ -46,6 +48,23 @@ export function OnboardingForm() {
           </select>
         </label>
       </div>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 text-sm font-semibold text-muted">{t("styleQuestion")}</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {SERVICE_STYLES.map((st) => (
+            <label key={st} className="flex cursor-pointer items-start gap-2 rounded-xl border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-[color-mix(in_srgb,var(--brand)_8%,transparent)]">
+              <input type="radio" name="style" value={st} defaultChecked={st === "both"} className="mt-1 accent-[var(--brand)]" />
+              <span>
+                <b className="block">
+                  {th(`style.${st}.icon`)} {th(`style.${st}.name`)}
+                </b>
+                <span className="text-[13px] text-muted">{th(`style.${st}.hint`)}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <span className="text-xs text-muted">{t("styleLater")}</span>
+      </fieldset>
       {state.error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
           {state.error === "generic" ? tAuth("generic") : t(`errors.${state.error}` as "errors.nameRequired")}

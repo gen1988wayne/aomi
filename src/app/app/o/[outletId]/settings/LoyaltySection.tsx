@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { Sheet, Switch } from "@/components/Sheet";
 import { formatMoney, percentToBp, toMinor, type CurrencyCode } from "@/modules/money";
 import { saveLoyalty, saveVoucher, setVoucherActive, type SettingsResult } from "./actions";
@@ -20,7 +20,7 @@ export type VoucherType = {
 
 const SOURCES = ["points", "welcome", "birthday", "stamps", "manual"] as const;
 
-export function LoyaltySection({ outletId, currency, initial, vouchers }: { outletId: string; currency: CurrencyCode; initial: LoyaltyValues; vouchers: VoucherType[] }) {
+export function LoyaltySection({ outletId, currency, initial, vouchers, lock = null }: { outletId: string; currency: CurrencyCode; initial: LoyaltyValues; vouchers: VoucherType[]; lock?: ReactNode }) {
   const t = useTranslations("settings.loyalty");
   const [v, setV] = useState(initial);
   const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -97,10 +97,13 @@ export function LoyaltySection({ outletId, currency, initial, vouchers }: { outl
       <section className="card flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold">{t("vouchersTitle")}</h2>
-          <button className="btn" onClick={() => setEdit("new")}>
-            + {t("addVoucher")}
-          </button>
+          {lock ? null : (
+            <button className="btn" onClick={() => setEdit("new")}>
+              + {t("addVoucher")}
+            </button>
+          )}
         </div>
+        {lock}
         <p className="m-0 text-sm text-muted">{t("vouchersHint")}</p>
         {vouchers.length === 0 ? <p className="m-0 text-muted">{t("noVouchers")}</p> : null}
         {vouchers.map((x) => (

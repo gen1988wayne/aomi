@@ -10,6 +10,8 @@ import { MembersView, type MemberRow } from "./MembersView";
 import QRCode from "qrcode";
 import { siteOrigin } from "@/lib/site";
 import { BirthdaysView, type BirthdayRow } from "./BirthdaysView";
+import { PlanLock } from "@/components/PlanLock";
+import { businessHas, getPlans } from "@/modules/plans/server";
 
 export default async function MembersPage({ params, searchParams }: PageProps<"/app/o/[outletId]/members">) {
   const { outletId } = await params;
@@ -34,6 +36,16 @@ export default async function MembersPage({ params, searchParams }: PageProps<"/
       ))}
     </nav>
   );
+  const crm = await businessHas(ctx.business.id, "crm_vouchers");
+  if (view === "birthdays" && !crm) {
+    return (
+      <>
+        <ScreenHead title={t0("title")} topic="birthdays" outlet={outletId} />
+        {tabs}
+        <PlanLock addon="crm_vouchers" plans={await getPlans()} />
+      </>
+    );
+  }
   if (view === "birthdays") {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
     const month = Number(today.slice(5, 7));
@@ -111,7 +123,7 @@ export default async function MembersPage({ params, searchParams }: PageProps<"/
         rows={rows}
         total={total.count ?? 0}
         query={q}
-        vouchers={vouchers.data ?? []}
+        vouchers={crm ? (vouchers.data ?? []) : []}
         featureOn={readFeatures(outlet.data?.features).members}
         stamps={loyalty.data?.stamps_on ? loyalty.data.stamps_needed : null}
         joinLink={joinLink}

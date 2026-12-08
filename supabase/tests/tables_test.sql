@@ -7,6 +7,8 @@ insert into auth.users (id, email) values
 create or replace function pg_temp.as_user(p uuid) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(p::text, ''), false); end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
+-- This file tests the paid plans, so plans are enforced (AOMI Admin switch on).
+update public.platform_settings set value = 'true' where key = 'enforce_plans';
 
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');

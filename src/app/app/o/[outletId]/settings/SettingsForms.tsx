@@ -9,8 +9,8 @@ import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
 import { useCashierText } from "../cashier/Cashier";
-import { saveBranding, saveBusiness, saveCustomerLanguages, saveFeatures, savePaymentMethods, saveTaxes, saveTheme, savePickup, setMyPin, type SettingsResult } from "./actions";
-import { FEATURE_GROUPS, type CustomerLanguages, type FeatureId, type Features } from "@/modules/features/features";
+import { saveBranding, saveBusiness, saveCustomerLanguages, savePaymentMethods, saveTaxes, saveTheme, savePickup, saveFeedbackSettings, type SettingsResult } from "./actions";
+import type { CustomerLanguages } from "@/modules/features/features";
 import { LOCALES, type Locale } from "@/modules/i18n/config";
 
 function useSaver() {
@@ -210,53 +210,6 @@ export function PaymentsForm({ outletId, initial }: { outletId: string; initial:
   );
 }
 
-// ----------------------------------------------------------------- manager PIN
-export function PinForm({ outletId, hasPin }: { outletId: string; hasPin: boolean }) {
-  const t = useTranslations("settings.pin");
-  const [pin, setPin] = useState("");
-  const [again, setAgain] = useState("");
-  const [msg, setMsg] = useState<{ text: string; bad?: boolean } | null>(null);
-  const [pending, start] = useTransition();
-  const valid = /^[0-9]{4,6}$/.test(pin);
-  const digits = (v: string) => v.replace(/[^0-9]/g, "").slice(0, 6);
-  return (
-    <Card title={t("title")} hint={t("hint")}>
-      <p className="m-0 rounded-xl bg-soft p-3 text-sm">{hasPin ? t("isSet") : t("notSet")}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="field">
-          {t("newPin")}
-          <input className="inp text-center text-xl tracking-[0.4em]" type="password" inputMode="numeric" autoComplete="new-password" value={pin} onChange={(e) => setPin(digits(e.target.value))} />
-        </label>
-        <label className="field">
-          {t("again")}
-          <input className="inp text-center text-xl tracking-[0.4em]" type="password" inputMode="numeric" autoComplete="new-password" value={again} onChange={(e) => setAgain(digits(e.target.value))} />
-        </label>
-      </div>
-      {pin && !valid ? <p className="m-0 text-sm text-muted">{t("format")}</p> : null}
-      {again && pin !== again ? <p className="m-0 text-sm font-semibold text-bad">{t("mismatch")}</p> : null}
-      {msg ? (
-        <p role={msg.bad ? "alert" : "status"} className={`m-0 rounded-xl bg-soft p-3 text-sm font-semibold ${msg.bad ? "text-bad" : ""}`}>
-          {msg.text}
-        </p>
-      ) : null}
-      <button
-        className="btn self-start"
-        disabled={pending || !valid || pin !== again}
-        onClick={() =>
-          start(async () => {
-            const r = await setMyPin(outletId, pin);
-            setPin("");
-            setAgain("");
-            setMsg(r.ok ? { text: t("saved") } : { text: t(r.error === "pinFormat" ? "format" : "failed"), bad: true });
-          })
-        }
-      >
-        {hasPin ? t("change") : t("set")}
-      </button>
-    </Card>
-  );
-}
-
 // ------------------------------------------------------------------ branding
 const COLORS = ["#e2582b", "#c2362b", "#1f6feb", "#0f766e", "#7c3aed", "#b45309", "#be185d", "#1f1a17"];
 type Branding = { brandColor: string; logoPath: string | null; coverPath: string | null; voucherPaths: string[] };
@@ -412,36 +365,6 @@ export function DisplayForm({ outletId, initial }: { outletId: string; initial: 
 }
 
 // ------------------------------------------------------------------ features
-export function FeaturesForm({ outletId, initial }: { outletId: string; initial: Features }) {
-  const t = useTranslations("settings.features");
-  const [f, setF] = useState(initial);
-  const s = useSaver();
-  function toggle(id: FeatureId, on: boolean) {
-    const next = { ...f, [id]: on };
-    setF(next);
-    s.run(() => saveFeatures(outletId, next));
-  }
-  return (
-    <Card title={t("title")} hint={t("hint")}>
-      {(["customer", "cashier"] as const).map((g) => (
-        <div key={g} className="flex flex-col gap-1">
-          <h3 className="mt-1 text-sm font-bold tracking-wide text-muted uppercase">{t(`group.${g}`)}</h3>
-          {FEATURE_GROUPS[g].map((id) => (
-            <div key={id} className="flex items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
-              <div>
-                <b className="block">{t(`${id}.name`)}</b>
-                <span className="text-[13px] text-muted">{t(`${id}.hint`)}</span>
-              </div>
-              <Switch on={f[id]} label={t(`${id}.name`)} disabled={s.pending} onChange={(v) => toggle(id, v)} />
-            </div>
-          ))}
-        </div>
-      ))}
-      {s.status}
-    </Card>
-  );
-}
-
 // ------------------------------------------------------- customer languages
 export function CustomerLanguagesForm({ outletId, initial }: { outletId: string; initial: CustomerLanguages }) {
   const t = useTranslations("settings.languages");
@@ -580,6 +503,64 @@ export function PickupForm({ outletId, businessId, initial, link, linkSvg, membe
               </a>
             </div>
             {!initial.enabled ? <span className="text-[13px] text-muted">{t("linkOff")}</span> : null}
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ feedback & Google reviews
+export function FeedbackForm({ outletId, initial, link, linkSvg }: { outletId: string; initial: { on: boolean; googleUrl: string }; link: string; linkSvg: string }) {
+  const t = useTranslations("settings.feedback");
+  const tc = useTranslations("common");
+  const [f, setF] = useState(initial);
+  const [copied, setCopied] = useState(false);
+  const s = useSaver();
+  return (
+    <div className="flex flex-col gap-3.5">
+      <Card title={t("title")} hint={t("hint")}>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+          <span className="font-semibold">{t("on")}</span>
+          <Switch on={f.on} label={t("on")} onChange={(v) => setF({ ...f, on: v })} />
+        </div>
+        <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-sm">
+          <li>{t("how1")}</li>
+          <li>{t("how2")}</li>
+          <li>{t("how3")}</li>
+        </ol>
+      </Card>
+      <Card title={t("googleTitle")} hint={t("googleHint")}>
+        <label className="field">
+          {t("googleLabel")}
+          <input className="inp" inputMode="url" value={f.googleUrl} placeholder="https://g.page/r/…/review" onChange={(e) => setF({ ...f, googleUrl: e.target.value })} data-testid="google-url" />
+        </label>
+        <p className="m-0 text-[13px] text-muted">{t("googleFind")}</p>
+        <p className="m-0 rounded-xl bg-soft p-3 text-[13px]">{t("googleRule")}</p>
+      </Card>
+      {s.status}
+      <button className="btn self-start" disabled={s.pending} onClick={() => s.run(() => saveFeedbackSettings(outletId, f))}>
+        {tc("save")}
+      </button>
+      <Card title={t("linkTitle")} hint={t("linkHint")}>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="w-[140px] rounded-xl bg-white p-2 leading-none [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={t("linkTitle")} dangerouslySetInnerHTML={{ __html: linkSvg }} />
+          <div className="flex min-w-0 flex-col gap-2">
+            <code className="rounded-lg bg-soft px-2 py-1 text-xs break-all">{link}</code>
+            <div className="flex flex-wrap gap-2">
+              <button
+                className="btn btn-sec min-h-9 px-3 py-1 text-sm"
+                onClick={async () => {
+                  await navigator.clipboard?.writeText(link).catch(() => {});
+                  setCopied(true);
+                }}
+              >
+                {copied ? t("copied") : t("copy")}
+              </button>
+              <a className="btn btn-sec min-h-9 px-3 py-1 text-sm" href={link} target="_blank" rel="noreferrer">
+                {t("open")}
+              </a>
+            </div>
           </div>
         </div>
       </Card>

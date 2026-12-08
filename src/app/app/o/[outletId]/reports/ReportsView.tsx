@@ -25,6 +25,7 @@ export function ReportsView({
   outletName,
   methods,
   historyLimited,
+  openNow = null,
 }: {
   period: Period;
   days: string[];
@@ -35,6 +36,8 @@ export function ReportsView({
   outletName: string;
   methods: PaymentMethod[];
   historyLimited: boolean;
+  /** Today only: unpaid bills at the tables right now. */
+  openNow?: { count: number; total: number } | null;
 }) {
   const t = useTranslations("reports");
   const f = useFormatter();
@@ -61,6 +64,7 @@ export function ReportsView({
     [t("kpi.receipts"), f.number(s.receipts)],
     [t("kpi.orders"), f.number(s.orders)],
     [t("kpi.average"), money(s.averageBill)],
+    ...(openNow ? ([[t("kpi.openNow", { count: openNow.count }), money(openNow.total)]] as [string, string][]) : []),
   ];
 
   return (

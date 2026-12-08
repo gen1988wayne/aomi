@@ -11,7 +11,7 @@
  */
 import { createHmac } from "node:crypto";
 
-export type SecretPurpose = "member-session-v1" | "demo-login-v1";
+export type SecretPurpose = "member-session-v1" | "demo-login-v1" | "portal-session-v1";
 
 export const MIN_SECRET_LENGTH = 32;
 /** Used only in local development and tests, never in production. */

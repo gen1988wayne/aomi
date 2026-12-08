@@ -1,10 +1,14 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { businessHas } from "@/modules/plans/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { PIN_LOGIN_DOMAIN } from "@/modules/cafe/pin";
+import { randomUUID } from "node:crypto";
 import { addStaffSchema, createdByBusiness, CREATED_BY_KEY, passwordSchema, STAFF_ROLES, type AddStaffInput } from "@/modules/staff/staff";
 import { getOutletContext } from "@/modules/tenancy/outlet";
+import { portalFor } from "@/modules/accounts/portal-access";
 import { can } from "@/modules/tenancy/roles";
 
 export type StaffResult = { ok: true } | { ok: false; error: string };
@@ -14,13 +18,15 @@ async function ownerGuard(outletId: string) {
   const ctx = await getOutletContext(outletId);
   // No real staff logins in the shared demo cafe.
   if (!can(ctx.role, "staff.manage") || ctx.business.isDemo) return null;
+  // Staff changes: the owner, in the Backend Portal (Owner ID + PIN).
+  if (!(await portalFor(ctx.business.id, true))) return null;
   const admin = createAdminClient();
   if (!admin) return null;
   return { ctx, db: (await createClient())!, admin };
 }
 
 const done = (outletId: string): StaffResult => {
-  revalidatePath(`/app/o/${outletId}/settings`);
+  revalidatePath(`/portal/o/${outletId}/settings`);
   return { ok: true };
 };
 
@@ -38,6 +44,8 @@ async function findUserByEmail(admin: NonNullable<ReturnType<typeof createAdminC
 export async function addStaff(outletId: string, input: AddStaffInput): Promise<StaffResult> {
   const g = await ownerGuard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  // More staff logins than the owner = Staff management add-on (free while AOMI runs in pilot mode).
+  if (!(await businessHas(g.ctx.business.id, "staff_management"))) return { ok: false, error: "plan" };
   const p = addStaffSchema.safeParse(input);
   if (!p.success) return { ok: false, error: p.error.issues[0].message.match(/^[a-zA-Z]+$/) ? p.error.issues[0].message : "invalid" };
   const d = p.data;
@@ -129,5 +137,67 @@ export async function removeStaff(outletId: string, userId: string): Promise<Sta
       if (banError) return { ok: false, error: "failed" };
     }
   }
+  return done(outletId);
+}
+
+const pinStaffSchema = z.object({
+  name: z.string().trim().min(1, "nameRequired").max(60, "nameRequired"),
+  code: z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9._-]{1,19}$/, "codeFormat"),
+  role: z.enum(STAFF_ROLES),
+  outletIds: z.array(z.uuid()).min(1, "pickOutlet").max(100).nullable(),
+  pin: z.string().regex(/^[0-9]{4,6}$/, "pinFormat"),
+});
+
+/**
+ * Add a team member who signs in on the café tablet with a PIN (no email or
+ * password). Behind the scenes they get a hidden login nobody can type.
+ */
+export async function addPinStaff(outletId: string, input: z.input<typeof pinStaffSchema>): Promise<StaffResult> {
+  const g = await ownerGuard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!(await businessHas(g.ctx.business.id, "staff_management"))) return { ok: false, error: "plan" };
+  const p = pinStaffSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: /^[a-zA-Z]+$/.test(p.error.issues[0].message) ? p.error.issues[0].message : "invalid" };
+  const d = p.data;
+  const bizId = g.ctx.business.id;
+  if (d.outletIds) {
+    const { data: outs } = await g.db.from("outlets").select("id").eq("business_id", bizId).in("id", d.outletIds);
+    if ((outs ?? []).length !== d.outletIds.length) return { ok: false, error: "invalid" };
+  }
+  const created = await g.admin.auth.admin.createUser({
+    email: `s-${randomUUID().replace(/-/g, "").slice(0, 16)}@${PIN_LOGIN_DOMAIN}`,
+    password: randomUUID() + randomUUID(),
+    email_confirm: true,
+    app_metadata: { [CREATED_BY_KEY]: bizId },
+    user_metadata: { name: d.name },
+  });
+  const userId = created.data.user?.id;
+  if (!userId) return { ok: false, error: "failed" };
+  const undo = async () => {
+    await g.admin.from("business_members").delete().eq("business_id", bizId).eq("user_id", userId);
+    await g.admin.auth.admin.deleteUser(userId);
+  };
+  const { error } = await g.db.from("business_members").insert({ business_id: bizId, user_id: userId, role: d.role, outlet_ids: d.outletIds });
+  if (error) {
+    await g.admin.auth.admin.deleteUser(userId);
+    return { ok: false, error: "failed" };
+  }
+  await g.admin.from("profiles").upsert({ id: userId, display_name: d.name });
+  const { error: pinErr } = await g.db.rpc("set_staff_login", { p_business: bizId, p_user: userId, p_code: d.code, p_pin: d.pin });
+  if (pinErr) {
+    await undo();
+    return { ok: false, error: ["pinTaken", "codeTaken", "codeFormat", "pinFormat"].includes(pinErr.hint ?? "") ? pinErr.hint! : "failed" };
+  }
+  return done(outletId);
+}
+
+/** Change a team member's ID and/or PIN (empty PIN = keep the current one). The owner's own too. */
+export async function setStaffLogin(outletId: string, userId: string, code: string, pin: string): Promise<StaffResult> {
+  const g = await ownerGuard(outletId);
+  if (!g) return { ok: false, error: "notAllowed" };
+  if (!uuid.safeParse(userId).success) return { ok: false, error: "invalid" };
+  if (pin && !/^[0-9]{4,6}$/.test(pin)) return { ok: false, error: "pinFormat" };
+  const { error } = await g.db.rpc("set_staff_login", { p_business: g.ctx.business.id, p_user: userId, p_code: code, p_pin: pin || null });
+  if (error) return { ok: false, error: ["pinTaken", "codeTaken", "codeFormat", "pinFormat"].includes(error.hint ?? "") ? error.hint! : "failed" };
   return done(outletId);
 }

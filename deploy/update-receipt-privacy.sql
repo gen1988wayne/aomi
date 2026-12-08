@@ -1,7 +1,7 @@
 -- AOMI update: Payment screenshots private to payment staff, and deleted 30 days after the pickup is finished.
 -- Paste into Supabase → SQL Editor → New query → Run (once). Run update-rate-limits.sql first if you haven't.
 
--- ===== 20261211000022_receipt_privacy.sql =====
+-- ===== 20261227000038_receipt_privacy.sql =====
 -- Payment screenshots (pickup-receipts bucket) are private customer data.
 -- 1. Only staff who take payments (owner, manager, cashier) may view them;
 --    kitchen and waiter logins may not.

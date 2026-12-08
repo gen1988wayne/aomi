@@ -4,27 +4,23 @@ import type { CSSProperties } from "react";
 import { signOut } from "@/app/actions";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { OwnerTabs } from "@/components/OwnerTabs";
-import { OWNER_TABS } from "@/components/owner-tabs";
+import { tabsFor } from "@/components/owner-tabs";
+import { createClient } from "@/lib/supabase/server";
+import { readFeatures } from "@/modules/features/features";
 import { getOutletContext } from "@/modules/tenancy/outlet";
-import { can } from "@/modules/tenancy/roles";
 import { DEMO_MEMBER_PIN } from "@/modules/demo/account";
+import { AomiAi } from "@/components/ai/AomiAi";
+import { aiEnabled } from "@/modules/ai/server";
 
 export default async function OutletLayout({ children, params }: LayoutProps<"/app/o/[outletId]">) {
   const { outletId } = await params;
   const ctx = await getOutletContext(outletId);
   const t = await getTranslations("owner");
   const tc = await getTranslations("common");
-  const tabs = OWNER_TABS.filter((k) =>
-    k === "kitchen"
-      ? can(ctx.role, "kitchen.view")
-      : k === "cashier"
-        ? can(ctx.role, "orders.take")
-        : k === "reports"
-          ? can(ctx.role, "reports.view")
-          : k === "settings" || k === "members"
-            ? can(ctx.role, "outlet.settings")
-            : can(ctx.role, "menu.edit") || k === "menu",
-  );
+  // Tabs for switched-off features stay out of the way (Settings → Features turns them back on).
+  const { data: fo } = await (await createClient())!.from("outlets").select("features").eq("id", outletId).maybeSingle();
+  const feat = readFeatures(fo?.features);
+  const tabs = tabsFor(ctx.role).filter((k) => k !== "members" || feat.members);
   return (
     <div
       data-theme={ctx.outlet.theme}
@@ -39,6 +35,11 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
           </Link>
           <span className="hidden truncate text-sm text-muted sm:inline">· {ctx.outlet.name}</span>
           <div className="grow" />
+          {ctx.role === "owner" || ctx.role === "manager" ? (
+            <Link href={`/portal/o/${outletId}/settings`} className="rounded-lg border border-line px-2.5 py-1 text-sm font-bold text-ink hover:border-brand" title={t("portalTitle")} data-testid="portal-link">
+              🔐<span className="hidden md:inline"> {t("portal")}</span>
+            </Link>
+          ) : null}
           <Link href={`/help?o=${outletId}`} target="_blank" className="px-1.5 text-sm font-bold text-muted hover:text-ink">
             {tc("helpCentre")}
           </Link>
@@ -60,6 +61,7 @@ export default async function OutletLayout({ children, params }: LayoutProps<"/a
         ) : null}
         {children}
       </main>
+      {aiEnabled() ? <AomiAi outletId={outletId} area="cafe" /> : null}
     </div>
   );
 }

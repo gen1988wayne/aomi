@@ -7,6 +7,7 @@ import { useLocalStore } from "@/lib/local-store";
 import { ItemPicker } from "@/components/ItemPicker";
 import { Sheet } from "@/components/Sheet";
 import { CartLines, cartTotal, MenuHeader, MenuList } from "@/components/customer/MenuParts";
+import { CustomerPopup } from "@/components/customer/PopupCard";
 import { JoinOrLogin } from "@/app/member/[outletId]/MemberPortal";
 import { pickLocalized, type Locale } from "@/modules/i18n/config";
 import { mediaUrl } from "@/modules/media/media";
@@ -78,6 +79,7 @@ export function PickupMenu({
   const itemsById = useMemo(() => new Map(data.items.map((i) => [i.id, i])), [data.items]);
   const cart = useMemo(() => storedCart.filter((l) => itemsById.has(l.itemId)), [storedCart, itemsById]);
   const [picking, setPicking] = useState<PublicItem | null>(null);
+  const [cat, setCat] = useState("all");
   const [cartOpen, setCartOpen] = useState(false);
   const [when, setWhen] = useState<PickupTime>("asap");
   const [note, setNote] = useState("");
@@ -169,7 +171,20 @@ export function PickupMenu({
         </section>
       ) : null}
 
-      <MenuList data={data} onPick={setPicking} />
+      <MenuList data={data} onPick={setPicking} cat={cat} onCat={setCat} />
+          <CustomerPopup
+            outletId={data.outlet.id}
+            popups={data.popups.list.filter((p) => p.places.includes("pickup"))}
+            today={data.popups.today}
+            onItem={(id) => {
+              const item = data.items.find((i) => i.id === id);
+              if (item) setPicking(item);
+            }}
+            onCategory={(id) => {
+              setCat(id);
+              document.getElementById("menu-tabs")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
 
       {count ? (
         <div className="fixed bottom-3.5 left-1/2 z-20 w-[min(590px,calc(100%-28px))] -translate-x-1/2">

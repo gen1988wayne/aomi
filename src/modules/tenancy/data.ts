@@ -21,6 +21,7 @@ export type BusinessSummary = {
   name: string;
   kind: "fnb" | "shop";
   role: Role;
+  isDemo: boolean;
   outlets: OutletSummary[];
 };
 
@@ -30,7 +31,7 @@ export async function listMyBusinesses(userId: string): Promise<BusinessSummary[
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("business_members")
-    .select("role, businesses ( id, name, kind, created_at, outlets ( id, name, currency ) )")
+    .select("role, businesses ( id, name, kind, is_demo, created_at, outlets ( id, name, currency ) )")
     .eq("user_id", userId);
   if (error) throw error;
   type Row = {
@@ -39,6 +40,7 @@ export async function listMyBusinesses(userId: string): Promise<BusinessSummary[
       id: string;
       name: string;
       kind: string;
+      is_demo?: boolean;
       created_at: string;
       outlets: { id: string; name: string; currency: string }[];
     } | null;
@@ -51,6 +53,7 @@ export async function listMyBusinesses(userId: string): Promise<BusinessSummary[
       name: r.businesses!.name,
       kind: r.businesses!.kind === "shop" ? "shop" : "fnb",
       role: r.role as Role,
+      isDemo: !!r.businesses!.is_demo,
       outlets: r.businesses!.outlets
         .map((o) => ({ id: o.id, name: o.name, currency: isCurrencyCode(o.currency) ? o.currency : "MYR" }))
         .sort((a, b) => a.name.localeCompare(b.name)),

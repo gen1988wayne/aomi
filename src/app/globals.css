@@ -16,6 +16,12 @@
   --warn: #b7791f;
   --bad: #c2362b;
 }
+:root .site {
+  /* Public website: a deeper shade of the AOMI orange so white text on it and
+     orange text on white/beige meet WCAG AA contrast (4.5:1). The app and each
+     cafe's own brand colour are unchanged. */
+  --brand: #c0431a;
+}
 :root[data-theme="dark"],
 [data-theme="dark"] {
   color-scheme: dark;

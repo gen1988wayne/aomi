@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { buildCsp, makeNonce } from "@/modules/security/headers";
 
-const SIGNED_IN_ONLY = ["/app", "/onboarding"];
+// /crew pages send signed-out visitors to the crew login themselves.
+const SIGNED_IN_ONLY = ["/app", "/portal", "/onboarding"];
 
 /**
  * Sets a per-request Content-Security-Policy (Next.js reads the nonce from the
@@ -45,6 +46,12 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (!signedIn && SIGNED_IN_ONLY.some((p) => path === p || path.startsWith(p + "/"))) {
     const url = request.nextUrl.clone();
+    // A paired café tablet goes back to its staff screen; everyone else to the owner login.
+    if (path.startsWith("/app") && request.cookies.get("aomi_cafe")) {
+      url.pathname = "/cafe";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(path)}`;
     return withCsp(NextResponse.redirect(url));

@@ -5,10 +5,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { hashPin } from "@/modules/members/auth";
 import { PIN_RE } from "@/modules/members/phone";
+import { businessHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 
-export type MembersResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: "notAllowed" | "invalid" | "points" | "reason" | "failed" };
+export type MembersResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: "notAllowed" | "invalid" | "points" | "reason" | "plan" | "failed" };
 
 async function guard(outletId: string) {
   const ctx = await getOutletContext(outletId);
@@ -54,6 +55,7 @@ export async function giveVoucher(outletId: string, memberId: string, voucherId:
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(memberId).success || !uuid.safeParse(voucherId).success) return { ok: false, error: "invalid" };
+  if (!(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const { error } = await g.db.rpc("give_member_voucher", { p_member: memberId, p_voucher: voucherId });
   return error ? { ok: false, error: "failed" } : { ok: true };
 }
@@ -80,6 +82,7 @@ export async function markBirthdaySent(outletId: string, memberId: string): Prom
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
   if (!uuid.safeParse(memberId).success) return { ok: false, error: "invalid" };
+  if (!(await businessHas(g.ctx.business.id, "crm_vouchers"))) return { ok: false, error: "plan" };
   const { error } = await g.db.rpc("mark_birthday_sent", { p_member: memberId });
   if (error) return { ok: false, error: error.code === "42501" ? "notAllowed" : "failed" };
   revalidatePath(`/app/o/${outletId}/members`);

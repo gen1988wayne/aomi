@@ -16,6 +16,10 @@ export const RATE_LIMITS = {
   ownerLoginEmail: { limit: 10, windowSeconds: 15 * 60 },
   /** Owner/staff login attempts from one IP across all emails. */
   ownerLoginIp: { limit: 30, windowSeconds: 15 * 60 },
+  /** Password-reset and confirmation emails from one IP (Supabase's email quota is shared by everyone). */
+  authEmailIp: { limit: 10, windowSeconds: 60 * 60 },
+  /** The same emails to one address (stops flooding someone's inbox). */
+  authEmailAddress: { limit: 3, windowSeconds: 60 * 60 },
   /** New AOMI accounts from one IP. */
   ownerSignupIp: { limit: 5, windowSeconds: 60 * 60 },
   /** Member PIN logins from one IP across all phones (PIN spraying). Each phone also locks after 5 wrong PINs. */
@@ -32,6 +36,12 @@ export const RATE_LIMITS = {
   pickupUploadMember: { limit: 10, windowSeconds: 60 * 60 },
   /** New businesses created by one login (fake tenants). */
   createBusinessUser: { limit: 5, windowSeconds: 24 * 60 * 60 },
+  /** Backend Portal PIN tries on one business login (any Owner/Manager ID). Each person also locks after 5 wrong PINs. */
+  portalPinLogin: { limit: 10, windowSeconds: 15 * 60 },
+  /** Backend Portal PIN tries for one person per day. */
+  portalPinPerson: { limit: 20, windowSeconds: 24 * 60 * 60 },
+  /** Feedback from one IP (each café also takes at most 30 per 10 minutes). */
+  feedbackIp: { limit: 10, windowSeconds: 60 * 60 },
   /** Demo cafe openings from one IP. */
   demoIp: { limit: 10, windowSeconds: 60 * 60 },
 } as const satisfies Record<string, RateRule>;

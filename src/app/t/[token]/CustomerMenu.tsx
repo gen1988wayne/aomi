@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition, type CSSProperties } from "react";
 import { browserSessionId, useLocalStore } from "@/lib/local-store";
@@ -14,12 +14,14 @@ import type { CallKind, CustomerOrder, PublicItem, PublicTable } from "@/modules
 import { callStaff, placeQrOrder } from "./actions";
 import { ItemPicker } from "@/components/ItemPicker";
 import { CartLines, MenuHeader, MenuList } from "@/components/customer/MenuParts";
+import { CustomerPopup } from "@/components/customer/PopupCard";
 
 const EMPTY_CART: CartLine[] = [];
 
 export function CustomerMenu({ token, data }: { token: string; data: PublicTable }) {
   const t = useTranslations("customer");
   const tt = useTranslations("tables");
+  const fmt = useFormatter();
   const locale = useLocale() as Locale;
   const router = useRouter();
   const cur = data.outlet.currency;
@@ -27,9 +29,13 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
 
   const [storedCart, setCart] = useLocalStore<CartLine[]>(cartKey, EMPTY_CART);
   const [picking, setPicking] = useState<PublicItem | null>(null);
+  const [cat, setCat] = useState("all");
   const [cartOpen, setCartOpen] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [calls, setCalls] = useState<CallKind[]>([]);
+  // After everything is paid, ask once (per phone) how it was.
+  const [paid, setPaid] = useState(false);
+  const [rated, setRated] = useLocalStore<boolean>(`aomi:rated:${token}:${new Date().toISOString().slice(0, 10)}`, false);
   const [calling, setCalling] = useState<CallKind | null>(null);
   const [notice, setNotice] = useState<{ key: string; values?: Record<string, string>; bad?: boolean } | null>(null);
   const noticeText = notice ? t(notice.key as "placed", notice.values as { no: string }) : "";
@@ -45,6 +51,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
       if (r.ok) {
         const s = await r.json();
         setOrders(s.orders);
+        setPaid(!!s.paid);
         setCalls(s.calls);
       }
     } catch {}
@@ -113,6 +120,22 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
     });
   }
 
+  // Timed QR ran out (or the café only accepts freshly printed QR codes).
+  if (data.qr.expired) {
+    return (
+      <div data-theme={data.outlet.theme} style={{ "--brand": data.outlet.brandColor } as CSSProperties} className="grid min-h-full grow place-items-center bg-bg p-6 text-ink">
+        <section className="card flex max-w-sm flex-col items-center gap-3 text-center" data-testid="qr-expired">
+          <span className="text-5xl" aria-hidden>
+            ⏰
+          </span>
+          <h1 className="text-2xl font-extrabold">{t("expiredTitle")}</h1>
+          <p className="m-0 text-muted">{t(data.qr.timed ? "expiredBody" : "permanentOffBody", { business: data.businessName, table: tableName })}</p>
+        </section>
+      </div>
+    );
+  }
+  const qrUntil = data.qr.timed && data.qr.expiresAt ? fmt.dateTime(new Date(data.qr.expiresAt), { hour: "numeric", minute: "2-digit" }) : null;
+
   return (
     <div
       data-theme={data.outlet.theme}
@@ -122,7 +145,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
       <div className="mx-auto min-h-screen max-w-[620px] bg-bg pb-28">
         <MenuHeader
           data={data}
-          subtitle={tableName}
+          subtitle={qrUntil ? `${tableName} · ${t(data.qr.untilPaid ? "qrUntilPaid" : "qrUntil", { time: qrUntil })}` : tableName}
           action={
             data.outlet.features.members ? (
               <Link href={`/member/${data.outlet.id}?t=${encodeURIComponent(token)}`} className="rounded-full border border-brand px-3 py-1.5 text-sm font-bold whitespace-nowrap text-brand">
@@ -166,6 +189,28 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </p>
         ) : null}
 
+        {paid && !rated && data.outlet.features.feedback ? (
+          <section className="card mx-[18px] mt-3.5 flex flex-col items-center gap-2 p-4 text-center" data-testid="ask-feedback">
+            <b className="text-[17px]">{t("feedbackAsk")}</b>
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Link
+                  key={n}
+                  href={`/f/${data.outlet.id}?t=${encodeURIComponent(token)}&r=${n}`}
+                  onClick={() => setRated(true)}
+                  aria-label={t("feedbackStars", { n })}
+                  className="text-4xl leading-none"
+                  data-testid={`ask-star-${n}`}
+                >
+                  ⭐
+                </Link>
+              ))}
+            </div>
+            <button className="text-xs text-muted underline" onClick={() => setRated(true)}>
+              {t("feedbackLater")}
+            </button>
+          </section>
+        ) : null}
         {orders.length ? (
           <section className="card mx-[18px] mt-3.5 p-3.5">
             <h2 className="mb-1.5 text-[17px] font-bold">{t("yourOrders")}</h2>
@@ -180,7 +225,20 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
           </section>
         ) : null}
 
-        <MenuList data={data} onPick={setPicking} />
+        <MenuList data={data} onPick={setPicking} cat={cat} onCat={setCat} />
+          <CustomerPopup
+            outletId={data.outlet.id}
+            popups={data.popups.list.filter((p) => p.places.includes("table"))}
+            today={data.popups.today}
+            onItem={(id) => {
+              const item = data.items.find((i) => i.id === id);
+              if (item) setPicking(item);
+            }}
+            onCategory={(id) => {
+              setCat(id);
+              document.getElementById("menu-tabs")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
       </div>
 
       {count ? (

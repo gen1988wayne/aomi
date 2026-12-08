@@ -3038,7 +3038,1084 @@ grant execute on function public.birthday_members(uuid, integer) to authenticate
 revoke execute on function public.mark_birthday_sent(uuid) from public, anon;
 grant execute on function public.mark_birthday_sent(uuid) to authenticated;
 
--- ===== 20261210000021_rate_limits.sql =====
+-- ===== 20261210000021_admin.sql =====
+-- AOMI Admin: the AOMI team's own console (/admin) to look after customer
+-- businesses: plans and add-ons, feature switches, suspend/reactivate,
+-- internal notes, with every action written to an audit log.
+--
+-- Only the server (service role) reads or writes these tables, after it has
+-- checked that the signed-in person is in platform_admins. Customer staff
+-- (authenticated) can never see them.
+
+create table public.platform_admins (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  -- super: everything incl. the AOMI team; support: manage businesses; viewer: read only.
+  role text not null check (role in ('super', 'support', 'viewer')),
+  created_at timestamptz not null default now(),
+  created_by uuid references auth.users (id) on delete set null
+);
+alter table public.platform_admins enable row level security;
+revoke all on public.platform_admins from anon, authenticated;
+
+create table public.admin_audit (
+  id bigint generated always as identity primary key,
+  admin_id uuid references auth.users (id) on delete set null,
+  admin_email text not null,
+  action text not null check (char_length(action) <= 60),
+  business_id uuid references public.businesses (id) on delete set null,
+  outlet_id uuid references public.outlets (id) on delete set null,
+  detail jsonb not null default '{}',
+  created_at timestamptz not null default now()
+);
+create index admin_audit_created_idx on public.admin_audit (created_at desc);
+create index admin_audit_business_idx on public.admin_audit (business_id, created_at desc);
+alter table public.admin_audit enable row level security;
+revoke all on public.admin_audit from anon, authenticated;
+
+create table public.admin_notes (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  admin_id uuid references auth.users (id) on delete set null,
+  admin_email text not null,
+  body text not null check (char_length(btrim(body)) between 1 and 2000),
+  created_at timestamptz not null default now()
+);
+create index admin_notes_business_idx on public.admin_notes (business_id, created_at desc);
+alter table public.admin_notes enable row level security;
+revoke all on public.admin_notes from anon, authenticated;
+
+-- Suspended businesses can't use the owner app or take customer orders.
+alter table public.businesses add column suspended_at timestamptz;
+alter table public.businesses add column suspended_reason text check (char_length(suspended_reason) <= 200);
+
+-- Where an add-on came from: billing (the payment gateway, later) or AOMI admin (comp, trial, pilot).
+alter table public.outlet_addons add column source text not null default 'billing' check (source in ('billing', 'admin'));
+alter table public.outlet_addons add column note text check (char_length(note) <= 200);
+alter table public.outlet_addons add column updated_at timestamptz not null default now();
+
+-- Platform numbers for the admin overview (demo cafe left out). Server only.
+create function public.admin_overview(p_tz text default 'Asia/Kuala_Lumpur') returns jsonb
+language sql stable security definer set search_path = '' as $$
+  with real_biz as (select id, created_at, suspended_at from public.businesses where not is_demo),
+  today as (select (now() at time zone p_tz)::date as d)
+  select jsonb_build_object(
+    'businesses', (select count(*) from real_biz),
+    'suspended', (select count(*) from real_biz where suspended_at is not null),
+    'newThisWeek', (select count(*) from real_biz where created_at > now() - interval '7 days'),
+    'outlets', (select count(*) from public.outlets o join real_biz b on b.id = o.business_id),
+    'activeOutlets7d', (select count(distinct o.outlet_id) from public.orders o join real_biz b on b.id = o.business_id where o.created_at > now() - interval '7 days'),
+    'ordersToday', (select count(*) from public.orders o join real_biz b on b.id = o.business_id, today where (o.created_at at time zone p_tz)::date = today.d and o.cancelled_at is null),
+    'salesToday', (select coalesce(sum(bl.total), 0) from public.bills bl join real_biz b on b.id = bl.business_id, today where (bl.paid_at at time zone p_tz)::date = today.d and bl.voided_at is null and bl.currency = 'MYR'),
+    'sales30d', (select coalesce(sum(bl.total), 0) from public.bills bl join real_biz b on b.id = bl.business_id where bl.paid_at > now() - interval '30 days' and bl.voided_at is null and bl.currency = 'MYR'),
+    'members', (select count(*) from public.members m join real_biz b on b.id = m.business_id),
+    'paidAddons', (select count(*) from public.outlet_addons a join real_biz b on b.id = a.business_id where a.status = 'active' and a.source = 'billing'),
+    'adminAddons', (select count(*) from public.outlet_addons a join real_biz b on b.id = a.business_id where a.status in ('active', 'trialing') and a.source = 'admin'
+                      and (a.current_period_end is null or a.current_period_end > now())),
+    'proOutlets', (select count(*) from public.outlet_addons a join real_biz b on b.id = a.business_id where a.addon = 'all_in_pro' and a.status in ('active', 'trialing')
+                      and (a.current_period_end is null or a.current_period_end > now())),
+    'trialsEnding7d', (select count(*) from public.outlet_addons a join real_biz b on b.id = a.business_id where a.status = 'trialing'
+                      and a.current_period_end between now() and now() + interval '7 days')
+  );
+$$;
+
+-- Usage per business for the list and detail pages. Server only.
+create function public.admin_business_stats(p_businesses uuid[]) returns table (
+  business_id uuid, outlets integer, orders30d integer, sales30d bigint, last_order_at timestamptz, members integer, tables integer, menu_items integer
+)
+language sql stable security definer set search_path = '' as $$
+  select b.id,
+    (select count(*)::int from public.outlets o where o.business_id = b.id),
+    (select count(*)::int from public.orders o where o.business_id = b.id and o.created_at > now() - interval '30 days' and o.cancelled_at is null),
+    (select coalesce(sum(bl.total), 0)::bigint from public.bills bl where bl.business_id = b.id and bl.paid_at > now() - interval '30 days' and bl.voided_at is null),
+    (select max(o.created_at) from public.orders o where o.business_id = b.id),
+    (select count(*)::int from public.members m where m.business_id = b.id),
+    (select count(*)::int from public.dining_tables t where t.business_id = b.id),
+    (select count(*)::int from public.menu_items i where i.business_id = b.id)
+  from public.businesses b where b.id = any(p_businesses);
+$$;
+
+do $$
+declare f text;
+begin
+  foreach f in array array['admin_overview(text)', 'admin_business_stats(uuid[])'] loop
+    execute format('revoke execute on function public.%s from public, anon, authenticated', f);
+    execute format('grant execute on function public.%s to service_role', f);
+  end loop;
+end $$;
+
+-- ===== 20261211000022_plans.sql =====
+-- Plans: AOMI Admin decides whether plans are enforced, and edits prices and
+-- free-plan limits without a code change.
+--
+-- enforce_plans = false (pilot mode, the default): every cafe gets every
+-- feature, except "Remove Powered by AOMI" and the custom domain, which stay
+-- paid. enforce_plans = true: features need their add-on (or All-in Pro).
+
+create table public.platform_settings (
+  key text primary key check (key ~ '^[a-z_]{1,40}$'),
+  value jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by uuid references auth.users (id) on delete set null
+);
+alter table public.platform_settings enable row level security;
+revoke all on public.platform_settings from anon, authenticated;
+insert into public.platform_settings (key, value) values ('enforce_plans', 'false') on conflict (key) do nothing;
+
+create function public.plans_enforced() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select value = 'true'::jsonb from public.platform_settings where key = 'enforce_plans'), false);
+$$;
+grant execute on function public.plans_enforced() to anon, authenticated, service_role;
+
+-- Free plan table count (AOMI Admin → Plans & prices; 5 if not set).
+create function public.free_table_limit() returns integer
+language sql stable security definer set search_path = '' as $$
+  select coalesce(
+    (select least(greatest((value -> 'limits' ->> 'freeTables')::integer, 1), 500) from public.platform_settings
+     where key = 'plans' and (value -> 'limits' ->> 'freeTables') ~ '^[0-9]{1,3}$'),
+    5);
+$$;
+
+-- Add-ons that are always paid, even in pilot mode.
+create function public.always_paid_addon(p_addon text) returns boolean
+language sql immutable set search_path = '' as $$ select p_addon in ('remove_branding', 'custom_domain') $$;
+
+create or replace function public.has_addon(p_outlet uuid, p_addon text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select (not public.plans_enforced() and not public.always_paid_addon(p_addon))
+    or exists (
+      select 1 from public.outlet_addons a
+      where a.outlet_id = p_outlet
+        and a.addon in (p_addon, 'all_in_pro')
+        and a.status in ('trialing', 'active')
+        and (a.current_period_end is null or a.current_period_end > now())
+    );
+$$;
+
+-- Members and vouchers belong to the whole business: any outlet with the add-on counts.
+create function public.business_has_addon(p_business uuid, p_addon text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select (not public.plans_enforced() and not public.always_paid_addon(p_addon))
+    or exists (select 1 from public.outlets o where o.business_id = p_business and public.has_addon(o.id, p_addon));
+$$;
+grant execute on function public.business_has_addon(uuid, text) to authenticated, service_role;
+
+create or replace function public.table_limit(p_outlet uuid) returns integer
+language sql stable security definer set search_path = '' as $$
+  select case when public.has_addon(p_outlet, 'unlimited_tables') then 500 else public.free_table_limit() end;
+$$;
+
+-- Birthday vouchers are part of CRM & vouchers.
+create or replace function public.ensure_birthday_vouchers(p_member uuid) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  m record;
+  v record;
+  v_now timestamp := now() at time zone 'Asia/Kuala_Lumpur';
+  n integer := 0;
+begin
+  select * into m from public.members where id = p_member;
+  if m.id is null or m.birthday is null or extract(month from m.birthday) <> extract(month from v_now) then
+    return 0;
+  end if;
+  if not public.business_has_addon(m.business_id, 'crm_vouchers') then return 0; end if;
+  for v in select * from public.vouchers where business_id = m.business_id and source = 'birthday' and active loop
+    if not exists (
+      select 1 from public.member_vouchers mv
+      where mv.member_id = m.id and mv.voucher_id = v.id
+        and extract(year from mv.issued_at at time zone 'Asia/Kuala_Lumpur') = extract(year from v_now)
+    ) then
+      perform public.issue_voucher(m.id, v.id);
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end $$;
+revoke execute on function public.ensure_birthday_vouchers(uuid) from public, anon, authenticated;
+grant execute on function public.ensure_birthday_vouchers(uuid) to service_role;
+
+-- ===== 20261212000023_queue_displays.sql =====
+-- Queue number display: a TV or tablet at the counter, paired by a secret
+-- link (no staff login, like kitchen screens). It shows order numbers being
+-- prepared and ready to collect. Read by the server only (service role).
+
+create table public.queue_displays (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  -- all: every order · counter: counter/takeaway and self-pickup only (no table orders)
+  show text not null default 'all' check (show in ('all', 'counter')),
+  token text not null unique default public.new_qr_token(),
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz
+);
+create index queue_displays_outlet_idx on public.queue_displays (outlet_id);
+
+create trigger queue_displays_tenant before insert or update on public.queue_displays
+  for each row execute function public.check_menu_tenant();
+
+alter table public.queue_displays enable row level security;
+create policy queue_displays_select on public.queue_displays for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy queue_displays_write on public.queue_displays for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.queue_displays from anon;
+grant select, delete on public.queue_displays to authenticated;
+grant insert (business_id, outlet_id, name, show) on public.queue_displays to authenticated;
+grant update (name, show) on public.queue_displays to authenticated;
+
+-- ===== 20261213000024_crew.sql =====
+-- AOMI Crew: the AOMI team logs in at /crew (not the café login). The founder
+-- has full access and creates crew logins (crew ID + temporary password),
+-- choosing exactly what each crew member may do. Server only (service role).
+
+alter table public.platform_admins
+  add column is_founder boolean not null default false,
+  -- Tick boxes: view, plans, features, suspend, notes, audit, pricing. The founder has everything.
+  add column permissions text[] not null default '{view}',
+  add column display_name text check (char_length(display_name) <= 60),
+  -- Short login name, e.g. "ali" (crew created by the founder). Null for logins that use an email.
+  add column crew_id text unique check (crew_id ~ '^[a-z0-9][a-z0-9._-]{2,29}$'),
+  add column disabled_at timestamptz,
+  add column must_change_password boolean not null default false,
+  add column failed_logins integer not null default 0,
+  add column locked_until timestamptz,
+  add column last_login_at timestamptz;
+
+alter table public.platform_admins add constraint platform_admins_permissions_check
+  check (permissions <@ array['view', 'plans', 'features', 'suspend', 'notes', 'audit', 'pricing']::text[]);
+
+-- Existing team: super admins become founders (full access); support and viewer keep what they could do.
+update public.platform_admins set is_founder = true, permissions = array['view', 'plans', 'features', 'suspend', 'notes', 'audit', 'pricing'] where role = 'super';
+update public.platform_admins set permissions = array['view', 'plans', 'features', 'suspend', 'notes', 'audit'] where role = 'support';
+update public.platform_admins set permissions = array['view'] where role = 'viewer';
+
+-- The old role column is kept for history but no longer decides access.
+alter table public.platform_admins alter column role set default 'viewer';
+
+-- ===== 20261214000025_feedback.sql =====
+-- Customer feedback after payment, with a link to the cafe's Google review page.
+-- Customers rate 1–5 stars from their phone (table QR page after paying, or a
+-- counter feedback link). Happy customers are invited to post on Google; anyone
+-- can leave a private note for the owner. Written by the server only.
+
+alter table public.outlets add column google_review_url text
+  check (google_review_url is null or (google_review_url ~ '^https://[^[:space:]]+$' and char_length(google_review_url) between 12 and 300));
+grant update (google_review_url) on public.outlets to authenticated;
+
+create table public.feedback (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  bill_id uuid references public.bills (id) on delete set null,
+  table_label text check (char_length(table_label) <= 40),
+  rating integer not null check (rating between 1 and 5),
+  comment text not null default '' check (char_length(comment) <= 500),
+  contact text not null default '' check (char_length(contact) <= 80),
+  -- table: from the table QR page after paying · link: the counter feedback link
+  source text not null check (source in ('table', 'link')),
+  opened_google boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index feedback_outlet_idx on public.feedback (outlet_id, created_at desc);
+create unique index feedback_bill_once on public.feedback (bill_id) where bill_id is not null;
+
+alter table public.feedback enable row level security;
+create policy feedback_select on public.feedback for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+revoke all on public.feedback from anon, authenticated;
+grant select on public.feedback to authenticated;
+
+-- Server only: save a rating (one per bill; at most 30 per outlet in 10 minutes).
+create function public.submit_feedback(p_outlet uuid, p_bill uuid, p_table_label text, p_rating integer, p_comment text, p_contact text, p_source text)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_id uuid;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  if p_bill is not null and not exists (select 1 from public.bills where id = p_bill and outlet_id = p_outlet) then
+    raise exception 'Unknown bill' using errcode = 'P0001', hint = 'invalid';
+  end if;
+  if (select count(*) from public.feedback where outlet_id = p_outlet and created_at > now() - interval '10 minutes') >= 30 then
+    raise exception 'Too many' using errcode = 'P0001', hint = 'rate';
+  end if;
+  insert into public.feedback (business_id, outlet_id, bill_id, table_label, rating, comment, contact, source)
+  values (v_business, p_outlet, p_bill, nullif(left(btrim(coalesce(p_table_label, '')), 40), ''), p_rating,
+          left(btrim(coalesce(p_comment, '')), 500), left(btrim(coalesce(p_contact, '')), 80), case when p_source = 'table' then 'table' else 'link' end)
+  on conflict (bill_id) where bill_id is not null do update set
+    rating = excluded.rating,
+    comment = case when excluded.comment <> '' then excluded.comment else public.feedback.comment end,
+    contact = case when excluded.contact <> '' then excluded.contact else public.feedback.contact end
+  returning id into v_id;
+  return v_id;
+end $$;
+revoke execute on function public.submit_feedback(uuid, uuid, text, integer, text, text, text) from public, anon, authenticated;
+grant execute on function public.submit_feedback(uuid, uuid, text, integer, text, text, text) to service_role;
+
+-- ===== 20261215000026_menu_times.sql =====
+-- Menus by time of day and happy-hour pricing.
+-- A category can be limited to some days and hours (e.g. Breakfast 07:00–11:00).
+-- A promotion takes a % off the item price in chosen categories on chosen days
+-- and hours (e.g. Happy hour: drinks 20% off, Mon–Fri 15:00–17:00).
+-- Days: 0 = Sunday … 6 = Saturday. Times are the outlet's local time;
+-- an end time earlier than the start runs past midnight.
+
+create function public.valid_days(d smallint[]) returns boolean
+language sql immutable set search_path = '' as $$
+  select d is null or (cardinality(d) between 1 and 7 and d <@ array[0, 1, 2, 3, 4, 5, 6]::smallint[]);
+$$;
+
+alter table public.menu_categories
+  add column available_days smallint[] check (public.valid_days(available_days)),
+  add column available_from time,
+  add column available_to time,
+  add constraint menu_categories_hours_check check ((available_from is null) = (available_to is null) and (available_from is null or available_from <> available_to));
+
+create table public.promotions (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  name_ms text not null default '' check (char_length(name_ms) <= 40),
+  name_zh text not null default '' check (char_length(name_zh) <= 40),
+  -- 2000 = 20% off the item price (options keep their price)
+  percent_off_bp integer not null check (percent_off_bp between 100 and 9000),
+  -- null = every category
+  category_ids uuid[],
+  days smallint[] not null default array[0, 1, 2, 3, 4, 5, 6]::smallint[] check (public.valid_days(days)),
+  start_time time not null,
+  end_time time not null check (end_time <> start_time),
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index promotions_outlet_idx on public.promotions (outlet_id);
+
+create trigger promotions_tenant before insert or update on public.promotions
+  for each row execute function public.check_menu_tenant();
+
+alter table public.promotions enable row level security;
+create policy promotions_select on public.promotions for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy promotions_write on public.promotions for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.promotions from anon;
+grant select, insert, update, delete on public.promotions to authenticated;
+
+-- ===== 20261216000027_owner_voice.sql =====
+-- Owner voice: café owners tell AOMI what they find useful.
+-- 👍 / 👎 on each feature in Settings → Features, and free-text messages from
+-- the "Tell AOMI" box. Owners see and change only their own; the AOMI crew
+-- reads everything through the server (service role).
+
+create table public.feature_votes (
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  feature text not null check (feature ~ '^[a-zA-Z]{2,40}$'),
+  vote smallint not null check (vote in (-1, 1)),
+  updated_at timestamptz not null default now(),
+  primary key (business_id, user_id, feature)
+);
+
+create table public.app_feedback (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid references public.businesses (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  rating integer check (rating between 1 and 5),
+  message text not null check (char_length(btrim(message)) between 1 and 1000),
+  page text not null default '' check (char_length(page) <= 80),
+  created_at timestamptz not null default now()
+);
+create index app_feedback_created_idx on public.app_feedback (created_at desc);
+
+alter table public.feature_votes enable row level security;
+alter table public.app_feedback enable row level security;
+-- Your own votes, only for a business you belong to.
+create policy feature_votes_own on public.feature_votes for all to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid() and public.has_business_role(business_id, '{owner,manager,cashier,kitchen,waiter}'));
+create policy app_feedback_insert on public.app_feedback for insert to authenticated
+  with check (user_id = auth.uid() and (business_id is null or public.has_business_role(business_id, '{owner,manager,cashier,kitchen,waiter}')));
+create policy app_feedback_select on public.app_feedback for select to authenticated
+  using (user_id = auth.uid());
+revoke all on public.feature_votes, public.app_feedback from anon;
+grant select, insert, update, delete on public.feature_votes to authenticated;
+grant select, insert on public.app_feedback to authenticated;
+
+-- Per feature: outlets with it switched on and 👍 / 👎 counts (demo left out). Server only.
+create function public.feature_adoption() returns table (feature text, outlets_on integer, outlets_total integer)
+language sql stable security definer set search_path = '' as $$
+  with real_outlets as (
+    select o.features from public.outlets o join public.businesses b on b.id = o.business_id where not b.is_demo
+  ), keys as (
+    select unnest(array['members', 'callWaiter', 'requestBill', 'feedback', 'splitByItem', 'splitEqual', 'moveTable', 'shifts', 'phoneScanner']) as k
+  )
+  select keys.k,
+    (select count(*)::int from real_outlets r where coalesce(r.features ->> keys.k, 'true') <> 'false'),
+    (select count(*)::int from real_outlets)
+  from keys;
+$$;
+revoke execute on function public.feature_adoption() from public, anon, authenticated;
+grant execute on function public.feature_adoption() to service_role;
+
+-- ===== 20261217000028_owner_portal.sql =====
+-- AOMI Backend Portal: owners log in with their phone number and a password.
+-- The phone number lives on the profile (one account per number). Owners who
+-- sign up with only a phone get a hidden "<id>@owner.aomi.invalid" login email.
+-- The phone is set by the server (service role) only, after checking it's free.
+
+alter table public.profiles
+  add column phone text unique check (phone ~ '^\+[1-9][0-9]{7,14}$');
+
+-- Users may still change their own name and language, but never the phone.
+revoke update on public.profiles from authenticated;
+grant update (display_name, locale) on public.profiles to authenticated;
+
+-- ===== 20261218000029_cafe_tablets.sql =====
+-- Café tablets: the owner pairs a tablet once from the Backend Portal; staff
+-- then sign in on it by tapping their name and typing their PIN. The PIN
+-- check and sign-in run on the server (service role); a PIN session never
+-- opens the Backend Portal. Staff PINs are set by the owner and are unique
+-- within a business (so no one can learn the manager PIN by sharing it).
+
+create table public.cafe_devices (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  -- Pairing link secret (the tablet keeps it in a cookie).
+  token text not null unique default (replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '')),
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz
+);
+create index cafe_devices_outlet_idx on public.cafe_devices (outlet_id);
+alter table public.cafe_devices enable row level security;
+revoke all on public.cafe_devices from anon;
+grant select, insert, delete on public.cafe_devices to authenticated;
+create policy cafe_devices_owner on public.cafe_devices for all to authenticated
+  using (public.has_business_role(business_id, '{owner}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner}') and public.can_access_outlet(business_id, outlet_id));
+
+-- Is this PIN already someone else's in the business?
+create function public.pin_in_use(p_business uuid, p_user uuid, p_pin text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.business_members
+    where business_id = p_business and user_id <> p_user and pin_hash is not null and pin_hash = public.pin_digest(pin_salt, p_pin)
+  );
+$$;
+revoke execute on function public.pin_in_use(uuid, uuid, text) from public, anon, authenticated;
+
+-- The owner sets (or clears, with null) any team member's PIN, their own included.
+create function public.set_staff_pin(p_business uuid, p_user uuid, p_pin text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_salt text := replace(gen_random_uuid()::text, '-', '');
+begin
+  if not public.has_business_role(p_business, '{owner}') then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  if p_pin is not null and p_pin !~ '^[0-9]{4,6}$' then
+    raise exception 'PIN must be 4 to 6 digits' using errcode = 'P0001', hint = 'pinFormat';
+  end if;
+  if p_pin is not null and public.pin_in_use(p_business, p_user, p_pin) then
+    raise exception 'PIN already used' using errcode = 'P0001', hint = 'pinTaken';
+  end if;
+  update public.business_members
+  set pin_salt = case when p_pin is null then null else v_salt end,
+      pin_hash = case when p_pin is null then null else public.pin_digest(v_salt, p_pin) end
+  where business_id = p_business and user_id = p_user;
+  if not found then raise exception 'Unknown staff' using errcode = 'P0001'; end if;
+end $$;
+grant execute on function public.set_staff_pin(uuid, uuid, text) to authenticated;
+
+-- Owners and managers setting their own PIN: same rule.
+create or replace function public.set_my_pin(p_business uuid, p_pin text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_salt text := replace(gen_random_uuid()::text, '-', '');
+begin
+  if not public.has_business_role(p_business, '{owner,manager}') then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  if p_pin is null or p_pin !~ '^[0-9]{4,6}$' then
+    raise exception 'PIN must be 4 to 6 digits' using errcode = 'P0001', hint = 'pinFormat';
+  end if;
+  if public.pin_in_use(p_business, auth.uid(), p_pin) then
+    raise exception 'PIN already used' using errcode = 'P0001', hint = 'pinTaken';
+  end if;
+  update public.business_members set pin_salt = v_salt, pin_hash = public.pin_digest(v_salt, p_pin)
+  where business_id = p_business and user_id = auth.uid();
+end $$;
+
+-- Which team members have a PIN (owners only; never the hashes).
+create function public.staff_pins(p_business uuid) returns table (user_id uuid, has_pin boolean)
+language sql stable security definer set search_path = '' as $$
+  select m.user_id, m.pin_hash is not null from public.business_members m
+  where m.business_id = p_business and public.has_business_role(p_business, '{owner}');
+$$;
+grant execute on function public.staff_pins(uuid) to authenticated;
+
+-- ===== 20261219000030_portal_ids.sql =====
+-- Login rework (2 Dec 2026): the café logs in with the business email; the
+-- Backend Portal opens with a personal ID + PIN (owner, or a manager). The
+-- owner creates their Owner ID at first portal visit and gives staff IDs.
+-- Café screens run on the business login, so a PIN typed for a void/removal
+-- is always checked (the owner's login alone no longer approves it).
+
+alter table public.business_members
+  add column staff_code text check (staff_code ~ '^[a-z0-9][a-z0-9._-]{1,19}$');
+create unique index business_members_staff_code_idx on public.business_members (business_id, staff_code) where staff_code is not null;
+grant select (staff_code) on public.business_members to authenticated;
+
+-- The owner sets a team member's ID and (optionally) PIN; their own too.
+create function public.set_staff_login(p_business uuid, p_user uuid, p_code text, p_pin text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_code text := lower(btrim(coalesce(p_code, '')));
+  v_salt text := replace(gen_random_uuid()::text, '-', '');
+begin
+  if not public.has_business_role(p_business, '{owner}') then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  if v_code !~ '^[a-z0-9][a-z0-9._-]{1,19}$' then
+    raise exception 'Bad ID' using errcode = 'P0001', hint = 'codeFormat';
+  end if;
+  if exists (select 1 from public.business_members where business_id = p_business and staff_code = v_code and user_id <> p_user) then
+    raise exception 'ID taken' using errcode = 'P0001', hint = 'codeTaken';
+  end if;
+  if p_pin is not null then
+    if p_pin !~ '^[0-9]{4,6}$' then raise exception 'Bad PIN' using errcode = 'P0001', hint = 'pinFormat'; end if;
+    if public.pin_in_use(p_business, p_user, p_pin) then raise exception 'PIN taken' using errcode = 'P0001', hint = 'pinTaken'; end if;
+  end if;
+  update public.business_members
+  set staff_code = v_code,
+      pin_salt = case when p_pin is null then pin_salt else v_salt end,
+      pin_hash = case when p_pin is null then pin_hash else public.pin_digest(v_salt, p_pin) end
+  where business_id = p_business and user_id = p_user;
+  if not found then raise exception 'Unknown staff' using errcode = 'P0001'; end if;
+end $$;
+grant execute on function public.set_staff_login(uuid, uuid, text, text) to authenticated;
+
+-- A typed PIN is always checked; with no PIN, owners and managers approve on their own login.
+create or replace function public.approve_action(p_business uuid, p_pin text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_approver uuid;
+begin
+  if p_pin is null or p_pin = '' then
+    if public.has_business_role(p_business, '{owner,manager}') then return v_uid; end if;
+    raise exception 'Manager PIN required' using errcode = 'P0001', hint = 'pinRequired';
+  end if;
+  if (select count(*) from public.pin_attempts
+      where business_id = p_business and user_id = v_uid and not ok and at > now() - interval '10 minutes') >= 5 then
+    raise exception 'Too many wrong PINs' using errcode = 'P0001', hint = 'pinLocked';
+  end if;
+  if not exists (select 1 from public.business_members where business_id = p_business and role in ('owner', 'manager') and pin_hash is not null) then
+    raise exception 'No manager PIN set' using errcode = 'P0001', hint = 'noManagerPin';
+  end if;
+  select user_id into v_approver from public.business_members
+  where business_id = p_business and role in ('owner', 'manager') and pin_hash = public.pin_digest(pin_salt, p_pin)
+  limit 1;
+  insert into public.pin_attempts (business_id, user_id, ok) values (p_business, v_uid, v_approver is not null);
+  return v_approver;
+end $$;
+
+-- ===== 20261220000031_table_passes.sql =====
+-- Timed table QR codes: staff print a QR for a table that works for a few
+-- hours, a day, or until the bill is paid. Printing a new one ends the
+-- table's previous timed QR. The outlet can also switch the permanent table
+-- QR codes off (features.permanentQr = false) so only fresh prints work.
+
+create table public.table_passes (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  table_id uuid not null references public.dining_tables (id) on delete cascade,
+  token text not null unique default public.new_qr_token(),
+  expires_at timestamptz not null,
+  -- Also ends once the table's bill is paid (and nothing ordered since is unpaid).
+  until_paid boolean not null default false,
+  created_by uuid default auth.uid() references auth.users (id) on delete set null,
+  created_at timestamptz not null default now(),
+  ended_at timestamptz
+);
+create index table_passes_table_idx on public.table_passes (table_id, created_at desc);
+alter table public.table_passes enable row level security;
+revoke all on public.table_passes from anon;
+grant select on public.table_passes to authenticated;
+create policy table_passes_select on public.table_passes for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+
+-- Is this pass still good? (ended, past its time, or its bill was paid)
+create function public.table_pass_expired(p public.table_passes) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select p.ended_at is not null
+    or p.expires_at <= now()
+    or (p.until_paid
+        and exists (
+          select 1 from public.bills b join public.dining_tables t on t.id = p.table_id
+          where b.outlet_id = p.outlet_id and b.table_label = t.label and b.voided_at is null and b.paid_at > p.created_at)
+        and not exists (
+          select 1 from public.order_lines l join public.orders o on o.id = l.order_id
+          where o.table_id = p.table_id and o.cancelled_at is null and l.bill_id is null and o.created_at > p.created_at));
+$$;
+
+-- Staff print a timed QR (1–48 hours; "until paid" also ends at payment). Ends the table's earlier timed QR.
+create function public.create_table_pass(p_table uuid, p_hours integer, p_until_paid boolean default false)
+returns table (token text, expires_at timestamptz)
+language plpgsql security definer set search_path = '' as $$
+declare
+  t record;
+begin
+  select * into t from public.dining_tables where id = p_table;
+  if t.id is null then raise exception 'Unknown table' using errcode = 'P0001'; end if;
+  perform public.require_cashier(t.business_id, t.outlet_id);
+  if p_hours is null or p_hours < 1 or p_hours > 48 then raise exception 'Bad duration' using errcode = 'P0001', hint = 'hours'; end if;
+  update public.table_passes set ended_at = now() where table_id = p_table and ended_at is null;
+  return query
+    insert into public.table_passes (business_id, outlet_id, table_id, expires_at, until_paid)
+    values (t.business_id, t.outlet_id, p_table, now() + make_interval(hours => p_hours), coalesce(p_until_paid, false))
+    returning table_passes.token, table_passes.expires_at;
+end $$;
+grant execute on function public.create_table_pass(uuid, integer, boolean) to authenticated;
+
+-- "End now": the table's timed QR stops working.
+create function public.end_table_passes(p_table uuid) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  t record;
+  n integer;
+begin
+  select * into t from public.dining_tables where id = p_table;
+  if t.id is null then raise exception 'Unknown table' using errcode = 'P0001'; end if;
+  perform public.require_cashier(t.business_id, t.outlet_id);
+  update public.table_passes set ended_at = now() where table_id = p_table and ended_at is null;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+grant execute on function public.end_table_passes(uuid) to authenticated;
+
+-- Customer link → table (server only). expired = the QR no longer takes orders.
+create function public.resolve_table_token(p_token text)
+returns table (table_id uuid, outlet_id uuid, label text, timed boolean, expires_at timestamptz, until_paid boolean, expired boolean)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  return query
+    select t.id, t.outlet_id, t.label, false, null::timestamptz, false,
+           coalesce((o.features ->> 'permanentQr')::boolean, true) = false
+    from public.dining_tables t join public.outlets o on o.id = t.outlet_id
+    where t.qr_token = p_token;
+  if found then return; end if;
+  return query
+    select t.id, t.outlet_id, t.label, true, p.expires_at, p.until_paid, public.table_pass_expired(p)
+    from public.table_passes p join public.dining_tables t on t.id = p.table_id
+    where p.token = p_token;
+end $$;
+revoke execute on function public.resolve_table_token(text) from public, anon, authenticated;
+grant execute on function public.resolve_table_token(text) to service_role;
+revoke execute on function public.table_pass_expired(public.table_passes) from public, anon;
+
+-- ===== 20261221000032_kiosks.sql =====
+-- Self-order kiosk: a tablet at the counter (paired by a secret link, no
+-- staff login) where customers order on their own and pay at the counter.
+-- Kiosk orders are numbered K001… and each becomes its own counter bill
+-- ("K012 · Ali"), so the cashier takes payment and the kitchen and queue
+-- display see them like any counter order.
+
+create table public.kiosks (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  token text not null unique default public.new_qr_token(),
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz
+);
+create index kiosks_outlet_idx on public.kiosks (outlet_id);
+create trigger kiosks_tenant before insert or update on public.kiosks
+  for each row execute function public.check_menu_tenant();
+alter table public.kiosks enable row level security;
+create policy kiosks_select on public.kiosks for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+create policy kiosks_write on public.kiosks for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.kiosks from anon;
+grant select, delete on public.kiosks to authenticated;
+grant insert (business_id, outlet_id, name) on public.kiosks to authenticated;
+grant update (name) on public.kiosks to authenticated;
+
+alter table public.orders drop constraint orders_source_check;
+alter table public.orders add constraint orders_source_check check (source in ('qr', 'pos', 'kiosk'));
+
+-- create_order: kiosk orders get a K number and their own bill label.
+create or replace function public.create_order(
+  p_outlet uuid,
+  p_table uuid,
+  p_table_label text,
+  p_source text,
+  p_customer_name text,
+  p_session uuid,
+  p_created_by uuid,
+  p_lines jsonb
+) returns table (order_id uuid, order_no text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_label text := p_table_label;
+  v_line jsonb;
+  v_item record;
+  v_pos integer := 0;
+  v_sub integer := 0;
+  v_id uuid;
+  v_no text;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  if jsonb_typeof(p_lines) <> 'array' or jsonb_array_length(p_lines) not between 1 and 30 then
+    raise exception 'Order must have 1 to 30 lines' using errcode = 'P0001', hint = 'lines';
+  end if;
+  if p_table is not null then
+    select label into v_label from public.dining_tables where id = p_table and outlet_id = p_outlet;
+    if v_label is null then raise exception 'Unknown table' using errcode = 'P0001'; end if;
+  end if;
+  if p_source <> 'kiosk' and (v_label is null or char_length(btrim(v_label)) = 0) then
+    raise exception 'Missing table' using errcode = 'P0001';
+  end if;
+  -- Spam guard for public QR orders: 10 orders per table per 10 minutes.
+  if p_source = 'qr' and (
+    select count(*) from public.orders
+    where outlet_id = p_outlet and table_id = p_table and created_at > now() - interval '10 minutes'
+  ) >= 10 then
+    raise exception 'Too many orders' using errcode = 'P0001', hint = 'rate';
+  end if;
+  -- Kiosks: 30 orders per outlet per 10 minutes.
+  if p_source = 'kiosk' and (
+    select count(*) from public.orders
+    where outlet_id = p_outlet and source = 'kiosk' and created_at > now() - interval '10 minutes'
+  ) >= 30 then
+    raise exception 'Too many orders' using errcode = 'P0001', hint = 'rate';
+  end if;
+
+  v_no := (case p_source when 'qr' then 'Q' when 'kiosk' then 'K' else 'C' end) || lpad(public.next_daily_number(p_outlet, 'order')::text, 3, '0');
+  if p_source = 'kiosk' then
+    v_label := left(v_no || coalesce(' · ' || nullif(btrim(coalesce(p_customer_name, '')), ''), ''), 40);
+  end if;
+
+  insert into public.orders (business_id, outlet_id, table_id, table_label, order_no, source, customer_name, customer_session, subtotal, created_by)
+  values (
+    v_business, p_outlet, p_table, btrim(v_label), v_no,
+    p_source, nullif(btrim(coalesce(p_customer_name, '')), ''), p_session, 0, p_created_by
+  )
+  returning id, orders.order_no into v_id, v_no;
+
+  for v_line in select * from jsonb_array_elements(p_lines) loop
+    select id, name, name_ms, name_zh, sold_out into v_item
+      from public.menu_items where id = (v_line ->> 'itemId')::uuid and outlet_id = p_outlet;
+    if v_item.id is null then
+      raise exception 'Item not on this menu' using errcode = 'P0001', hint = 'item';
+    end if;
+    if v_item.sold_out then
+      raise exception 'Item sold out' using errcode = 'P0001', hint = 'soldout:' || v_item.id;
+    end if;
+    v_pos := v_pos + 1;
+    insert into public.order_lines (order_id, business_id, outlet_id, item_id, position, name, name_ms, name_zh, options, note, unit_price, qty)
+    values (
+      v_id, v_business, p_outlet, v_item.id, v_pos, v_item.name, v_item.name_ms, v_item.name_zh,
+      coalesce(v_line -> 'options', '[]'), left(coalesce(v_line ->> 'note', ''), 120),
+      (v_line ->> 'unitPrice')::integer, (v_line ->> 'qty')::integer
+    );
+    v_sub := v_sub + (v_line ->> 'unitPrice')::integer * (v_line ->> 'qty')::integer;
+  end loop;
+
+  update public.orders set subtotal = v_sub where id = v_id;
+  return query select v_id, v_no;
+end $$;
+
+-- ===== 20261222000033_stripe_billing.sql =====
+-- AOMI subscriptions through Stripe (owners pay AOMI for All-in Pro and
+-- add-ons). Stripe Checkout takes the card; Stripe's webhook tells the server
+-- (service role) about trials, renewals, failed payments and cancellations,
+-- which become outlet_addons rows. Pay-at-table stays a separate gateway.
+
+alter table public.businesses add column stripe_customer_id text unique;
+
+alter table public.outlet_addons
+  add column stripe_subscription_id text unique,
+  add column cancel_at_period_end boolean not null default false;
+
+-- Each Stripe event is handled once (Stripe may send it again).
+create table public.billing_events (
+  id text primary key,
+  type text not null,
+  received_at timestamptz not null default now()
+);
+alter table public.billing_events enable row level security;
+revoke all on public.billing_events from anon, authenticated;
+
+-- AOMI update: Counter — shift in/out and cash in/out with staff PIN (safe to run again).
+-- Paste into Supabase → SQL Editor → New query → Run.
+
+-- Counter: shifts belong to a staff member. Shift in / shift out / cash in /
+-- cash out are confirmed with that person's PIN (PINs are unique per
+-- business, so the PIN says who it is). Wrong PINs count toward the usual
+-- lockout (5 per 10 minutes on this login).
+
+alter table public.shifts
+  add column if not exists staff_id uuid references auth.users (id) on delete set null,
+  add column if not exists closed_staff_id uuid references auth.users (id) on delete set null;
+alter table public.cash_movements
+  add column if not exists staff_id uuid references auth.users (id) on delete set null;
+
+-- The team member whose PIN this is (owner / manager / cashier / waiter with access to the outlet), or null.
+create or replace function public.staff_for_pin(p_business uuid, p_outlet uuid, p_pin text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_staff uuid;
+begin
+  if (select count(*) from public.pin_attempts
+      where business_id = p_business and user_id = auth.uid() and not ok and at > now() - interval '10 minutes') >= 5 then
+    raise exception 'Too many wrong PINs' using errcode = 'P0001', hint = 'pinLocked';
+  end if;
+  if coalesce(p_pin, '') ~ '^[0-9]{4,6}$' then
+    select m.user_id into v_staff from public.business_members m
+    where m.business_id = p_business and m.pin_hash is not null and m.pin_hash = public.pin_digest(m.pin_salt, p_pin)
+      and m.role in ('owner', 'manager', 'cashier', 'waiter')
+      and (m.outlet_ids is null or p_outlet = any (m.outlet_ids))
+    limit 1;
+  end if;
+  insert into public.pin_attempts (business_id, user_id, ok) values (p_business, auth.uid(), v_staff is not null);
+  return v_staff;
+end $$;
+revoke execute on function public.staff_for_pin(uuid, uuid, text) from public, anon, authenticated;
+
+-- Shift in: PIN + counted opening cash. {shiftId} or {error: 'pinWrong'}.
+create or replace function public.shift_in(p_outlet uuid, p_opening_cash integer, p_pin text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_staff uuid;
+  v_id uuid;
+begin
+  select business_id into v_business from public.outlets where id = p_outlet;
+  if v_business is null then raise exception 'Unknown outlet' using errcode = 'P0001'; end if;
+  perform public.require_cashier(v_business, p_outlet);
+  if exists (select 1 from public.shifts where outlet_id = p_outlet and closed_at is null) then
+    raise exception 'A shift is already open' using errcode = 'P0001', hint = 'shiftOpen';
+  end if;
+  v_staff := public.staff_for_pin(v_business, p_outlet, p_pin);
+  if v_staff is null then return jsonb_build_object('error', 'pinWrong'); end if;
+  v_id := public.open_shift(p_outlet, p_opening_cash);
+  update public.shifts set staff_id = v_staff where id = v_id;
+  return jsonb_build_object('shiftId', v_id);
+end $$;
+
+-- Cash in / out: amount, remark and PIN. null = done, else an error code.
+create or replace function public.cash_move(p_shift uuid, p_kind text, p_amount integer, p_reason text, p_pin text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  s record;
+  v_staff uuid;
+begin
+  select * into s from public.shifts where id = p_shift;
+  if s.id is null then raise exception 'Unknown shift' using errcode = 'P0001'; end if;
+  perform public.require_cashier(s.business_id, s.outlet_id);
+  if s.closed_at is not null then raise exception 'Shift is closed' using errcode = 'P0001', hint = 'shiftClosed'; end if;
+  if p_kind not in ('in', 'out') or p_amount is null or p_amount < 1 then raise exception 'Bad amount' using errcode = 'P0001', hint = 'amount'; end if;
+  if char_length(btrim(coalesce(p_reason, ''))) = 0 then raise exception 'Remark required' using errcode = 'P0001', hint = 'reason'; end if;
+  v_staff := public.staff_for_pin(s.business_id, s.outlet_id, p_pin);
+  if v_staff is null then return 'pinWrong'; end if;
+  insert into public.cash_movements (shift_id, business_id, outlet_id, kind, amount, reason, created_by, staff_id)
+  values (p_shift, s.business_id, s.outlet_id, p_kind, p_amount, left(btrim(p_reason), 120), auth.uid(), v_staff);
+  return null;
+end $$;
+
+-- Shift out: PIN + counted cash. The shift summary, or {error: 'pinWrong'}.
+create or replace function public.shift_out(p_shift uuid, p_counted integer, p_note text, p_pin text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  s record;
+  v_staff uuid;
+begin
+  select * into s from public.shifts where id = p_shift;
+  if s.id is null then raise exception 'Unknown shift' using errcode = 'P0001'; end if;
+  perform public.require_cashier(s.business_id, s.outlet_id);
+  if s.closed_at is not null then raise exception 'Shift is closed' using errcode = 'P0001', hint = 'shiftClosed'; end if;
+  v_staff := public.staff_for_pin(s.business_id, s.outlet_id, p_pin);
+  if v_staff is null then return jsonb_build_object('error', 'pinWrong'); end if;
+  perform public.close_shift(p_shift, p_counted, coalesce(p_note, ''));
+  update public.shifts set closed_staff_id = v_staff where id = p_shift;
+  return public.shift_summary(p_shift);
+end $$;
+
+do $$
+declare f text;
+begin
+  foreach f in array array['shift_in(uuid, integer, text)', 'cash_move(uuid, text, integer, text, text)', 'shift_out(uuid, integer, text, text)'] loop
+    execute format('revoke execute on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+end $$;
+
+-- AOMI update: AOMI AI question log + daily limit (safe to run again).
+-- Paste into Supabase → SQL Editor → New query → Run.
+
+-- AOMI AI: the owner help chat. Every question is logged (for the daily limit
+-- per business and for AOMI Crew's "top questions"); only the server (service
+-- role) writes and reads it.
+create table if not exists public.ai_questions (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid references public.outlets (id) on delete set null,
+  user_id uuid references auth.users (id) on delete set null,
+  question text not null check (char_length(question) between 1 and 1000),
+  screen text not null default '',
+  -- The answer said it couldn't help, or the owner tapped "Ask AOMI team".
+  handoff boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists ai_questions_business_day_idx on public.ai_questions (business_id, created_at desc);
+create index if not exists ai_questions_recent_idx on public.ai_questions (created_at desc);
+alter table public.ai_questions enable row level security;
+revoke all on public.ai_questions from anon, authenticated;
+
+-- Log a question if the business is still under today's limit (outlet's local day).
+create or replace function public.ai_take_question(p_outlet uuid, p_user uuid, p_question text, p_screen text, p_limit integer)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_business uuid;
+  v_tz text;
+  v_used integer;
+  v_id uuid;
+begin
+  select o.business_id, o.timezone into v_business, v_tz from public.outlets o where o.id = p_outlet;
+  if v_business is null then
+    return jsonb_build_object('ok', false, 'error', 'outlet');
+  end if;
+  perform pg_advisory_xact_lock(hashtext('ai_questions:' || v_business::text));
+  select count(*) into v_used from public.ai_questions q
+  where q.business_id = v_business
+    and (q.created_at at time zone coalesce(v_tz, 'Asia/Kuala_Lumpur'))::date = (now() at time zone coalesce(v_tz, 'Asia/Kuala_Lumpur'))::date;
+  if v_used >= p_limit then
+    return jsonb_build_object('ok', false, 'error', 'limit', 'used', v_used);
+  end if;
+  insert into public.ai_questions (business_id, outlet_id, user_id, question, screen)
+  values (v_business, p_outlet, p_user, left(p_question, 1000), left(coalesce(p_screen, ''), 120))
+  returning id into v_id;
+  return jsonb_build_object('ok', true, 'id', v_id, 'used', v_used + 1);
+end $$;
+revoke execute on function public.ai_take_question(uuid, uuid, text, text, integer) from public, anon, authenticated;
+
+-- ===================================================================== pop-ups
+-- Pop-ups: when a customer opens the QR menu, the self-pickup page or the
+-- kiosk, the café can show a pop-up (picture + short text in EN/MS/ZH + a
+-- button). The button can just close, open a menu item ("Try our new Matcha
+-- Latte → Add"), open a category, or open a web link.
+-- Each pop-up has its own on/off switch, start/end dates, days and hours
+-- (outlet local time; an end before the start runs past midnight) and how
+-- often a customer sees it: every visit, once a day or once only.
+-- Free plan: freePopups (AOMI Crew → Plans & prices, default 1) switched on
+-- at a time; CRM & vouchers (All-in Pro) has no limit. Safe to run again.
+
+create table if not exists public.popups (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses (id) on delete cascade,
+  outlet_id uuid not null references public.outlets (id) on delete cascade,
+  title text not null check (char_length(btrim(title)) between 1 and 60),
+  title_ms text not null default '' check (char_length(title_ms) <= 60),
+  title_zh text not null default '' check (char_length(title_zh) <= 60),
+  body text not null default '' check (char_length(body) <= 300),
+  body_ms text not null default '' check (char_length(body_ms) <= 300),
+  body_zh text not null default '' check (char_length(body_zh) <= 300),
+  image_path text check (image_path is null or char_length(image_path) <= 200),
+  -- close = just "OK"; item / category = open it on the menu; link = open a web page
+  action text not null default 'close' check (action in ('close', 'item', 'category', 'link')),
+  item_id uuid references public.menu_items (id) on delete set null,
+  category_id uuid references public.menu_categories (id) on delete set null,
+  link_url text check (link_url is null or (link_url ~ '^https://[^\s]+$' and char_length(link_url) <= 300)),
+  button_text text not null default '' check (char_length(button_text) <= 30),
+  button_text_ms text not null default '' check (char_length(button_text_ms) <= 30),
+  button_text_zh text not null default '' check (char_length(button_text_zh) <= 30),
+  places text[] not null default array['table', 'pickup', 'kiosk']
+    check (cardinality(places) between 1 and 3 and places <@ array['table', 'pickup', 'kiosk']),
+  frequency text not null default 'day' check (frequency in ('visit', 'day', 'once')),
+  starts_on date,
+  ends_on date check (ends_on is null or starts_on is null or ends_on >= starts_on),
+  days smallint[] not null default array[0, 1, 2, 3, 4, 5, 6]::smallint[] check (public.valid_days(days)),
+  start_time time,
+  end_time time,
+  active boolean not null default true,
+  sort integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint popups_hours_check check ((start_time is null) = (end_time is null) and (start_time is null or start_time <> end_time)),
+  constraint popups_button_check check (
+    (action <> 'item' or item_id is not null) and
+    (action <> 'category' or category_id is not null) and
+    (action <> 'link' or link_url is not null))
+);
+create index if not exists popups_outlet_idx on public.popups (outlet_id);
+
+drop trigger if exists popups_tenant on public.popups;
+create trigger popups_tenant before insert or update on public.popups
+  for each row execute function public.check_menu_tenant();
+
+-- Free plan pop-up count (AOMI Crew → Plans & prices; 1 if not set).
+create or replace function public.free_popup_limit() returns integer
+language sql stable security definer set search_path = '' as $$
+  select coalesce(
+    (select least(greatest((value -> 'limits' ->> 'freePopups')::integer, 0), 50) from public.platform_settings
+     where key = 'plans' and (value -> 'limits' ->> 'freePopups') ~ '^[0-9]{1,2}$'),
+    1);
+$$;
+
+create or replace function public.popup_limit(p_outlet uuid) returns integer
+language sql stable security definer set search_path = '' as $$
+  select case when public.has_addon(p_outlet, 'crm_vouchers') then 1000 else public.free_popup_limit() end;
+$$;
+grant execute on function public.popup_limit(uuid) to authenticated, service_role;
+
+-- Switching a pop-up on (or adding one switched on) past the plan's limit is refused.
+create or replace function public.check_popup_limit() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.active and (tg_op = 'INSERT' or not old.active) then
+    perform pg_advisory_xact_lock(hashtext('popups:' || new.outlet_id::text));
+    if (select count(*) from public.popups p where p.outlet_id = new.outlet_id and p.active and p.id <> new.id)
+       >= public.popup_limit(new.outlet_id) then
+      raise exception 'popup_limit' using errcode = 'P0001';
+    end if;
+  end if;
+  -- Only real edits count as a new version (customers see a "show once" pop-up again);
+  -- reordering or switching it off and on doesn't.
+  if tg_op = 'UPDATE' and (to_jsonb(new) - 'sort' - 'active' - 'updated_at') is distinct from (to_jsonb(old) - 'sort' - 'active' - 'updated_at') then
+    new.updated_at := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists popups_limit on public.popups;
+create trigger popups_limit before insert or update on public.popups
+  for each row execute function public.check_popup_limit();
+
+alter table public.popups enable row level security;
+drop policy if exists popups_select on public.popups;
+create policy popups_select on public.popups for select to authenticated
+  using (public.can_access_outlet(business_id, outlet_id));
+drop policy if exists popups_write on public.popups;
+create policy popups_write on public.popups for all to authenticated
+  using (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id))
+  with check (public.has_business_role(business_id, '{owner,manager}') and public.can_access_outlet(business_id, outlet_id));
+revoke all on public.popups from anon;
+grant select, insert, update, delete on public.popups to authenticated;
+
+-- ===== 20261226000037_rate_limits.sql =====
 -- Rate limits for public entry points (owner login/sign-up, member login/join,
 -- QR orders, pickup uploads, demo). One counter row per key and time window.
 -- Keys are hashed by the app (no phone numbers, emails or IPs stored).
@@ -3078,7 +4155,7 @@ end $$;
 revoke execute on function public.rate_limit_hit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.rate_limit_hit(text, integer, integer) to service_role;
 
--- ===== 20261211000022_receipt_privacy.sql =====
+-- ===== 20261227000038_receipt_privacy.sql =====
 -- Payment screenshots (pickup-receipts bucket) are private customer data.
 -- 1. Only staff who take payments (owner, manager, cashier) may view them;
 --    kitchen and waiter logins may not.

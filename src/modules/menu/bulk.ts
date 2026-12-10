@@ -5,7 +5,7 @@
 import { toMinor } from "@/modules/money";
 import { parseOptionsSpec, type OptionGroup, type RowIssue } from "./menu";
 
-export const BULK_COLUMNS = ["category", "name", "name_ms", "name_zh", "price", "description", "options", "sold_out"] as const;
+export const BULK_COLUMNS = ["category", "name", "name_ms", "name_zh", "price", "description", "options", "sold_out", "name_th", "name_id", "name_vi"] as const;
 export const MAX_BULK_ROWS = 1000;
 
 export type BulkItem = {
@@ -13,6 +13,9 @@ export type BulkItem = {
   name: string;
   name_ms: string;
   name_zh: string;
+  name_th: string;
+  name_id: string;
+  name_vi: string;
   price: number;
   description: string;
   soldOut: boolean;
@@ -77,6 +80,9 @@ export function validateBulkRows(table: readonly (readonly unknown[])[]): BulkRe
         name,
         name_ms: get("name_ms"),
         name_zh: get("name_zh"),
+        name_th: get("name_th"),
+        name_id: get("name_id"),
+        name_vi: get("name_vi"),
         price,
         description,
         soldOut: TRUE_WORDS.has(get("sold_out").toLowerCase()),
@@ -129,7 +135,7 @@ export function toCSV(rows: readonly (readonly string[])[]): string {
 
 export const TEMPLATE_ROWS: string[][] = [
   [...BULK_COLUMNS],
-  ["Coffee", "Latte", "Latte", "拿铁", "9.90", "Our house latte", "Size*:Regular=0|Large=2;Milk:Oat milk=2|Almond milk=2", ""],
-  ["Toast", "Kaya butter toast", "Roti bakar kaya mentega", "咖椰牛油面包", "6.50", "", "", ""],
-  ["Rice & noodles", "Nasi lemak ayam", "Nasi lemak ayam", "椰浆饭配鸡", "12.90", "", "Spicy*:Mild=0|Spicy=0;Add-on(2):Fried egg=1.50|Extra sambal=1", ""],
+  ["Coffee", "Latte", "Latte", "拿铁", "9.90", "Our house latte", "Size*:Regular=0|Large=2;Milk:Oat milk=2|Almond milk=2", "", "ลาเต้", "Latte", "Latte"],
+  ["Toast", "Kaya butter toast", "Roti bakar kaya mentega", "咖椰牛油面包", "6.50", "", "", "", "ขนมปังปิ้งสังขยาเนย", "Roti panggang srikaya mentega", "Bánh mì nướng kaya bơ"],
+  ["Rice & noodles", "Nasi lemak ayam", "Nasi lemak ayam", "椰浆饭配鸡", "12.90", "", "Spicy*:Mild=0|Spicy=0;Add-on(2):Fried egg=1.50|Extra sambal=1", "", "นาซิเลอมักไก่", "Nasi lemak ayam", "Cơm nasi lemak gà"],
 ];

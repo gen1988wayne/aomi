@@ -6,7 +6,7 @@
 import { percentOff } from "@/modules/money/promo";
 
 export type Hours = { days: number[] | null; from: string | null; to: string | null };
-export type Promotion = { id: string; name: string; name_ms: string; name_zh: string; percentBp: number; categoryIds: string[] | null; days: number[]; from: string; to: string; active: boolean };
+export type Promotion = { id: string; name: string; name_ms: string; name_zh: string; name_th: string; name_id: string; name_vi: string; percentBp: number; categoryIds: string[] | null; days: number[]; from: string; to: string; active: boolean };
 export type Clock = { day: number; minutes: number };
 
 const DAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 } as Record<string, number>;

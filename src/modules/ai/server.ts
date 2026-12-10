@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { AI_MODEL } from "@/config/ai";
 import type { Locale } from "@/modules/i18n/config";
 import { AI_REPLY_SCHEMA, buildSystemPrompt, parseAiReply, type AiReply } from "./assistant";
+import { withFallback } from "@/modules/i18n/messages";
 
 /** AOMI AI is on when the server has an Anthropic API key. */
 export const aiEnabled = () => !!process.env.ANTHROPIC_API_KEY;
@@ -10,14 +11,14 @@ export const aiEnabled = () => !!process.env.ANTHROPIC_API_KEY;
 let client: Anthropic | null = null;
 const getClient = () => (client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 }));
 
-const LANGUAGE: Record<Locale, string> = { en: "English", ms: "Bahasa Melayu", zh: "Simplified Chinese" };
+const LANGUAGE: Record<Locale, string> = { en: "English", ms: "Bahasa Melayu", zh: "Simplified Chinese", th: "Thai", id: "Bahasa Indonesia", vi: "Vietnamese" };
 
 // The fixed instructions per screen language (same text every time → cached by the API).
 const prompts = new Map<Locale, string>();
 async function systemPrompt(locale: Locale): Promise<string> {
   let p = prompts.get(locale);
   if (!p) {
-    const messages = (await import(`../../../messages/${locale}.json`)).default as Record<string, unknown>;
+    const messages = (await withFallback(locale)) as Record<string, unknown>;
     p = buildSystemPrompt(messages, LANGUAGE[locale]);
     prompts.set(locale, p);
   }

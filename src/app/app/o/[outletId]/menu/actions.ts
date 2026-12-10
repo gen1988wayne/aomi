@@ -40,6 +40,9 @@ export async function saveItem(outletId: string, itemId: string | null, input: M
     name: d.name,
     name_ms: d.name_ms,
     name_zh: d.name_zh,
+    name_th: d.name_th,
+    name_id: d.name_id,
+    name_vi: d.name_vi,
     description: d.description,
     price: d.price,
     sold_out: d.soldOut,
@@ -88,6 +91,9 @@ const categoriesSchema = z
       name: z.string().trim().min(1).max(60),
       name_ms: z.string().trim().max(60).default(""),
       name_zh: z.string().trim().max(60).default(""),
+      name_th: z.string().trim().max(60).default(""),
+      name_id: z.string().trim().max(60).default(""),
+      name_vi: z.string().trim().max(60).default(""),
     }),
   )
   .max(100)
@@ -96,7 +102,7 @@ const categoriesSchema = z
 /** Replace the category list: keeps order, renames, adds, and deletes the ones left out. */
 export async function saveCategories(
   outletId: string,
-  categories: { id: string | null; name: string; name_ms: string; name_zh: string }[],
+  categories: { id: string | null; name: string; name_ms: string; name_zh: string; name_th: string; name_id: string; name_vi: string }[],
 ): Promise<ActionResult> {
   const g = await guard(outletId, "menu.edit");
   if (!g) return { ok: false, error: "notAllowed" };
@@ -119,7 +125,7 @@ export async function saveCategories(
     if (error) return { ok: false, error: "saveFailed" };
   }
   for (const [i, c] of parsed.data.entries()) {
-    const row = { name: c.name, name_ms: c.name_ms, name_zh: c.name_zh, sort: i + 1 };
+    const row = { name: c.name, name_ms: c.name_ms, name_zh: c.name_zh, name_th: c.name_th, name_id: c.name_id, name_vi: c.name_vi, sort: i + 1 };
     const { error } = c.id
       ? await g.supabase.from("menu_categories").update(row).eq("id", c.id)
       : await g.supabase.from("menu_categories").insert({ ...row, business_id: g.ctx.business.id, outlet_id: outletId });

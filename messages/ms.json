@@ -783,7 +783,9 @@
       "saved": "Disimpan.",
       "deleted": "Dipadam.",
       "failed": "Gagal disimpan. Sila cuba lagi."
-    }
+    },
+    "nameIn": "Nama dalam {lang}",
+    "moreLanguages": "Lagi bahasa"
   },
   "tables": {
     "title": "Meja & QR",
@@ -1848,7 +1850,7 @@
       "isDefault": "Dibuka dalam bahasa ini",
       "makeDefault": "Buka dalam ini",
       "oneOnly": "Hanya satu bahasa dihidupkan, jadi butang bahasa disembunyikan pada halaman pelanggan.",
-      "customersChoose": "Pelanggan boleh tukar antara bahasa yang dihidupkan. Item menu menunjukkan nama dalam bahasa itu jika anda sudah menambahnya."
+      "customersChoose": "Pelanggan melihat halaman dalam bahasa telefon mereka jika bahasa itu dihidupkan di sini; jika tidak, ia dibuka dalam bahasa yang ditanda di atas. Mereka boleh tukar bila-bila masa. Item menu menunjukkan nama dalam bahasa itu jika anda telah menambahnya."
     },
     "loyalty": {
       "title": "Mata dan kad setem",

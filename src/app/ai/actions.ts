@@ -128,10 +128,10 @@ export async function runAiAction(outletId: string, raw: AiAction): Promise<RunR
     r.ok ? { ok: true } : { ok: false, error: r.error === "notAllowed" ? "notAllowed" : r.error === "percent" || r.error === "invalid" ? "invalid" : "failed" };
 
   if (a.kind === "soldOut") {
-    const { data: items } = await db.from("menu_items").select("id, name, name_ms, name_zh").eq("outlet_id", outletId).limit(500);
+    const { data: items } = await db.from("menu_items").select("id, name, name_ms, name_zh, name_th, name_id, name_vi").eq("outlet_id", outletId).limit(500);
     const all = items ?? [];
-    let hits = all.filter((i) => [i.name, i.name_ms, i.name_zh].some((n) => n && same(n, a.item)));
-    if (!hits.length) hits = all.filter((i) => [i.name, i.name_ms, i.name_zh].some((n) => n && n.toLowerCase().includes(a.item.toLowerCase())));
+    let hits = all.filter((i) => [i.name, i.name_ms, i.name_zh, i.name_th, i.name_id, i.name_vi].some((n) => n && same(n, a.item)));
+    if (!hits.length) hits = all.filter((i) => [i.name, i.name_ms, i.name_zh, i.name_th, i.name_id, i.name_vi].some((n) => n && n.toLowerCase().includes(a.item.toLowerCase())));
     if (!hits.length) return { ok: false, error: "notFound" };
     if (hits.length > 1) return { ok: false, error: "many" };
     return fail(await setSoldOut(outletId, hits[0].id, a.on));

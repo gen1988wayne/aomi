@@ -2,7 +2,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { setLocale } from "@/app/actions";
-import { LOCALE_LABELS, pickLocalized, type Locale } from "@/modules/i18n/config";
+import { pickLocalized, type Locale } from "@/modules/i18n/config";
+import { LangPicker } from "./LangPicker";
 import { mediaUrl } from "@/modules/media/media";
 import { formatMoney } from "@/modules/money";
 import type { PublicItem, PublicMenu } from "@/modules/ordering/public";
@@ -24,24 +25,17 @@ export function MenuHeader({ data, subtitle, action }: { data: PublicMenu; subti
           backgroundImage: cover ? `url("${cover}")` : "linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #000))",
         }}
       >
-        {data.outlet.languages.locales.length > 1 ? (
-          <div className="absolute top-3 right-3 flex gap-1 rounded-xl bg-black/45 p-1">
-            {data.outlet.languages.locales.map((l) => (
-              <button
-                key={l}
-                className={`min-h-[34px] rounded-[9px] px-2.5 py-1.5 text-[13px] font-bold ${l === locale ? "bg-white text-[#1f1a17]" : "text-white"}`}
-                aria-pressed={l === locale}
-                onClick={() => {
-                  const fd = new FormData();
-                  fd.set("locale", l);
-                  start(() => setLocale(fd));
-                }}
-              >
-                {LOCALE_LABELS[l]}
-              </button>
-            ))}
-          </div>
-        ) : null}
+        <div className="absolute top-3 right-3">
+          <LangPicker
+            locales={data.outlet.languages.locales}
+            locale={locale}
+            onPick={(l) => {
+              const fd = new FormData();
+              fd.set("locale", l);
+              start(() => setLocale(fd));
+            }}
+          />
+        </div>
       </div>
       <div className="relative -mt-[34px] flex items-center gap-3.5 px-[18px]">
         <div

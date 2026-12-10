@@ -9,6 +9,7 @@ import type { Category, MenuItem } from "@/modules/menu/data";
 import { loadSampleMenu, saveCategories, setSoldOut, type ActionResult } from "./actions";
 import { ItemSheet } from "./ItemSheet";
 import { BulkUploadSheet } from "./BulkUploadSheet";
+import { EMPTY_NAMES, NameFields, type NameDraft } from "@/components/NameFields";
 
 type Props = {
   outletId: string;
@@ -183,10 +184,10 @@ function CategoriesSheet({
 }) {
   const t = useTranslations("menu");
   const tc = useTranslations("common");
-  const [rows, setRows] = useState(categories.map((c) => ({ id: c.id as string | null, name: c.name, name_ms: c.name_ms, name_zh: c.name_zh })));
+  const [rows, setRows] = useState(categories.map((c) => ({ id: c.id as string | null, name: c.name, name_ms: c.name_ms, name_zh: c.name_zh, name_th: c.name_th ?? "", name_id: c.name_id ?? "", name_vi: c.name_vi ?? "" })));
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const set = (i: number, k: "name" | "name_ms" | "name_zh", v: string) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+  const set = (i: number, k: "name" | keyof NameDraft, v: string) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
   const move = (i: number, d: number) =>
     setRows((r) => {
       const n = [...r];
@@ -242,13 +243,10 @@ function CategoriesSheet({
               ×
             </button>
           </div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <input className="inp" placeholder={t("nameMs")} aria-label={t("nameMs")} value={r.name_ms} maxLength={60} onChange={(e) => set(i, "name_ms", e.target.value)} />
-            <input className="inp" placeholder={t("nameZh")} aria-label={t("nameZh")} value={r.name_zh} maxLength={60} onChange={(e) => set(i, "name_zh", e.target.value)} />
-          </div>
+          <NameFields values={r} onChange={(k, v) => set(i, k, v)} maxLength={60} base={r.name} labels={false} />
         </div>
       ))}
-      <button type="button" className="btn btn-sec self-start" onClick={() => setRows((r) => [...r, { id: null, name: "", name_ms: "", name_zh: "" }])}>
+      <button type="button" className="btn btn-sec self-start" onClick={() => setRows((r) => [...r, { id: null, name: "", ...EMPTY_NAMES }])}>
         + {t("addCategory")}
       </button>
       {error ? <p role="alert" className="m-0 font-semibold text-bad">{error}</p> : null}

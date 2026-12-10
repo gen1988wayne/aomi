@@ -1,13 +1,16 @@
 import { createClient } from "@/lib/supabase/server";
 import { optionGroupsSchema, type OptionGroup } from "./menu";
 
-export type Category = { id: string; name: string; name_ms: string; name_zh: string; sort: number };
+export type Category = { id: string; name: string; name_ms: string; name_zh: string; name_th: string; name_id: string; name_vi: string; sort: number };
 export type MenuItem = {
   id: string;
   categoryId: string | null;
   name: string;
   name_ms: string;
   name_zh: string;
+  name_th: string;
+  name_id: string;
+  name_vi: string;
   description: string;
   price: number;
   optionGroups: OptionGroup[];
@@ -23,10 +26,10 @@ export type MenuItem = {
 export async function loadMenu(outletId: string): Promise<{ categories: Category[]; items: MenuItem[] }> {
   const supabase = (await createClient())!;
   const [cats, items] = await Promise.all([
-    supabase.from("menu_categories").select("id, name, name_ms, name_zh, sort").eq("outlet_id", outletId).order("sort"),
+    supabase.from("menu_categories").select("id, name, name_ms, name_zh, name_th, name_id, name_vi, sort").eq("outlet_id", outletId).order("sort"),
     supabase
       .from("menu_items")
-      .select("id, category_id, name, name_ms, name_zh, description, price, option_groups, photo_path, sold_out, sort")
+      .select("id, category_id, name, name_ms, name_zh, name_th, name_id, name_vi, description, price, option_groups, photo_path, sold_out, sort")
       .eq("outlet_id", outletId)
       .order("sort"),
   ]);
@@ -40,6 +43,9 @@ export async function loadMenu(outletId: string): Promise<{ categories: Category
       name: r.name,
       name_ms: r.name_ms,
       name_zh: r.name_zh,
+      name_th: r.name_th,
+      name_id: r.name_id,
+      name_vi: r.name_vi,
       description: r.description,
       price: r.price,
       optionGroups: optionGroupsSchema.catch([]).parse(r.option_groups),

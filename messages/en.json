@@ -783,7 +783,9 @@
       "saved": "Saved.",
       "deleted": "Deleted.",
       "failed": "Couldn't save. Please try again."
-    }
+    },
+    "nameIn": "Name in {lang}",
+    "moreLanguages": "More languages"
   },
   "tables": {
     "title": "Tables & QR",
@@ -1848,7 +1850,7 @@
       "isDefault": "Opens in this language",
       "makeDefault": "Open in this",
       "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
-      "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
+      "customersChoose": "Customers see the page in their phone's language when it's switched on here; otherwise it opens in the language marked above. They can switch any time. Menu items show their name in that language when you've added it."
     },
     "loyalty": {
       "title": "Points and stamp card",

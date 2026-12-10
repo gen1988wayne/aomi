@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { activePromotions, inWindow, localClock, menuNow, promotionFor, type Promotion } from "./schedule";
 
-const promo = (p: Partial<Promotion>): Promotion => ({ id: "p", name: "Happy hour", name_ms: "", name_zh: "", percentBp: 2000, categoryIds: null, days: [0, 1, 2, 3, 4, 5, 6], from: "15:00", to: "17:00", active: true, ...p });
+const promo = (p: Partial<Promotion>): Promotion => ({ id: "p", name: "Happy hour", name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", percentBp: 2000, categoryIds: null, days: [0, 1, 2, 3, 4, 5, 6], from: "15:00", to: "17:00", active: true, ...p });
 
 describe("menu times", () => {
   it("reads the local clock", () => {

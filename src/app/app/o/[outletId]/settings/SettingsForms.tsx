@@ -11,7 +11,7 @@ import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modul
 import { useCashierText } from "../cashier/Cashier";
 import { saveBranding, saveBusiness, saveCustomerLanguages, savePaymentMethods, saveTaxes, saveTheme, savePickup, saveFeedbackSettings, type SettingsResult } from "./actions";
 import type { CustomerLanguages } from "@/modules/features/features";
-import { LOCALES, type Locale } from "@/modules/i18n/config";
+import { LOCALE_NAMES, LOCALES, type Locale } from "@/modules/i18n/config";
 
 function useSaver() {
   const t = useTranslations("settings");
@@ -387,7 +387,7 @@ export function CustomerLanguagesForm({ outletId, initial }: { outletId: string;
           return (
             <div key={l} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
               <span>
-                <b className="block">{t(`name.${l}`)}</b>
+                <b className="block">{LOCALE_NAMES[l]}</b>
                 {on && v.defaultLocale === l ? <span className="text-[13px] font-semibold text-ok">{t("isDefault")}</span> : null}
               </span>
               <span className="flex items-center gap-3">
@@ -396,7 +396,7 @@ export function CustomerLanguagesForm({ outletId, initial }: { outletId: string;
                     {t("makeDefault")}
                   </button>
                 ) : null}
-                <Switch on={on} label={t(`name.${l}`)} disabled={s.pending || (on && v.locales.length === 1)} onChange={(x) => toggle(l, x)} />
+                <Switch on={on} label={LOCALE_NAMES[l]} disabled={s.pending || (on && v.locales.length === 1)} onChange={(x) => toggle(l, x)} />
               </span>
             </div>
           );

@@ -710,7 +710,7 @@ export function Cashier({
   const cats = menu.categories.filter((c) => menu.items.some((i) => i.categoryId === c.id));
   const shown = menu.items
     .filter((i) => cat === "all" || i.categoryId === cat)
-    .filter((i) => !q || `${i.name} ${i.name_ms} ${i.name_zh}`.toLowerCase().includes(q.toLowerCase()));
+    .filter((i) => !q || `${i.name} ${i.name_ms} ${i.name_zh} ${i.name_th} ${i.name_id} ${i.name_vi}`.toLowerCase().includes(q.toLowerCase()));
 
   const cartBlock = cart.length ? (
             <div className="flex flex-col gap-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand)_7%,transparent)] p-3">

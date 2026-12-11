@@ -10,9 +10,14 @@ import { loadSampleMenu, saveCategories, setSoldOut, type ActionResult } from ".
 import { ItemSheet } from "./ItemSheet";
 import { BulkUploadSheet } from "./BulkUploadSheet";
 import { EMPTY_NAMES, NameFields, type NameDraft } from "@/components/NameFields";
+import { TranslateButton } from "@/components/TranslateButton";
+import { fillNames } from "@/modules/ai/translate";
+import { translateMenu } from "@/app/ai/translate-actions";
 
 type Props = {
   outletId: string;
+  /** AOMI AI is on: show ✨ Translate. */
+  aiOn?: boolean;
   businessId: string;
   currency: CurrencyCode;
   categories: Category[];
@@ -23,12 +28,14 @@ type Props = {
 
 type Open = { kind: "item"; item: MenuItem | null } | { kind: "categories" } | { kind: "bulk" } | null;
 
-export function MenuEditor({ outletId, businessId, currency, categories, items, canEdit, canSoldOut }: Props) {
+export function MenuEditor({ outletId, businessId, currency, categories, items, canEdit, canSoldOut, aiOn = false }: Props) {
   const t = useTranslations("menu");
   const locale = useLocale() as Locale;
   const [open, setOpen] = useState<Open>(null);
   const [pending, start] = useTransition();
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [askTranslate, setAskTranslate] = useState(false);
+  const tt = useTranslations("menu.translate");
 
   const report = (r: ActionResult, okText?: string) => {
     if (r.ok) setMessage(okText ? { text: okText } : null);
@@ -50,15 +57,45 @@ export function MenuEditor({ outletId, businessId, currency, categories, items, 
       <button className="btn btn-sec" onClick={() => setOpen({ kind: "bulk" })}>
         {t("bulkUpload")}
       </button>
+      {aiOn && items.length ? (
+        <button className="btn btn-sec" data-testid="translate-menu" disabled={pending} onClick={() => setAskTranslate(true)}>
+          {pending && askTranslate ? tt("working") : tt("menuButton")}
+        </button>
+      ) : null}
       <button className="btn" onClick={() => setOpen({ kind: "item", item: null })}>
         + {t("addItem")}
       </button>
     </div>
   ) : null;
 
+  const translateAsk = askTranslate ? (
+    <div className="card mb-3 flex max-w-[640px] flex-col gap-3" role="dialog" aria-label={tt("menuButton")}>
+      <p className="m-0">{tt("menuConfirm")}</p>
+      <div className="flex flex-wrap gap-2.5">
+        <button
+          className="btn"
+          disabled={pending}
+          onClick={() =>
+            start(async () => {
+              const r = await translateMenu(outletId);
+              setAskTranslate(false);
+              setMessage(r.ok ? { text: tt("menuDone", { count: r.count }) } : { text: tt(`errors.${r.error}`), bad: true });
+            })
+          }
+        >
+          {pending ? tt("working") : tt("menuYes")}
+        </button>
+        <button className="btn btn-sec" disabled={pending} onClick={() => setAskTranslate(false)}>
+          {tt("notNow")}
+        </button>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
       {actions}
+      {translateAsk}
       {message ? (
         <p role="status" className={`mb-3 rounded-xl p-3 text-sm font-semibold ${message.bad ? "bg-soft text-bad" : "bg-soft"}`}>
           {message.text}
@@ -146,6 +183,7 @@ export function MenuEditor({ outletId, businessId, currency, categories, items, 
           currency={currency}
           categories={categories}
           item={open.item}
+          aiOn={aiOn}
           onClose={() => setOpen(null)}
           onSaved={(text) => {
             setOpen(null);
@@ -154,7 +192,7 @@ export function MenuEditor({ outletId, businessId, currency, categories, items, 
         />
       ) : null}
       {open?.kind === "categories" ? (
-        <CategoriesSheet outletId={outletId} categories={categories} onClose={() => setOpen(null)} onDone={(r) => { report(r); if (r.ok) setOpen(null); }} />
+        <CategoriesSheet outletId={outletId} categories={categories} aiOn={aiOn} onClose={() => setOpen(null)} onDone={(r) => { report(r); if (r.ok) setOpen(null); }} />
       ) : null}
       {open?.kind === "bulk" ? (
         <BulkUploadSheet
@@ -174,11 +212,13 @@ export function MenuEditor({ outletId, businessId, currency, categories, items, 
 function CategoriesSheet({
   outletId,
   categories,
+  aiOn,
   onClose,
   onDone,
 }: {
   outletId: string;
   categories: Category[];
+  aiOn: boolean;
   onClose: () => void;
   onDone: (r: ActionResult) => void;
 }) {
@@ -224,6 +264,13 @@ function CategoriesSheet({
       }
     >
       <p className="m-0 text-sm text-muted">{t("categoriesHint")}</p>
+      {aiOn ? (
+        <TranslateButton
+          outletId={outletId}
+          texts={() => rows.map((r, i) => ({ key: String(i), en: r.name, have: { ms: r.name_ms, zh: r.name_zh, th: r.name_th, id: r.name_id, vi: r.name_vi }, max: 60 }))}
+          onResult={(got) => setRows((rs) => rs.map((r, i) => fillNames(r, got.find((g) => g.key === String(i))?.names)))}
+        />
+      ) : null}
       {rows.map((r, i) => (
         <div key={r.id ?? `new-${i}`} className="flex flex-col gap-2 rounded-xl border border-dashed border-line p-3">
           <div className="flex items-center gap-2">

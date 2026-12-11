@@ -10,6 +10,8 @@ import { resizeImage } from "@/modules/media/resize";
 import { createClient } from "@/lib/supabase/client";
 import { deleteItem, saveItem } from "./actions";
 import { EMPTY_NAMES, NameFields, type NameDraft } from "@/components/NameFields";
+import { TranslateButton } from "@/components/TranslateButton";
+import { applyToItem, itemTexts } from "@/modules/ai/translate";
 
 type ChoiceDraft = { name: string; price: string } & NameDraft;
 type GroupDraft = { name: string; required: boolean; maxPicks: number; choices: ChoiceDraft[] } & NameDraft;
@@ -37,6 +39,7 @@ export function ItemSheet({
   currency,
   categories,
   item,
+  aiOn = false,
   onClose,
   onSaved,
 }: {
@@ -45,6 +48,8 @@ export function ItemSheet({
   currency: CurrencyCode;
   categories: Category[];
   item: MenuItem | null;
+  /** AOMI AI is on: show ✨ Translate. */
+  aiOn?: boolean;
   onClose: () => void;
   onSaved: (message: string) => void;
 }) {
@@ -199,6 +204,18 @@ export function ItemSheet({
         </label>
       </div>
       <NameFields values={f} onChange={(k, v) => setF({ ...f, [k]: v })} maxLength={80} />
+      {aiOn ? (
+        <TranslateButton
+          outletId={outletId}
+          texts={() => itemTexts("x", { ...f, optionGroups: groups })}
+          onResult={(got) => {
+            const { optionGroups, ...rest } = applyToItem("x", { ...f, optionGroups: groups }, got);
+            setF(rest);
+            setGroups(optionGroups);
+            if (got.some((g) => g.key !== "x")) setShowTr(true);
+          }}
+        />
+      ) : null}
       <div className="grid gap-2.5 sm:grid-cols-2">
         <label className="field">
           {t("price", { symbol })}

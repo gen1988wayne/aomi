@@ -1034,7 +1034,25 @@
       "failed": "Gagal menyimpan. Silakan coba lagi."
     },
     "nameIn": "Nama dalam {lang}",
-    "moreLanguages": "Bahasa lainnya"
+    "moreLanguages": "Bahasa lainnya",
+    "translate": {
+      "button": "✨ Terjemahkan nama kosong",
+      "working": "Menerjemahkan…",
+      "done": "{count, plural, =0 {Tidak ada yang perlu diisi.} other {# nama diisi oleh AOMI AI — periksa, lalu ketuk Simpan.}}",
+      "menuButton": "✨ Terjemahkan menu",
+      "menuConfirm": "Isi semua nama kosong di menu Anda (item, pilihan, dan kategori) dalam bahasa pelanggan dengan AOMI AI? Nama yang sudah Anda ketik tetap, dan Anda bisa mengubah nama apa pun setelahnya.",
+      "menuYes": "Ya, terjemahkan",
+      "notNow": "Nanti saja",
+      "menuDone": "{count, plural, =0 {Semua nama sudah terisi.} other {# nama diisi. Buka item untuk memeriksa atau mengubahnya.}}",
+      "errors": {
+        "off": "AOMI AI belum diaktifkan.",
+        "limit": "Batas harian AOMI AI sudah habis. Coba lagi besok.",
+        "notAllowed": "Anda tidak bisa mengubah menu.",
+        "invalid": "Ada masalah dengan nama-nama ini.",
+        "nothing": "Semua nama sudah terisi.",
+        "failed": "Tidak bisa menerjemahkan sekarang. Silakan coba lagi."
+      }
+    }
   },
   "tables": {
     "title": "Meja & QR",
@@ -2950,7 +2968,8 @@
         "s2": "Ketik nama dalam bahasa Inggris (bahasa lain opsional), harga, dan kategori. Tambahkan foto jika mau.",
         "s3": "Pilihan: tambahkan grup seperti Ukuran atau Tingkat gula, dengan harga tambahan. Tandai grup Wajib dan atur berapa pilihan yang boleh dipilih pelanggan.",
         "s4": "Ketuk Simpan. Item langsung muncul di menu QR dan kasir.",
-        "s5": "Habis? Matikan itemnya. Item langsung hilang dari menu QR. Nyalakan lagi saat tersedia."
+        "s5": "Habis? Matikan itemnya. Item langsung hilang dari menu QR. Nyalakan lagi saat tersedia.",
+        "s6": "Bahasa lain: ketuk ✨ Terjemahkan menu untuk mengisi semua nama kosong (item, pilihan, kategori) dengan AOMI AI, atau ✨ Terjemahkan nama kosong di dalam item. Nama yang Anda ketik tetap; periksa nama baru dan ubah bila perlu."
       },
       "bulk-upload": {
         "title": "Unggah menu dari Excel",

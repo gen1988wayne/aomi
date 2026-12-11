@@ -1034,7 +1034,25 @@
       "failed": "Không lưu được. Vui lòng thử lại."
     },
     "nameIn": "Tên bằng {lang}",
-    "moreLanguages": "Ngôn ngữ khác"
+    "moreLanguages": "Ngôn ngữ khác",
+    "translate": {
+      "button": "✨ Dịch tên còn trống",
+      "working": "Đang dịch…",
+      "done": "{count, plural, =0 {Không có gì mới để điền.} other {AOMI AI đã điền # tên — hãy kiểm tra rồi chạm Lưu.}}",
+      "menuButton": "✨ Dịch thực đơn",
+      "menuConfirm": "Dùng AOMI AI điền mọi tên còn trống trong thực đơn (món, tùy chọn và danh mục) bằng ngôn ngữ của khách? Tên bạn đã nhập giữ nguyên, và bạn có thể sửa bất kỳ tên nào sau đó.",
+      "menuYes": "Có, dịch",
+      "notNow": "Để sau",
+      "menuDone": "{count, plural, =0 {Mọi tên đã được điền.} other {Đã điền # tên. Mở món để kiểm tra hoặc sửa.}}",
+      "errors": {
+        "off": "AOMI AI chưa được bật.",
+        "limit": "Đã dùng hết lượt AOMI AI hôm nay. Hãy thử lại vào ngày mai.",
+        "notAllowed": "Bạn không thể sửa thực đơn.",
+        "invalid": "Các tên này có vấn đề.",
+        "nothing": "Mọi tên đã được điền.",
+        "failed": "Hiện không dịch được. Vui lòng thử lại."
+      }
+    }
   },
   "tables": {
     "title": "Bàn & QR",
@@ -2950,7 +2968,8 @@
         "s2": "Nhập tên tiếng Anh (các ngôn ngữ khác không bắt buộc), giá và danh mục. Thêm ảnh nếu muốn.",
         "s3": "Tùy chọn: thêm nhóm như Size hoặc Mức đường, kèm giá thêm. Đánh dấu nhóm Bắt buộc và đặt số lựa chọn khách được chọn.",
         "s4": "Chạm Lưu. Món hiện ngay trên thực đơn QR và thu ngân.",
-        "s5": "Hết hàng? Tắt món. Món biến mất khỏi thực đơn QR ngay. Bật lại khi có hàng."
+        "s5": "Hết hàng? Tắt món. Món biến mất khỏi thực đơn QR ngay. Bật lại khi có hàng.",
+        "s6": "Ngôn ngữ khác: chạm ✨ Dịch thực đơn để AOMI AI điền mọi tên còn trống (món, tùy chọn, danh mục), hoặc ✨ Dịch tên còn trống trong từng món. Tên bạn đã nhập giữ nguyên; hãy kiểm tra tên mới và sửa nếu cần."
       },
       "bulk-upload": {
         "title": "Tải thực đơn từ Excel",

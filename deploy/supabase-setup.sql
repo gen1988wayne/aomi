@@ -4115,7 +4115,7 @@ create policy popups_write on public.popups for all to authenticated
 revoke all on public.popups from anon;
 grant select, insert, update, delete on public.popups to authenticated;
 
--- ===== 20261229000040_member_pin_attempts.sql =====
+-- ===== 20261230000041_member_pin_attempts.sql =====
 -- Member PIN sign-in: count the attempt BEFORE the PIN is checked, in one
 -- atomic UPDATE. Previously the server read pin_fails, checked the PIN and
 -- wrote pin_fails + 1 back, so many sign-ins sent at the same moment all saw
@@ -4141,7 +4141,7 @@ end $$;
 revoke execute on function public.member_pin_attempt(uuid, integer, integer) from public, anon, authenticated;
 grant execute on function public.member_pin_attempt(uuid, integer, integer) to service_role;
 
--- ===== 20261230000041_user_by_email.sql =====
+-- ===== 20261231000042_user_by_email.sql =====
 -- Find a login's id by email in one indexed lookup. The server used to page
 -- through every user (200 at a time, giving up after a few thousand), so
 -- adding an existing person as staff would start failing as AOMI grows.
@@ -4154,7 +4154,7 @@ $$;
 revoke execute on function public.auth_user_id_by_email(text) from public, anon, authenticated;
 grant execute on function public.auth_user_id_by_email(text) to service_role;
 
--- ===== 20261231000042_manual_discount.sql =====
+-- ===== 20270101000043_manual_discount.sql =====
 -- Manual discount at the till: % or amount off the subtotal (before service
 -- charge and SST, like a voucher), with a reason and a manager PIN (café
 -- screens run on the business login, so the till always asks for the PIN,
@@ -4310,7 +4310,7 @@ end $$;
 revoke execute on function public.pay_bill_member(uuid, uuid, text, jsonb, boolean, text, integer, uuid, text, text, integer, text, text) from public, anon;
 grant execute on function public.pay_bill_member(uuid, uuid, text, jsonb, boolean, text, integer, uuid, text, text, integer, text, text) to authenticated;
 
--- ===== 20270101000043_qr_confirm.sql =====
+-- ===== 20270102000044_qr_confirm.sql =====
 -- Staff confirm new QR orders (Settings → Features, off by default).
 --
 -- A table's QR link never changes, so someone who scanned it once (or has a

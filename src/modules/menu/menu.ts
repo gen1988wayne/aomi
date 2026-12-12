@@ -3,7 +3,7 @@
  * Shared by the owner menu editor, customer QR page and cashier.
  */
 import { z } from "zod";
-import { lineUnitPrice, toMinor, type Minor } from "@/modules/money";
+import { lineUnitPrice, toDecimalString, toMinor, type CurrencyCode, type Minor } from "@/modules/money";
 
 export const MAX_GROUPS = 10;
 export const MAX_CHOICES = 30;
@@ -119,7 +119,7 @@ export function toggleChoice(groups: readonly OptionGroup[], selection: Selectio
 /** A problem found in imported data; `code` is a translation key under menu.bulk.rowErrors. */
 export type RowIssue = { code: string; values?: Record<string, string | number> };
 
-export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors: RowIssue[] } {
+export function parseOptionsSpec(spec: string, currency: CurrencyCode = "MYR"): { groups: OptionGroup[]; errors: RowIssue[] } {
   const groups: OptionGroup[] = [];
   const errors: RowIssue[] = [];
   for (const raw of spec.split(";")) {
@@ -137,7 +137,7 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
       let price = 0;
       if (p !== undefined && p.trim() !== "") {
         try {
-          price = toMinor(p.trim());
+          price = toMinor(p.trim(), currency);
         } catch {
           errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
           continue;
@@ -161,8 +161,8 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
 }
 
 /** Inverse of parseOptionsSpec, for exporting the menu back to a spreadsheet. */
-export function formatOptionsSpec(groups: readonly OptionGroup[]): string {
-  const price = (p: Minor) => (p % 100 === 0 ? String(p / 100) : (p / 100).toFixed(2));
+export function formatOptionsSpec(groups: readonly OptionGroup[], currency: CurrencyCode = "MYR"): string {
+  const price = (p: Minor) => toDecimalString(p, currency).replace(/\.00$/, "");
   return groups
     .map(
       (g) =>

@@ -5,6 +5,8 @@ import {
   cashChange,
   divRoundHalfUp,
   formatMoney,
+  formatMoneyShort,
+  pointsFor,
   formatReceiptNo,
   lineUnitPrice,
   parseReceiptNo,
@@ -256,5 +258,55 @@ describe("percent inputs", () => {
     expect(bpToPercent(825)).toBe("8.25");
     expect(bpToPercent(5)).toBe("0.05");
     expect(bpToPercent(0)).toBe("0");
+  });
+});
+
+describe("baht, rupiah and dong", () => {
+  it("parses rupiah and dong as whole units, dots and commas are thousands", () => {
+    expect(toMinor("25000", "IDR")).toBe(25000);
+    expect(toMinor("25.000", "IDR")).toBe(25000);
+    expect(toMinor("Rp 1.250.000", "IDR")).toBe(1250000);
+    expect(toMinor("45,000", "VND")).toBe(45000);
+    expect(toMinor(45000, "VND")).toBe(45000);
+    expect(() => toMinor("25.5", "IDR")).toThrow();
+    expect(() => toMinor(12.5, "VND")).toThrow();
+    expect(() => toMinor("abc", "VND")).toThrow();
+    expect(toMinor("120.50", "THB")).toBe(12050);
+  });
+  it("formats each currency the local way", () => {
+    expect(formatMoney(12050, "THB")).toBe("฿ 120.50");
+    expect(formatMoney(1250000, "IDR")).toBe("Rp 1.250.000");
+    expect(formatMoney(-500, "IDR")).toBe("-Rp 500");
+    expect(formatMoney(45000, "VND")).toBe("45.000 ₫");
+    expect(formatMoneyShort(10000, "THB")).toBe("฿ 100");
+    expect(formatMoneyShort(5900, "MYR")).toBe("RM 59");
+    expect(toDecimalString(45000, "VND")).toBe("45000");
+    expect(toDecimalString(12050, "THB")).toBe("120.50");
+  });
+  it("rounds cash to each currency's smallest coin or note", () => {
+    const s = { serviceChargeBp: 0, sstBp: 0, cashRounding: true };
+    expect(calcTotals(12012, s, "THB", true).total).toBe(12000);
+    expect(calcTotals(12013, s, "THB", true).total).toBe(12025);
+    expect(calcTotals(37450, s, "IDR", true).total).toBe(37500);
+    expect(calcTotals(37449, s, "IDR", true).total).toBe(37400);
+    expect(calcTotals(45400, s, "VND", true).total).toBe(45000);
+    expect(calcTotals(45500, s, "VND", true).total).toBe(46000);
+    expect(calcTotals(45500, s, "VND", false).total).toBe(45500);
+  });
+  it("taxes rupiah to whole rupiah", () => {
+    // PB1 10% on Rp 37.500 = Rp 3.750
+    expect(calcTotals(37500, { serviceChargeBp: 0, sstBp: 1000, cashRounding: false }, "IDR", false)).toMatchObject({ sst: 3750, total: 41250 });
+  });
+  it("offers quick cash in local notes", () => {
+    expect(quickCashAmounts(37500, "IDR")).toEqual([38000, 40000, 50000, 100000]);
+    expect(quickCashAmounts(85000, "VND")).toEqual([90000, 100000, 500000]);
+    expect(quickCashAmounts(12050, "THB")).toEqual([13000, 20000, 50000, 100000]);
+    expect(quickCashAmounts(1135)).toEqual([1200, 2000, 5000, 10000]);
+  });
+  it("counts points per local unit", () => {
+    expect(pointsFor(1290, 1)).toBe(12);
+    expect(pointsFor(12050, 1, "THB")).toBe(120);
+    expect(pointsFor(37500, 1, "IDR")).toBe(37); // 1 point per Rp1.000
+    expect(pointsFor(45000, 2, "VND")).toBe(90);
   });
 });

@@ -524,6 +524,7 @@ export function Cashier({
           unpaid={grid.filter((g) => g.bill).map((g) => ({ label: g.label, subtotal: g.bill!.subtotal }))}
           outletName={data.receipt.outletName}
           logoPath={data.receipt.logoPath}
+          taxName={data.receipt.taxName}
           tableName={text.tableName}
           onClose={() => setSheet(null)}
           onFinished={() => router.refresh()}

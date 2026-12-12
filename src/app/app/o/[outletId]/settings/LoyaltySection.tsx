@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useState, useTransition, type ReactNode } from "react";
 import { Sheet, Switch } from "@/components/Sheet";
-import { formatMoney, percentToBp, toMinor, type CurrencyCode } from "@/modules/money";
+import { CURRENCIES, formatMoney, formatMoneyShort, percentToBp, toDecimalString, toMinor, type CurrencyCode } from "@/modules/money";
 import { saveLoyalty, saveVoucher, setVoucherActive, type SettingsResult } from "./actions";
 
 export type LoyaltyValues = { pointsOn: boolean; pointsPerUnit: number; stampsOn: boolean; stampsNeeded: number };
@@ -45,17 +45,17 @@ export function LoyaltySection({ outletId, currency, initial, vouchers, lock = n
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
           <span>
             <b className="block">{t("points")}</b>
-            <span className="text-[13px] text-muted">{t("pointsHint", { n: v.pointsPerUnit })}</span>
+            <span className="text-[13px] text-muted">{t("pointsHint", { n: v.pointsPerUnit, unit: formatMoneyShort(CURRENCIES[currency].pointsUnit, currency) })}</span>
           </span>
           <span className="flex items-center gap-3">
             {v.pointsOn ? (
               <label className="flex items-center gap-1.5 text-sm">
-                {t("perRm")}
+                {t("perRm", { unit: formatMoneyShort(CURRENCIES[currency].pointsUnit, currency) })}
                 <input
                   className="inp w-20 py-1.5 text-center"
                   inputMode="numeric"
                   value={v.pointsPerUnit}
-                  aria-label={t("perRm")}
+                  aria-label={t("perRm", { unit: formatMoneyShort(CURRENCIES[currency].pointsUnit, currency) })}
                   onChange={(e) => setV({ ...v, pointsPerUnit: Math.max(1, Math.min(100, Number(e.target.value.replace(/\D/g, "")) || 1)) })}
                   onBlur={() => save(v)}
                 />
@@ -131,8 +131,8 @@ function VoucherEditor({ outletId, currency, voucher, onClose }: { outletId: str
   const [f, setF] = useState({
     name: voucher?.name ?? "",
     kind: voucher?.kind ?? ("amount" as "percent" | "amount"),
-    value: voucher ? (voucher.kind === "percent" ? String(voucher.value / 100) : (voucher.value / 100).toFixed(2)) : "",
-    minSpend: voucher?.minSpend ? (voucher.minSpend / 100).toFixed(2) : "",
+    value: voucher ? (voucher.kind === "percent" ? String(voucher.value / 100) : toDecimalString(voucher.value, currency)) : "",
+    minSpend: voucher?.minSpend ? toDecimalString(voucher.minSpend, currency) : "",
     source: voucher?.source ?? ("points" as VoucherType["source"]),
     pointsCost: voucher?.pointsCost ? String(voucher.pointsCost) : "",
     validDays: String(voucher?.validDays ?? 30),
@@ -145,8 +145,8 @@ function VoucherEditor({ outletId, currency, voucher, onClose }: { outletId: str
     let value: number;
     let minSpend = 0;
     try {
-      value = f.kind === "percent" ? percentToBp(f.value) : toMinor(f.value);
-      if (f.minSpend.trim()) minSpend = toMinor(f.minSpend);
+      value = f.kind === "percent" ? percentToBp(f.value) : toMinor(f.value, currency);
+      if (f.minSpend.trim()) minSpend = toMinor(f.minSpend, currency);
     } catch {
       return setError(t("errValue"));
     }
@@ -199,14 +199,14 @@ function VoucherEditor({ outletId, currency, voucher, onClose }: { outletId: str
               onClick={() => setF({ ...f, kind: k })}
               className={`min-h-11 rounded-[10px] border-2 text-sm font-bold ${f.kind === k ? "border-brand text-brand" : "border-line text-ink"}`}
             >
-              {t(k === "amount" ? "kindAmount" : "kindPercent")}
+              {k === "amount" ? t("kindAmount", { symbol: CURRENCIES[currency].symbol }) : t("kindPercent")}
             </button>
           ))}
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="field">
-          {f.kind === "percent" ? t("vPercent") : t("vAmount", { symbol: currency === "USD" ? "USD" : "RM" })}
+          {f.kind === "percent" ? t("vPercent") : t("vAmount", { symbol: CURRENCIES[currency].symbol })}
           <input className="inp" inputMode="decimal" placeholder={f.kind === "percent" ? "10" : "5.00"} value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} />
         </label>
         <label className="field">

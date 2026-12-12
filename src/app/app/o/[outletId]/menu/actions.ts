@@ -150,7 +150,7 @@ export async function importItems(outletId: string, items: BulkItem[]): Promise<
 }
 
 export async function loadSampleMenu(outletId: string): Promise<ActionResult> {
-  return importItems(outletId, sampleMenu());
+  return importItems(outletId, sampleMenu((await getOutletContext(outletId)).outlet.currency));
 }
 
 // ------------------------------------------------------------------ menu hours & promotions

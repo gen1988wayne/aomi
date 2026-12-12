@@ -64,7 +64,7 @@ export function ItemSheet({
     name: item?.name ?? "",
     ...namesOf(item ?? undefined),
     description: item?.description ?? "",
-    price: item ? toDecimalString(item.price) : "",
+    price: item ? toDecimalString(item.price, currency) : "",
     categoryId: item ? item.categoryId : (categories[0]?.id ?? null),
     soldOut: item?.soldOut ?? false,
     photoPath: item?.photoPath ?? null,
@@ -90,7 +90,7 @@ export function ItemSheet({
   const [groups, setGroups] = useState<GroupDraft[]>(
     (item?.optionGroups ?? []).map((g) => ({
       ...g,
-      choices: g.choices.map((c) => ({ ...c, price: c.price ? toDecimalString(c.price) : "" })),
+      choices: g.choices.map((c) => ({ ...c, price: c.price ? toDecimalString(c.price, currency) : "" })),
     })),
   );
 
@@ -103,7 +103,7 @@ export function ItemSheet({
     if (!f.name.trim()) return setError(t("errors.nameRequired"));
     let price: number;
     try {
-      price = toMinor(f.price);
+      price = toMinor(f.price, currency);
       if (price < 0) throw new Error();
     } catch {
       return setError(t("errors.priceInvalid"));
@@ -117,7 +117,7 @@ export function ItemSheet({
       for (const c of choices) {
         let p = 0;
         try {
-          p = c.price.trim() ? toMinor(c.price) : 0;
+          p = c.price.trim() ? toMinor(c.price, currency) : 0;
           if (p < 0) throw new Error();
         } catch {
           return setError(t("errors.priceInvalid"));

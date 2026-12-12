@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Sheet } from "@/components/Sheet";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { shiftReportLines, type ShiftLabels, type ShiftSummary } from "@/modules/cashier/shift";
-import { countTotal, CURRENCIES, DENOMINATIONS, formatMoney, toMinor, type CurrencyCode } from "@/modules/money";
+import { countTotal, CURRENCIES, DENOMINATIONS, formatMoney, formatMoneyShort, toMinor, type CurrencyCode } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import { useCashierText } from "./Cashier";
 import { Paper, printWithDialog } from "./Receipt";
@@ -40,7 +40,7 @@ export function CashCounter({ currency, onChange }: { currency: CurrencyCode; on
   const [counts, setCounts] = useState<Record<number, number>>({});
   const [total, setTotal] = useState("");
   const sym = CURRENCIES[currency].symbol;
-  const label = (v: number) => (v >= 100 ? `${sym} ${v / 100}` : currency === "MYR" ? `${v} sen` : `${v}¢`);
+  const label = (v: number) => (CURRENCIES[currency].minorDigits === 0 || v >= 100 ? formatMoneyShort(v, currency) : currency === "MYR" ? `${v} sen` : currency === "THB" ? `${v} สต.` : `${v}¢`);
   const counted = countTotal(counts, currency);
 
   function setCount(v: number, n: number) {
@@ -62,7 +62,7 @@ export function CashCounter({ currency, onChange }: { currency: CurrencyCode; on
               if (m === "count") onChange(counted);
               else {
                 try {
-                  onChange(total.trim() ? toMinor(total) : null);
+                  onChange(total.trim() ? toMinor(total, currency) : null);
                 } catch {
                   onChange(null);
                 }
@@ -108,7 +108,7 @@ export function CashCounter({ currency, onChange }: { currency: CurrencyCode; on
             onChange={(e) => {
               setTotal(e.target.value);
               try {
-                onChange(e.target.value.trim() ? toMinor(e.target.value) : null);
+                onChange(e.target.value.trim() ? toMinor(e.target.value, currency) : null);
               } catch {
                 onChange(null);
               }

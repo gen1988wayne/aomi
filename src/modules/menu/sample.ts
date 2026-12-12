@@ -1,5 +1,7 @@
 /** Sample cafe menu for "Load sample menu" (from the prototype). */
-import { TEMPLATE_ROWS, validateBulkRows } from "./bulk";
+import { localSamplePrice, TEMPLATE_ROWS, validateBulkRows } from "./bulk";
+import type { CurrencyCode } from "@/modules/money";
+import type { OptionGroup } from "./menu";
 
 const ROWS: string[][] = [
   TEMPLATE_ROWS[0],
@@ -12,6 +14,8 @@ const ROWS: string[][] = [
   ["Rice & noodles", "Curry laksa", "Laksa kari", "咖喱叻沙", "13.90", "", "Noodle*:Yellow mee=0|Bihun=0|Mix=0", "", "ลักซากะหรี่", "Laksa kari", "Bún laksa cà ri"],
 ];
 
-export function sampleMenu() {
-  return validateBulkRows(ROWS).rows.map((r) => r.item);
+export function sampleMenu(currency: CurrencyCode = "MYR") {
+  const conv = (sen: number) => localSamplePrice(sen, currency);
+  const local = (groups: OptionGroup[]) => groups.map((g) => ({ ...g, choices: g.choices.map((c) => ({ ...c, price: conv(c.price) })) }));
+  return validateBulkRows(ROWS).rows.map((r) => ({ ...r.item, price: conv(r.item.price), optionGroups: local(r.item.optionGroups) }));
 }

@@ -14,7 +14,10 @@
   },
   "currency": {
     "MYR": "Ringgit Malaysia (RM)",
-    "USD": "Đô la Mỹ (USD)"
+    "USD": "Đô la Mỹ (USD)",
+    "THB": "Baht Thái (฿)",
+    "IDR": "Rupiah Indonesia (Rp)",
+    "VND": "Đồng Việt Nam (₫)"
   },
   "roles": {
     "owner": "Chủ quán",
@@ -1135,7 +1138,7 @@
     "removeNamed": "Xóa {name}",
     "subtotal": "Tạm tính",
     "service": "Phí phục vụ {pct}%",
-    "sst": "SST {pct}%",
+    "sst": "{tax} {pct}%",
     "rounding": "Làm tròn",
     "total": "Tổng",
     "notServed": "{count, plural, other {# đơn chưa phục vụ}}",
@@ -1213,7 +1216,7 @@
       "orders": "Đơn",
       "subtotal": "Tạm tính",
       "service": "Phí phục vụ {pct}",
-      "sst": "SST {pct}",
+      "sst": "{tax} {pct}",
       "rounding": "Làm tròn",
       "total": "TỔNG ({symbol})",
       "paidBy": "Thanh toán bằng",
@@ -1221,7 +1224,7 @@
       "change": "Tiền thối",
       "thanks": "Cảm ơn quý khách!",
       "poweredBy": "Powered by AOMI",
-      "sstNo": "Số SST {no}",
+      "sstNo": "Số {tax} {no}",
       "tel": "ĐT: {phone}",
       "offline": "NGOẠI TUYẾN",
       "offlineNote": "Số tạm thời. Số biên lai sẽ được cấp khi có mạng lại.",
@@ -1297,7 +1300,7 @@
     "personN": "Người {n}",
     "paymentMethodFor": "Phương thức thanh toán của người {n}",
     "payShares": "Trả {count} phần",
-    "equalRoundingNote": "Phần trả tiền mặt được làm tròn đến 5 sen gần nhất.",
+    "equalRoundingNote": "Phần trả tiền mặt được làm tròn đến {unit} gần nhất.",
     "confirmEqualTitle": "Xác nhận chia cho {count} người",
     "confirmEqualBody": "Thu tiền của từng người, rồi chạm Đã thanh toán.",
     "paidPrintAll": "Đã thanh toán · in biên lai",
@@ -1463,7 +1466,7 @@
       "items": "Món",
       "subtotal": "Tạm tính",
       "service": "Phí phục vụ",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Làm tròn",
       "total": "Tổng",
       "method": "Phương thức thanh toán",
@@ -1588,7 +1591,7 @@
       "subtotal": "Tạm tính",
       "discount": "Giảm giá",
       "service": "Phí phục vụ",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Làm tròn",
       "byMethod": "Theo phương thức thanh toán",
       "bestSellers": "Bán chạy",
@@ -2190,7 +2193,8 @@
       "duplicate": "Có hai phương thức thanh toán trùng tên.",
       "needCash": "Tiền mặt phải luôn có trong danh sách.",
       "needQr": "Tải mã QR thanh toán lên trước, rồi bật Tự đến lấy.",
-      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói."
+      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói.",
+      "currencyLocked": "Không thể đổi tiền tệ sau lần bán đầu tiên."
     },
     "business": {
       "title": "Thông tin doanh nghiệp và biên lai",
@@ -2207,14 +2211,21 @@
     },
     "taxes": {
       "title": "Thuế và làm tròn",
-      "hint": "Phí phục vụ được cộng vào tạm tính. Thuế (SST) tính trên tạm tính cộng phí phục vụ.",
-      "sst": "SST (%)",
+      "hint": "Phí phục vụ được cộng vào tạm tính. Thuế ({tax}) tính trên tạm tính cộng phí phục vụ.",
+      "sst": "{tax} (%)",
       "service": "Phí phục vụ (%)",
       "rounding": "Làm tròn tiền mặt",
-      "roundingHint": "Làm tròn hóa đơn tiền mặt đến 5 sen gần nhất (quy định Bank Negara Malaysia). Hóa đơn thẻ và ví điện tử không làm tròn.",
+      "roundingHint": "Làm tròn hóa đơn tiền mặt đến {unit} gần nhất. Thẻ và ví điện tử không làm tròn.",
       "example": "Ví dụ: hóa đơn {amount}",
-      "exampleLine": "Phí phục vụ {service}, SST {sst} → thẻ {card}, tiền mặt {cash}",
-      "percentHint": "Nhập phần trăm như 6 hoặc 6.5."
+      "exampleLine": "Phí phục vụ {service}, {tax} {sst} → thẻ {card}, tiền mặt {cash}",
+      "percentHint": "Nhập phần trăm như 6 hoặc 6.5.",
+      "currency": "Tiền tệ",
+      "currencyHint": "Khi đổi tiền tệ, giá thực đơn không được quy đổi — hãy kiểm tra lại sau đó.",
+      "currencyLocked": "Không thể đổi tiền tệ sau lần bán đầu tiên.",
+      "presets": "Chọn nhanh:",
+      "taxName": "Tên thuế",
+      "taxNameHint": "In trên hóa đơn và biên lai, vd. VAT, SST, PB1 hoặc PPN.",
+      "roundingNone": "Tiền tệ này không làm tròn tiền mặt."
     },
     "payments": {
       "title": "Phương thức thanh toán",
@@ -2530,8 +2541,8 @@
       "title": "Điểm và thẻ tích dấu",
       "hint": "Thành viên nhận được khi thu ngân thêm họ vào thanh toán (số điện thoại hoặc QR thẻ thành viên).",
       "points": "Điểm",
-      "pointsHint": "Thành viên nhận {n} điểm cho mỗi RM1 thanh toán.",
-      "perRm": "Điểm cho mỗi RM1",
+      "pointsHint": "Thành viên nhận {n} điểm cho mỗi {unit} thanh toán.",
+      "perRm": "Điểm cho mỗi {unit}",
       "stamps": "Thẻ tích dấu",
       "stampsHint": "1 dấu mỗi lượt ghé có thanh toán. Đủ thẻ ({n} dấu) nhận voucher thưởng thẻ tích dấu.",
       "stampsNeeded": "Số dấu mỗi thẻ",
@@ -2565,7 +2576,7 @@
       "vName": "Tên",
       "vNamePh": "vd. Giảm RM5, Đồ uống miễn phí, Giảm 10%",
       "vType": "Giảm giá",
-      "kindAmount": "Giảm tiền",
+      "kindAmount": "Giảm tiền ({symbol})",
       "kindPercent": "Giảm %",
       "vPercent": "Phần trăm giảm",
       "vAmount": "Số tiền giảm ({symbol})",
@@ -3086,7 +3097,8 @@
         "s1": "Cài đặt → Thuế: đặt SST (vd. 6%) và phí phục vụ (vd. 10%). Thuế tính trên tạm tính + phí phục vụ.",
         "s2": "Bật làm tròn tiền mặt để làm tròn thanh toán tiền mặt đến 5 sen gần nhất.",
         "s3": "Cài đặt → Thanh toán: bật hoặc tắt các phương thức thanh toán.",
-        "s4": "Thêm phương thức của riêng bạn (vd. MoMo, ZaloPay, Chuyển khoản). Bạn có thể xóa các phương thức đã thêm."
+        "s4": "Thêm phương thức của riêng bạn (vd. MoMo, ZaloPay, Chuyển khoản). Bạn có thể xóa các phương thức đã thêm.",
+        "s5": "Không ở Malaysia? Cài đặt → Thuế: chọn tiền tệ (Đồng Việt Nam, Baht, Rupiah…) trước lần bán đầu tiên, rồi chọn nhanh như VAT 8% hoặc VAT 10%. Tên thuế được in trên hóa đơn và biên lai."
       },
       "staff": {
         "title": "Đăng nhập, Staff ID và PIN",

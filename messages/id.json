@@ -14,7 +14,10 @@
   },
   "currency": {
     "MYR": "Ringgit Malaysia (RM)",
-    "USD": "Dolar AS (USD)"
+    "USD": "Dolar AS (USD)",
+    "THB": "Baht Thailand (฿)",
+    "IDR": "Rupiah Indonesia (Rp)",
+    "VND": "Dong Vietnam (₫)"
   },
   "roles": {
     "owner": "Pemilik",
@@ -1135,7 +1138,7 @@
     "removeNamed": "Hapus {name}",
     "subtotal": "Subtotal",
     "service": "Biaya layanan {pct}%",
-    "sst": "SST {pct}%",
+    "sst": "{tax} {pct}%",
     "rounding": "Pembulatan",
     "total": "Total",
     "notServed": "{count, plural, other {# pesanan belum disajikan}}",
@@ -1213,7 +1216,7 @@
       "orders": "Pesanan",
       "subtotal": "Subtotal",
       "service": "Biaya layanan {pct}",
-      "sst": "SST {pct}",
+      "sst": "{tax} {pct}",
       "rounding": "Pembulatan",
       "total": "TOTAL ({symbol})",
       "paidBy": "Dibayar dengan",
@@ -1221,7 +1224,7 @@
       "change": "Kembalian",
       "thanks": "Terima kasih!",
       "poweredBy": "Powered by AOMI",
-      "sstNo": "No. SST {no}",
+      "sstNo": "No. {tax} {no}",
       "tel": "Telp: {phone}",
       "offline": "OFFLINE",
       "offlineNote": "Nomor sementara. Nomor struk diberikan saat kembali online.",
@@ -1297,7 +1300,7 @@
     "personN": "Orang {n}",
     "paymentMethodFor": "Metode pembayaran orang {n}",
     "payShares": "Bayar {count} bagian",
-    "equalRoundingNote": "Bagian tunai dibulatkan ke 5 sen terdekat.",
+    "equalRoundingNote": "Bagian tunai dibulatkan ke {unit} terdekat.",
     "confirmEqualTitle": "Konfirmasi pisah untuk {count} orang",
     "confirmEqualBody": "Terima pembayaran tiap orang, lalu ketuk Lunas.",
     "paidPrintAll": "Lunas · cetak struk",
@@ -1463,7 +1466,7 @@
       "items": "Item",
       "subtotal": "Subtotal",
       "service": "Biaya layanan",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Pembulatan",
       "total": "Total",
       "method": "Metode pembayaran",
@@ -1588,7 +1591,7 @@
       "subtotal": "Subtotal",
       "discount": "Diskon",
       "service": "Biaya layanan",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Pembulatan",
       "byMethod": "Per metode pembayaran",
       "bestSellers": "Terlaris",
@@ -2190,7 +2193,8 @@
       "duplicate": "Ada dua metode pembayaran dengan nama sama.",
       "needCash": "Tunai harus tetap ada di daftar.",
       "needQr": "Unggah QR pembayaran Anda dulu, lalu aktifkan Ambil sendiri.",
-      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket."
+      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket.",
+      "currencyLocked": "Mata uang tidak bisa diganti setelah penjualan pertama."
     },
     "business": {
       "title": "Detail bisnis dan struk",
@@ -2207,14 +2211,21 @@
     },
     "taxes": {
       "title": "Pajak dan pembulatan",
-      "hint": "Biaya layanan ditambahkan ke subtotal. Pajak (SST) dihitung dari subtotal ditambah biaya layanan.",
-      "sst": "SST (%)",
+      "hint": "Biaya layanan ditambahkan ke subtotal. Pajak ({tax}) dihitung dari subtotal ditambah biaya layanan.",
+      "sst": "{tax} (%)",
       "service": "Biaya layanan (%)",
       "rounding": "Pembulatan tunai",
-      "roundingHint": "Membulatkan tagihan tunai ke 5 sen terdekat (aturan Bank Negara Malaysia). Tagihan kartu dan e-wallet tidak dibulatkan.",
+      "roundingHint": "Membulatkan tagihan tunai ke {unit} terdekat. Tagihan kartu dan e-wallet tidak dibulatkan.",
       "example": "Contoh: tagihan {amount}",
-      "exampleLine": "Biaya layanan {service}, SST {sst} → kartu {card}, tunai {cash}",
-      "percentHint": "Masukkan persentase seperti 6 atau 6.5."
+      "exampleLine": "Biaya layanan {service}, {tax} {sst} → kartu {card}, tunai {cash}",
+      "percentHint": "Masukkan persentase seperti 6 atau 6.5.",
+      "currency": "Mata uang",
+      "currencyHint": "Harga menu tidak dikonversi saat Anda mengganti mata uang — periksa setelahnya.",
+      "currencyLocked": "Mata uang tidak bisa diganti setelah penjualan pertama.",
+      "presets": "Pilihan cepat:",
+      "taxName": "Nama pajak",
+      "taxNameHint": "Dicetak di tagihan dan struk, mis. PB1, PPN, VAT atau SST.",
+      "roundingNone": "Mata uang ini tidak memakai pembulatan tunai."
     },
     "payments": {
       "title": "Metode pembayaran",
@@ -2530,8 +2541,8 @@
       "title": "Poin dan kartu stempel",
       "hint": "Anggota mendapatkannya saat kasir menambahkan mereka ke pembayaran (nomor ponsel atau QR kartu anggota).",
       "points": "Poin",
-      "pointsHint": "Anggota mendapat {n} poin untuk setiap RM1 yang dibayar.",
-      "perRm": "Poin per RM1",
+      "pointsHint": "Anggota mendapat {n} poin untuk setiap {unit} yang dibayar.",
+      "perRm": "Poin per {unit}",
       "stamps": "Kartu stempel",
       "stampsHint": "1 stempel per kunjungan berbayar. Kartu penuh ({n} stempel) memberi voucher hadiah kartu stempel.",
       "stampsNeeded": "Stempel per kartu",
@@ -2565,7 +2576,7 @@
       "vName": "Nama",
       "vNamePh": "mis. Diskon RM5, Minuman gratis, Diskon 10%",
       "vType": "Diskon",
-      "kindAmount": "Potongan nominal",
+      "kindAmount": "Potongan nominal ({symbol})",
       "kindPercent": "Potongan %",
       "vPercent": "Persen diskon",
       "vAmount": "Jumlah diskon ({symbol})",
@@ -3086,7 +3097,8 @@
         "s1": "Pengaturan → Pajak: atur SST (mis. 6%) dan biaya layanan (mis. 10%). Pajak dihitung dari subtotal + biaya layanan.",
         "s2": "Aktifkan pembulatan tunai untuk membulatkan pembayaran tunai ke 5 sen terdekat.",
         "s3": "Pengaturan → Pembayaran: nyalakan atau matikan metode pembayaran.",
-        "s4": "Tambahkan metode Anda sendiri (mis. GoPay, OVO, Transfer bank). Anda bisa menghapus yang Anda tambahkan."
+        "s4": "Tambahkan metode Anda sendiri (mis. GoPay, OVO, Transfer bank). Anda bisa menghapus yang Anda tambahkan.",
+        "s5": "Tidak di Malaysia? Pengaturan → Pajak: pilih mata uang (Rupiah, Baht, Dong…) sebelum penjualan pertama, lalu pilihan cepat seperti PB1 10% atau PPN 11%. Nama pajak dicetak di tagihan dan struk."
       },
       "staff": {
         "title": "Login, Staff ID, dan PIN",

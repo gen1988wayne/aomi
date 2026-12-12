@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/modules/tenancy/data";
 import { OnboardingForm } from "./OnboardingForm";
 import { getTranslations } from "next-intl/server";
 import { switchAccount } from "@/app/(auth)/actions";
+import { visitorCountry } from "@/modules/i18n/request";
+import { currencyForCountry } from "@/modules/money";
 
 export default async function OnboardingPage() {
   const user = await getCurrentUser();
@@ -16,7 +18,7 @@ export default async function OnboardingPage() {
     <>
       <TopBar />
       <main className="mx-auto w-full max-w-lg px-4 py-10">
-        <OnboardingForm />
+        <OnboardingForm defaultCurrency={currencyForCountry(await visitorCountry())} />
         {login ? (
           <form action={switchAccount} className="mt-4 text-center text-sm text-muted">
             <input type="hidden" name="next" value="/app" />

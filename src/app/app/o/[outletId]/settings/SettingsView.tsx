@@ -4,12 +4,12 @@ import { CAFE_SECTIONS, PORTAL_SECTIONS, settingsHref, type CafeSection, type Po
 import { getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
-import { ADDONS, type AddonId } from "@/config/pricing";
+import { ADDONS, billingCurrencyFor, type AddonId } from "@/config/pricing";
 import { PlanLock } from "@/components/PlanLock";
 import { businessHas, getPlans, outletHas } from "@/modules/plans/server";
 import { ALWAYS_PAID } from "@/modules/plans/plans";
 import type { PaymentMethod } from "@/modules/cashier/data";
-import { bpToPercent } from "@/modules/money";
+import { bpToPercent, currencyOr } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -56,7 +56,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   const [{ data: o, error }, { data: addons }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
+      .select("name, currency, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end, cancel_at_period_end, source").eq("outlet_id", outletId),
@@ -211,7 +211,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   // Plan & add-ons: prices from AOMI Crew → Plans & prices, this outlet's subscriptions (Stripe).
   let planData: { prices: PlanPrices; rows: PlanRow[]; hasCustomer: boolean } | null = null;
   if (section === "plan") {
-    const cur = o.currency === "USD" ? "USD" : "MYR";
+    const cur = billingCurrencyFor(currencyOr(o.currency));
     const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).maybeSingle();
     planData = {
       hasCustomer: !!biz?.stripe_customer_id,
@@ -235,6 +235,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     logoPath: o.logo_path,
     companyRegNo: o.company_reg_no,
     sstRegNo: o.sst_reg_no,
+    taxName: o.tax_name || "SST",
     address: o.address,
     phone: o.phone,
     footer: o.receipt_footer,
@@ -272,14 +273,19 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
           />
         ) : null}
         {section === "taxes" ? (
-          <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
+          <TaxesForm
+            outletId={outletId}
+            initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding, taxName: o.tax_name || "SST" }}
+            currency={o.currency}
+            hasSales={((await db.from("bills").select("id", { count: "exact", head: true }).eq("outlet_id", outletId)).count ?? 0) > 0}
+          />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
         {section === "features" && hub ? <FeaturesHub outletId={outletId} features={feat} statuses={hub.statuses} votes={hub.votes} style={matchStyle(feat)} canEdit={can(ctx.role, "outlet.settings")} /> : null}
         {section === "loyalty" ? (
           <LoyaltySection
             outletId={outletId}
-            currency={o.currency === "USD" ? "USD" : "MYR"}
+            currency={currencyOr(o.currency)}
             initial={loyalty}
             vouchers={voucherTypes}
             lock={(await businessHas(ctx.business.id, "crm_vouchers")) ? null : <PlanLock addon="crm_vouchers" plans={plans} />}
@@ -335,7 +341,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
         {section === "plan" && planData ? (
           <PlanSection
             outletId={outletId}
-            currency={o.currency === "USD" ? "USD" : "MYR"}
+            currency={currencyOr(o.currency)}
             prices={planData.prices}
             rows={planData.rows}
             ready={billingReady()}
@@ -345,7 +351,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
             now={new Date().toISOString()}
           />
         ) : null}
-        {section === "printer" ? <PrinterSetup currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
+        {section === "printer" ? <PrinterSetup currency={currencyOr(o.currency)} info={receiptInfo} /> : null}
         {area === "cafe" ? (
           <section className="card mt-4 flex flex-col gap-2" data-testid="portal-note">
             <h2 className="text-lg font-bold">🔐 {t("portalNote.title")}</h2>

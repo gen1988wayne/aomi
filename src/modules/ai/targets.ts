@@ -28,7 +28,7 @@ const TAB_ABOUT: Record<string, string> = {
 
 const SECTION_ABOUT: Record<string, string> = {
   business: "Backend Portal → Business: business and outlet name, company registration no., SST registration no., address, phone, receipt footer.",
-  taxes: "Backend Portal → Taxes: SST %, service charge %, cash rounding to 5 sen.",
+  taxes: "Backend Portal → Taxes: currency (RM, USD, Thai baht, Indonesian rupiah, Vietnamese dong; can only change before the first sale), tax name (SST, VAT, PB1, PPN…) with quick picks like VAT 7% or PB1 10%, tax %, service charge %, cash rounding (5 sen, 25 satang, Rp100, ₫1.000).",
   payments: "Backend Portal → Payments: payment methods on/off (Cash, TNG, GrabPay, Card, DuitNow…), add custom methods, DuitNow/pay QR image.",
   features: "Backend Portal → Features: switch features on/off (members, call waiter, request bill, feedback, split bill, move table, shifts, phone scanner), customer languages, 'How do you serve customers?' quick setup.",
   staff: "Backend Portal → Staff (owner only): add staff with name, Staff ID, role and PIN; change roles; remove staff.",

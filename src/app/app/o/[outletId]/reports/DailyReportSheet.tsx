@@ -11,17 +11,17 @@ import { useCashierText } from "../cashier/Cashier";
 import { Paper, printWithDialog } from "../cashier/Receipt";
 import type { DailyReportData } from "./actions";
 
-export function useDailyLabels(methods: PaymentMethod[]): DailyLabels {
+export function useDailyLabels(methods: PaymentMethod[], taxName = "SST"): DailyLabels {
   const t = useTranslations("daily");
   const text = useCashierText(methods);
   return useMemo(
     () => ({
       ...(Object.fromEntries(
-        ["title", "date", "printedAt", "sales", "receipts", "orders", "average", "subtotal", "discount", "service", "sst", "rounding", "byMethod", "bestSellers", "voids", "receiptRange", "cash", "openingCash", "cashSales", "cashIn", "cashOut", "expected", "counted", "over", "short", "exact", "noSales", "shifts"].map((k) => [k, t(`p.${k}`)]),
+        ["title", "date", "printedAt", "sales", "receipts", "orders", "average", "subtotal", "discount", "service", "sst", "rounding", "byMethod", "bestSellers", "voids", "receiptRange", "cash", "openingCash", "cashSales", "cashIn", "cashOut", "expected", "counted", "over", "short", "exact", "noSales", "shifts"].map((k) => [k, t(`p.${k}`, { tax: taxName })]),
       ) as Omit<DailyLabels, "method">),
       method: (id: string, name: string) => text.methodName(id, name),
     }),
-    [t, text],
+    [t, text, taxName],
   );
 }
 
@@ -35,6 +35,7 @@ export function DailyReportSheet({
   logoPath,
   currency,
   methods,
+  taxName,
   asking,
   onClose,
 }: {
@@ -43,13 +44,15 @@ export function DailyReportSheet({
   logoPath: string | null;
   currency: CurrencyCode;
   methods: PaymentMethod[];
+  /** SST, VAT, PB1… */
+  taxName?: string;
   /** Just closed the counter: ask whether to print. */
   asking?: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations("daily");
   const f = useFormatter();
-  const labels = useDailyLabels(methods);
+  const labels = useDailyLabels(methods, taxName);
   const printer = usePrinter();
   const [status, setStatus] = useState<string | null>(null);
   const [printing, setPrinting] = useState(false);

@@ -3204,5 +3204,14 @@
         "s5": "Simpan dan aktifkan. Gunakan sakelar untuk mematikannya kapan saja. Paket gratis: 1 pop-up aktif sekaligus; All-in Pro: tanpa batas."
       }
     }
+  },
+  "errorPage": {
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundBody": "Tautan ini salah atau sudah tidak berlaku. Jika Anda memindai QR meja, minta yang baru ke staf.",
+    "errorTitle": "Terjadi kesalahan",
+    "errorBody": "Tidak ada yang hilang. Ketuk Coba lagi. Jika terus terjadi, muat ulang halaman.",
+    "retry": "Coba lagi",
+    "home": "Ke beranda",
+    "code": "Kode error: {code}"
   }
 }

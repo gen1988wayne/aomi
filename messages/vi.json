@@ -3204,5 +3204,14 @@
         "s5": "Lưu và bật. Dùng công tắc để tắt bất cứ lúc nào. Gói miễn phí: bật 1 pop-up cùng lúc; All-in Pro: không giới hạn."
       }
     }
+  },
+  "errorPage": {
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundBody": "Liên kết này sai hoặc không còn hoạt động. Nếu bạn quét mã QR tại bàn, hãy xin nhân viên mã mới.",
+    "errorTitle": "Đã xảy ra lỗi",
+    "errorBody": "Không có gì bị mất. Nhấn Thử lại. Nếu vẫn lỗi, hãy tải lại trang.",
+    "retry": "Thử lại",
+    "home": "Về trang chủ",
+    "code": "Mã lỗi: {code}"
   }
 }

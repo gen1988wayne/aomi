@@ -3763,5 +3763,14 @@
         "body": "See our new drinks and promotions first."
       }
     }
+  },
+  "errorPage": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This link is wrong or no longer works. If you scanned a table QR, ask the staff for a new one.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Nothing was lost. Tap Try again. If it keeps happening, reload the page.",
+    "retry": "Try again",
+    "home": "Go to home page",
+    "code": "Error code: {code}"
   }
 }

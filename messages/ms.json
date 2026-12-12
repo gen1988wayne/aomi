@@ -3763,5 +3763,14 @@
         "body": "Lihat minuman baharu dan promosi kami dahulu."
       }
     }
+  },
+  "errorPage": {
+    "notFoundTitle": "Halaman tidak dijumpai",
+    "notFoundBody": "Pautan ini salah atau tidak berfungsi lagi. Jika anda imbas QR meja, minta kod baharu daripada staf.",
+    "errorTitle": "Ada masalah",
+    "errorBody": "Tiada apa yang hilang. Tekan Cuba lagi. Jika masih berlaku, muat semula halaman.",
+    "retry": "Cuba lagi",
+    "home": "Ke laman utama",
+    "code": "Kod ralat: {code}"
   }
 }

@@ -1,17 +1,41 @@
 /**
  * Money module (shared across AOMI products).
  *
- * All amounts are integers in minor units ("sen" for MYR, cents for USD).
+ * All amounts are integers in minor units: sen (MYR), cents (USD), satang (THB),
+ * and whole rupiah (IDR) / dong (VND), which have no decimals.
  * Never store or add money as floating point. Rates are basis points
  * (1 bp = 0.01%), so 6% SST = 600 bp and 10% service charge = 1000 bp.
  */
 
 export type Minor = number;
 
+type CurrencyInfo = {
+  code: string;
+  symbol: string;
+  /** Digits after the point: 2 for RM/USD/baht (sen, cents, satang), 0 for rupiah and dong (stored as whole units). */
+  minorDigits: 0 | 2;
+  /** Cash rounding step in minor units (MYR: 5 sen). 1 = no rounding. */
+  cashRoundingUnit: number;
+  /** Loyalty "points per unit" counts per this many minor units (RM1, ฿1, Rp1,000, ₫1,000). */
+  pointsUnit: number;
+  /** Screen format: symbol before or after, thousands separator. */
+  symbolAfter: boolean;
+  group: "," | ".";
+  /** Quick cash buttons: round the total up to each step, then one big note. */
+  quickSteps: readonly number[];
+  quickTop: number;
+};
+
 export const CURRENCIES = {
-  MYR: { code: "MYR", symbol: "RM", minorDigits: 2, cashRoundingUnit: 5 },
-  USD: { code: "USD", symbol: "USD", minorDigits: 2, cashRoundingUnit: 1 },
-} as const;
+  MYR: { code: "MYR", symbol: "RM", minorDigits: 2, cashRoundingUnit: 5, pointsUnit: 100, symbolAfter: false, group: ",", quickSteps: [100, 1000, 5000], quickTop: 10000 },
+  USD: { code: "USD", symbol: "USD", minorDigits: 2, cashRoundingUnit: 1, pointsUnit: 100, symbolAfter: false, group: ",", quickSteps: [100, 1000, 5000], quickTop: 10000 },
+  // Thai baht: smallest coin in use is 25 satang.
+  THB: { code: "THB", symbol: "฿", minorDigits: 2, cashRoundingUnit: 25, pointsUnit: 100, symbolAfter: false, group: ",", quickSteps: [1000, 10000, 50000], quickTop: 100000 },
+  // Indonesian rupiah: no decimals; smallest coin Rp100.
+  IDR: { code: "IDR", symbol: "Rp", minorDigits: 0, cashRoundingUnit: 100, pointsUnit: 1000, symbolAfter: false, group: ".", quickSteps: [1000, 10000, 50000], quickTop: 100000 },
+  // Vietnamese dong: no decimals; smallest note in daily use ₫1,000.
+  VND: { code: "VND", symbol: "₫", minorDigits: 0, cashRoundingUnit: 1000, pointsUnit: 1000, symbolAfter: true, group: ".", quickSteps: [10000, 50000, 100000], quickTop: 500000 },
+} as const satisfies Record<string, CurrencyInfo>;
 
 export type CurrencyCode = keyof typeof CURRENCIES;
 export const CURRENCY_CODES = Object.keys(CURRENCIES) as CurrencyCode[];
@@ -20,6 +44,18 @@ export function isCurrencyCode(v: unknown): v is CurrencyCode {
   return typeof v === "string" && v in CURRENCIES;
 }
 
+/** The local currency for a visitor's country (x-vercel-ip-country); Malaysia's RM if unknown. */
+export function currencyForCountry(country: string | null | undefined): CurrencyCode {
+  const c = (country ?? "").toUpperCase();
+  return c === "TH" ? "THB" : c === "ID" ? "IDR" : c === "VN" ? "VND" : c === "US" ? "USD" : "MYR";
+}
+
+/** The usual tax name for a currency's country (owners can change it in Settings → Taxes). */
+export const DEFAULT_TAX_NAME: Record<CurrencyCode, string> = { MYR: "SST", USD: "Tax", THB: "VAT", IDR: "PB1", VND: "VAT" };
+
+/** Any stored value → a known currency (MYR if unknown). */
+export const currencyOr = (v: unknown, fallback: CurrencyCode = "MYR"): CurrencyCode => (isCurrencyCode(v) ? v : fallback);
+
 function assertMinor(n: number, label = "amount"): void {
   if (!Number.isSafeInteger(n)) {
     throw new RangeError(`${label} must be an integer in minor units, got ${n}`);
@@ -27,10 +63,19 @@ function assertMinor(n: number, label = "amount"): void {
 }
 
 /**
- * Parse a user-entered decimal ("12.9", "RM 1,234.50", 9.9) into minor units.
- * Rejects more than 2 decimals rather than silently rounding prices.
+ * Parse a user-entered amount into minor units.
+ * RM / USD / baht: "12.9", "RM 1,234.50", 9.9 → sen; more than 2 decimals is rejected rather than rounded.
+ * Rupiah / dong (no decimals): "25000", "25.000", "25,000", "Rp 25.000" → 25000 (dots and commas are thousands separators).
  */
-export function toMinor(input: string | number): Minor {
+export function toMinor(input: string | number, currency: CurrencyCode = "MYR"): Minor {
+  if (CURRENCIES[currency].minorDigits === 0) {
+    const raw = typeof input === "number" ? (Number.isInteger(input) ? String(input) : "x") : input;
+    const m = /^\s*(-)?\s*([0-9][0-9.,\s]*)$/.exec(raw.replace(/[^0-9.,\s\-]/g, ""));
+    if (!m || !/^\d{1,3}([.,\s]?\d{3})*$|^\d+$/.test(m[2].trim())) throw new RangeError(`Not a valid amount: "${input}"`);
+    const value = Number(m[2].replace(/[^0-9]/g, ""));
+    assertMinor(value);
+    return m[1] ? -value : value;
+  }
   const raw = typeof input === "number" ? input.toFixed(2) : input;
   const cleaned = raw.replace(/[^0-9.\-]/g, "");
   const m = /^(-)?(\d*)(?:\.(\d{0,2}))?$/.exec(cleaned);
@@ -44,19 +89,34 @@ export function toMinor(input: string | number): Minor {
   return m[1] ? -value : value;
 }
 
-/** Plain "12.90" string (no symbol), as used on receipts and exports. */
-export function toDecimalString(amount: Minor): string {
+/** Plain "12.90" (or "25000" for rupiah / dong), no symbol or separators: receipts, exports and input boxes. */
+export function toDecimalString(amount: Minor, currency: CurrencyCode = "MYR"): string {
   assertMinor(amount);
+  if (CURRENCIES[currency].minorDigits === 0) return String(amount);
   const sign = amount < 0 ? "-" : "";
   const abs = Math.abs(amount);
   return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")}`;
 }
 
-/** "RM 12.90" / "-RM 0.02" / "RM 7,568.87" / "USD 3.90". Screens only; receipts and exports use toDecimalString. */
+/** "RM 12.90" / "-RM 0.02" / "USD 3.90" / "฿ 120.00" / "Rp 25.000" / "25.000 ₫". */
 export function formatMoney(amount: Minor, currency: CurrencyCode): string {
-  const [whole, frac] = toDecimalString(Math.abs(amount)).split(".");
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  return `${amount < 0 ? "-" : ""}${CURRENCIES[currency].symbol} ${grouped}.${frac}`;
+  const c: CurrencyInfo = CURRENCIES[currency];
+  const [whole, frac] = toDecimalString(Math.abs(amount), currency).split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, c.group);
+  const num = frac === undefined ? grouped : `${grouped}.${frac}`;
+  return `${amount < 0 ? "-" : ""}${c.symbolAfter ? `${num} ${c.symbol}` : `${c.symbol} ${num}`}`;
+}
+
+/** Amount without the symbol, grouped the local way ("12.90", "1,234.50", "25.000"): receipt and bill lines. */
+export function formatAmount(amount: Minor, currency: CurrencyCode = "MYR"): string {
+  const c: CurrencyInfo = CURRENCIES[currency];
+  if (c.minorDigits === 2) return toDecimalString(amount, currency);
+  return `${amount < 0 ? "-" : ""}${String(Math.abs(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, c.group)}`;
+}
+
+/** Like formatMoney but drops ".00" on whole amounts ("RM 59", "฿ 100"): prices on cards and notes. */
+export function formatMoneyShort(amount: Minor, currency: CurrencyCode): string {
+  return formatMoney(amount, currency).replace(/\.00(?=$| )/, "");
 }
 
 /** Round a non-negative or negative ratio n/d half away from zero, integers only. */
@@ -167,8 +227,8 @@ export function manualDiscountFor(subtotal: Minor, d: ManualDiscount): Minor {
 }
 
 /** Points for a payment: whole points per currency unit paid. */
-export function pointsFor(total: Minor, perUnit: number): number {
-  return Math.max(0, Math.floor((total * perUnit) / 100));
+export function pointsFor(total: Minor, perUnit: number, currency: CurrencyCode = "MYR"): number {
+  return Math.max(0, Math.floor((total * perUnit) / CURRENCIES[currency].pointsUnit));
 }
 
 /** Unit price of a line = item price + sum of chosen option prices. */
@@ -207,14 +267,15 @@ export function cashChange(total: Minor, received: Minor): CashResult {
 }
 
 /**
- * Quick cash buttons: next whole unit, next 10, next 50, then 100 — each only
- * if it covers the total, without duplicates, up to 4 buttons.
- * e.g. RM 11.35 → RM 12, 20, 50, 100.
+ * Quick cash buttons: the total rounded up to each of the currency's steps,
+ * then one big note — each only if it covers the total, without duplicates,
+ * up to 4 buttons. e.g. RM 11.35 → RM 12, 20, 50, 100; Rp 37.500 → 38.000, 40.000, 50.000, 100.000.
  */
-export function quickCashAmounts(total: Minor): Minor[] {
+export function quickCashAmounts(total: Minor, currency: CurrencyCode = "MYR"): Minor[] {
   assertMinor(total);
+  const c: CurrencyInfo = CURRENCIES[currency];
   const ceilTo = (step: number) => Math.ceil(total / step) * step;
-  const candidates = [ceilTo(100), ceilTo(1000), ceilTo(5000), 10000];
+  const candidates = [...c.quickSteps.map(ceilTo), c.quickTop];
   const out: Minor[] = [];
   for (const c of candidates) if (c >= total && c > 0 && !out.includes(c)) out.push(c);
   return out.slice(0, 4);

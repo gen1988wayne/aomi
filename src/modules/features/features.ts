@@ -49,9 +49,10 @@ export function readCustomerLanguages(raw: unknown): CustomerLanguages {
   return { locales, defaultLocale };
 }
 
-/** The language a customer sees: their own choice if offered, otherwise the outlet's default. */
-export function customerLocale(langs: CustomerLanguages, chosen: unknown): Locale {
-  return isLocale(chosen) && langs.locales.includes(chosen) ? chosen : langs.defaultLocale;
+/** The language a customer sees: their own choice if offered, else their phone's / country's language if offered, else the outlet's default. */
+export function customerLocale(langs: CustomerLanguages, chosen: unknown, guessed: Locale | null = null): Locale {
+  if (isLocale(chosen) && langs.locales.includes(chosen)) return chosen;
+  return guessed && langs.locales.includes(guessed) ? guessed : langs.defaultLocale;
 }
 
 /** Do the tables' permanent QR codes take orders? (Off = only freshly printed timed QR codes.) Stored with the features; on unless switched off. */

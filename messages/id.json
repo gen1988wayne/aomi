@@ -1,0 +1,3202 @@
+{
+  "common": {
+    "language": "Bahasa",
+    "signOut": "Keluar",
+    "loading": "Memuat…",
+    "help": "Bantuan untuk layar ini",
+    "back": "Kembali",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "helpCentre": "Bantuan",
+    "demoBanner": "Kafe demo: dipakai bersama dan direset setiap hari. Anggota contoh, PIN manajer, dan Backend Portal (ID demo) semuanya memakai PIN {pin}.",
+    "demoSignup": "Buat kafe Anda sendiri gratis →"
+  },
+  "currency": {
+    "MYR": "Ringgit Malaysia (RM)",
+    "USD": "Dolar AS (USD)",
+    "THB": "Baht Thailand (฿)",
+    "IDR": "Rupiah Indonesia (Rp)",
+    "VND": "Dong Vietnam (₫)"
+  },
+  "roles": {
+    "owner": "Pemilik",
+    "manager": "Manajer",
+    "cashier": "Kasir",
+    "kitchen": "Dapur",
+    "waiter": "Pelayan"
+  },
+  "home": {
+    "title": "Pemesanan QR dan POS untuk bisnis F&B Anda",
+    "lead": "Gratis hingga {tables} meja. Atur menu, cetak kode QR meja, dan terima pesanan hari ini. Komisi 0% dari AOMI.",
+    "chooseLabel": "Bisnis apa yang Anda jalankan?",
+    "fnb": "Saya menjalankan bisnis F&B",
+    "fnbSub": "Kafe, restoran, kedai kopi",
+    "shop": "Saya menjual produk",
+    "shopSub": "AOMI Shop, segera hadir",
+    "getStarted": "Mulai gratis",
+    "haveAccount": "Sudah memakai AOMI?",
+    "signIn": "Masuk",
+    "tryDemo": "Coba demo",
+    "portal": "Backend Portal"
+  },
+  "owner": {
+    "allBusinesses": "Semua bisnis",
+    "tabs": {
+      "cashier": "Kasir",
+      "menu": "Menu",
+      "tables": "Meja & QR",
+      "kitchen": "Dapur",
+      "reports": "Laporan",
+      "settings": "Pengaturan",
+      "members": "Anggota"
+    },
+    "comingSoonTitle": "Segera hadir",
+    "comingSoonBody": "Layar ini sedang dibuat berikutnya. Sementara itu, atur menu Anda dulu.",
+    "today": "Penjualan hari ini",
+    "todayTitle": "Penjualan hari ini di ponsel Anda",
+    "portal": "Backend Portal",
+    "portalTitle": "Pengaturan pemilik: staf, pajak, fitur"
+  },
+  "voice": {
+    "title": "Beri tahu AOMI",
+    "hint": "Apa yang Anda suka? Apa yang kurang atau membingungkan? Tim AOMI membaca setiap pesan.",
+    "rate": "Penilaian Anda untuk AOMI",
+    "stars": "{n} bintang",
+    "placeholder": "mis. Kasirnya mudah, tapi saya tidak bisa menemukan…",
+    "send": "Kirim ke AOMI",
+    "thanks": "Terima kasih! Tim AOMI akan membacanya.",
+    "failed": "Gagal mengirim. Silakan coba lagi."
+  },
+  "planLock": {
+    "title": "{name} tidak termasuk dalam paket outlet ini",
+    "addonOrPro": "Tambahkan seharga {price}/bulan, atau dapatkan semuanya dengan All-in Pro ({pro}/bulan).",
+    "proOnly": "Ini bagian dari Paket All-in Pro ({pro}/bulan).",
+    "trial": "Uji coba gratis: {days} hari. Hubungi AOMI untuk mengaktifkannya."
+  },
+  "suspended": {
+    "title": "Bisnis ini dijeda",
+    "text": "Tim AOMI menjeda akun ini, jadi kasir dan pemesanan pelanggan nonaktif untuk sementara. Tidak ada yang dihapus. Silakan hubungi dukungan AOMI untuk mengaktifkannya kembali."
+  },
+  "queue": {
+    "preparing": "Sedang disiapkan",
+    "ready": "Siap, silakan ambil",
+    "tapForSound": "Ketuk layar untuk menyalakan suara",
+    "removed": "Layar ini telah dihapus. Pasangkan lagi dari tab Dapur.",
+    "footer": "Nomor pesanan Anda ada di struk dan di ponsel Anda."
+  },
+  "scanner": {
+    "hint": "Arahkan kamera ke QR kartu anggota atau voucher.",
+    "stop": "Berhenti",
+    "noCamera": "Tidak bisa membuka kamera. Izinkan akses kamera, atau ketik kodenya."
+  },
+  "printerLink": {
+    "title": "Printer tidak terhubung",
+    "hint": "Tablet kehilangan koneksi ke {name} (tertidur, atau kabelnya tercabut). Ketuk Hubungkan printer, pilih di daftar, lalu ketuk Connect.",
+    "connect": "Hubungkan printer",
+    "failed": "Tidak terhubung. Pastikan printer menyala dan kabelnya tercolok, lalu ketuk Hubungkan printer lagi.",
+    "ready": "{name} siap."
+  },
+  "onboarding": {
+    "title": "Siapkan bisnis Anda",
+    "lead": "Hanya sekitar satu menit. Semuanya bisa diubah nanti di Pengaturan.",
+    "businessName": "Nama bisnis",
+    "businessNamePh": "mis. Leafy Lane Cafe",
+    "outletName": "Nama outlet pertama",
+    "outletNamePh": "mis. Leafy Lane – Kemang",
+    "outletHint": "Kosongkan untuk memakai nama bisnis. Anda bisa menambah outlet nanti.",
+    "currency": "Mata uang untuk menu dan struk",
+    "language": "Bahasa utama",
+    "submit": "Buat bisnis saya",
+    "errors": {
+      "nameRequired": "Silakan masukkan nama bisnis Anda (maksimal 80 karakter).",
+      "outletTooLong": "Nama outlet maksimal 80 karakter."
+    },
+    "styleQuestion": "Bagaimana Anda melayani pelanggan?",
+    "styleLater": "Anda bisa mengubahnya kapan saja di Pengaturan → Fitur."
+  },
+  "today": {
+    "title": "Penjualan hari ini",
+    "updated": "Diperbarui {time} · menyegarkan setiap menit",
+    "back": "Semua bisnis",
+    "none": "Tidak ada outlet untuk ditampilkan. Hanya pemilik dan manajer yang melihat penjualan.",
+    "allOutlets": "Semua outlet hari ini",
+    "sendWhatsapp": "Kirim ke WhatsApp",
+    "reports": "Laporan",
+    "noCompare": "tidak ada penjualan di jam yang sama minggu lalu",
+    "up": "▲ {pct}% dibanding minggu lalu",
+    "down": "▼ {pct}% dibanding minggu lalu",
+    "receipts": "tagihan",
+    "average": "rata-rata tagihan",
+    "openTables": "meja terbuka",
+    "openAmount": "Belum dibayar di meja terbuka: {amount}",
+    "top": "Terlaris:",
+    "methods": "Dibayar dengan:",
+    "tip": "Tips: tambahkan halaman ini ke layar utama ponsel untuk melihat penjualan dengan sekali ketuk.",
+    "wa": {
+      "head": "📊 {name} · {day}, {time}",
+      "sales": "💰 Penjualan: {amount} ({n} tagihan)",
+      "change": "📈 {text}",
+      "top": "⭐ Terlaris: {items}",
+      "methods": "💳 {list}",
+      "open": "🍽 Meja terbuka: {n} ({amount} belum dibayar)",
+      "foot": "Dikirim dari AOMI"
+    },
+    "lastWeek": "Jam yang sama minggu lalu: {amount}"
+  },
+  "kiosk": {
+    "tapToOrder": "Ketuk untuk pesan",
+    "payAtCounter": "Pesan di sini, bayar di kasir",
+    "language": "Bahasa",
+    "whereEat": "Makan di mana?",
+    "dineIn": "Makan di sini",
+    "takeaway": "Bawa pulang",
+    "cancel": "Kembali",
+    "startOver": "Mulai lagi",
+    "review": "Periksa pesanan ({count})",
+    "yourOrder": "Pesanan Anda",
+    "total": "Total",
+    "yourName": "Nama Anda (opsional)",
+    "namePh": "Agar kami bisa memanggil Anda",
+    "nameHint": "Kami memanggil nama ini beserta nomor Anda saat pesanan siap.",
+    "addMore": "Tambah lagi",
+    "placeOrder": "Pesan",
+    "sending": "Mengirim…",
+    "thanks": "Terima kasih!",
+    "yourNumber": "Nomor Anda",
+    "goPay": "Silakan bayar di kasir.",
+    "watchScreen": "Perhatikan nomor Anda di layar. Halaman ini akan mulai ulang sendiri.",
+    "newOrder": "Pesanan baru",
+    "errors": {
+      "soldOut": "Maaf, {name} baru saja habis. Kami mengeluarkannya dari pesanan Anda.",
+      "changed": "{name} berubah. Silakan periksa pesanan Anda lagi.",
+      "tooMany": "Banyak pesanan saat ini. Silakan tanya di kasir.",
+      "notFound": "Kios ini telah dimatikan. Silakan pesan di kasir.",
+      "invalid": "Terjadi kesalahan. Silakan coba lagi.",
+      "failed": "Tidak bisa mengirim pesanan Anda. Silakan coba lagi atau pesan di kasir."
+    }
+  },
+  "scannerPhone": {
+    "off": "Pemindai ponsel dimatikan. Minta pemilik menyalakannya di Pengaturan → Pemindai ponsel.",
+    "hint": "Buka Bayar di kasir, lalu pindai QR kartu anggota atau voucher pelanggan di sini. Datanya muncul sendiri di kasir.",
+    "scan": "Pindai QR pelanggan",
+    "scanNext": "Pindai berikutnya",
+    "tryAgain": "Coba lagi",
+    "sending": "Mengirim ke kasir…",
+    "what": {
+      "member": "Kartu anggota",
+      "voucher": "Voucher"
+    },
+    "state": {
+      "waiting": "{what} terkirim",
+      "taken": "{what} diterima kasir",
+      "expired": "{what} belum diambil"
+    },
+    "stateHint": {
+      "waiting": "Menunggu layar pembayaran kasir…",
+      "taken": "Anda bisa memindai yang berikutnya.",
+      "expired": "Buka Bayar di kasir dan pindai lagi."
+    },
+    "errors": {
+      "notMember": "Itu bukan QR kartu anggota atau voucher. Minta pelanggan membuka halaman anggotanya.",
+      "unpaired": "Ponsel ini telah dihapus. Pasangkan lagi di Pengaturan → Pemindai ponsel.",
+      "off": "Pemindai ponsel dimatikan di Pengaturan.",
+      "rate": "Terlalu banyak pindaian. Tunggu sebentar.",
+      "failed": "Gagal mengirim. Periksa Wi-Fi dan coba lagi."
+    }
+  },
+  "dashboard": {
+    "title": "Bisnis Anda",
+    "empty": "Anda belum punya bisnis.",
+    "createBusiness": "Buat bisnis",
+    "outlets": "{count, plural, =1 {1 outlet} other {# outlet}}",
+    "yourRole": "Peran Anda: {role}",
+    "checklistTitle": "Siap buka dalam 10 menit",
+    "checklist": {
+      "business": "Buat bisnis Anda",
+      "menu": "Tambahkan menu",
+      "tables": "Cetak kode QR meja",
+      "printer": "Hubungkan printer dan laci kas",
+      "kitchen": "Pasangkan layar dapur"
+    },
+    "comingSoon": "Segera hadir",
+    "today": "Penjualan hari ini",
+    "morning": "Selamat pagi, {name}",
+    "afternoon": "Selamat siang, {name}",
+    "evening": "Selamat malam, {name}",
+    "lead": "Pilih outlet di bawah. Untuk menerima pesanan dan pembayaran, ketuk Buka kasir.",
+    "todayLine": "Hari ini: {amount} · {bills, plural, other {# tagihan}}",
+    "openLine": "{n, plural, other {# meja terbuka}}",
+    "openCashier": "Buka kasir",
+    "openScreen": "Buka {screen}",
+    "tileHint": {
+      "cashier": "Terima pesanan dan pembayaran",
+      "menu": "Item, harga, dan foto",
+      "tables": "Cetak kode QR meja",
+      "kitchen": "Layar dapur dan bar",
+      "members": "Poin, voucher, ulang tahun",
+      "reports": "Penjualan dan ekspor",
+      "settings": "Printer, pajak, branding"
+    },
+    "helpTitle": "Baru di AOMI?",
+    "helpText": "Panduan singkat untuk setiap layar. Ketuk tombol ? di layar mana pun untuk membuka panduannya.",
+    "startGuide": "Memulai"
+  },
+  "feedback": {
+    "rateLabel": "Penilaian Anda",
+    "stars": "{n, plural, other {# bintang}}",
+    "question": "Bagaimana kunjungan Anda?",
+    "tapStar": "Ketuk bintang",
+    "thanksHappy": "Terima kasih! Kami senang Anda menikmatinya.",
+    "googleAsk": "Kami akan sangat berterima kasih jika Anda membagikannya di Google. Itu membantu orang lain menemukan kami.",
+    "googleButton": "Ulas kami di Google",
+    "googleSmall": "Atau ulas kami di Google",
+    "commentOptional": "Ada yang ingin disampaikan? (opsional)",
+    "send": "Kirim",
+    "sentHappy": "Terima kasih, pesan Anda sudah kami terima!",
+    "sorry": "Maaf pengalaman Anda kurang menyenangkan.",
+    "whatWrong": "Apa yang salah? Hanya pemilik yang melihat ini.",
+    "contact": "Nomor ponsel atau email Anda (opsional, jika ingin dibalas)",
+    "contactPh": "mis. 0812-3456-7890",
+    "sendPrivate": "Kirim ke pemilik",
+    "privateNote": "Privat: ini dikirim ke pemilik, bukan ke Google.",
+    "sentUnhappy": "Terima kasih sudah memberi tahu kami. Pemilik akan membacanya.",
+    "backToMenu": "Kembali ke menu",
+    "errors": {
+      "invalid": "Ada yang salah. Silakan coba lagi.",
+      "off": "Masukan belum tersedia saat ini.",
+      "tooMany": "Terlalu banyak pesan saat ini. Silakan coba lagi beberapa menit lagi.",
+      "failed": "Gagal mengirim. Periksa internet Anda dan coba lagi."
+    }
+  },
+  "demo": {
+    "title": "Coba AOMI Eats",
+    "lead": "Buka kafe siap pakai dengan menu, meja, dan contoh penjualan. Tanpa daftar. Silakan coba-coba: apa pun yang Anda lakukan di sini tidak memengaruhi toko sungguhan siapa pun.",
+    "open": "Buka kafe demo",
+    "opening": "Membuka…",
+    "failed": "Demo tidak bisa dibuka. Silakan coba lagi sebentar lagi.",
+    "signedInWarning": "Anda masuk ke akun Anda sendiri di perangkat ini. Membuka demo akan mengeluarkan Anda dulu; masuk lagi setelahnya.",
+    "resetNote": "Demo dipakai bersama dan dimulai ulang setiap hari, jadi perubahan Anda akan hilang besok.",
+    "try": {
+      "cashier": {
+        "title": "Kasir",
+        "text": "Buka meja, tambah item, terima pembayaran, pisah tagihan, cetak struk."
+      },
+      "qr": {
+        "title": "Pemesanan QR",
+        "text": "Meja & QR: pindai kode meja dengan ponsel dan pesan seperti pelanggan."
+      },
+      "kitchen": {
+        "title": "Layar dapur & bar",
+        "text": "Buka layar di tablet dan lihat pesanan masuk dengan suara."
+      },
+      "members": {
+        "title": "Anggota & voucher",
+        "text": "Cari anggota 012-345 6701 saat pembayaran dan pakai vouchernya."
+      },
+      "split": {
+        "title": "Pisah, pindah, batalkan",
+        "text": "Pisah per item atau rata, pindah meja, batalkan dengan alasan."
+      },
+      "reports": {
+        "title": "Laporan",
+        "text": "Contoh penjualan seminggu, menu terlaris, dan jam sibuk."
+      }
+    }
+  },
+  "setup": {
+    "title": "Siap buka dalam 10 menit",
+    "progress": "{done} dari {total} selesai. Ketuk Buka pada langkah berikutnya.",
+    "doneTitle": "Anda siap buka 🎉",
+    "doneHint": "Semuanya sudah siap. Ubah apa pun nanti di Pengaturan.",
+    "hide": "Sembunyikan",
+    "open": "Buka",
+    "how": "Caranya?",
+    "notNeeded": "Tidak perlu",
+    "steps": {
+      "menu": {
+        "name": "Tambahkan menu",
+        "hint": "Muat menu contoh atau tambahkan item Anda sendiri."
+      },
+      "receipt": {
+        "name": "Tambahkan detail struk",
+        "hint": "Nomor registrasi perusahaan, alamat, dan telepon, dicetak di setiap struk."
+      },
+      "taxes": {
+        "name": "Atur pajak dan biaya layanan",
+        "hint": "Biarkan 0 jika tidak dikenakan, lalu ketuk Tidak perlu."
+      },
+      "qr": {
+        "name": "Uji pesanan QR",
+        "hint": "Cetak atau buka kode QR meja, pindai dengan ponsel, lalu buat pesanan."
+      },
+      "printer": {
+        "name": "Hubungkan printer struk",
+        "hint": "Di tablet kasir ini. Ketuk Tes cetak dan Buka laci."
+      },
+      "kitchen": {
+        "name": "Buka layar dapur",
+        "hint": "Tambahkan layar dapur dan pindai kodenya di tablet dapur."
+      },
+      "payment": {
+        "name": "Lakukan uji pembayaran",
+        "hint": "Buka meja dengan pesanan uji Anda, ketuk Bayar dan selesaikan pembayaran. Batalkan setelahnya jika mau."
+      }
+    },
+    "showAll": "Tampilkan semua {total} langkah",
+    "showLess": "Tampilkan lebih sedikit",
+    "barTitle": "Siap buka: {done} dari {total} selesai",
+    "barNext": "Berikutnya: {step}"
+  },
+  "customer": {
+    "all": "Semua",
+    "other": "Lainnya",
+    "yourOrders": "Pesanan Anda",
+    "orderNo": "Pesanan",
+    "items": "{count, plural, other {# item}}",
+    "menuEmpty": "Menu sedang disiapkan.",
+    "poweredBy": "Didukung oleh AOMI",
+    "viewOrder": "Lihat pesanan",
+    "yourCart": "Pesanan Anda",
+    "placeOrder": "Pesan",
+    "sending": "Mengirim…",
+    "cartEmpty": "Pesanan Anda masih kosong.",
+    "total": "Total",
+    "taxNote": "Biaya layanan dan pajak, jika ada, ditambahkan ke tagihan Anda.",
+    "placed": "Pesanan {no} dikirim ke dapur.",
+    "less": "Kurangi",
+    "more": "Tambah",
+    "addToOrder": "Tambah ke pesanan",
+    "required": "Wajib",
+    "optional": "Opsional",
+    "upTo": "pilih hingga {n}",
+    "pleaseChoose": "Silakan pilih satu.",
+    "note": "Catatan untuk dapur",
+    "notePh": "mis. tanpa daun bawang",
+    "status": {
+      "new": "Diterima",
+      "preparing": "Disiapkan",
+      "ready": "Siap",
+      "served": "Disajikan"
+    },
+    "errors": {
+      "soldOut": "Maaf, {name} baru saja habis. Item itu dikeluarkan dari pesanan Anda.",
+      "changed": "Menu baru saja berubah. Silakan periksa pesanan Anda dan coba lagi.",
+      "tooMany": "Terlalu banyak pesanan dari meja ini. Silakan tanya staf kami.",
+      "invalid": "Ada yang salah dengan pesanan ini. Silakan coba lagi.",
+      "notFound": "Kode QR meja ini sudah tidak berlaku. Silakan tanya staf kami.",
+      "failed": "Pesanan tidak terkirim. Periksa koneksi Anda dan coba lagi.",
+      "tooManyCalls": "Anda sudah memanggil berkali-kali. Silakan lambaikan tangan ke staf.",
+      "callFailed": "Tidak bisa menghubungi staf. Periksa internet Anda dan coba lagi.",
+      "expired": "Kode QR ini sudah kedaluwarsa. Silakan minta yang baru ke staf."
+    },
+    "promotion": "Promo {n}",
+    "callWaiter": "🔔 Panggil pelayan",
+    "requestBill": "🧾 Minta tagihan",
+    "waiterOnTheWay": "✓ Pelayan dipanggil",
+    "billOnTheWay": "✓ Tagihan diminta",
+    "waiterCalled": "Kami sudah memberi tahu staf. Seseorang akan segera datang ke meja Anda.",
+    "billRequested": "Kami sudah memberi tahu staf. Tagihan Anda segera datang.",
+    "memberButton": "⭐ Anggota",
+    "feedbackAsk": "Sudah lunas, terima kasih! Bagaimana semuanya?",
+    "feedbackStars": "{n, plural, other {# bintang}}",
+    "feedbackLater": "Nanti saja",
+    "promoLine": "{name}: diskon {pct}% hingga {until}",
+    "expiredTitle": "Kode QR ini sudah kedaluwarsa",
+    "expiredBody": "Silakan minta kode QR baru untuk {table} ke staf kami. Terima kasih! · {business}",
+    "permanentOffBody": "{business} memakai kode QR yang dicetak untuk setiap kunjungan. Silakan minta kode QR baru untuk {table} ke staf kami.",
+    "qrUntil": "QR berlaku hingga {time}",
+    "qrUntilPaid": "QR berlaku sampai dibayar (paling lambat {time})"
+  },
+  "tableQr": {
+    "button": "Cetak QR",
+    "title": "Cetak QR untuk {table}",
+    "howLong": "Berapa lama QR ini berlaku?",
+    "d": {
+      "h1": "1 jam",
+      "h2": "2 jam",
+      "h3": "3 jam",
+      "day": "1 hari",
+      "paid": "Sampai dibayar",
+      "perm": "Permanen"
+    },
+    "dh": {
+      "h1": "Minum sebentar",
+      "h2": "Makan biasa",
+      "h3": "Makan siang panjang atau rombongan",
+      "day": "24 jam",
+      "paid": "Berakhir saat tagihan dibayar (maks 12 jam)",
+      "perm": "QR tetap meja"
+    },
+    "format": "Cetak di",
+    "f": {
+      "slip": "Printer struk",
+      "card": "Kartu (A4 / printer apa pun)"
+    },
+    "noPrinter": "Tablet ini tidak punya printer struk: akan dicetak sebagai kartu. Atur printer di Pengaturan → Printer.",
+    "wifi": "Tambahkan detail Wi-Fi (opsional)",
+    "wifiName": "Nama Wi-Fi",
+    "wifiPass": "Kata sandi Wi-Fi",
+    "wifiHint": "Dicetak di bawah QR. Hanya disimpan di tablet ini.",
+    "password": "Kata sandi",
+    "print": "Cetak",
+    "close": "Tutup",
+    "endNow": "Akhiri QR berwaktu sekarang",
+    "ended": "QR berwaktu diakhiri. Cetakan lama untuk meja ini tidak lagi menerima pesanan.",
+    "activeNow": "QR berwaktu untuk meja ini berlaku hingga {time}. Mencetak yang baru akan mengakhirinya.",
+    "scan": "Pindai untuk pesan · Scan to order",
+    "validUntil": "Berlaku hingga {time}",
+    "validPaid": "Berlaku sampai tagihan dibayar (paling lambat {time})",
+    "printedTimed": "Tercetak. QR ini berlaku hingga {time}.",
+    "printedPerm": "QR permanen meja telah dicetak.",
+    "slipFailed": "Tidak bisa mencetak di printer struk. Periksa printernya, atau pilih Kartu.",
+    "popupBlocked": "Browser Anda memblokir jendela cetak. Izinkan pop-up untuk AOMI dan coba lagi.",
+    "badge": "QR berwaktu hingga {time}",
+    "permTitle": "Kode QR meja permanen",
+    "permOn": "Aktif: QR tetap di setiap meja menerima pesanan. Cetak QR berwaktu jika ingin kedaluwarsa.",
+    "permOff": "Nonaktif: hanya QR berwaktu yang baru dicetak yang menerima pesanan. Kode lama yang dicetak atau difoto akan menampilkan \"minta QR baru ke staf\".",
+    "permOnSaved": "Kode QR permanen aktif.",
+    "permOffSaved": "Kode QR permanen nonaktif. Cetak QR berwaktu untuk setiap meja yang diisi tamu.",
+    "permOffBadge": "QR tetap nonaktif · cetak QR berwaktu",
+    "errors": {
+      "notAllowed": "Anda tidak bisa mencetak kode QR dengan login ini.",
+      "invalid": "Ada masalah dengan meja ini. Muat ulang dan coba lagi.",
+      "saveFailed": "Tidak bisa membuat QR. Silakan coba lagi."
+    }
+  },
+  "pickup": {
+    "title": "Ambil sendiri",
+    "closed": "Ambil sendiri sedang tidak tersedia. Silakan pesan di kasir.",
+    "membersOnly": "Ambil sendiri khusus anggota",
+    "membersOnlyHint": "Daftar gratis (atau masuk) untuk pesan duluan, bayar dengan e-wallet, dan kumpulkan poin.",
+    "hello": "Ambil sendiri · Halo, {name}",
+    "myCard": "Kartu saya",
+    "howItWorks": "Pesan, bayar dengan QR kafe, unggah bukti pembayaran. Kami mulai membuat setelah pembayaran dicek.",
+    "yourPickups": "Pesanan ambil sendiri Anda",
+    "items": "{count, plural, other {# item}}",
+    "state": {
+      "waiting": "Menunggu pembayaran",
+      "checking": "Mengecek pembayaran",
+      "preparing": "Lunas · disiapkan",
+      "ready": "Siap diambil!",
+      "collected": "Sudah diambil",
+      "rejected": "Tidak diterima",
+      "cancelled": "Dibatalkan"
+    },
+    "stateHint": {
+      "waiting": "Bayar dan unggah bukti pembayaran untuk mengirimnya ke kafe.",
+      "checking": "Kafe sedang mengecek pembayaran Anda.",
+      "preparing": "Pesanan Anda sedang dibuat.",
+      "ready": "Datang ke kasir dan tunjukkan nomor pesanan Anda.",
+      "collected": "Terima kasih!",
+      "cancelled": "Pesanan ini dibatalkan."
+    },
+    "rejectedWhy": "Alasan: {reason}. Silakan hubungi kafe.",
+    "reasons": {
+      "notReceived": "pembayaran belum diterima",
+      "wrongAmount": "jumlah bayar salah",
+      "unclear": "bukti tidak jelas",
+      "soldOut": "item habis",
+      "closed": "kami akan segera tutup"
+    },
+    "payNow": "Bayar & unggah bukti",
+    "changeScreenshot": "Ganti bukti",
+    "cartTitle": "Pesanan ambil sendiri Anda",
+    "placeOrder": "Pesan & bayar",
+    "subtotal": "Subtotal",
+    "totalNote": "Biaya layanan dan pajak (jika ada) ditambahkan. Jumlah pasti yang harus dibayar terlihat di langkah berikutnya.",
+    "when": "Waktu ambil",
+    "times": {
+      "15": "15 menit lagi",
+      "30": "30 menit lagi",
+      "45": "45 menit lagi",
+      "60": "1 jam lagi",
+      "asap": "Secepatnya"
+    },
+    "note": "Catatan untuk kafe (opsional)",
+    "notePh": "mis. kurang gula, tanpa sedotan",
+    "payTitle": "Bayar {no}",
+    "amountToPay": "Jumlah yang dibayar",
+    "step1": "Simpan atau tangkap layar QR ini",
+    "qrAlt": "QR pembayaran kafe",
+    "saveQr": "Buka QR untuk disimpan",
+    "saveQrHint": "Tips: di aplikasi e-wallet, ketuk Pindai → ikon foto lalu pilih QR yang disimpan.",
+    "step2": "Bayar tepat {amount} di aplikasi e-wallet Anda",
+    "step2Hint": "Aplikasi e-wallet atau mobile banking Anda.",
+    "step3": "Unggah bukti pembayaran",
+    "uploadScreenshot": "Unggah bukti",
+    "uploading": "Mengunggah…",
+    "cancelOrder": "Batalkan pesanan ini",
+    "cancelConfirm": "Batalkan pesanan ini? Jika sudah bayar, silakan hubungi kafe.",
+    "keep": "Simpan pesanan",
+    "errors": {
+      "invalid": "Ada yang salah. Silakan coba lagi.",
+      "off": "Ambil sendiri sedang tidak tersedia.",
+      "login": "Silakan masuk lagi.",
+      "tooMany": "Anda punya 3 pesanan menunggu. Bayar atau batalkan salah satunya dulu.",
+      "failed": "Gagal mengirim. Periksa internet dan coba lagi.",
+      "tooBig": "Gambar terlalu besar. Coba pakai tangkapan layar.",
+      "decided": "Kafe sudah memproses pesanan ini.",
+      "unreadable": "Gambar tidak terbaca. Pilih tangkapan layar (JPG atau PNG)."
+    }
+  },
+  "member": {
+    "title": "Anggota",
+    "backToMenu": "Kembali ke menu",
+    "join": "Daftar",
+    "login": "Masuk",
+    "joinHint": "Daftar gratis: kumpulkan poin setiap bayar, dapatkan hadiah selamat datang dan hadiah ulang tahun.",
+    "loginHint": "Masuk dengan nomor ponsel dan PIN.",
+    "name": "Nama Anda",
+    "phone": "Nomor ponsel",
+    "birthday": "Tanggal lahir (opsional, untuk hadiah ulang tahun)",
+    "newPin": "Buat PIN (4–6 angka)",
+    "pin": "PIN",
+    "pinAgain": "Ketik PIN lagi",
+    "marketing": "Kirimi saya promo dan penawaran ulang tahun lewat WhatsApp atau SMS.",
+    "forgotPin": "Lupa PIN? Tanyakan staf kami di kasir.",
+    "joinButton": "Daftar sekarang",
+    "loginButton": "Masuk",
+    "hello": "Halo {name}",
+    "points": "poin",
+    "memberCard": "Kartu anggota",
+    "showCashier": "Tunjukkan ini ke kasir saat membayar untuk mengumpulkan poin.",
+    "stampCard": "Kartu stempel",
+    "stampsOf": "{n} dari {total} stempel",
+    "stampsLeft": "{n, plural, =0 {Kartu penuh! Hadiah Anda ada di Voucher saya.} other {# kunjungan lagi untuk hadiah Anda.}}",
+    "myVouchers": "Voucher saya",
+    "noVouchers": "Belum ada voucher.",
+    "useVoucher": "Pakai",
+    "validUntil": "Berlaku hingga {date}",
+    "swapPoints": "Tukar poin dengan voucher",
+    "costPoints": "{n} poin",
+    "swap": "Tukar",
+    "swapped": "Berhasil! {name} ada di Voucher saya.",
+    "logout": "Keluar",
+    "scanHint": "Tunjukkan ke kasir untuk dipindai, atau bacakan kodenya.",
+    "percentOff": "Diskon {pct}%",
+    "amountOff": "Diskon {amount}",
+    "minSpend": "Min. belanja {amount}",
+    "errors": {
+      "invalid": "Ada yang kurang. Silakan periksa dan coba lagi.",
+      "phone": "Masukkan nomor ponsel yang valid.",
+      "pin": "PIN harus 4 sampai 6 angka.",
+      "pinMismatch": "Kedua PIN berbeda.",
+      "name": "Masukkan nama Anda.",
+      "phoneTaken": "Nomor ini sudah menjadi anggota. Silakan masuk.",
+      "wrong": "Nomor ponsel atau PIN salah.",
+      "locked": "Terlalu banyak salah. Tunggu 15 menit, atau tanya staf kami.",
+      "points": "Poin belum cukup.",
+      "off": "Keanggotaan tidak tersedia di sini.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi.",
+      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket."
+    },
+    "orderPickup": "Pesan duluan untuk ambil sendiri"
+  },
+  "auth": {
+    "signInTitle": "Masuk pemilik",
+    "signUpTitle": "Buat akun AOMI Anda",
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHint": "Minimal 8 karakter",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "noAccount": "Baru di AOMI?",
+    "haveAccount": "Sudah punya akun?",
+    "checkEmail": "Hampir selesai! Kami mengirim tautan ke {email}. Ketuk tautan untuk konfirmasi email, lalu Anda bisa masuk.",
+    "errors": {
+      "invalid": "Email atau kata sandi salah.",
+      "emailInvalid": "Masukkan email yang valid.",
+      "weakPassword": "Kata sandi minimal 8 karakter.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi.",
+      "notConfigured": "Login belum diatur di server ini.",
+      "disabled": "Login ini telah dinonaktifkan. Silakan hubungi pemilik.",
+      "phoneInvalid": "Masukkan nomor ponsel yang valid, mis. 0812-3456-7890.",
+      "phoneTaken": "Nomor ini sudah punya akun AOMI. Silakan masuk.",
+      "emailTaken": "Email ini sudah punya akun AOMI. Silakan masuk.",
+      "nameRequired": "Masukkan nama Anda.",
+      "wrongPassword": "Kata sandi salah. Silakan coba lagi.",
+      "notConfirmed": "Konfirmasi email Anda dulu: ketuk tautan yang kami kirim.",
+      "resetLink": "Tautan reset ini sudah kedaluwarsa atau sudah dipakai. Minta yang baru.",
+      "confirmLink": "Tautan konfirmasi ini sudah kedaluwarsa atau sudah dipakai. Masuk untuk mengirim yang baru.",
+      "mismatch": "Kedua kata sandi berbeda.",
+      "samePassword": "Pilih kata sandi yang berbeda dari yang lama.",
+      "tooMany": "Terlalu banyak email barusan. Tunggu beberapa menit lalu coba lagi."
+    },
+    "portalName": "AOMI Backend Portal",
+    "name": "Nama Anda",
+    "remembered": "Anda tetap masuk di perangkat ini.",
+    "signedInAs": "Masuk sebagai",
+    "cafeTitle": "Masuk ke kafe Anda",
+    "toPortal": "Pemilik? Buka Backend Portal",
+    "toCafe": "Buka layar kafe saja",
+    "alreadyTitle": "Anda sudah masuk",
+    "noCafeYet": "Akun ini belum punya kafe. Untuk membuka kafe Anda, masuk dengan akun yang dipakai saat menyiapkannya.",
+    "otherAccount": "Masuk dengan akun lain",
+    "continueCafe": "Lanjut ke layar kafe",
+    "setUpCafe": "Siapkan kafe baru dengan akun ini",
+    "businessEmail": "Email bisnis",
+    "portalStep": "Selanjutnya masukkan ID dan PIN pemilik atau manajer Anda.",
+    "forgot": "Lupa kata sandi?",
+    "forgotTitle": "Lupa kata sandi?",
+    "forgotLead": "Ketik email bisnis Anda. Kami akan mengirim tautan untuk membuat kata sandi baru.",
+    "sendLink": "Kirim tautan reset",
+    "backToLogin": "Kembali ke masuk",
+    "resetSent": "Jika {email} punya akun AOMI, tautan reset sedang dikirim. Periksa kotak masuk (dan spam). Tautan hanya bisa dipakai sekali.",
+    "resetTitle": "Buat kata sandi baru",
+    "resetLead": "Untuk {email}. Semua perangkat tetap berfungsi; perangkat baru memerlukan kata sandi baru.",
+    "newPassword": "Kata sandi baru",
+    "newPasswordAgain": "Ketik lagi",
+    "savePassword": "Simpan kata sandi baru",
+    "resendConfirm": "Kirim ulang email konfirmasi",
+    "confirmSent": "Dikirim ulang ke {email}. Periksa kotak masuk (dan spam).",
+    "noEmail": "Tidak menerima email? Periksa spam, atau kirim ulang."
+  },
+  "portal": {
+    "name": "Backend Portal",
+    "lead": "Atur cara bisnis Anda berjalan di sini: fitur, staf, pajak, pembayaran, dan branding. Pekerjaan harian (pesanan, menu, printer) dilakukan di layar kafe.",
+    "menu": "Menu portal",
+    "outlet": "Outlet",
+    "switchOutlet": "Ganti outlet",
+    "openCafe": "Buka layar kafe",
+    "nav": {
+      "home": "Beranda",
+      "today": "Penjualan hari ini",
+      "account": "Login"
+    },
+    "group": {
+      "business": "Bisnis",
+      "features": "Fitur",
+      "people": "Orang",
+      "brand": "Tampilan & paket",
+      "numbers": "Angka",
+      "menu": "Menu"
+    },
+    "item": {
+      "business": "Detail bisnis",
+      "taxes": "Pajak & struk",
+      "payments": "Metode pembayaran",
+      "features": "Fitur aktif/nonaktif",
+      "pickup": "Ambil sendiri",
+      "loyalty": "Loyalitas & voucher",
+      "feedback": "Masukan",
+      "scanner": "Pemindai ponsel",
+      "staff": "Staf",
+      "branding": "Branding & bahasa",
+      "plan": "Paket & add-on",
+      "reports": "Laporan penjualan",
+      "menu": "Menu & foto",
+      "popups": "Pop-up"
+    },
+    "tile": {
+      "features": "Nyalakan atau matikan fitur",
+      "staff": "Login, peran, dan PIN",
+      "taxes": "Pajak, biaya layanan, pembulatan",
+      "payments": "Tunai, e-wallet, kartu",
+      "business": "Nama, alamat, struk",
+      "branding": "Logo, warna, bahasa",
+      "reports": "Penjualan, ekspor, akuntansi",
+      "plan": "Paket dan add-on Anda",
+      "menu": "Item, harga, foto, habis",
+      "popups": "Promo saat pelanggan membuka menu"
+    },
+    "cafe": {
+      "choose": "Pilih outlet",
+      "portal": "Backend Portal"
+    },
+    "account": {
+      "title": "Login",
+      "lead": "Cara tim Anda masuk.",
+      "businessLogin": "Login bisnis (layar kafe)",
+      "email": "Email",
+      "businessLoginHint": "Gunakan email dan kata sandi ini untuk masuk di tablet kafe dan ponsel Anda (sekali per perangkat).",
+      "portalLogin": "ID Backend Portal",
+      "youAre": "Anda membuka portal sebagai {name}.",
+      "portalLoginHint": "ID dan PIN pemilik serta manajer dikelola di Staf.",
+      "openStaff": "Buka Staf",
+      "passwordTitle": "Ganti kata sandi bisnis",
+      "passwordLead": "Semua perangkat yang sudah masuk dengan email bisnis tetap berfungsi; perangkat baru memerlukan kata sandi baru.",
+      "currentPassword": "Kata sandi saat ini",
+      "newPassword": "Kata sandi baru",
+      "passwordHint": "Minimal 8 karakter",
+      "savePassword": "Ganti kata sandi",
+      "saved": "Tersimpan.",
+      "errors": {
+        "notAllowed": "Hanya pemilik yang bisa mengubah ini. Buka portal dengan Owner ID.",
+        "wrongPassword": "Kata sandi salah.",
+        "weakPassword": "Kata sandi minimal 8 karakter (dan berbeda dari yang lama).",
+        "failed": "Gagal menyimpan. Silakan coba lagi."
+      }
+    },
+    "lock": "Kunci"
+  },
+  "unlock": {
+    "portal": "Backend Portal",
+    "title": "Masukkan ID dan PIN Anda",
+    "lead": "Pemilik dan manajer membuka Backend Portal dengan ID dan PIN masing-masing.",
+    "id": "ID Anda",
+    "pin": "PIN",
+    "open": "Buka Backend Portal",
+    "who": "Hanya pemilik dan manajer yang bisa membuka Backend Portal. Tanya pemilik jika lupa ID atau PIN.",
+    "cafeLogin": "Login bisnis:",
+    "otherAccount": "Masuk dengan akun lain",
+    "wrongLeft": "ID atau PIN salah. Sisa {left, plural, other {# percobaan}}.",
+    "demoHint": "Kafe demo: ID demo, PIN 1234",
+    "createTitle": "Buat Owner ID dan PIN",
+    "createLead": "Pertama kali di Backend Portal untuk {business}. Pilih Owner ID dan PIN. Anda akan memakainya untuk membuka portal, di perangkat ini atau ponsel Anda.",
+    "yourName": "Nama Anda",
+    "ownerId": "Owner ID",
+    "ownerIdPh": "mis. heiya.boss",
+    "idHint": "2–20 huruf atau angka (boleh . _ -). Mudah Anda ingat.",
+    "newPin": "PIN (4–6 angka)",
+    "pinAgain": "Ketik PIN lagi",
+    "pinHint": "Jangan bagikan ke staf. PIN Anda juga menyetujui pembatalan di kasir.",
+    "create": "Simpan dan buka Backend Portal",
+    "errors": {
+      "wrong": "ID atau PIN salah.",
+      "locked": "Terlalu banyak PIN salah. Coba lagi 10 menit lagi.",
+      "noAccess": "ID ini tidak bisa membuka Backend Portal. Hanya pemilik dan manajer yang bisa.",
+      "login": "Silakan masuk dengan email bisnis dulu.",
+      "mismatch": "Kedua PIN berbeda.",
+      "codeFormat": "Gunakan 2–20 huruf atau angka (boleh . _ -).",
+      "codeTaken": "Seseorang di tim Anda sudah memakai ID ini.",
+      "pinFormat": "Gunakan 4 sampai 6 angka.",
+      "pinTaken": "Seseorang di tim Anda sudah memakai PIN ini. Pilih yang lain.",
+      "failed": "Gagal menyimpan. Silakan coba lagi."
+    }
+  },
+  "kitchen": {
+    "title": "Dapur",
+    "addScreen": "Tambah layar dapur",
+    "editScreen": "Ubah layar dapur",
+    "defaultName": "Dapur",
+    "defaultBarName": "Bar",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "deleteConfirm": "Ketuk lagi untuk menghapus",
+    "emptyTitle": "Belum ada layar dapur",
+    "emptyBody": "Tambahkan layar, lalu pindai kodenya di tablet mana pun di dapur. Pesanan baru muncul di sana dengan alarm keras.",
+    "lastSeen": "Terakhir aktif {time}",
+    "notPaired": "Belum dibuka",
+    "shows": "Menampilkan: {list}",
+    "showsAll": "Menampilkan semua item",
+    "onlySome": "Hanya kategori ini",
+    "showItems": "Item yang ditampilkan",
+    "step1": "Di tablet dapur, buka kamera dan pindai kode ini.",
+    "step2": "Ketuk Mulai di layar untuk menyalakan alarm.",
+    "step3": "Biarkan tablet tercolok dengan layar menyala.",
+    "qrFor": "QR untuk {name}",
+    "openHere": "Buka di sini",
+    "name": "Nama layar",
+    "alertSound": "Suara alarm (ketuk untuk mendengar)",
+    "sound": {
+      "bell": "Bel",
+      "beep": "Bip",
+      "chime": "Lonceng",
+      "siren": "Sirene"
+    },
+    "howTitle": "Alur tiket",
+    "howBody": "Pesanan baru muncul merah dengan alarm. Ketuk Mulai saat mulai memasak, Siap saat selesai, dan Disajikan saat sampai di meja. Pelanggan melihat setiap langkah langsung di ponselnya. Gunakan ↩ untuk membatalkan ketukan.",
+    "tapToStart": "Ketuk untuk mulai",
+    "tapToStartHint": "Ini menyalakan alarm pesanan.",
+    "offline": "Offline, mencoba lagi…",
+    "none": "Tidak ada pesanan",
+    "minutes": "{n} mnt",
+    "back": "Mundurkan",
+    "col": {
+      "new": "Baru",
+      "preparing": "Disiapkan",
+      "ready": "Siap"
+    },
+    "action": {
+      "new": "Mulai",
+      "preparing": "Siap",
+      "ready": "Disajikan"
+    },
+    "errors": {
+      "notAllowed": "Anda tidak punya izin mengubah layar dapur.",
+      "invalid": "Silakan periksa detailnya.",
+      "saveFailed": "Gagal menyimpan. Silakan coba lagi."
+    },
+    "uncovered": "Kategori ini tidak ada di layar dapur mana pun, jadi pesanannya tidak akan muncul: {list}. Ubah layar untuk menambahkannya.",
+    "routingBody": "Dengan lebih dari satu layar, setiap layar hanya memindahkan itemnya sendiri. Misalnya bar bisa menandai minuman Siap saat dapur masih memasak. Pelanggan dan kasir melihat pesanan Siap hanya setelah semua layar selesai.",
+    "printer": {
+      "title": "Printer dapur",
+      "hint": "Cetak setiap pesanan baru di printer dapur. Tablet ini mengingat printernya sendiri.",
+      "none": "Belum ada printer.",
+      "forget": "Lupakan printer",
+      "auto": "Cetak pesanan baru otomatis",
+      "autoHint": "Setiap pesanan dicetak sekali, hanya item layar ini. Pesanan yang sudah ada di layar tidak dicetak.",
+      "paper": "Kertas",
+      "test": "Tes cetak",
+      "testOk": "Terkirim ke printer.",
+      "button": "Printer",
+      "autoOn": "Cetak otomatis aktif",
+      "problem": "Masalah printer",
+      "reprint": "Cetak lagi",
+      "reprintMark": "CETAK ULANG"
+    },
+    "queue": {
+      "title": "Layar nomor antrean (TV)",
+      "hint": "Tampilkan nomor pesanan di TV atau tablet di kasir: \"Disiapkan\" dan \"Siap, silakan ambil\". Bunyi lonceng saat dapur mengetuk Siap. Buka tautan di browser TV (atau pindai QR), lalu ketuk layar sekali untuk menyalakan suara.",
+      "name": "Nama layar",
+      "namePh": "mis. TV kasir",
+      "add": "Tambah layar",
+      "showLabel": "Pesanan yang ditampilkan",
+      "show": {
+        "counter": "Hanya kasir, bawa pulang & ambil sendiri",
+        "all": "Semua pesanan (termasuk meja)"
+      },
+      "qr": "QR untuk {name}",
+      "lastSeen": "Terakhir aktif {when}",
+      "notSeen": "Belum dibuka",
+      "open": "Buka",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "remove": "Hapus",
+      "removeConfirm": "Ya, hapus",
+      "added": "Layar ditambahkan. Buka tautannya di TV.",
+      "removed": "Layar dihapus.",
+      "saved": "Tersimpan.",
+      "failed": "Gagal menyimpan. Silakan coba lagi."
+    },
+    "kiosk": {
+      "title": "Kios pesan sendiri",
+      "hint": "Tablet di kasir tempat pelanggan memesan sendiri dan membayar di kasir. Pesanan mendapat nomor K (K001), muncul di kasir sebagai tagihan kasir, dan masuk ke dapur serta layar antrean.",
+      "how1": "Ketik nama (mis. Kios depan) lalu ketuk Tambah kios.",
+      "how2": "Di tablet kios, buka tautannya atau pindai QR-nya. Lalu tambahkan ke layar utama dan biarkan tercolok.",
+      "how3": "Pelanggan mengetuk pesanannya; kasir melihat \"K012 · Ali 🥡\" dan menerima pembayaran.",
+      "name": "Nama kios",
+      "namePh": "mis. Kios depan",
+      "add": "Tambah kios",
+      "added": "Kios ditambahkan. Buka tautannya di tablet kios.",
+      "open": "Buka kios",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "remove": "Hapus",
+      "removeConfirm": "Ya, hapus",
+      "removed": "Kios dihapus. Tautannya tidak berfungsi lagi.",
+      "lastSeen": "Pesanan terakhir {when}",
+      "notSeen": "Belum dipakai",
+      "qr": "QR kios untuk {name}",
+      "failed": "Gagal menyimpan. Silakan coba lagi."
+    }
+  },
+  "menu": {
+    "title": "Menu",
+    "addItem": "Tambah item",
+    "categories": "Kategori",
+    "bulkUpload": "Unggah massal",
+    "loadSample": "Muat menu contoh",
+    "emptyTitle": "Menu Anda masih kosong",
+    "emptyBody": "Tambahkan item satu per satu, unggah file Excel atau Google Sheets, atau mulai dari menu kafe contoh lalu ubah.",
+    "itemCount": "{count, plural, other {# item}}",
+    "noOptions": "Tanpa pilihan",
+    "available": "{name} tersedia",
+    "soldOut": "Habis",
+    "soldOutHint": "Matikan item untuk menampilkannya habis di menu QR. * menandai grup pilihan wajib.",
+    "uncategorized": "Tanpa kategori",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "deleteConfirm": "Ketuk lagi untuk menghapus",
+    "deleted": "Item dihapus",
+    "saved": "Tersimpan",
+    "newItem": "Item baru",
+    "editItem": "Ubah: {name}",
+    "nameEn": "Nama (Inggris)",
+    "nameMs": "Nama dalam bahasa Melayu",
+    "nameZh": "Nama dalam bahasa Mandarin",
+    "price": "Harga ({symbol})",
+    "category": "Kategori",
+    "description": "Deskripsi",
+    "options": "Pilihan",
+    "addGroup": "Grup pilihan",
+    "translations": "Nama Melayu & Mandarin",
+    "inMalay": "Melayu",
+    "inChinese": "Mandarin",
+    "groupName": "Nama grup",
+    "groupNamePh": "Nama grup, mis. Ukuran",
+    "required": "Wajib",
+    "maxPicks": "Maks. pilihan",
+    "deleteGroup": "Hapus grup",
+    "addChoice": "Pilihan",
+    "choiceName": "Pilihan",
+    "choiceNamePh": "Pilihan, mis. Besar",
+    "choicePrice": "Harga tambahan ({symbol})",
+    "removeChoice": "Hapus pilihan",
+    "optionsHint": "Tambahkan grup seperti Ukuran, Tingkat gula, atau Topping. Setiap grup bisa wajib atau opsional.",
+    "categoriesHint": "Kategori tampil sebagai tab di menu pelanggan, sesuai urutan ini. Item di kategori yang dihapus pindah ke Tanpa kategori.",
+    "categoryName": "Nama kategori",
+    "addCategory": "Kategori",
+    "removeCategory": "Hapus kategori",
+    "moveUp": "Naikkan",
+    "moveDown": "Turunkan",
+    "sampleAdded": "{count} item contoh ditambahkan. Ubah harga dan foto sesuai milik Anda.",
+    "errors": {
+      "notAllowed": "Anda tidak punya izin mengubah menu.",
+      "invalid": "Beberapa detail tidak valid. Silakan periksa dan coba lagi.",
+      "saveFailed": "Gagal menyimpan. Periksa koneksi Anda dan coba lagi.",
+      "duplicateCategory": "Ada dua kategori dengan nama yang sama.",
+      "nameRequired": "Masukkan nama.",
+      "priceInvalid": "Masukkan harga seperti 9.90.",
+      "groupIncomplete": "Setiap grup pilihan perlu nama dan setidaknya satu pilihan.",
+      "duplicateChoice": "Ada grup pilihan dengan pilihan yang sama dua kali.",
+      "photoUpload": "Gagal mengunggah foto. Silakan coba lagi.",
+      "photoRead": "Gambar tidak terbaca. Pilih foto JPG atau PNG."
+    },
+    "bulk": {
+      "title": "Unggah menu massal",
+      "step1": "Unduh template (atau salin ke Google Sheets) dan isi satu baris per item.",
+      "step2": "Di kolom options, tulis <code>Group:Choice=price|Choice=price</code>. Tambahkan <code>*</code> setelah nama grup jika wajib dan <code>(2)</code> untuk mengizinkan 2 pilihan. Pisahkan grup dengan <code>;</code>",
+      "step3": "Simpan sebagai .xlsx atau .csv lalu pilih di sini. Anda akan melihat pratinjau sebelum disimpan.",
+      "downloadTemplate": "Unduh template",
+      "copyForSheets": "Salin untuk Google Sheets",
+      "copied": "Tersalin. Tempel di sel A1",
+      "columns": "Kolom: {columns}",
+      "chooseFile": "Pilih file Excel (.xlsx) atau CSV",
+      "summary": "{ok} dari {total} baris siap.",
+      "skipped": "{count, plural, other {# baris memiliki kesalahan dan akan dilewati.}}",
+      "import": "{count, plural, =0 {Impor} other {Impor # item}}",
+      "importing": "Mengimpor…",
+      "imported": "{count, plural, other {# item diimpor}}",
+      "col": {
+        "row": "Baris",
+        "category": "Kategori",
+        "name": "Nama",
+        "price": "Harga",
+        "options": "Pilihan",
+        "check": "Cek"
+      },
+      "errors": {
+        "noRows": "File tidak berisi baris item.",
+        "missingColumns": "Baris pertama harus berisi nama kolom, minimal \"name\" dan \"price\".",
+        "tooManyRows": "Maksimal 1.000 item per unggahan.",
+        "tooBig": "File lebih besar dari 5 MB.",
+        "fileType": "Pilih file .xlsx atau .csv.",
+        "unreadable": "File tidak terbaca. Simpan ulang sebagai .xlsx atau .csv."
+      },
+      "rowErrors": {
+        "missingName": "Nama kosong",
+        "nameTooLong": "Nama lebih dari 80 karakter",
+        "missingPrice": "Harga kosong",
+        "priceNotNumber": "Harga \"{value}\" bukan angka",
+        "priceNegative": "Harga tidak boleh negatif",
+        "categoryTooLong": "Kategori lebih dari 60 karakter",
+        "descriptionTooLong": "Deskripsi lebih dari 300 karakter",
+        "duplicateRow": "Item sama dengan baris {line}",
+        "optionFormat": "Pilihan \"{part}\" tidak dalam format Group:Choice=price",
+        "optionPrice": "Harga \"{value}\" di grup \"{group}\" tidak valid",
+        "optionNoChoices": "Grup \"{group}\" tidak punya pilihan",
+        "optionDuplicate": "Grup \"{group}\" punya pilihan yang sama dua kali",
+        "optionInvalid": "Grup \"{group}\" tidak valid",
+        "tooManyGroups": "Maksimal {max} grup pilihan per item"
+      }
+    },
+    "photo": "Foto",
+    "removePhoto": "Hapus foto",
+    "uploading": "Mengunggah…",
+    "times": {
+      "hoursTitle": "Jam menu",
+      "hoursHint": "Tampilkan kategori hanya pada jam tertentu, mis. Sarapan 07:00–11:00. Di luar jamnya, kategori disembunyikan dari menu QR dan ambil sendiri; kasir tetap bisa menjualnya.",
+      "noCategories": "Tambahkan kategori ke menu terlebih dahulu.",
+      "allDay": "Sepanjang hari, setiap hari",
+      "change": "Ubah",
+      "limited": "Hanya pada jam tertentu",
+      "days": "Hari",
+      "from": "Dari",
+      "to": "Sampai",
+      "everyDay": "setiap hari",
+      "weekdays": "Sen–Jum",
+      "weekends": "Sab–Min",
+      "day": {
+        "0": "Min",
+        "1": "Sen",
+        "2": "Sel",
+        "3": "Rab",
+        "4": "Kam",
+        "5": "Jum",
+        "6": "Sab"
+      },
+      "promoTitle": "Happy hour & promo",
+      "promoHint": "Potong % dari harga item pada jam tertentu, mis. minuman diskon 20% hari kerja 15:00–17:00. Harga berubah otomatis di menu QR, kasir, dan struk.",
+      "addPromo": "Tambah promo",
+      "noPromos": "Belum ada promo.",
+      "allItems": "semua item",
+      "active": "Aktif",
+      "promoName": "Nama",
+      "promoNamePh": "mis. Happy hour",
+      "percent": "% diskon",
+      "which": "Kategori mana",
+      "noneMeansAll": "Tidak dipilih = semua item.",
+      "promoRule": "Diskon berlaku pada harga item; topping tetap harganya. Jika dua promo bertumpuk, yang lebih besar dipakai. Jam selesai lebih awal dari jam mulai berarti melewati tengah malam.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Hapus",
+      "saved": "Tersimpan.",
+      "deleted": "Dihapus.",
+      "failed": "Gagal menyimpan. Silakan coba lagi."
+    },
+    "nameIn": "Nama dalam {lang}",
+    "moreLanguages": "Bahasa lainnya",
+    "translate": {
+      "button": "✨ Terjemahkan nama kosong",
+      "working": "Menerjemahkan…",
+      "done": "{count, plural, =0 {Tidak ada yang perlu diisi.} other {# nama diisi oleh AOMI AI — periksa, lalu ketuk Simpan.}}",
+      "menuButton": "✨ Terjemahkan menu",
+      "menuConfirm": "Isi semua nama kosong di menu Anda (item, pilihan, dan kategori) dalam bahasa pelanggan dengan AOMI AI? Nama yang sudah Anda ketik tetap, dan Anda bisa mengubah nama apa pun setelahnya.",
+      "menuYes": "Ya, terjemahkan",
+      "notNow": "Nanti saja",
+      "menuDone": "{count, plural, =0 {Semua nama sudah terisi.} other {# nama diisi. Buka item untuk memeriksa atau mengubahnya.}}",
+      "errors": {
+        "off": "AOMI AI belum diaktifkan.",
+        "limit": "Batas harian AOMI AI sudah habis. Coba lagi besok.",
+        "notAllowed": "Anda tidak bisa mengubah menu.",
+        "invalid": "Ada masalah dengan nama-nama ini.",
+        "nothing": "Semua nama sudah terisi.",
+        "failed": "Tidak bisa menerjemahkan sekarang. Silakan coba lagi."
+      }
+    }
+  },
+  "tables": {
+    "title": "Meja & QR",
+    "addTable": "Tambah meja",
+    "printAll": "Cetak kode QR",
+    "count": "{count, plural, other {# meja}}",
+    "freeBanner": "Paket gratis: hingga {limit} meja. Butuh lebih? Aktifkan add-on <b>Meja QR tanpa batas</b> ({price}/bulan).",
+    "tableN": "Meja {n}",
+    "qrFor": "QR untuk {table}",
+    "scanToOrder": "Pindai untuk melihat menu dan memesan",
+    "copyLink": "Salin tautan",
+    "open": "Buka",
+    "copied": "Tautan tersalin",
+    "rename": "Ganti nama",
+    "newQr": "QR baru",
+    "delete": "Hapus",
+    "saved": "Tersimpan",
+    "deleted": "Meja dihapus",
+    "qrReset": "QR baru dibuat. Cetak dan ganti yang lama.",
+    "deleteTitle": "Hapus {table}?",
+    "deleteBody": "Kode QR-nya tidak akan berfungsi lagi.",
+    "newQrTitle": "QR baru untuk {table}?",
+    "newQrBody": "QR dan tautan lama langsung tidak berfungsi. Gunakan jika kode disalin atau disalahgunakan, lalu cetak yang baru.",
+    "printHint": "Cetak halaman ini (hanya kode QR yang tercetak) dan letakkan tiap kode di mejanya. Setiap kode membuka menu meja tersebut.",
+    "labelField": "Nama meja",
+    "labelHint": "Angka seperti 12, atau nama seperti Teras 2. Maksimal 20 karakter.",
+    "upgradeTitle": "Buka lebih banyak meja",
+    "upgradeBody": "Paket gratis mencakup {limit} meja QR. Add-on <b>Meja QR tanpa batas</b> menghapus batas seharga {price}/bulan, atau dapatkan semua add-on dengan All-in Pro Plan seharga {allIn}/bulan.",
+    "upgradeSoon": "Langganan online segera hadir. Selama masa uji coba, hubungi AOMI untuk mengaktifkannya.",
+    "errors": {
+      "notAllowed": "Anda tidak punya izin mengubah meja.",
+      "limit": "Batas meja tercapai.",
+      "duplicate": "Meja lain sudah memakai nama itu.",
+      "invalid": "Masukkan nama maksimal 20 karakter.",
+      "saveFailed": "Gagal menyimpan. Silakan coba lagi."
+    }
+  },
+  "cashier": {
+    "title": "Kasir",
+    "gridHint": "Ketuk meja untuk menerima pesanan, menambah ke tagihan, memisah, memindah, atau menerima pembayaran.",
+    "counterOrder": "Pesanan kasir / bawa pulang",
+    "orderCount": "{count, plural, other {# pesanan}}",
+    "freeTable": "Kosong · ketuk untuk pesan",
+    "paidToday": "Lunas hari ini",
+    "noPayments": "Belum ada pembayaran hari ini.",
+    "col": {
+      "receipt": "Struk",
+      "table": "Meja",
+      "time": "Waktu",
+      "method": "Metode",
+      "total": "Total"
+    },
+    "split": "Pisah",
+    "voided": "Dibatalkan",
+    "reprint": "Cetak ulang",
+    "void": "Batalkan struk",
+    "cancelledToday": "Dibatalkan dan dihapus hari ini",
+    "cancelledOrder": "Pesanan {no} dibatalkan",
+    "removedItem": "Dihapus {qty} × {name}",
+    "tables": "Meja",
+    "moveTable": "Pindah meja",
+    "splitBill": "Pisah tagihan",
+    "searchMenu": "Cari menu",
+    "all": "Semua",
+    "soldOut": "Habis",
+    "options": "pilihan",
+    "noItems": "Tidak ada item. Tambahkan menu di tab Menu.",
+    "newItems": "Item baru",
+    "sendToKitchen": "Kirim ke dapur",
+    "tapToAdd": "Ketuk item di kiri untuk menambahkannya ke pesanan meja ini.",
+    "noOpenBill": "Tidak ada pesanan belum dibayar di meja ini.",
+    "unsentWarning": "Item baru belum dikirim. Ketuk Meja lagi untuk keluar tanpa mengirim.",
+    "sent": "Terkirim ke dapur · {no}",
+    "paidMsg": "Lunas · struk {no}",
+    "moved": "{from} dipindah ke {to}",
+    "bill": "Tagihan",
+    "printBill": "Cetak tagihan",
+    "cancelOrder": "Batalkan pesanan",
+    "removeItem": "Hapus item",
+    "removeNamed": "Hapus {name}",
+    "subtotal": "Subtotal",
+    "service": "Biaya layanan {pct}%",
+    "sst": "{tax} {pct}%",
+    "rounding": "Pembulatan",
+    "total": "Total",
+    "notServed": "{count, plural, other {# pesanan belum disajikan}}",
+    "paymentMethod": "Metode pembayaran",
+    "noMethods": "Aktifkan metode pembayaran di Pengaturan.",
+    "cashReceived": "Uang diterima",
+    "change": "Kembalian",
+    "short": "Kurang {amount}",
+    "paidPrint": "Lunas · cetak struk",
+    "paidNoPrint": "Lunas tanpa cetak",
+    "confirmTitle": "Konfirmasi pembayaran",
+    "confirmBody": "{table} · {amount} dengan {method}",
+    "confirmChange": "Beri kembalian: {amount}",
+    "confirmPaid": "Konfirmasi lunas",
+    "back": "Kembali",
+    "reason": "Alasan",
+    "noteOptional": "Catatan (opsional)",
+    "notePh": "mis. pelanggan bilang terlalu asin",
+    "confirmCancel": "Konfirmasi batal",
+    "removeTitle": "Hapus {name}?",
+    "cancelTitle": "Batalkan pesanan {no}?",
+    "voidTitle": "Batalkan struk {no}?",
+    "cancelSub": "{count, plural, other {# item}} · {amount} · {table}",
+    "voidSub": "Tagihan dibuka lagi sebagai belum dibayar sehingga Anda bisa mengubah item atau menerima pembayaran lagi.",
+    "howMany": "Berapa yang dihapus (dari {max})",
+    "removedMsg": "Item dihapus",
+    "cancelledMsg": "Pesanan {no} dibatalkan",
+    "voidedMsg": "Struk dibatalkan. Tagihan dibuka lagi.",
+    "reasons": {
+      "changedMind": "Pelanggan berubah pikiran",
+      "outOfStock": "Stok habis",
+      "wrongOrder": "Salah pesan",
+      "duplicate": "Pesanan ganda",
+      "wrongMethod": "Salah metode pembayaran",
+      "other": "Lainnya"
+    },
+    "methods": {
+      "cash": "Tunai",
+      "card": "Kartu",
+      "tng": "Touch 'n Go",
+      "grab": "GrabPay",
+      "duitnow": "DuitNow QR"
+    },
+    "splitTitle": "Pisah tagihan · {table}",
+    "splitHint": "Pilih yang dibayar pelanggan ini. Sisanya tetap di tagihan meja.",
+    "selectAll": "Pilih semua",
+    "clear": "Hapus pilihan",
+    "less": "Kurangi",
+    "more": "Tambah",
+    "customerPays": "Pelanggan ini membayar",
+    "payAmount": "Bayar {amount}",
+    "confirmSplitTitle": "Konfirmasi bayar terpisah",
+    "confirmSplitBody": "Bayar {amount} untuk item terpilih dengan {method}?",
+    "moveTitle": "Pindahkan {table} ke…",
+    "moveHint": "Semua pesanan belum dibayar pindah ke meja yang dipilih. Jika meja itu sudah punya tagihan, kedua tagihan digabung.",
+    "free": "Kosong",
+    "move": "Pindah",
+    "moveConfirm": "Pindahkan {from} ke {to}?",
+    "mergeNote": "Meja itu sudah punya tagihan. Tagihan akan digabung.",
+    "takeaway": "Bawa pulang",
+    "customerName": "Nama atau nomor pelanggan",
+    "openMenu": "Buka menu",
+    "counterHint": "Membuka menu agar Anda bisa memasukkan pesanan. Pesanan masuk ke dapur seperti pesanan QR.",
+    "print": "Cetak",
+    "done": "Selesai",
+    "printNote": "Membuka dialog cetak. Untuk mencetak langsung ke printer struk, atur di Pengaturan → Printer.",
+    "receipt": {
+      "receipt": "Struk",
+      "receiptSplit": "Struk (Pisah)",
+      "prebill": "Tagihan (belum dibayar)",
+      "voided": "DIBATALKAN",
+      "receiptNo": "No. struk",
+      "table": "Meja",
+      "date": "Tanggal",
+      "orders": "Pesanan",
+      "subtotal": "Subtotal",
+      "service": "Biaya layanan {pct}",
+      "sst": "{tax} {pct}",
+      "rounding": "Pembulatan",
+      "total": "TOTAL ({symbol})",
+      "paidBy": "Dibayar dengan",
+      "cashReceived": "Uang diterima",
+      "change": "Kembalian",
+      "thanks": "Terima kasih!",
+      "poweredBy": "Powered by AOMI",
+      "sstNo": "No. {tax} {no}",
+      "tel": "Telp: {phone}",
+      "offline": "OFFLINE",
+      "offlineNote": "Nomor sementara. Nomor struk diberikan saat kembali online.",
+      "billSubtotal": "Subtotal tagihan",
+      "shareOf": "Bagian {no} dari {count}",
+      "voucher": "Voucher: {name}",
+      "pointsEarned": "Poin didapat"
+    },
+    "errors": {
+      "notAllowed": "Anda tidak punya izin melakukan ini.",
+      "invalid": "Ada yang tidak valid. Silakan periksa dan coba lagi.",
+      "failed": "Gagal menyimpan. Periksa koneksi Anda dan coba lagi.",
+      "soldOut": "Ada item yang baru saja habis. Hapus lalu kirim lagi.",
+      "changed": "Menu berubah. Silakan tambahkan item lagi.",
+      "state": "Ini sudah dilakukan di perangkat lain. Layar sudah dimuat ulang.",
+      "paid": "Sebagian pesanan ini sudah dibayar. Hapus item satu per satu saja.",
+      "reason": "Silakan pilih alasan.",
+      "short": "Uang diterima kurang dari total.",
+      "cashInvalid": "Masukkan uang diterima seperti 50 atau 50.00.",
+      "method": "Metode pembayaran itu dinonaktifkan.",
+      "empty": "Tidak ada yang perlu dibayar di meja ini.",
+      "line": "Tagihan berubah di perangkat lain. Silakan periksa dan coba lagi.",
+      "qty": "Silakan periksa jumlahnya.",
+      "pinWrong": "PIN salah. Silakan coba lagi.",
+      "pinRequired": "Perlu PIN manajer untuk ini.",
+      "pinLocked": "Terlalu banyak PIN salah. Coba lagi 10 menit lagi.",
+      "noManagerPin": "PIN manajer belum diatur. Pemilik mengatur PIN di Backend Portal → Staf.",
+      "shiftOpen": "Sudah ada shift yang dibuka di outlet ini.",
+      "shiftClosed": "Shift ini sudah ditutup.",
+      "amount": "Masukkan jumlah yang valid.",
+      "shares": "Pisah antara 2 dan 20 orang.",
+      "voucherUnknown": "Kode voucher tidak ditemukan.",
+      "voucherUsed": "Voucher ini sudah dipakai.",
+      "voucherExpired": "Voucher ini sudah kedaluwarsa.",
+      "voucherOther": "Voucher ini milik anggota lain.",
+      "memberUnknown": "Tidak ada anggota dengan nomor ini. Mereka bisa daftar dari menu QR.",
+      "minSpend": "Tagihan belum mencapai minimum belanja voucher.",
+      "pickupSoldOut": "Ada item di pesanan ini yang habis. Tolak dengan alasan \"item habis\", atau nyalakan lagi itemnya.",
+      "pickupDecided": "Seseorang sudah memproses pesanan ambil sendiri ini."
+    },
+    "printedUsb": "Terkirim ke printer struk.",
+    "printerUnreachable": "Printer USB tidak merespons. Periksa kabel dan daya. Dialog cetak dibuka sebagai gantinya.",
+    "printNoteUsb": "Dicetak di {name}.",
+    "kitchenTicket": "DAPUR",
+    "savedOffline": "Offline: pesanan disimpan di tablet ini. Pesanan masuk ke layar dapur saat internet kembali. Beri tahu dapur sekarang.",
+    "savedOfflinePrinted": "Offline: tiket dapur tercetak. Pesanan masuk ke layar dapur saat internet kembali.",
+    "offlineBanner": "Offline. Pesanan dan pembayaran disimpan di tablet ini dan dikirim saat internet kembali.",
+    "pendingSync": "{count, plural, other {# tindakan menunggu sinkron.}}",
+    "syncNow": "Sinkronkan",
+    "failedOrder": "Pesanan untuk {table} tidak terkirim:",
+    "failedPay": "Pembayaran untuk {table} tidak tersimpan:",
+    "dismiss": "Tutup",
+    "waitingSync": "Menunggu sinkron",
+    "needsInternet": "Perlu internet",
+    "notSynced": "belum terkirim",
+    "paidOffline": "Dibayar offline. Nomor struk diberikan saat internet kembali.",
+    "managerPin": "PIN manajer",
+    "managerPinHint": "Manajer atau pemilik mengetik PIN untuk menyetujui ini.",
+    "shiftOpened": "Shift dibuka.",
+    "shiftSince": "Shift · sejak {time}",
+    "openShift": "Buka shift",
+    "noShift": "Belum ada shift. Buka shift untuk memulai hari dengan kas awal.",
+    "calls": {
+      "waiter": "Memanggil pelayan",
+      "bill": "Minta tagihan",
+      "done": "Selesai"
+    },
+    "splitByItem": "Per item",
+    "splitEqually": "Rata",
+    "equalHint": "Semua membayar bagian yang sama dari seluruh tagihan, masing-masing dengan metode pembayaran dan struk sendiri.",
+    "billTotal": "Total tagihan",
+    "howManyPeople": "Berapa orang?",
+    "personN": "Orang {n}",
+    "paymentMethodFor": "Metode pembayaran orang {n}",
+    "payShares": "Bayar {count} bagian",
+    "equalRoundingNote": "Bagian tunai dibulatkan ke {unit} terdekat.",
+    "confirmEqualTitle": "Konfirmasi pisah untuk {count} orang",
+    "confirmEqualBody": "Terima pembayaran tiap orang, lalu ketuk Lunas.",
+    "paidPrintAll": "Lunas · cetak struk",
+    "paidEqualMsg": "Lunas dalam {count} bagian (struk {first} sampai {last}).",
+    "printAll": "Cetak semua",
+    "receiptsLabel": "Struk",
+    "voidShares": "Tagihan ini dipisah rata, jadi semua {count} bagian akan dibatalkan dan item kembali ke meja.",
+    "cashGiven": "Uang diberikan",
+    "sendFirst": "Kirim item baru ke dapur dulu (atau hapus), lalu terima pembayaran.",
+    "paymentTitle": "Pembayaran · {table}",
+    "orderedItems": "Item dipesan",
+    "printerProblem": {
+      "noPrinter": "Tablet ini tidak menemukan printer USB. Pastikan kabel tercolok dan printer menyala, lalu ketuk Hubungkan printer di atas layar kasir.",
+      "busy": "Printer sedang dipakai tab atau aplikasi AOMI lain. Tutup tab AOMI lain di tablet ini (biarkan satu saja) lalu coba lagi.",
+      "noAnswer": "Printer USB tidak merespons. Pastikan printer menyala, ada kertas, dan tutupnya tertutup, lalu coba lagi."
+    },
+    "dialogInstead": "Dialog cetak dibuka sebagai gantinya.",
+    "newItemsCount": "{count, plural, other {# item baru}}",
+    "member": {
+      "title": "Anggota",
+      "placeholder": "Nomor ponsel atau kode voucher",
+      "find": "Cari",
+      "scan": "Pindai QR",
+      "remove": "Hapus",
+      "points": "{n} poin",
+      "stamps": "{n}/{total} stempel",
+      "vouchers": "Voucher anggota",
+      "noVouchers": "Tidak ada voucher yang bisa dipakai.",
+      "off": "Diskon {amount}",
+      "minSpendNotMet": "Min. belanja {amount}",
+      "willEarn": "{name} mendapat {n} poin",
+      "phoneHint": "Atau pindai dengan ponsel kafe: datanya muncul di sini sendiri."
+    },
+    "pickup": {
+      "screenshotIn": "Bukti bayar ✓ · cek",
+      "waitingPay": "menunggu pembayaran",
+      "check": "Cek pembayaran",
+      "view": "Lihat",
+      "title": "Ambil sendiri {no}",
+      "shouldPay": "Pelanggan harus membayar",
+      "screenshot": "Bukti pembayaran",
+      "checkHint": "Cek jumlah ({amount}), tanggal dan waktu, serta bahwa dibayar ke rekening Anda. Ketuk gambar untuk memperbesar.",
+      "noScreenshot": "Belum ada bukti. Pelanggan masih harus membayar dan mengunggahnya.",
+      "paidWith": "Dibayar dengan",
+      "noMethod": "Aktifkan metode e-wallet atau kartu di Pengaturan → Pembayaran.",
+      "acceptHint": "Terima mengirim pesanan ke dapur dan mencatatnya sebagai lunas (dengan poin anggota).",
+      "accept": "Pembayaran OK · kirim ke dapur",
+      "working": "Memproses…",
+      "reject": "Tolak",
+      "whyReject": "Kenapa? Pelanggan melihat ini di ponselnya.",
+      "otherReason": "Lainnya…",
+      "otherPh": "Ketik alasannya",
+      "rejectHint": "Jika mereka sudah bayar, kembalikan dana dari aplikasi e-wallet Anda.",
+      "rejectConfirm": "Tolak pesanan",
+      "back": "Kembali",
+      "accepted": "Pesanan ambil sendiri diterima dan dikirim ke dapur. Struk ada di Lunas hari ini.",
+      "rejected": "Pesanan ambil sendiri ditolak. Pelanggan sudah diberi tahu."
+    },
+    "feedback": {
+      "counter": "Kasir",
+      "seen": "Dilihat"
+    },
+    "notNow": "Nanti",
+    "tableQr": "QR meja",
+    "closeCounter": "Tutup kasir",
+    "counterBtn": "Kasir",
+    "lockTitle": "Mulai shift Anda",
+    "lockHint": "Hitung uang di laci dan ketik PIN untuk mulai memakai kasir. Pesanan QR dan kios tetap masuk ke dapur.",
+    "lockLast": "Shift terakhir: {name} meninggalkan {amount} ({time}).",
+    "lockButton": "👋 Mulai shift",
+    "board": {
+      "kitchenCounts": "{new} baru · {cooking} dimasak · {ready} siap",
+      "kitchenIdle": "Semua disajikan",
+      "filterLabel": "Tampilkan meja",
+      "filter": {
+        "all": "Semua",
+        "busy": "Terisi",
+        "free": "Kosong",
+        "needs": "Perlu Anda"
+      },
+      "tables": "Meja",
+      "counter": "Kasir & bawa pulang",
+      "tag": {
+        "waiter": "Pelayan",
+        "bill": "Minta tagihan",
+        "ready": "Siap disajikan",
+        "new": "{count} baru"
+      },
+      "orders": "{count, plural, other {# pesanan}}",
+      "seated": "duduk {time}",
+      "since": "{time}",
+      "waiting": "menunggu {time}",
+      "free": "Kosong",
+      "freeCalling": "Memanggil Anda",
+      "empty": {
+        "all": "Belum ada meja. Tambahkan di Meja & QR.",
+        "busy": "Tidak ada meja terisi saat ini.",
+        "free": "Semua meja terisi.",
+        "needs": "Tidak ada yang perlu Anda tangani. 👍"
+      },
+      "legend": {
+        "eating": "Sedang makan",
+        "ready": "Makanan siap",
+        "bill": "Minta tagihan",
+        "calling": "Memanggil staf",
+        "bar": "Bar = tiap pesanan: merah baru · kuning dimasak · hijau siap"
+      },
+      "paidSummary": "{count, plural, other {# struk}}",
+      "showList": "Tampilkan daftar",
+      "hideList": "Sembunyikan daftar",
+      "dur": {
+        "min": "{min} mnt",
+        "hours": "{h} j {m} mnt"
+      }
+    }
+  },
+  "reports": {
+    "title": "Laporan",
+    "noAccess": "Laporan untuk pemilik dan manajer.",
+    "period": "Periode",
+    "periods": {
+      "today": "Hari ini",
+      "d7": "7 hari",
+      "d30": "30 hari"
+    },
+    "historyNote": "Paket gratis menyimpan riwayat penjualan 31 hari.",
+    "kpi": {
+      "sales": "Penjualan",
+      "receipts": "Struk",
+      "orders": "Pesanan",
+      "average": "Rata-rata tagihan",
+      "openNow": "Tagihan terbuka sekarang ({count})"
+    },
+    "bestSellers": "Terlaris",
+    "methods": "Metode pembayaran",
+    "busyHours": "Jam sibuk",
+    "busyHoursSub": "Penjualan per jam saat tagihan dibayar",
+    "daily": "Penjualan per hari",
+    "dailySub": "Penjualan per hari dalam periode ini",
+    "empty": "Belum ada penjualan dalam periode ini.",
+    "showTable": "Tampilkan sebagai tabel",
+    "item": "Item",
+    "qtyAmount": "Terjual · jumlah",
+    "method": "Metode",
+    "amountCount": "Jumlah · struk",
+    "hour": "Jam",
+    "day": "Hari",
+    "sales": "Penjualan",
+    "receiptsN": "{count, plural, other {# struk}}",
+    "export": "Ekspor",
+    "exportHint": "{count, plural, =0 {Tidak ada struk dalam periode ini.} other {# struk dalam periode ini.}}",
+    "exportExcel": "Penjualan untuk Excel (.csv)",
+    "exportPdf": "Cetak atau simpan sebagai PDF",
+    "exportSql": "SQL Accounting (draf)",
+    "exportBukku": "Bukku (draf)",
+    "draftNote": "File SQL Accounting dan Bukku masih draf. Kolomnya akan disesuaikan dengan template impor resmi tiap sistem sebelum peluncuran. Periksa dengan akuntan Anda sebelum mengimpor.",
+    "csv": {
+      "date": "Tanggal",
+      "time": "Waktu",
+      "receipt": "Struk",
+      "table": "Meja",
+      "orders": "Pesanan",
+      "items": "Item",
+      "subtotal": "Subtotal",
+      "service": "Biaya layanan",
+      "sst": "{tax}",
+      "rounding": "Pembulatan",
+      "total": "Total",
+      "method": "Metode pembayaran",
+      "status": "Status",
+      "voided": "Dibatalkan",
+      "split": "Pisah",
+      "discount": "Diskon"
+    },
+    "feedback": {
+      "title": "Masukan pelanggan",
+      "none": "Belum ada penilaian dalam periode ini. Aktifkan masukan di Pengaturan → Masukan.",
+      "count": "{n, plural, other {# penilaian}}",
+      "google": "{n} membuka ulasan Google",
+      "counterLink": "Tautan kasir",
+      "contact": "Kontak: {contact}"
+    }
+  },
+  "shift": {
+    "title": "Shift saat ini",
+    "since": "Dibuka {time}",
+    "shouldBeInDrawer": "Seharusnya di laci",
+    "cashIn": "Kas masuk",
+    "cashOut": "Kas keluar",
+    "close": "Tutup shift",
+    "cashInTitle": "Uang dimasukkan ke laci",
+    "cashOutTitle": "Uang diambil dari laci",
+    "amount": "Jumlah ({symbol})",
+    "reason": "Alasan",
+    "reasonInPh": "mis. tambahan uang kecil dari bank",
+    "reasonOutPh": "mis. bayar pemasok es",
+    "save": "Simpan",
+    "amountInvalid": "Masukkan jumlah seperti 50 atau 12.50.",
+    "savedIn": "{amount} ditambahkan ke laci.",
+    "savedOut": "{amount} diambil dari laci.",
+    "openTitle": "Buka shift",
+    "openHint": "Hitung uang di laci sebelum mulai (modal awal). Hitung uang kertas dan koin, atau ketik totalnya.",
+    "openButton": "Buka shift dengan {amount}",
+    "closeTitle": "Tutup shift",
+    "closeHint": "Hitung semua uang di laci sekarang. AOMI membandingkannya dengan yang seharusnya ada.",
+    "closeNote": "Catatan (opsional)",
+    "closeNotePh": "mis. salah memberi kembalian koin 2",
+    "closeButton": "Tutup shift",
+    "countByNotes": "Hitung uang kertas & koin",
+    "enterTotal": "Ketik total",
+    "piecesOf": "Jumlah {value}",
+    "countedTotal": "Terhitung",
+    "totalCash": "Total tunai ({symbol})",
+    "reportTitle": "Laporan shift",
+    "resultExact": "Uang tunai pas ✓",
+    "resultOver": "Lebih {amount}",
+    "resultShort": "Kurang {amount}",
+    "reportNote": "Laporan shift sebelumnya ada di Laporan → Shift sebelumnya.",
+    "pastShifts": "Shift sebelumnya",
+    "noPastShifts": "Tidak ada shift yang ditutup dalam periode ini.",
+    "viewReport": "Laporan",
+    "col": {
+      "closed": "Ditutup",
+      "expected": "Seharusnya",
+      "counted": "Terhitung",
+      "difference": "Selisih"
+    },
+    "report": {
+      "title": "LAPORAN SHIFT",
+      "opened": "Dibuka",
+      "closed": "Ditutup",
+      "openingCash": "Kas awal",
+      "cashSales": "Penjualan tunai",
+      "cashIn": "Kas masuk",
+      "cashOut": "Kas keluar",
+      "expected": "Tunai seharusnya",
+      "counted": "Tunai terhitung",
+      "over": "Lebih",
+      "short": "Kurang",
+      "exact": "Pas",
+      "salesByMethod": "Penjualan per metode pembayaran",
+      "receipts": "Struk",
+      "voids": "Struk dibatalkan",
+      "note": "Catatan"
+    }
+  },
+  "daily": {
+    "closeTitle": "Tutup kasir",
+    "closeLead": "Akhir hari untuk {date}. Kami akan memeriksa tagihan, menghitung uang, dan menampilkan laporan hari ini.",
+    "unpaid": "{count, plural, other {# meja masih punya tagihan belum dibayar}}",
+    "unpaidHint": "Tagihan tetap terbuka untuk besok. Tutup saja, atau kembali dan terima pembayaran dulu.",
+    "allPaid": "Semua tagihan sudah dibayar.",
+    "stepCount": "Hitung laci kas",
+    "stepReport": "Lihat laporan harian hari ini",
+    "stepPrint": "Cetak atau tidak (bisa dicetak nanti di Laporan)",
+    "nextCount": "Berikutnya: hitung uang",
+    "closeAnyway": "Tutup saja",
+    "closeNow": "Tutup kasir",
+    "countTitle": "Hitung laci kas",
+    "countHint": "Hitung uang kertas dan koin di laci (atau ketik totalnya).",
+    "note": "Catatan (opsional)",
+    "notePh": "mis. koin 2 diberikan sebagai kembalian untuk 50",
+    "title": "Laporan harian · {date}",
+    "closed": "Kasir ditutup. Ini laporan hari ini.",
+    "askPrint": "Cetak laporan harian?",
+    "print": "Cetak",
+    "noPrint": "Tidak, terima kasih",
+    "done": "Selesai",
+    "laterInReports": "Anda bisa mencetaknya nanti di Laporan → Laporan harian.",
+    "printed": "Terkirim ke printer.",
+    "close": "Tutup",
+    "cashExact": "Laci kas: pas ✓",
+    "cashOver": "Laci kas: lebih {amount}",
+    "cashShort": "Laci kas: kurang {amount}",
+    "reportsTitle": "Laporan harian (akhir hari)",
+    "reportsHint": "Lihat atau cetak laporan hari mana pun: penjualan, metode pembayaran, pajak, pembatalan, terlaris, dan hitungan kas.",
+    "pickDay": "Hari",
+    "today": "Hari ini",
+    "viewPrint": "Lihat & cetak",
+    "p": {
+      "title": "LAPORAN HARIAN",
+      "date": "Tanggal",
+      "printedAt": "Dicetak",
+      "sales": "Total penjualan",
+      "receipts": "Struk",
+      "orders": "Pesanan",
+      "average": "Rata-rata tagihan",
+      "subtotal": "Subtotal",
+      "discount": "Diskon",
+      "service": "Biaya layanan",
+      "sst": "{tax}",
+      "rounding": "Pembulatan",
+      "byMethod": "Per metode pembayaran",
+      "bestSellers": "Terlaris",
+      "voids": "Struk dibatalkan",
+      "receiptRange": "Struk",
+      "cash": "LACI KAS",
+      "openingCash": "Kas awal",
+      "cashSales": "Penjualan tunai",
+      "cashIn": "Kas masuk",
+      "cashOut": "Kas keluar",
+      "expected": "Seharusnya",
+      "counted": "Terhitung",
+      "over": "Lebih",
+      "short": "Kurang",
+      "exact": "Pas",
+      "noSales": "Tidak ada penjualan hari ini",
+      "shifts": "Shift"
+    }
+  },
+  "counter": {
+    "title": "Kasir",
+    "pin": "PIN Anda",
+    "pinHint": "PIN staf Anda sendiri — mencatat siapa yang melakukannya.",
+    "pinWrong": "PIN salah. Coba lagi.",
+    "pinLocked": "Terlalu banyak PIN salah. Tunggu 10 menit.",
+    "remarkNeeded": "Silakan tulis keterangan.",
+    "cashIn": "Kas masuk",
+    "cashOut": "Kas keluar",
+    "save": "Simpan",
+    "savedIn": "Kas masuk {amount} tersimpan.",
+    "savedOut": "Kas keluar {amount} tersimpan.",
+    "amount": "Jumlah ({symbol})",
+    "remark": "Keterangan (wajib)",
+    "remarkInPh": "mis. Uang kecil dari bank",
+    "remarkOutPh": "mis. Bayar pemasok es",
+    "quick": {
+      "float": "Modal / kembalian",
+      "change": "Uang kecil dari bank",
+      "topUp": "Tambahan dari pemilik",
+      "supplier": "Bayar pemasok",
+      "bank": "Setor ke bank",
+      "petty": "Kas kecil",
+      "refund": "Pengembalian ke pelanggan"
+    },
+    "shiftIn": "Mulai shift",
+    "shiftOut": "Akhiri shift",
+    "shiftedIn": "Shift dimulai. Kasir milik Anda.",
+    "startShift": "👋 Mulai shift saya",
+    "endShift": "🔄 Akhiri shift saya",
+    "shiftInHint": "Hitung uang di laci, lalu ketik PIN Anda.",
+    "shiftOutHint": "Hitung uang di laci sebelum serah terima.",
+    "handover": "{name} meninggalkan {amount} di laci pada {time}.",
+    "handoverNoCount": "Shift terakhir berakhir pada {time} tanpa hitungan.",
+    "handoverOver": "Hitungan Anda {amount} lebih banyak dari yang ditinggalkan shift sebelumnya.",
+    "handoverShort": "Hitungan Anda {amount} lebih sedikit dari yang ditinggalkan shift sebelumnya. Cek dengan staf sebelumnya.",
+    "note": "Catatan (opsional)",
+    "onShift": "👤 {name} shift sejak {time} · seharusnya {amount} di laci",
+    "noOne": "Tidak ada yang sedang shift. Mulai shift untuk memakai kasir.",
+    "closeCounter": "Tutup kasir",
+    "hint": {
+      "in": "Masukkan uang ke laci",
+      "out": "Ambil uang dari laci",
+      "shiftOut": "Hitung laci dan serah terima",
+      "shiftIn": "Hitung laci dan mulai",
+      "close": "Akhir hari + laporan harian"
+    }
+  },
+  "members": {
+    "title": "Anggota",
+    "featureOff": "Anggota & poin dinonaktifkan, jadi pelanggan belum bisa mendaftar.",
+    "turnOn": "Aktifkan di Pengaturan → Fitur",
+    "count": "{count, plural, other {# anggota}}",
+    "loyaltySettings": "Poin, stempel & voucher",
+    "search": "Cari dengan nama atau ponsel",
+    "find": "Cari",
+    "noMatch": "Tidak ada anggota yang cocok.",
+    "empty": "Belum ada anggota. Pasang QR pendaftaran di kasir dan meja.",
+    "col": {
+      "name": "Nama",
+      "phone": "Ponsel",
+      "points": "Poin",
+      "stamps": "Stempel",
+      "visits": "Kunjungan",
+      "lastVisit": "Kunjungan terakhir"
+    },
+    "joinTitle": "QR pendaftaran",
+    "joinHint": "Cetak untuk kasir Anda, atau bagikan tautannya. Pelanggan juga bisa mendaftar dari menu QR meja.",
+    "copyLink": "Salin tautan",
+    "copied": "Tersalin!",
+    "openLink": "Buka",
+    "pointsN": "{n} poin",
+    "stampsN": "{n}/{total} stempel",
+    "visitsN": "{n, plural, other {# kunjungan}}",
+    "joined": "Bergabung {date}",
+    "marketingYes": "Boleh dikirimi promo",
+    "marketingNo": "Tanpa promo",
+    "adjustTitle": "Tambah atau kurangi poin",
+    "adjustPoints": "Poin (+ atau −)",
+    "reason": "Alasan",
+    "reasonPh": "Alasan, mis. maaf sudah menunggu",
+    "save": "Simpan",
+    "pointsSaved": "Poin diperbarui.",
+    "giveTitle": "Beri voucher",
+    "give": "Beri",
+    "voucherGiven": "Voucher diberikan. Sekarang ada di halaman anggota.",
+    "resetTitle": "Lupa PIN",
+    "resetHint": "Biarkan pelanggan mengetik PIN barunya di sini.",
+    "newPin": "PIN baru",
+    "setPin": "Atur PIN baru",
+    "pinReset": "PIN baru tersimpan.",
+    "vouchersTitle": "Voucher",
+    "noVouchers": "Tidak ada voucher.",
+    "used": "Terpakai",
+    "expired": "Kedaluwarsa",
+    "until": "hingga {date}",
+    "historyTitle": "Riwayat",
+    "noHistory": "Belum ada riwayat.",
+    "reason_earn": "Kunjungan",
+    "reason_redeem": "Tukar poin",
+    "reason_void": "Struk dibatalkan",
+    "reason_adjust": "Diubah staf",
+    "reason_stamp_reward": "Kartu stempel penuh",
+    "errors": {
+      "notAllowed": "Hanya pemilik dan manajer yang bisa melakukan ini.",
+      "invalid": "Silakan periksa angkanya.",
+      "points": "Poin tidak cukup untuk dikurangi.",
+      "reason": "Silakan beri alasan.",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket."
+    },
+    "views": "Tampilan anggota",
+    "allMembers": "Semua anggota",
+    "birthdays": {
+      "title": "Ulang tahun",
+      "editMessage": "Ubah pesan",
+      "message": "Pesan ulang tahun",
+      "placeholders": "Gunakan {name}, {cafe}, {voucher} dan {link}: akan diisi untuk setiap anggota.",
+      "preview": "Pratinjau",
+      "save": "Simpan pesan",
+      "useStandard": "Pakai pesan standar",
+      "saved": "Pesan tersimpan.",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "voucherNote": "Mengetuk WhatsApp juga memberi anggota voucher ulang tahun \"{voucher}\" (setahun sekali).",
+      "noVoucher": "Belum ada voucher ulang tahun. Tambahkan di Pengaturan → Loyalitas (jenis: Ulang tahun) agar ada hadiah untuk diberikan.",
+      "nextHint": "Ulang tahun bulan depan, untuk persiapan. Tombol WhatsApp muncul di bulan ulang tahunnya.",
+      "none": "Tidak ada anggota berulang tahun bulan ini.",
+      "today": "hari ini",
+      "greeted": "sudah diucapkan",
+      "voucherGiven": "voucher diberikan",
+      "whatsapp": "WhatsApp",
+      "sendAgain": "Kirim lagi",
+      "noConsent": "Tanpa izin",
+      "noConsentHint": "Anggota ini tidak setuju menerima pesan saat mendaftar.",
+      "standard": "Selamat ulang tahun, {name}! 🎂 {cafe} punya hadiah ulang tahun untuk Anda: {voucher}. Tunjukkan QR anggota Anda di kasir bulan ini: {link}",
+      "standardNoVoucher": "Selamat ulang tahun, {name}! 🎂 Semoga tahun ini luar biasa, dari kami semua di {cafe}. Mampirlah dan rayakan bersama kami! {link}"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "Tanyakan cara melakukan apa pun di AOMI",
+    "close": "Tutup",
+    "clear": "Obrolan baru",
+    "hello": "Halo! Saya AOMI AI 👋 Tanyakan cara melakukan apa pun di AOMI — saya tunjukkan tempatnya, atau saya atur untuk Anda.",
+    "placeholder": "Ketik pertanyaan…",
+    "send": "Kirim",
+    "thinking": "Berpikir…",
+    "doIt": "Ya, lakukan",
+    "notNow": "Nanti",
+    "done": "Selesai! Tersimpan.",
+    "skipped": "Oke, tidak ada yang diubah.",
+    "askTeam": "Tanya tim AOMI",
+    "teamSent": "Terkirim ke tim AOMI. Kami akan menghubungi Anda.",
+    "openPortal": "Buka Backend Portal",
+    "disclaimer": "AOMI AI bisa salah. Periksa sebelum menyimpan.",
+    "left": "Sisa {n} pertanyaan hari ini",
+    "refused": "Maaf, saya tidak bisa membantu itu. Anda bisa bertanya ke tim AOMI.",
+    "suggest": {
+      "shift": "Bagaimana cara mulai dan akhiri shift?",
+      "split": "Bagaimana cara memisah tagihan?",
+      "void": "Bagaimana cara membatalkan struk?",
+      "soldOut": "Tandai item sebagai habis",
+      "options": "Bagaimana menambah ukuran dan topping?",
+      "bulk": "Unggah menu dari Excel",
+      "qr": "Bagaimana pelanggan memesan lewat QR?",
+      "printQr": "Cetak QR meja untuk 3 jam",
+      "kitchen": "Bagaimana menyiapkan layar dapur?",
+      "kiosk": "Bagaimana kios pesan sendiri bekerja?",
+      "daily": "Di mana laporan harian?",
+      "export": "Ekspor penjualan ke Excel",
+      "printer": "Bantu saya menghubungkan printer",
+      "dark": "Ganti ke mode gelap",
+      "next": "Apa yang harus saya atur berikutnya?",
+      "staff": "Bagaimana menambah staf?",
+      "sst": "Bagaimana mengatur pajak dan biaya layanan?"
+    },
+    "places": {
+      "portalMenu": "Menu (Backend Portal)",
+      "portalReports": "Laporan (Backend Portal)"
+    },
+    "errors": {
+      "off": "AOMI AI belum diaktifkan.",
+      "limit": "Pertanyaan AOMI AI hari ini sudah habis. Coba besok, atau gunakan Pusat Bantuan.",
+      "invalid": "Silakan ketik pertanyaan yang lebih pendek.",
+      "failed": "AOMI AI tidak bisa menjawab saat ini. Silakan coba lagi."
+    },
+    "run": {
+      "portal": "Pengaturan ini ada di Backend Portal. Buka dengan ID + PIN Anda dulu, lalu ketuk Ya lagi.",
+      "notAllowed": "Login Anda tidak bisa mengubah pengaturan ini.",
+      "notFound": "Saya tidak menemukannya di daftar Anda. Periksa namanya dan tanya lagi.",
+      "many": "Lebih dari satu item cocok. Sebutkan nama item lengkapnya.",
+      "exists": "Metode pembayaran itu sudah ada di daftar Anda.",
+      "invalid": "Nilai itu sepertinya tidak benar. Silakan periksa dan tanya lagi.",
+      "failed": "Gagal menyimpan. Silakan coba lagi."
+    }
+  },
+  "popups": {
+    "title": "Pop-up",
+    "intro": "Pop-up muncul saat pelanggan membuka menu QR, halaman ambil sendiri, atau kios Anda: gambar, pesan singkat, dan satu tombol.",
+    "unlimited": "Paket Anda: pop-up tanpa batas.",
+    "limit": "{on} dari {n} pop-up aktif (paket gratis).",
+    "limitReached": "Anda sudah punya {n} pop-up aktif. Simpan yang ini dalam keadaan nonaktif, atau matikan yang lain dulu.",
+    "emptyTitle": "Belum ada pop-up",
+    "emptyBody": "Beri tahu pelanggan tentang minuman baru, happy hour, atau libur saat mereka membuka menu.",
+    "new": "Pop-up baru",
+    "chooseTitle": "Mulai dari",
+    "blank": "Kosong",
+    "blankHint": "Tulis sendiri.",
+    "cancel": "Batal",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "deleteSure": "Ya, hapus",
+    "moveUp": "Naikkan",
+    "moveDown": "Turunkan",
+    "switch": "Tampilkan “{name}”",
+    "saved": "Tersimpan.",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "saveOn": "Simpan dan aktifkan",
+    "saveOff": "Simpan, biarkan nonaktif",
+    "status": {
+      "off": "Nonaktif",
+      "ended": "Berakhir",
+      "showing": "Sedang tampil",
+      "waiting": "Aktif · menunggu waktunya"
+    },
+    "places": {
+      "table": "QR meja",
+      "pickup": "Ambil sendiri",
+      "kiosk": "Kios"
+    },
+    "frequency": {
+      "visit": "Setiap kunjungan",
+      "day": "Sekali sehari",
+      "once": "Hanya sekali"
+    },
+    "frequencyHint": {
+      "visit": "Setiap kali menu dibuka.",
+      "day": "Maksimal sekali sehari per ponsel.",
+      "once": "Sekali per ponsel (muncul lagi setelah Anda mengubahnya)."
+    },
+    "kioskNote": "Di kios, pop-up tampil untuk setiap pelanggan baru.",
+    "picture": "Gambar",
+    "pictureHint": "Opsional. Foto persegi atau potret terlihat paling bagus.",
+    "addPicture": "Tambah gambar",
+    "changePicture": "Ganti gambar",
+    "removePicture": "Hapus",
+    "uploading": "Mengunggah…",
+    "words": "Teks",
+    "wordsLang": "Bahasa",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "Biarkan kosong untuk menampilkan teks bahasa Inggris.",
+    "titleLabel": "Judul",
+    "titlePlaceholder": "mis. Baru: Matcha Latte",
+    "bodyLabel": "Pesan",
+    "buttonTitle": "Tombol",
+    "actions": {
+      "close": "Tutup saja",
+      "item": "Pesan item",
+      "category": "Buka kategori",
+      "link": "Buka tautan"
+    },
+    "whichItem": "Item",
+    "itemHint": "Pelanggan mengetuk tombol dan bisa langsung menambahkannya ke pesanan.",
+    "whichCategory": "Kategori",
+    "linkLabel": "Tautan web",
+    "buttonText": "Teks tombol ({lang})",
+    "whereTitle": "Di mana",
+    "howOften": "Seberapa sering",
+    "whenTitle": "Kapan",
+    "startsOn": "Tanggal mulai",
+    "endsOn": "Tanggal selesai",
+    "datesHint": "Kosongkan tanggal agar berjalan sampai Anda menonaktifkannya.",
+    "days": "Hari",
+    "day": {
+      "sun": "Min",
+      "mon": "Sen",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kam",
+      "fri": "Jum",
+      "sat": "Sab"
+    },
+    "allDay": "Sepanjang hari",
+    "from": "Dari",
+    "to": "Sampai",
+    "preview": "Pratinjau",
+    "previewTitle": "Judul Anda",
+    "previewHint": "Beginilah tampilan bagi pelanggan. Tombolnya bertuliskan “{button}”.",
+    "errors": {
+      "notAllowed": "Buka Backend Portal dengan ID dan PIN Anda untuk mengubah pop-up.",
+      "invalid": "Silakan periksa pop-up dan coba lagi.",
+      "plan": "Paket Anda mengizinkan {n} pop-up aktif sekaligus. Matikan satu dulu, atau tingkatkan ke All-in Pro.",
+      "link": "Masukkan tautan web, mis. instagram.com/kafeanda",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "title": "Tulis judul dalam bahasa Inggris.",
+      "upload": "Gambar gagal diunggah. Silakan coba lagi.",
+      "read": "File itu bukan gambar yang bisa kami baca."
+    },
+    "customer": {
+      "close": "Tutup",
+      "button": {
+        "close": "OK",
+        "item": "Pesan sekarang",
+        "category": "Lihat menu",
+        "link": "Buka"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "Item baru",
+        "hint": "Pamerkan minuman atau hidangan baru, dengan tombol Pesan sekarang.",
+        "title": "Baru di menu kami!",
+        "body": "Coba hari ini. Ketuk di bawah untuk menambahkannya ke pesanan Anda."
+      },
+      "happyHour": {
+        "name": "Happy hour",
+        "hint": "Beri tahu pelanggan tentang promo untuk satu kategori.",
+        "title": "Happy hour sedang berlangsung!",
+        "body": "Minuman pilihan sedang promo sekarang."
+      },
+      "closed": {
+        "name": "Tutup / pengumuman",
+        "hint": "Tutup saat libur, dapur tutup lebih awal, atau pemberitahuan habis.",
+        "title": "Pengumuman",
+        "body": "Kami tutup pada hari libur nasional. Sampai jumpa lagi!"
+      },
+      "festive": {
+        "name": "Ucapan hari raya",
+        "hint": "Lebaran, Imlek, Natal, Tahun Baru…",
+        "title": "Selamat berlibur!",
+        "body": "Terima kasih telah bersama kami. Semoga Anda dan keluarga selalu bahagia dan sehat."
+      },
+      "follow": {
+        "name": "Ikuti kami",
+        "hint": "Arahkan pelanggan ke Instagram, TikTok, atau Facebook Anda.",
+        "title": "Ikuti kami",
+        "body": "Lihat minuman baru dan promo kami lebih dulu."
+      }
+    }
+  },
+  "landing": {
+    "meta": {
+      "title": "AOMI Eats · Pemesanan QR dan POS gratis untuk kafe",
+      "description": "Pelanggan memesan dari meja dengan kode QR, dapur langsung melihatnya, dan kasir menutup tagihan. Gratis selamanya hingga {tables} meja, komisi 0%. Tersedia dalam bahasa Indonesia, Inggris, Melayu, Mandarin, Thailand, dan Vietnam."
+    },
+    "nav": {
+      "why": "Kenapa AOMI",
+      "features": "Fitur",
+      "howItWorks": "Cara kerja",
+      "pricing": "Harga",
+      "faq": "FAQ",
+      "ai": "AOMI AI"
+    },
+    "badge": "Buatan Malaysia · komisi 0%",
+    "trust": {
+      "free": "Paket gratis selamanya",
+      "noCard": "Tanpa kartu kredit",
+      "langs": "Indonesia, English, Melayu, 中文, ไทย, Tiếng Việt",
+      "noAds": "Tanpa iklan, selamanya"
+    },
+    "mock": {
+      "table": "Meja 5",
+      "latte": "Es Latte",
+      "nasi": "Nasi Lemak Ayam",
+      "kaya": "Roti Kaya",
+      "total": "Total",
+      "order": "Pesan",
+      "kitchen": "Dapur",
+      "new": "Pesanan baru"
+    },
+    "ads": {
+      "title": "Tanpa iklan. Selamanya.",
+      "body": "Menu QR Anda hanya menampilkan makanan, brand, dan promo Anda sendiri. AOMI tidak pernah menampilkan iklan kepada Anda atau pelanggan Anda, dan tidak pernah menjual data mereka."
+    },
+    "why": {
+      "title": "Kenapa kafe memilih AOMI",
+      "lead": "Dibuat bersama kafe sungguhan di Malaysia. Empat alasan pemilik beralih.",
+      "qr": {
+        "title": "Pesan lewat QR, tanpa aplikasi",
+        "body": "Pelanggan memindai QR meja dan memesan dari ponsel sendiri. Pelayan tidak perlu bolak-balik, lebih sedikit salah pesan, nilai belanja lebih besar."
+      },
+      "commission": {
+        "title": "Komisi 0%",
+        "body": "Setiap rupiah yang dibayar pelanggan adalah milik Anda. Anda hanya membayar biaya payment gateway Anda sendiri, tidak ada potongan untuk kami."
+      },
+      "free": {
+        "title": "Gratis selamanya",
+        "body": "POS, menu, layar dapur, dan {tables} meja QR tanpa biaya. Tambahkan fitur berbayar hanya saat Anda berkembang."
+      },
+      "fast": {
+        "title": "Siap dalam 10 menit",
+        "body": "Gunakan ponsel atau tablet yang sudah Anda punya. Muat menu contoh, cetak kode QR, dan terima pesanan pertama hari ini."
+      }
+    },
+    "flow": {
+      "title": "Cara kerja pemesanan QR di meja",
+      "lead": "Dari ponsel pelanggan ke dapur ke tagihan, secara real time.",
+      "s1": {
+        "title": "Pelanggan memindai dan memesan",
+        "body": "Mereka memindai QR di meja, memilih item dan pilihan, lalu mengirim pesanan."
+      },
+      "s2": {
+        "title": "Dapur langsung menerimanya",
+        "body": "Tablet dapur berbunyi dengan tiket baru. Minuman bisa dikirim ke bar."
+      },
+      "s3": {
+        "title": "Kasir menutup tagihan",
+        "body": "Setiap pesanan masuk ke tagihan meja. Terima pembayaran dan cetak struk."
+      }
+    },
+    "ai": {
+      "badge": "Baru",
+      "title": "Kenalan dengan AOMI AI, asisten pengaturan Anda",
+      "lead": "Tanyakan apa saja tentang menjalankan kafe di AOMI dalam bahasa Anda. AOMI AI menjawab dalam bahasa Anda dan bisa melakukan perubahan untuk Anda.",
+      "p1": "Menunjukkan persis ke mana harus pergi, dengan satu ketukan ke layar yang tepat.",
+      "p2": "Mengerjakan tugas sederhana, seperti menandai item habis atau mengatur pajak, hanya setelah Anda mengetuk \"Ya, lakukan\".",
+      "p3": "Tidak bisa menjawab? Pertanyaan Anda diteruskan ke tim AOMI.",
+      "note": "Gratis di semua paket, hingga {n} pertanyaan per hari.",
+      "q1": "Tandai Nasi Lemak sebagai habis",
+      "a1": "Saya akan menandai Nasi Lemak Ayam sebagai habis. Item langsung hilang dari menu QR.",
+      "yes": "Ya, lakukan",
+      "no": "Nanti",
+      "q2": "Bagaimana cara mencetak QR meja?",
+      "a2": "Buka Meja & QR, lalu ketuk Cetak kode QR.",
+      "link": "Meja & QR →"
+    },
+    "features": {
+      "title": "Semua untuk menjalankan kafe, dalam satu aplikasi",
+      "lead": "Pelanggan memesan dari meja, dapur langsung melihatnya, dan kasir menutup tagihan. Berjalan di ponsel, tablet, atau komputer apa pun.",
+      "qr": {
+        "title": "Pemesanan QR di meja",
+        "body": "Setiap meja punya kode QR sendiri. Pelanggan memindai, melihat menu dengan foto, memilih pilihan, lalu memesan. Tanpa unduh aplikasi."
+      },
+      "pos": {
+        "title": "POS kasir",
+        "body": "Tagihan per meja, pesanan kasir dan bawa pulang, pisah tagihan, pindah atau gabung meja, pembatalan, dan pembayaran tunai, QR, e-wallet, atau kartu."
+      },
+      "kitchen": {
+        "title": "Layar dapur",
+        "body": "Pesanan baru masuk ke tablet mana pun dengan alarm keras. Ketuk untuk memindahkan tiket dari Baru ke Disiapkan, Siap, dan Disajikan. Kirim minuman ke bar."
+      },
+      "menu": {
+        "title": "Menu dengan pilihan",
+        "body": "Foto, nama dalam beberapa bahasa, ukuran, tingkat gula, dan topping. Tandai habis dengan satu ketukan. Unggah seluruh menu dari Excel."
+      },
+      "print": {
+        "title": "Struk dan laci kas",
+        "body": "Cetak tagihan, struk, dan tiket dapur di printer thermal. Laci kas terbuka saat pembayaran tunai. Pajak, biaya layanan, dan pembulatan dihitung otomatis."
+      },
+      "reports": {
+        "title": "Laporan penjualan",
+        "body": "Hari ini, 7 dan 30 hari: penjualan, terlaris, metode pembayaran, dan jam sibuk. Ekspor ke Excel, PDF, SQL Accounting, dan Bukku."
+      },
+      "offline": {
+        "title": "Bisa offline",
+        "body": "Internet mati? Kasir dan dapur tetap bekerja dan tersinkron saat kembali online."
+      },
+      "brand": {
+        "title": "Brand Anda",
+        "body": "Logo, foto sampul, voucher, dan warna brand Anda di halaman pelanggan. Mode terang atau gelap."
+      },
+      "staff": {
+        "title": "Staf dan PIN manajer",
+        "body": "Login untuk kasir, dapur, dan pelayan. Pembatalan perlu PIN manajer, dengan alasan tercatat."
+      }
+    },
+    "steps": {
+      "title": "Siap dalam 10 menit",
+      "lead": "Tanpa beli perangkat dan tanpa teknisi. Ikuti 4 langkah ini.",
+      "s1": {
+        "title": "Daftar gratis",
+        "body": "Buat akun, lalu tambahkan nama bisnis dan outlet. Pilih mata uang."
+      },
+      "s2": {
+        "title": "Tambahkan menu",
+        "body": "Muat menu contoh untuk mencoba, tambah item satu per satu, atau unggah menu Excel / Google Sheets Anda."
+      },
+      "s3": {
+        "title": "Cetak QR meja",
+        "body": "Tambahkan meja dan cetak lembar QR. Tempel satu kode di setiap meja."
+      },
+      "s4": {
+        "title": "Buka kasir dan dapur",
+        "body": "Buka kasir di tablet, pasangkan tablet dapur dengan memindai kode, dan mulai terima pesanan."
+      },
+      "cta": "Mulai langkah 1 sekarang"
+    },
+    "pricing": {
+      "title": "Harga sederhana, per outlet",
+      "lead": "Mulai gratis dan tetap gratis. Coba All-in Pro gratis {proDays} hari, atau tambah add-on satuan dengan uji coba gratis {days} hari. Batalkan kapan saja.",
+      "freeName": "Gratis selamanya",
+      "freeSub": "Untuk setiap kafe, selamanya",
+      "freeList": {
+        "pos": "POS kasir dan struk",
+        "menu": "Menu, pilihan, dan unggah Excel",
+        "kitchen": "Layar dapur",
+        "tables": "{tables} meja QR",
+        "points": "Poin dan keanggotaan dasar",
+        "reports": "Laporan penjualan {days} hari",
+        "brand": "Logo, warna, dan foto sampul Anda"
+      },
+      "freeCta": "Mulai gratis",
+      "proName": "All-in Pro",
+      "proBadge": "Paling hemat",
+      "perMonth": "/bulan",
+      "proYear": "atau {year}/tahun",
+      "proSub": "Semua di paket Gratis, plus semua add-on:",
+      "proCta": "Coba gratis {days} hari",
+      "addonsTitle": "Atau pilih add-on satuan",
+      "addonPrice": "{price}/bulan",
+      "note": "Harga per outlet. Komisi 0% dari penjualan Anda di semua paket. Biaya payment gateway ditagih oleh gateway Anda.",
+      "currency": "Tampilkan harga dalam",
+      "proOnly": "Khusus Pro",
+      "proTrial": "Gratis {days} hari",
+      "proOnlyNote": "{names} hanya tersedia di All-in Pro."
+    },
+    "faq": {
+      "title": "Pertanyaan",
+      "q1": "Apakah paket gratis benar-benar gratis?",
+      "a1": "Ya. POS, menu, layar dapur, {tables} meja QR, dan laporan {days} hari gratis selamanya. Tanpa kartu kredit.",
+      "q2": "Perangkat apa yang saya butuhkan?",
+      "a2": "Ponsel, tablet, atau komputer apa pun dengan browser. Printer struk thermal dan laci kas opsional dan bisa ditambahkan nanti.",
+      "q3": "Apakah pelanggan perlu mengunduh aplikasi?",
+      "a3": "Tidak. Mereka memindai kode QR di meja dan menu terbuka di browser ponsel, otomatis dalam bahasa mereka.",
+      "q4": "Apakah AOMI mengambil komisi dari pesanan?",
+      "a4": "Tidak, komisi 0%. Anda hanya membayar biaya biasa payment gateway untuk pembayaran kartu dan e-wallet.",
+      "q5": "Bagaimana jika internet mati?",
+      "a5": "Layar kasir dan dapur tetap bekerja offline. Pesanan dan pembayaran tersinkron otomatis saat koneksi kembali.",
+      "q6": "Apakah pelanggan saya akan melihat iklan?",
+      "a6": "Tidak. Menu QR, halaman ambil sendiri, dan struk Anda tidak pernah menampilkan iklan. Pelanggan hanya melihat menu, brand, dan promo Anda sendiri, dan AOMI tidak pernah menjual data mereka.",
+      "q7": "Apa itu AOMI AI?",
+      "a7": "Obrolan bantuan di dalam AOMI untuk pemilik dan manajer. Tanyakan dalam bahasa Anda; AOMI AI menunjukkan ke mana harus pergi dan bisa membuat perubahan sederhana setelah Anda konfirmasi. Gratis di semua paket, hingga {n} pertanyaan per hari."
+    },
+    "final": {
+      "title": "Siap menerima pesanan QR pertama Anda?",
+      "body": "Siapkan kafe Anda dalam 10 menit. Gratis selamanya, komisi 0%.",
+      "cta": "Mulai gratis"
+    },
+    "footer": {
+      "tagline": "POS gratis dan pemesanan QR di meja untuk kafe dan restoran.",
+      "help": "Pusat Bantuan",
+      "signIn": "Masuk",
+      "signUp": "Daftar",
+      "rights": "© {year} AOMI. Buatan Malaysia.",
+      "portal": "Backend Portal (pemilik)"
+    }
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "sections": "Bagian pengaturan",
+    "saved": "Tersimpan",
+    "nav": {
+      "business": "Bisnis",
+      "taxes": "Pajak",
+      "payments": "Pembayaran",
+      "branding": "Branding",
+      "display": "Tampilan",
+      "plan": "Paket & add-on",
+      "printer": "Printer",
+      "pin": "PIN manajer",
+      "staff": "Staf",
+      "features": "Fitur",
+      "loyalty": "Loyalitas",
+      "pickup": "Ambil sendiri",
+      "scanner": "Pemindai ponsel",
+      "feedback": "Masukan",
+      "popups": "Pop-up"
+    },
+    "errors": {
+      "notAllowed": "Anda tidak punya izin mengubah ini.",
+      "invalid": "Beberapa detail tidak valid. Silakan periksa.",
+      "percent": "Masukkan persentase seperti 6 atau 6.5 (maks. 30).",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "duplicate": "Ada dua metode pembayaran dengan nama sama.",
+      "needCash": "Tunai harus tetap ada di daftar.",
+      "needQr": "Unggah QR pembayaran Anda dulu, lalu aktifkan Ambil sendiri.",
+      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket.",
+      "currencyLocked": "Mata uang tidak bisa diganti setelah penjualan pertama."
+    },
+    "business": {
+      "title": "Detail bisnis dan struk",
+      "hint": "Detail ini dicetak di setiap struk.",
+      "businessName": "Nama bisnis",
+      "outletName": "Nama outlet",
+      "companyRegNo": "No. registrasi perusahaan",
+      "companyRegNoHint": "mis. NIB 1234567890123",
+      "sstRegNo": "No. registrasi pajak (jika terdaftar)",
+      "address": "Alamat",
+      "phone": "Telepon",
+      "receiptFooter": "Catatan kaki struk",
+      "receiptFooterHint": "mis. Terima kasih! Ikuti kami @leafylane"
+    },
+    "taxes": {
+      "title": "Pajak dan pembulatan",
+      "hint": "Biaya layanan ditambahkan ke subtotal. Pajak ({tax}) dihitung dari subtotal ditambah biaya layanan.",
+      "sst": "{tax} (%)",
+      "service": "Biaya layanan (%)",
+      "rounding": "Pembulatan tunai",
+      "roundingHint": "Membulatkan tagihan tunai ke {unit} terdekat. Tagihan kartu dan e-wallet tidak dibulatkan.",
+      "example": "Contoh: tagihan {amount}",
+      "exampleLine": "Biaya layanan {service}, {tax} {sst} → kartu {card}, tunai {cash}",
+      "percentHint": "Masukkan persentase seperti 6 atau 6.5.",
+      "currency": "Mata uang",
+      "currencyHint": "Harga menu tidak dikonversi saat Anda mengganti mata uang — periksa setelahnya.",
+      "currencyLocked": "Mata uang tidak bisa diganti setelah penjualan pertama.",
+      "presets": "Pilihan cepat:",
+      "taxName": "Nama pajak",
+      "taxNameHint": "Dicetak di tagihan dan struk, mis. PB1, PPN, VAT atau SST.",
+      "roundingNone": "Mata uang ini tidak memakai pembulatan tunai."
+    },
+    "payments": {
+      "title": "Metode pembayaran",
+      "hint": "Metode yang aktif muncul di kasir, sesuai urutan ini.",
+      "added": "Ditambahkan",
+      "delete": "Hapus",
+      "moveUp": "Naikkan",
+      "moveDown": "Turunkan",
+      "newPh": "Metode baru, mis. GoPay, OVO, Transfer bank",
+      "newLabel": "Nama metode pembayaran baru",
+      "add": "Tambah metode",
+      "exists": "Metode itu sudah ada di daftar."
+    },
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "Tampil di struk dan halaman pesanan pelanggan. PNG persegi paling bagus.",
+      "uploadLogo": "Unggah logo",
+      "remove": "Hapus",
+      "cover": "Foto sampul",
+      "coverHint": "Foto landscape di bagian atas halaman pesanan pelanggan.",
+      "uploadCover": "Unggah foto landscape",
+      "color": "Warna brand",
+      "colorNamed": "Warna {color}",
+      "custom": "Kustom",
+      "vouchers": "Gambar voucher",
+      "vouchersHint": "Promo yang bergeser di bagian atas menu pelanggan. Maksimal 5 gambar.",
+      "voucherN": "Voucher {n}",
+      "removeVoucher": "Hapus voucher {n}",
+      "addVoucher": "Tambah voucher",
+      "uploading": "Mengunggah…",
+      "uploadFailed": "Gagal mengunggah gambar. Silakan coba lagi.",
+      "readFailed": "Gambar tidak terbaca. Pilih JPG atau PNG."
+    },
+    "display": {
+      "title": "Tampilan",
+      "hint": "Pilih latar untuk layar pemilik dan halaman pesanan pelanggan. Layar dapur selalu gelap agar tiket terlihat jelas.",
+      "light": "Mode terang",
+      "lightHint": "Latar putih",
+      "dark": "Mode gelap",
+      "darkHint": "Latar gelap"
+    },
+    "pin": {
+      "title": "PIN manajer",
+      "hint": "Kasir dan pelayan perlu PIN pemilik atau manajer untuk menghapus item, membatalkan pesanan, dan membatalkan struk. Setiap pemilik dan manajer mengatur PIN sendiri. Pemilik dan manajer tidak perlu memasukkannya sendiri.",
+      "isSet": "PIN Anda sudah diatur.",
+      "notSet": "Anda belum mengatur PIN. Sampai pemilik atau manajer mengaturnya, kasir tidak bisa menghapus item atau membatalkan.",
+      "newPin": "PIN baru (4–6 angka)",
+      "again": "Ketik lagi",
+      "format": "Gunakan 4 sampai 6 angka.",
+      "mismatch": "Kedua PIN berbeda.",
+      "saved": "PIN tersimpan. Jangan bagikan ke kasir.",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "set": "Atur PIN",
+      "change": "Ganti PIN",
+      "taken": "Orang lain sudah memakai PIN ini. Pilih yang lain."
+    },
+    "features": {
+      "title": "Fitur",
+      "hint": "Matikan yang tidak dipakai toko Anda agar layar tetap sederhana. Perubahan langsung berlaku.",
+      "group": {
+        "customer": "Halaman QR pelanggan",
+        "cashier": "Kasir"
+      },
+      "callWaiter": {
+        "name": "Tombol panggil pelayan",
+        "hint": "Pelanggan bisa memanggil staf ke mejanya."
+      },
+      "requestBill": {
+        "name": "Tombol minta tagihan",
+        "hint": "Pelanggan bisa meminta tagihan dari ponselnya."
+      },
+      "splitByItem": {
+        "name": "Pisah tagihan per item",
+        "hint": "Setiap pelanggan membayar item yang dipilihnya."
+      },
+      "splitEqual": {
+        "name": "Pisah tagihan rata",
+        "hint": "Bagi seluruh tagihan untuk 2–20 orang."
+      },
+      "moveTable": {
+        "name": "Pindah meja",
+        "hint": "Pindahkan tagihan ke meja lain atau gabungkan dua meja."
+      },
+      "shifts": {
+        "name": "Tutup shift",
+        "hint": "Kas awal, kas masuk/keluar, dan hitung kas akhir hari."
+      },
+      "members": {
+        "name": "Anggota & poin",
+        "hint": "Pelanggan daftar dengan nomor ponsel, kumpulkan poin dan stempel, dan pakai voucher."
+      },
+      "phoneScanner": {
+        "name": "Pemindai ponsel",
+        "hint": "Gunakan ponsel kafe untuk memindai kartu anggota dan voucher untuk kasir."
+      },
+      "feedback": {
+        "name": "Masukan setelah bayar",
+        "hint": "Pelanggan menilai kunjungannya; yang puas diajak ke Google."
+      }
+    },
+    "languages": {
+      "title": "Bahasa halaman pelanggan",
+      "hint": "Pilih bahasa yang bisa dipilih pelanggan di halaman pesanan QR, dan bahasa pembukanya.",
+      "name": {
+        "en": "English",
+        "ms": "Bahasa Melayu",
+        "zh": "中文 (Mandarin)"
+      },
+      "isDefault": "Dibuka dalam bahasa ini",
+      "makeDefault": "Buka dalam bahasa ini",
+      "oneOnly": "Hanya satu bahasa aktif, jadi tombol bahasa disembunyikan di halaman pelanggan.",
+      "customersChoose": "Pelanggan melihat halaman dalam bahasa ponselnya jika bahasa itu aktif di sini; jika tidak, halaman dibuka dalam bahasa yang ditandai di atas. Mereka bisa mengganti kapan saja. Item menu menampilkan nama dalam bahasa itu jika Anda sudah menambahkannya."
+    },
+    "pickup": {
+      "title": "Ambil sendiri untuk anggota",
+      "hint": "Anggota memesan dari ponsel, membayar lewat QR e-wallet Anda, dan mengunggah bukti bayar. Anda mengeceknya di kasir.",
+      "how1": "Unggah QR pembayaran toko Anda di bawah dan aktifkan Ambil sendiri.",
+      "how2": "Bagikan tautan ambil sendiri atau cetak kode QR-nya (kasir, Instagram, WhatsApp).",
+      "how3": "Anggota memesan dan membayar; kasir mendengar bunyi dan mengetuk Cek pembayaran.",
+      "how4": "Pembayaran OK → pesanan masuk dapur, anggota dapat poin. Ponsel pelanggan menampilkan Siap diambil saat dapur menandainya siap.",
+      "membersOff": "Anggota dinonaktifkan (Pengaturan → Fitur). Ambil sendiri hanya untuk anggota.",
+      "enabled": "Ambil sendiri aktif",
+      "qrTitle": "QR pembayaran Anda",
+      "qrHint": "Gambar jelas QR pembayaran toko Anda. Pelanggan memindai atau menyimpannya untuk membayar.",
+      "noQr": "Belum ada QR",
+      "uploadQr": "Unggah gambar QR",
+      "changeQr": "Ganti gambar",
+      "note": "Teks di bawah QR (opsional)",
+      "notePh": "mis. QRIS · Leafy Lane Cafe",
+      "linkTitle": "Tautan ambil sendiri",
+      "linkHint": "Bagikan tautan ini atau cetak kode QR-nya. Pelanggan masuk dengan nomor ponsel dan PIN.",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "open": "Buka",
+      "linkOff": "Pelanggan melihat \"tidak tersedia\" sampai Anda mengaktifkan Ambil sendiri dan menyimpan."
+    },
+    "scanner": {
+      "title": "Pemindai ponsel",
+      "hint": "Gunakan ponsel kafe untuk memindai kartu anggota dan voucher pelanggan. Praktis saat kamera tablet kasir sulit dijangkau.",
+      "how1": "Tambahkan ponsel di bawah dan pindai kode QR-nya dengan ponsel itu (atau buka tautannya). Tambahkan ke layar utama.",
+      "how2": "Saat pembayaran, buka Bayar di tablet kasir.",
+      "how3": "Pindai QR kartu anggota atau voucher pelanggan dengan ponsel: datanya muncul di kasir sendiri.",
+      "enabled": "Pemindai ponsel aktif",
+      "phones": "Ponsel terpasang",
+      "none": "Belum ada ponsel. Tambahkan di bawah.",
+      "name": "Nama ponsel",
+      "namePh": "mis. Ponsel kasir",
+      "add": "Tambah ponsel",
+      "pairQr": "QR pemasangan untuk {name}",
+      "pairHint": "Pindai QR ini dengan ponsel kafe untuk mengaturnya. Siapa pun yang punya tautan ini bisa mengirim pindaian, jadi simpan hanya di ponsel kafe.",
+      "lastUsed": "Terakhir dipakai {when}",
+      "notUsed": "Belum dipakai",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "open": "Buka",
+      "remove": "Hapus",
+      "removeConfirm": "Ya, hapus",
+      "added": "Ponsel ditambahkan. Pindai QR-nya dengan ponsel itu.",
+      "removed": "Ponsel dihapus. Tautannya tidak berfungsi lagi."
+    },
+    "feedback": {
+      "title": "Masukan setelah bayar",
+      "hint": "Setelah membayar, pelanggan menilai kunjungannya dari halaman QR meja (atau tautan masukan di kasir).",
+      "on": "Minta masukan",
+      "how1": "Pelanggan yang puas (4–5 ★) melihat tombol untuk mengulas Anda di Google.",
+      "how2": "Pelanggan yang kurang puas (1–3 ★) bisa mengirim pesan pribadi ke Anda dulu. Kasir mendapat peringatan untuk 1–2 ★ agar staf bisa segera memperbaikinya.",
+      "how3": "Lihat rata-rata dan setiap komentar di Laporan.",
+      "googleTitle": "Tautan ulasan Google Anda",
+      "googleHint": "Tempat pelanggan yang puas menulis ulasan.",
+      "googleLabel": "Tautan ulasan Google",
+      "googleFind": "Temukan di Google Business Profile: cari nama kafe Anda di Google saat masuk → \"Minta ulasan\" → Salin tautan. Bentuknya seperti https://g.page/r/…/review.",
+      "googleRule": "Aturan Google: setiap pelanggan harus bebas mengulas Anda di Google. AOMI menampilkan pesan pribadi dulu kepada pelanggan yang kurang puas, dengan tautan kecil \"Atau ulas kami di Google\", jadi Anda tetap sesuai aturan.",
+      "linkTitle": "Tautan masukan kasir",
+      "linkHint": "Untuk pelanggan bawa pulang dan kasir: cetak QR ini di kartu kecil atau tambahkan tautannya ke catatan kaki struk.",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "open": "Buka"
+    },
+    "portalNote": {
+      "title": "Pengaturan pemilik ada di Backend Portal",
+      "owner": "Pajak, metode pembayaran, staf, fitur, branding, dan paket Anda diatur di Backend Portal.",
+      "staff": "Pajak, pembayaran, staf, dan fitur diatur oleh pemilik di AOMI Backend Portal.",
+      "open": "Buka Backend Portal"
+    },
+    "plan": {
+      "free": "Paket gratis",
+      "allIn": "All-in Pro Plan",
+      "current": "Saat ini",
+      "freeIncludes": "Gratis selamanya: POS, menu, layar dapur, {tables} meja QR, poin dasar, laporan {days} hari, dan branding. Komisi 0%.",
+      "perMonth": "{price} / bulan per outlet",
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "allInPrice": "All-in Pro Plan: semua di bawah ini seharga {month}/bulan atau {year}/tahun ({usd}/bulan).",
+      "trial": "All-in Pro punya uji coba gratis {proDays} hari. Setiap add-on satuan punya uji coba gratis {days} hari. Batalkan kapan saja.",
+      "soon": "Langganan online belum diaktifkan. Selama masa uji coba, hubungi AOMI untuk mengaktifkan add-on.",
+      "addons": {
+        "unlimited_tables": "Meja QR tanpa batas",
+        "takeaway": "Pesan bawa pulang / ambil sendiri",
+        "crm_vouchers": "CRM & voucher",
+        "unlimited_history": "Riwayat penjualan tanpa batas & ekspor",
+        "staff_management": "Manajemen staf",
+        "remove_branding": "Hapus \"Powered by AOMI\"",
+        "custom_domain": "Domain sendiri"
+      },
+      "proOnly": "Hanya termasuk di All-in Pro",
+      "pilot": "Masa uji coba: semua fitur gratis untuk saat ini (kecuali \"Hapus Powered by AOMI\" dan domain sendiri).",
+      "proIncludes": "Semuanya: meja QR tanpa batas, bawa pulang & ambil sendiri, CRM & voucher, riwayat tanpa batas, manajemen staf, tanpa \"Powered by AOMI\", domain sendiri.",
+      "billingPeriod": "Periode tagihan",
+      "monthly": "Bulanan",
+      "yearly": "Tahunan",
+      "save2": "Gratis 2 bulan",
+      "perMonthShort": "bulan",
+      "perYearShort": "tahun",
+      "startTrial": "Mulai uji coba gratis {days} hari",
+      "tryDays": "Coba gratis {days} hari",
+      "subscribe": "Berlangganan",
+      "trialNote": "Gratis {days} hari. Tambahkan kartu kapan saja sebelum uji coba berakhir untuk melanjutkan; batalkan kapan saja.",
+      "addonsTitle": "Add-on",
+      "inPro": "Termasuk All-in Pro",
+      "pilotOn": "Gratis saat uji coba",
+      "trialing": "Uji coba gratis",
+      "active": "Aktif",
+      "trialUntil": "Uji coba gratis hingga {date}",
+      "renewsOn": "Aktif · diperpanjang {date}",
+      "endsOn": "Aktif hingga {date} (dibatalkan)",
+      "byAomi": "Diaktifkan oleh AOMI",
+      "manageTitle": "Tagihan",
+      "manageHint": "Ganti kartu, lihat invoice, pindah bulanan/tahunan, atau batalkan (halaman aman Stripe).",
+      "manage": "Kelola tagihan",
+      "stripeNote": "Pembayaran ditangani dengan aman oleh Stripe. AOMI tidak pernah melihat nomor kartu Anda.",
+      "flash": {
+        "success": "Terima kasih! Langganan Anda sedang disiapkan; akan muncul di sini dalam satu menit.",
+        "cancel": "Checkout dibatalkan. Tidak ada biaya."
+      },
+      "errors": {
+        "notAllowed": "Buka Backend Portal dengan Owner ID untuk mengelola paket.",
+        "notReady": "Langganan online belum diaktifkan.",
+        "notSold": "Ini tidak dijual terpisah.",
+        "already": "Ini sudah aktif untuk outlet ini.",
+        "demo": "Kafe demo tidak bisa berlangganan. Buat kafe gratis Anda sendiri untuk mencobanya.",
+        "noCustomer": "Belum ada akun tagihan: berlangganan dulu.",
+        "failed": "Halaman pembayaran tidak bisa dibuka. Silakan coba lagi."
+      }
+    },
+    "staff": {
+      "title": "Staf",
+      "add": "Tambah staf",
+      "addButton": "Tambah",
+      "hint": "Beri setiap orang ID dan PIN. Pemilik dan manajer membuka Backend Portal dengan ID + PIN, dan PIN mereka menyetujui pembatalan di kasir.",
+      "you": "Anda",
+      "allOutlets": "Semua outlet",
+      "roleFor": "Peran untuk {name}",
+      "roleChanged": "Peran diubah.",
+      "resetPassword": "Reset kata sandi",
+      "remove": "Hapus",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "name": "Nama",
+      "namePh": "mis. Budi",
+      "email": "Email login",
+      "emailPh": "mis. budi@kafeanda.id",
+      "emailHint": "Hanya untuk masuk. Tidak perlu kotak surat sungguhan; tidak ada email yang dikirim.",
+      "password": "Kata sandi",
+      "passwordHint": "Minimal 8 karakter. Beri tahu staf secara langsung.",
+      "newPassword": "Kata sandi baru",
+      "role": "Peran",
+      "outlets": "Outlet yang bisa dipakai",
+      "added": "{name} ditambahkan.",
+      "passwordReset": "Kata sandi {name} diganti.",
+      "removed": "{name} dihapus.",
+      "resetTitle": "Kata sandi baru untuk {name}",
+      "removeTitle": "Hapus {name}?",
+      "removeBody": "Mereka kehilangan akses ke bisnis ini. Akun AOMI mereka sendiri tetap ada.",
+      "removeBodyLogin": "Mereka kehilangan akses, dan login yang Anda buat untuk mereka dinonaktifkan. Pesanan lama tetap ada di catatan Anda.",
+      "rolesTitle": "Apa yang bisa dilakukan setiap peran",
+      "roleInfo": {
+        "manager": "semua di Backend Portal kecuali Staf dan Paket. PIN mereka menyetujui pembatalan.",
+        "cashier": "menerima pesanan dan pembayaran. Menghapus item, membatalkan, dan membatalkan struk perlu PIN manajer.",
+        "kitchen": "hanya melihat layar dapur.",
+        "waiter": "menerima pesanan di meja dan menandai item habis."
+      },
+      "errors": {
+        "notAllowed": "Hanya pemilik yang bisa mengelola staf.",
+        "invalid": "Silakan periksa detailnya.",
+        "failed": "Gagal menyimpan. Silakan coba lagi.",
+        "alreadyStaff": "Orang ini sudah menjadi staf Anda.",
+        "weakPassword": "Kata sandi minimal 8 karakter.",
+        "emailInvalid": "Masukkan email seperti budi@kafeanda.id.",
+        "nameRequired": "Masukkan nama.",
+        "pickOutlet": "Pilih minimal satu outlet.",
+        "ownAccount": "Orang ini masuk dengan akunnya sendiri, jadi hanya dia yang bisa mengganti kata sandinya.",
+        "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket.",
+        "pinFormat": "Gunakan 4 sampai 6 angka.",
+        "pinTaken": "Orang lain sudah memakai PIN ini. Pilih yang lain.",
+        "codeFormat": "Gunakan 2–20 huruf atau angka (boleh . _ -).",
+        "codeTaken": "Seseorang di tim Anda sudah memakai ID ini."
+      },
+      "pin": "PIN (4–6 angka)",
+      "pinHint": "Mereka mengetiknya di tablet kafe. Setiap orang perlu PIN berbeda.",
+      "pinSet": "PIN diatur",
+      "pinNone": "Tanpa PIN",
+      "newPin": "PIN baru (4–6 angka)",
+      "staffId": "Staff ID",
+      "staffIdPh": "mis. budi",
+      "staffIdHint": "2–20 huruf atau angka. Manajer memakainya untuk membuka Backend Portal.",
+      "noId": "Tanpa ID",
+      "loginTitle": "ID dan PIN untuk {name}",
+      "newPinOptional": "PIN baru (kosongkan untuk memakai yang sekarang)",
+      "loginSaved": "ID dan PIN {name} tersimpan.",
+      "pinOnly": "Login Staff ID"
+    },
+    "loyalty": {
+      "title": "Poin dan kartu stempel",
+      "hint": "Anggota mendapatkannya saat kasir menambahkan mereka ke pembayaran (nomor ponsel atau QR kartu anggota).",
+      "points": "Poin",
+      "pointsHint": "Anggota mendapat {n} poin untuk setiap {unit} yang dibayar.",
+      "perRm": "Poin per {unit}",
+      "stamps": "Kartu stempel",
+      "stampsHint": "1 stempel per kunjungan berbayar. Kartu penuh ({n} stempel) memberi voucher hadiah kartu stempel.",
+      "stampsNeeded": "Stempel per kartu",
+      "needStampVoucher": "Tambahkan voucher dengan \"Hadiah kartu stempel\" sebagai cara mendapatkannya, agar kartu penuh punya hadiah.",
+      "saved": "Tersimpan",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "vouchersTitle": "Voucher",
+      "vouchersHint": "Anggota melihat voucher mereka sebagai kode QR. Kasir memindainya (atau mengetik kodenya) saat membayar. Matikan voucher untuk berhenti memberikannya; anggota tetap menyimpan yang sudah dimiliki.",
+      "addVoucher": "Tambah voucher",
+      "editVoucher": "Ubah voucher",
+      "noVouchers": "Belum ada voucher. Tips: mulai dengan hadiah selamat datang dan hadiah ulang tahun.",
+      "percentOff": "Diskon {pct}%",
+      "amountOff": "Diskon {amount}",
+      "costN": "{n} poin",
+      "minN": "min. {amount}",
+      "validN": "berlaku {n} hari",
+      "source": {
+        "points": "Tukar dengan poin",
+        "welcome": "Hadiah selamat datang (saat daftar)",
+        "birthday": "Hadiah ulang tahun (bulan ulang tahun)",
+        "stamps": "Hadiah kartu stempel",
+        "manual": "Diberikan oleh Anda"
+      },
+      "sourceHint": {
+        "points": "Anggota menukar poin di halaman anggotanya.",
+        "welcome": "Setiap anggota baru mendapatkannya sekali, setelah mendaftar.",
+        "birthday": "Diberikan setahun sekali di bulan ulang tahun anggota.",
+        "stamps": "Diberikan otomatis saat kartu stempel penuh.",
+        "manual": "Anda memberikannya ke anggota pilihan di tab Anggota."
+      },
+      "vName": "Nama",
+      "vNamePh": "mis. Diskon RM5, Minuman gratis, Diskon 10%",
+      "vType": "Diskon",
+      "kindAmount": "Potongan nominal ({symbol})",
+      "kindPercent": "Potongan %",
+      "vPercent": "Persen diskon",
+      "vAmount": "Jumlah diskon ({symbol})",
+      "vMin": "Minimum belanja (opsional)",
+      "vSource": "Cara anggota mendapatkannya",
+      "vCost": "Poin yang dibutuhkan",
+      "vDays": "Berlaku (hari)",
+      "errValue": "Masukkan jumlah atau persen yang valid.",
+      "errCost": "Masukkan berapa poin yang dibutuhkan."
+    },
+    "hub": {
+      "styleTitle": "Bagaimana Anda melayani pelanggan?",
+      "styleHint": "Pilih gaya yang paling mirip dengan toko Anda. Fitur di bawah akan dinyalakan atau dimatikan untuk Anda. Anda tetap bisa mengubah masing-masing.",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "Sederhana saja",
+          "hint": "Hanya pesanan dan pembayaran. Nyalakan yang lain nanti."
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "Layanan meja",
+          "hint": "Meja QR, panggil pelayan, minta tagihan, pisah dan pindah meja."
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "Kasir & bawa pulang",
+          "hint": "Pelanggan memesan dan mengambil di kasir. Tanpa fitur meja."
+        },
+        "both": {
+          "icon": "✨",
+          "name": "Keduanya",
+          "hint": "Meja dan kasir: semua aktif."
+        }
+      },
+      "current": "Gaya Anda saat ini",
+      "ownMix": "Campuran Anda sendiri: Anda mengubah beberapa sakelar sendiri.",
+      "confirm": "Ganti ke \"{style}\"? Sakelar fitur di bawah akan berubah (menu, meja, dan data Anda tetap sama).",
+      "apply": "Ya, ganti",
+      "cancel": "Batal",
+      "styleApplied": "Selesai. Fitur diperbarui.",
+      "group": {
+        "ordering": "Pemesanan",
+        "cashier": "Di kasir",
+        "customers": "Pelanggan & loyalitas",
+        "kitchen": "Dapur & layar"
+      },
+      "state": {
+        "on": "Aktif",
+        "off": "Nonaktif",
+        "setup": "Perlu diatur"
+      },
+      "setUp": "Atur",
+      "saved": "Tersimpan.",
+      "failed": "Gagal menyimpan. Silakan coba lagi.",
+      "voteLabel": "Apakah ini berguna bagi Anda?",
+      "useful": "Berguna bagi saya",
+      "notForMe": "Bukan untuk saya",
+      "voteHint": "👍 / 👎 beri tahu tim AOMI fitur mana yang berguna, agar kami terus memperbaiki yang tepat.",
+      "note": {
+        "pickupQr": "Unggah QR pembayaran untuk menyelesaikan",
+        "menuTimes": "{promos} promo aktif · {cats} jam kategori",
+        "phones": "{n} ponsel terpasang",
+        "noPhone": "Pasangkan ponsel untuk memakainya",
+        "noGoogle": "Tambahkan tautan ulasan Google",
+        "screens": "{n} terpasang",
+        "popups": "{n} aktif"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "Tombol panggil pelayan",
+          "hint": "Pelanggan mengetuk tombol di menu QR untuk memanggil staf."
+        },
+        "requestBill": {
+          "name": "Tombol minta tagihan",
+          "hint": "Pelanggan meminta tagihan dari ponselnya."
+        },
+        "pickup": {
+          "name": "Ambil sendiri untuk anggota",
+          "hint": "Anggota pesan duluan, bayar lewat QR e-wallet Anda, lalu ambil."
+        },
+        "menuTimes": {
+          "name": "Jam menu & happy hour",
+          "hint": "Sarapan hanya pagi hari; diskon % pada jam tertentu."
+        },
+        "splitByItem": {
+          "name": "Pisah tagihan per item",
+          "hint": "Setiap pelanggan membayar yang dimakannya."
+        },
+        "splitEqual": {
+          "name": "Pisah tagihan rata",
+          "hint": "Bagi tagihan untuk 2–20 orang."
+        },
+        "moveTable": {
+          "name": "Pindah / gabung meja",
+          "hint": "Pindahkan tagihan ke meja lain atau gabungkan dua meja."
+        },
+        "shifts": {
+          "name": "Tutup shift",
+          "hint": "Kas awal, kas masuk/keluar, hitung akhir hari."
+        },
+        "phoneScanner": {
+          "name": "Pemindai ponsel",
+          "hint": "Ponsel kafe memindai kartu anggota dan voucher."
+        },
+        "members": {
+          "name": "Anggota, poin & voucher",
+          "hint": "Pelanggan daftar dengan ponsel dan kumpulkan poin."
+        },
+        "feedback": {
+          "name": "Masukan & ulasan Google",
+          "hint": "Minta penilaian setelah bayar; pelanggan puas diarahkan ke Google."
+        },
+        "kitchenScreens": {
+          "name": "Layar dapur & bar",
+          "hint": "Pesanan muncul di tablet di dapur atau bar."
+        },
+        "queueDisplay": {
+          "name": "TV nomor antrean",
+          "hint": "Tampilkan nomor yang disiapkan dan siap di kasir."
+        },
+        "kiosk": {
+          "name": "Kios pesan sendiri",
+          "hint": "Pelanggan memesan di tablet kasir dan membayar di kasir."
+        },
+        "popups": {
+          "name": "Pop-up",
+          "hint": "Tampilkan gambar dan pesan saat pelanggan membuka menu QR, halaman ambil sendiri, atau kios."
+        }
+      }
+    },
+    "printer": {
+      "title": "Printer di tablet ini",
+      "forget": "Lupakan printer",
+      "mode": {
+        "dialog": "Dialog cetak",
+        "usb": "Kabel USB",
+        "epson": "Jaringan (Wi-Fi / LAN)",
+        "rawbt": "Aplikasi RawBT"
+      },
+      "paper": "Lebar kertas",
+      "drawerOnCash": "Buka laci kas saat pembayaran tunai",
+      "testPrint": "Tes cetak",
+      "testDrawer": "Buka laci",
+      "drawerOpened": "Laci terbuka.",
+      "connected": "Printer terhubung. Ketuk Tes cetak.",
+      "connectFailed": "Gagal terhubung. Cabut dan colok lagi kabelnya, lalu coba lagi.",
+      "changeUsb": "Pilih printer lain",
+      "connectUsb": "Hubungkan printer USB",
+      "showAll": "Tidak ada di daftar? Tampilkan semua perangkat USB",
+      "noUsb": "Cetak USB memerlukan Chrome di tablet Android (atau komputer). Di iPad, gunakan printer jaringan Epson.",
+      "ipLabel": "Alamat IP printer",
+      "saveIp": "Simpan",
+      "ipSaved": "Tersimpan: {ip}. Sekarang lakukan langkah berikutnya.",
+      "ipInvalid": "Itu sepertinya bukan alamat IP. Seharusnya seperti 192.168.1.50.",
+      "ipFirst": "Ketik dan simpan alamat IP dulu (langkah di atas).",
+      "openPrinterPage": "Buka halaman printer",
+      "getRawbt": "Dapatkan RawBT di Google Play",
+      "useRawbt": "Gunakan RawBT di tablet ini",
+      "rawbtSaved": "Tablet ini sekarang mencetak lewat RawBT. Ketuk Tes cetak.",
+      "androidOnly": "Aplikasi RawBT untuk tablet Android. Buka halaman ini di Chrome pada tablet Android.",
+      "art": {
+        "power": {
+          "title": "Nyalakan",
+          "text": "Colokkan kabel daya dan nyalakan printer."
+        },
+        "paper": {
+          "title": "Pasang kertas",
+          "text": "Buka tutup, masukkan gulungan 80 mm dengan kertas keluar dari bawah, lalu tutup."
+        },
+        "usbCable": {
+          "title": "Sambungkan kabel",
+          "text": "Sambungkan port USB printer ke tablet dengan kabel USB-C (OTG) atau hub. Hub dengan pengisian daya membuat tablet tetap menyala."
+        },
+        "drawerCable": {
+          "title": "Laci kas",
+          "text": "Colokkan kabel laci kas ke port laci printer (bertanda DK atau DRAWER, mirip colokan telepon). Bukan port LAN."
+        },
+        "tapConnect": {
+          "title": "Hubungkan di AOMI",
+          "text": "Ketuk Hubungkan printer USB, pilih printer di daftar dan ketuk Hubungkan. Jika Android bertanya aplikasi mana, pilih Chrome. Tidak ada yang ditemukan? Aktifkan OTG (Pengaturan → Koneksi lainnya → OTG); di beberapa tablet OTG mati sendiri setelah beberapa waktu."
+        },
+        "testPrint": {
+          "title": "Tes",
+          "text": "Ketuk Tes cetak. Struk contoh akan keluar, dan Buka laci akan membuka laci."
+        },
+        "lanRouter": {
+          "title": "Gabung ke jaringan",
+          "text": "Colokkan kabel jaringan dari printer ke router Wi-Fi. (Model Wi-Fi: atur Wi-Fi dengan aplikasi gratis TM Utility dari Epson.) Tablet harus memakai Wi-Fi yang sama."
+        },
+        "statusSheet": {
+          "title": "Cari alamat IP",
+          "text": "Matikan printer. Tahan tombol FEED, nyalakan, dan lepas setelah 3 detik. Printer mencetak lembar info: cari alamat IP, mis. 192.168.1.50."
+        },
+        "typeIp": {
+          "title": "Ketik IP",
+          "text": "Ketik alamat IP printer di sini dan ketuk Simpan."
+        },
+        "trust": {
+          "title": "Percayai printer (sekali)",
+          "text": "Ketuk Buka halaman printer. Jika Chrome memperingatkan koneksi tidak pribadi, ketuk Lanjutan, lalu Lanjutkan. Kemudian kembali ke tab ini. Jika Chrome meminta izin akses jaringan lokal, ketuk Izinkan."
+        },
+        "playStore": {
+          "title": "Pasang RawBT",
+          "text": "Di tablet Android, pasang aplikasi gratis RawBT dari Google Play."
+        },
+        "bridgeApp": {
+          "title": "Tambahkan printer di RawBT",
+          "text": "Buka RawBT → Settings → Connection. Pilih Network (ketik IP printer, port 9100) atau Bluetooth (pasangkan printer). Ketuk Test di RawBT untuk memeriksa."
+        },
+        "useBridge": {
+          "title": "Gunakan RawBT di AOMI",
+          "text": "Ketuk Gunakan RawBT di tablet ini. Saat Chrome meminta membuka RawBT, centang Selalu."
+        },
+        "builtIn": {
+          "title": "Segera hadir",
+          "text": "Kami akan menambahkan Sunmi dan iMin lewat aplikasi Android AOMI. Untuk sekarang, gunakan printer USB dengan tablet."
+        },
+        "lanCable": {
+          "title": "Colokkan ke router",
+          "text": "Colokkan kabel LAN dari port LAN printer ke port LAN router internet Anda. Bukan port WAN/Internet. Nyalakan printer. (Pakai Bluetooth? Lompat ke langkah 4.)"
+        },
+        "lanSelfTest": {
+          "title": "Cetak self-test",
+          "text": "Matikan printer. Tahan FEED, nyalakan, lepas setelah 3 detik. Lembarnya menunjukkan alamat IP printer (bawaan Xprinter 192.168.123.100) dan apakah DHCP aktif."
+        },
+        "lanMatch": {
+          "title": "Jaringan sama dengan tablet",
+          "text": "Di tablet: Pengaturan → Wi-Fi → ketuk jaringan Anda untuk melihat IP-nya, mis. 192.168.1.23. Tiga angka pertama harus sama dengan printer (192.168.1.x). Jika tidak, atur IP tetap untuk printer seperti 192.168.1.200 dengan alat PC gratis dari Xprinter (printer tersambung ke laptop lewat USB). Jangan pakai Wi-Fi Tamu router: itu memblokir printer."
+        },
+        "pdHub": {
+          "title": "Biarkan tablet terisi daya",
+          "text": "Tablet punya satu port USB-C. Gunakan hub USB-C dengan pengisian PD (Ugreen, Baseus, Orico…): charger ke port PD hub, printer ke port USB-A hub, hub ke tablet. Colokkan charger dulu dan pastikan baterai sedang diisi."
+        },
+        "rawbtUsb": {
+          "title": "Pilih printer di RawBT",
+          "text": "Buka RawBT → Settings → Connection → USB, lalu pilih printer Anda. Jika Android meminta izin, centang \"Selalu\" lalu OK. Ketuk Test di RawBT: satu halaman akan tercetak."
+        },
+        "btPair": {
+          "title": "Pasangkan printer",
+          "text": "Nyalakan printer. Di tablet: Pengaturan → Bluetooth → pilih printer (PIN biasanya 0000 atau 1234)."
+        },
+        "rawbtBt": {
+          "title": "Pilih di RawBT",
+          "text": "Buka RawBT → Settings → Connection → Bluetooth, lalu pilih printer Anda. Ketuk Test di RawBT: satu halaman akan tercetak."
+        },
+        "pcDriver": {
+          "title": "Pasang printer di komputer",
+          "text": "Sambungkan printer dan pasang driver dari situs pembuatnya, lalu cetak halaman tes Windows/Mac untuk memeriksa."
+        },
+        "pcDialog": {
+          "title": "Cetak lewat dialog cetak",
+          "text": "Ketuk Gunakan dialog cetak. Setiap struk membuka dialog cetak: pilih printer struk, kertas 80 mm, margin None. Centang \"Ingat\" jika browser menawarkannya."
+        }
+      },
+      "recommendTitle": "Printer yang disarankan",
+      "recommendHint": "Bingung mau beli apa? Printer ini bekerja dengan AOMI. Ketuk Atur untuk langkah yang tepat. Teruji = dicek di kafe uji coba kami. Beli dari penjual dengan garansi resmi.",
+      "status": {
+        "tested": "Teruji ✓",
+        "supported": "Didukung",
+        "soon": "Segera hadir"
+      },
+      "connect": {
+        "usb": "USB",
+        "epson": "Wi-Fi / LAN",
+        "rawbt": "lewat RawBT",
+        "soon": "Segera hadir"
+      },
+      "use": {
+        "counter": "Struk kasir + laci",
+        "kitchen": "Tiket dapur / bar",
+        "mobile": "Dibawa staf, acara luar ruangan"
+      },
+      "kitchenNote": "Printer dapur dan bar: buka layar dapur / bar di tabletnya, ketuk 🖨 Printer, pilih USB, Epson di LAN / Wi-Fi, atau RawBT (lihat tabel di atas) dan nyalakan cetak otomatis. Mencetak tanpa tablet (cloud printing) segera hadir.",
+      "findShopee": "Cari di Shopee",
+      "notes": {
+        "cheapest": "Paling murah. Kertas sempit 58 mm dan tanpa pemotong otomatis: cocok untuk kios kecil.",
+        "portable": "Baterai + Bluetooth, lewat RawBT di Android. Bukan untuk dapur: harus tetap terpasang dengan ponsel.",
+        "cloud": "Terbaik untuk dapur: akan mencetak pesanan sendiri lewat internet, tanpa tablet (cloud printing segera hadir).",
+        "network": "Juga bisa dengan iPad lewat Wi-Fi / LAN."
+      },
+      "findHub": "Cari hub PD di Shopee",
+      "wiz": {
+        "change": "Ganti printer",
+        "notSet": "Belum diatur: perangkat ini mencetak dengan dialog cetak browser. Jawab 2–3 pertanyaan singkat di bawah.",
+        "dialogMode": "Dialog cetak (printer terpasang di perangkat ini)",
+        "back": "Kembali",
+        "close": "Tutup",
+        "thisDevice": "Perangkat ini",
+        "recommended": "Disarankan",
+        "next": "Berikutnya",
+        "done": "Selesai, siap",
+        "allSet": "🎉 Siap! Struk sekarang tercetak di printer ini.",
+        "stepOf": "Langkah {n} dari {total}",
+        "buyTitle": "Butuh printer? Lihat model yang cocok",
+        "useDialog": "Gunakan dialog cetak",
+        "dialogSaved": "Selesai. Struk membuka dialog cetak; pilih printer Anda di sana.",
+        "q": {
+          "device": "Perangkat apa ini?",
+          "printer": "Printer apa yang Anda punya?",
+          "method": "Bagaimana Anda ingin menghubungkannya?"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "Bekerja dengan printer Epson di Wi-Fi / LAN toko."
+          },
+          "android": {
+            "name": "Tablet Android",
+            "hint": "Bekerja dengan printer USB, Wi-Fi / LAN, dan Bluetooth."
+          },
+          "computer": {
+            "name": "Komputer",
+            "hint": "Windows atau Mac di kasir."
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "Printer kabel USB",
+            "hint": "Xprinter, Rongta, Zywell… dicolok ke tablet."
+          },
+          "epson": {
+            "name": "Epson di Wi-Fi / LAN",
+            "hint": "TM-m30III, TM-T82X… dicolok ke router."
+          },
+          "lanOther": {
+            "name": "Merek lain di Wi-Fi / LAN",
+            "hint": "Printer hemat dengan port LAN, lewat aplikasi gratis RawBT."
+          },
+          "bluetooth": {
+            "name": "Printer Bluetooth",
+            "hint": "Printer portabel kecil, lewat aplikasi gratis RawBT."
+          },
+          "builtIn": {
+            "name": "Printer di dalam tablet",
+            "hint": "Sunmi, iMin: segera hadir."
+          },
+          "pcDriver": {
+            "name": "Printer terpasang di komputer ini",
+            "hint": "Printer apa pun yang drivernya terpasang. Mencetak lewat dialog cetak."
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "Aplikasi RawBT",
+            "good": "Tidak perlu menghubungkan ulang, bahkan setelah tablet tidur.",
+            "note": "Pasang satu aplikasi gratis sekali saja."
+          },
+          "usbChrome": {
+            "name": "Langsung di Chrome",
+            "good": "Tanpa aplikasi.",
+            "note": "Setelah tablet tidur, ketuk \"Hubungkan printer\" di layar kasir."
+          }
+        },
+        "ipad": {
+          "title": "iPad mencetak ke printer Epson di jaringan toko",
+          "lead": "Apple tidak mengizinkan situs web memakai printer USB atau Bluetooth, jadi di iPad gunakan Epson yang dicolok ke router (LAN) atau tersambung ke Wi-Fi. Model ini bisa:",
+          "models": "LAN / Wi-Fi · bisa dengan iPad",
+          "anyEpson": "Sebagian besar printer struk Epson TM dengan port LAN atau Wi-Fi juga bisa (TM-T82IV, TM-T20IV…).",
+          "haveOne": "Saya punya: tunjukkan caranya",
+          "noEpson": "Tidak punya Epson?",
+          "airprint": "Anda tetap bisa mencetak struk lewat dialog cetak iPad (printer AirPrint), tetapi laci kas tidak akan terbuka sendiri. Untuk printer USB, gunakan tablet Android di kasir."
+        }
+      }
+    }
+  },
+  "help": {
+    "centreTitle": "Pusat Bantuan",
+    "centreHint": "Cara memakai AOMI Eats. Cari, atau pilih topik.",
+    "search": "Cari bantuan, mis. pisah tagihan, printer",
+    "noResults": "Tidak ditemukan. Coba kata lain.",
+    "groups": {
+      "start": "Memulai",
+      "daily": "Penggunaan harian",
+      "setup": "Pengaturan"
+    },
+    "openScreen": "Buka layar ini",
+    "related": "Topik terkait",
+    "steps": "Langkah demi langkah",
+    "allTopics": "Semua topik bantuan",
+    "videoSoon": "Video segera hadir. Kami sedang merekamnya selama uji coba.",
+    "videoTitle": "Video panduan: {topic}",
+    "notFound": "Topik bantuan ini tidak ada.",
+    "stepN": "Langkah {n}",
+    "title": "Panduan: {topic}",
+    "topics": {
+      "getting-started": {
+        "title": "Mulai dalam 10 menit",
+        "summary": "Siapkan menu, meja, dan printer, lalu terima pesanan pertama.",
+        "s1": "Menu: ketuk Muat menu contoh untuk mulai cepat, atau tambahkan item sendiri (Menu → Tambah item).",
+        "s2": "Meja & QR: cetak kode QR tiap meja dan tempel di mejanya. Paket gratis punya 5 meja.",
+        "s3": "Pengaturan → Bisnis: tambahkan no. registrasi perusahaan, alamat, dan telepon untuk struk. Pengaturan → Pajak: atur pajak dan biaya layanan.",
+        "s4": "Pengaturan → Printer: hubungkan printer struk dan ketuk Tes cetak.",
+        "s5": "Dapur: tambahkan layar dapur dan pindai kodenya di tablet dapur. Anda siap menerima pesanan!"
+      },
+      "menu": {
+        "title": "Tambah dan ubah item menu",
+        "summary": "Foto, nama dalam beberapa bahasa, harga, kategori, dan pilihan.",
+        "s1": "Buka Menu dan ketuk Tambah item.",
+        "s2": "Ketik nama dalam bahasa Inggris (bahasa lain opsional), harga, dan kategori. Tambahkan foto jika mau.",
+        "s3": "Pilihan: tambahkan grup seperti Ukuran atau Tingkat gula, dengan harga tambahan. Tandai grup Wajib dan atur berapa pilihan yang boleh dipilih pelanggan.",
+        "s4": "Ketuk Simpan. Item langsung muncul di menu QR dan kasir.",
+        "s5": "Habis? Matikan itemnya. Item langsung hilang dari menu QR. Nyalakan lagi saat tersedia.",
+        "s6": "Bahasa lain: ketuk ✨ Terjemahkan menu untuk mengisi semua nama kosong (item, pilihan, kategori) dengan AOMI AI, atau ✨ Terjemahkan nama kosong di dalam item. Nama yang Anda ketik tetap; periksa nama baru dan ubah bila perlu."
+      },
+      "bulk-upload": {
+        "title": "Unggah menu dari Excel",
+        "summary": "Tambahkan banyak item sekaligus dari file Excel atau Google Sheets.",
+        "s1": "Buka Menu → Unggah massal dan unduh template.",
+        "s2": "Isi satu item per baris: nama, harga, kategori (dan nama dalam bahasa lain jika ada). Dari Google Sheets, gunakan File → Download → .xlsx atau .csv.",
+        "s3": "Unggah file. AOMI menampilkan pratinjau dan menandai baris yang salah.",
+        "s4": "Perbaiki kesalahan (atau lewati baris tersebut) dan ketuk Impor."
+      },
+      "tables": {
+        "title": "Meja dan kode QR",
+        "summary": "Setiap meja punya kode QR sendiri. Pelanggan memindainya untuk memesan.",
+        "s1": "Buka Meja & QR dan tambahkan meja (mis. 1, 2, 3 atau Teras 1).",
+        "s2": "Cetak kode QR dan tempel satu di setiap meja. Anda juga bisa menyalin tautan meja.",
+        "s3": "Paket gratis mencakup 5 meja. Add-on Meja tanpa batas menghapus batasnya.",
+        "s4": "Pelanggan memindai dan memesan. Pesanan muncul di layar kasir dan dapur."
+      },
+      "cashier": {
+        "title": "Menerima pesanan di kasir",
+        "summary": "Buka meja, tambah item, kirim ke dapur.",
+        "s1": "Ketuk meja (kosong atau ada tagihan). Untuk bawa pulang, ketuk + Pesanan kasir / bawa pulang dan ketik nama pelanggan.",
+        "s2": "Ketuk item di kiri untuk menambahkannya. Item dengan pilihan membuka pemilih.",
+        "s3": "Cek item baru di kanan. Ubah jumlah dengan − dan +.",
+        "s4": "Ketuk Kirim ke dapur. Pesanan ditambahkan ke tagihan meja sebagai pesanan baru.",
+        "s5": "Halaman meja menampilkan seluruh tagihan: setiap pesanan, waktu dan statusnya, serta total."
+      },
+      "payment": {
+        "title": "Menerima pembayaran dan mencetak struk",
+        "summary": "Pilih metode pembayaran, beri kembalian, cetak.",
+        "s1": "Buka meja dan ketuk Bayar.",
+        "s2": "Cek item dan total, lalu pilih metode pembayaran (Tunai, Kartu, QRIS, e-wallet…).",
+        "s3": "Tunai: ketik jumlah yang diberikan pelanggan, atau ketuk jumlah cepat. AOMI menampilkan kembalian.",
+        "s4": "Ketuk Lunas · cetak struk (atau Lunas tanpa cetak) dan konfirmasi. Untuk tunai, laci terbuka.",
+        "s5": "Perlu struk lagi? Gunakan Cetak ulang di Lunas hari ini, di bawah meja."
+      },
+      "split-bill": {
+        "title": "Pisah tagihan",
+        "summary": "Per item, atau rata antar orang.",
+        "s1": "Buka meja, ketuk Bayar, lalu Pisah tagihan.",
+        "s2": "Per item: pilih yang dibayar pelanggan ini. Sisanya tetap di meja.",
+        "s3": "Rata: pilih jumlah orang dan metode pembayaran tiap orang. Masing-masing mendapat struk sendiri (Bagian 1 dari 3…).",
+        "s4": "Membatalkan struk pisah mengembalikan itemnya ke meja. Membatalkan satu bagian rata membatalkan semua bagian."
+      },
+      "move-table": {
+        "title": "Pindah atau gabung meja",
+        "summary": "Pelanggan pindah tempat duduk? Pindahkan tagihannya.",
+        "s1": "Buka meja dan ketuk Pindah meja.",
+        "s2": "Pilih meja baru. Meja kosong dan terisi ditampilkan.",
+        "s3": "Pindah ke meja yang terisi menggabungkan dua tagihan menjadi satu."
+      },
+      "cancel-void": {
+        "title": "Hapus item, batalkan pesanan, batalkan struk",
+        "summary": "Setiap perubahan perlu alasan. Kasir perlu PIN manajer.",
+        "s1": "Hapus satu item: ketuk ✕ di sebelahnya. Batalkan seluruh pesanan: ketuk Batalkan pesanan.",
+        "s2": "Pilih alasan dan tambahkan catatan jika mau. Kasir dan pelayan perlu PIN pemilik atau manajer.",
+        "s3": "Batalkan struk yang sudah dibayar: di Lunas hari ini, ketuk Batalkan struk. Tagihan kembali ke meja sebagai belum dibayar.",
+        "s4": "Semua penghapusan, pembatalan, dan pembatalan struk tercantum di bawah meja, dengan alasannya."
+      },
+      "shift": {
+        "title": "Shift dan Kasir",
+        "summary": "Mulai shift, kas masuk/keluar, akhiri shift, dan tutup kasir — masing-masing dengan PIN Anda sendiri.",
+        "s1": "Awal shift: kasir menampilkan “Mulai shift Anda”. Ketuk Mulai shift, hitung uang di laci, dan ketik PIN Anda.",
+        "s2": "Uang ditambah atau diambil (uang kecil dari bank, bayar pemasok): ketuk 🧾 Kasir → Kas masuk atau Kas keluar, ketik jumlah, keterangan, dan PIN.",
+        "s3": "Serah terima ke staf lain: 🧾 Kasir → Akhiri shift, hitung laci dan ketik PIN. Orang berikutnya mulai shift dengan PIN dan hitungannya sendiri.",
+        "s4": "AOMI menampilkan berapa yang seharusnya ada di laci dan apakah lebih atau kurang, serta memperingatkan orang berikutnya jika hitungannya berbeda.",
+        "s5": "Akhir hari: 🧾 Kasir → Tutup kasir. Laci dihitung, lalu laporan harian ditampilkan dengan setiap shift dan siapa yang bertugas."
+      },
+      "customer-qr": {
+        "title": "Yang dilihat pelanggan di halaman QR",
+        "summary": "Menu, keranjang, status pesanan langsung, panggil pelayan.",
+        "s1": "Pelanggan memindai kode QR meja dengan kamera ponsel. Tanpa aplikasi.",
+        "s2": "Halaman terbuka otomatis dalam bahasa ponsel mereka. Mereka bisa mengganti bahasa (pilih bahasa yang aktif di Branding & bahasa), melihat menu, memilih pilihan, dan memesan.",
+        "s3": "Mereka melihat status pesanan secara langsung: Diterima → Disiapkan → Siap → Disajikan.",
+        "s4": "Panggil pelayan dan Minta tagihan memberi tahu kasir dengan bunyi. Matikan di Pengaturan → Fitur jika tidak perlu."
+      },
+      "kitchen": {
+        "title": "Layar dapur",
+        "summary": "Pesanan muncul di tablet dapur dengan alarm keras.",
+        "s1": "Buka Dapur dan ketuk Tambah layar dapur. Pilih nama dan suara alarm.",
+        "s2": "Di tablet dapur, pindai kode QR layar dan ketuk Mulai untuk menyalakan alarm.",
+        "s3": "Ketuk Mulai saat mulai memasak, Siap saat selesai, dan Disajikan saat sampai di meja. Pelanggan melihat setiap langkah.",
+        "s4": "Bar dan dapur: tambahkan layar kedua dan pilih kategori yang ditampilkan masing-masing (mis. minuman ke bar).",
+        "s5": "Setiap layar hanya memindahkan itemnya sendiri. Pesanan Siap saat semua layar selesai.",
+        "s6": "Ingin tiket kertas juga? Di layar dapur ketuk 🖨 Printer, hubungkan printer dan nyalakan Cetak pesanan baru otomatis. Setiap pesanan dicetak sekali."
+      },
+      "reports": {
+        "title": "Laporan penjualan dan ekspor",
+        "summary": "Hari ini, 7 hari, 30 hari, terlaris, jam sibuk.",
+        "s1": "Buka Laporan dan pilih Hari ini, 7 hari, atau 30 hari.",
+        "s2": "Lihat total penjualan, pesanan, terlaris, metode pembayaran, dan jam sibuk.",
+        "s3": "Ekspor ke Excel atau PDF, atau format SQL Accounting atau Bukku untuk akuntan Anda.",
+        "s4": "Shift sebelumnya menampilkan tiap shift yang ditutup dengan hitungan kasnya. Paket gratis menyimpan penjualan 31 hari."
+      },
+      "offline": {
+        "title": "Saat internet mati",
+        "summary": "Tetap terima pesanan dan pembayaran. AOMI menyusul nanti.",
+        "s1": "Jika internet putus, kasir menampilkan Offline. Anda tetap bisa menerima pesanan dan pembayaran.",
+        "s2": "Dengan printer USB, tiket dapur dan struk tetap tercetak (dengan nomor sementara).",
+        "s3": "Saat internet kembali, semuanya terkirim otomatis. Pindah meja, pisah tagihan, dan pembatalan struk perlu internet."
+      },
+      "printer": {
+        "title": "Hubungkan printer struk",
+        "summary": "Kabel USB, Epson di jaringan, atau merek lain dengan RawBT.",
+        "s1": "Di tablet kasir, buka Pengaturan → Printer.",
+        "s2": "Pilih cara printer terhubung: kabel USB, Epson di Wi-Fi / LAN, atau merek lain lewat aplikasi RawBT.",
+        "s3": "Ikuti langkah bergambar, lalu ketuk Tes cetak dan Buka laci.",
+        "s4": "Tablet hanya punya satu port USB-C? Gunakan hub USB-C dengan pengisian PD: charger ke port PD, printer ke USB-A, hub ke tablet. Colokkan charger dulu.",
+        "s5": "Printer tidak ditemukan atau berhenti setelah beberapa waktu? Aktifkan OTG (Pengaturan → Koneksi lainnya → OTG) dan periksa kabelnya.",
+        "s6": "Printer tidak merespons? Tutup tab AOMI lain, periksa daya, kertas, dan tutupnya, lalu coba lagi. Pesannya memberi tahu apa yang salah."
+      },
+      "payments-taxes": {
+        "title": "Metode pembayaran, pajak, dan biaya layanan",
+        "summary": "Atur pajak dan cara pelanggan membayar.",
+        "s1": "Pengaturan → Pajak: atur SST (mis. 6%) dan biaya layanan (mis. 10%). Pajak dihitung dari subtotal + biaya layanan.",
+        "s2": "Aktifkan pembulatan tunai untuk membulatkan pembayaran tunai ke 5 sen terdekat.",
+        "s3": "Pengaturan → Pembayaran: nyalakan atau matikan metode pembayaran.",
+        "s4": "Tambahkan metode Anda sendiri (mis. GoPay, OVO, Transfer bank). Anda bisa menghapus yang Anda tambahkan.",
+        "s5": "Tidak di Malaysia? Pengaturan → Pajak: pilih mata uang (Rupiah, Baht, Dong…) sebelum penjualan pertama, lalu pilihan cepat seperti PB1 10% atau PPN 11%. Nama pajak dicetak di tagihan dan struk."
+      },
+      "staff": {
+        "title": "Login, Staff ID, dan PIN",
+        "summary": "Email bisnis di layar kafe; ID + PIN untuk Backend Portal.",
+        "s1": "Tablet kafe masuk sekali dengan email dan kata sandi bisnis. Layar kafe langsung terbuka.",
+        "s2": "Ketuk Backend Portal. Pertama kali, buat Owner ID dan PIN. Di ponsel Anda sendiri: masuk dengan email bisnis sekali, lalu ID + PIN.",
+        "s3": "Backend Portal → Staf: tambahkan tiap orang dengan nama, Staff ID, peran, dan PIN. Manajer bisa membuka Backend Portal (bukan Staf atau Paket) dan PIN mereka menyetujui pembatalan.",
+        "s4": "Ada yang keluar? Hapus di Staf. ID dan PIN-nya tidak berfungsi lagi; penjualan lamanya tetap ada di laporan."
+      },
+      "features": {
+        "title": "Nyalakan atau matikan fitur",
+        "summary": "Buat layar tetap sederhana: sembunyikan yang tidak dipakai.",
+        "s1": "Buka Pengaturan → Fitur.",
+        "s2": "Matikan yang tidak perlu: Panggil pelayan, Minta tagihan, Pisah tagihan, Pindah meja, atau Tutup shift.",
+        "s3": "Perubahan langsung berlaku di kasir dan ponsel pelanggan."
+      },
+      "branding": {
+        "title": "Logo, warna, dan mode gelap",
+        "summary": "Buat halaman QR dan struk tampak seperti toko Anda.",
+        "s1": "Pengaturan → Branding: unggah logo dan foto sampul landscape.",
+        "s2": "Tambahkan hingga 5 gambar promo. Tampil di bagian atas menu QR.",
+        "s3": "Pilih warna brand. Tombol di halaman QR memakainya.",
+        "s4": "Pengaturan → Tampilan: pilih mode Terang (putih) atau Gelap. Layar dapur selalu gelap."
+      },
+      "settings": {
+        "title": "Backend Portal dan pengaturan kafe",
+        "summary": "Pengaturan pemilik ada di Backend Portal; layar kafe menyimpan pengaturan harian.",
+        "s1": "Backend Portal (ID + PIN): detail bisnis, pajak, metode pembayaran, menu & foto, fitur, staf, branding, paket, dan laporan.",
+        "s2": "Layar kafe → Pengaturan: printer dan tampilan Terang/Gelap.",
+        "s3": "Ketuk ? di bagian mana pun untuk bantuannya."
+      },
+      "members": {
+        "title": "Anggota, poin, dan voucher",
+        "summary": "Pelanggan daftar dengan ponsel, kumpulkan poin dan stempel, dan pakai voucher.",
+        "s1": "Pengaturan → Fitur: aktifkan Anggota & poin. Pengaturan → Loyalitas: atur poin per RM1, kartu stempel, dan tambahkan voucher (hadiah selamat datang, hadiah ulang tahun, tukar poin…).",
+        "s2": "Pelanggan daftar dari tombol ⭐ Anggota di menu QR meja, atau QR pendaftaran di tab Anggota: nomor ponsel, nama, tanggal lahir (opsional), dan PIN sendiri.",
+        "s3": "Saat pembayaran, ketuk Bayar, ketik nomor ponsel anggota atau ketuk Pindai QR untuk kartu anggotanya. Poin dan stempel ditambahkan saat pembayaran selesai.",
+        "s4": "Untuk memakai voucher, pelanggan menunjukkan QR voucher: ketuk Pindai QR (atau ketik kodenya). Diskon dipotong sebelum biaya layanan dan pajak.",
+        "s5": "Di tab Anggota Anda bisa mencari anggota, menambah atau mengurangi poin dengan alasan, memberi voucher, dan mengatur PIN baru jika ada yang lupa."
+      },
+      "pickup": {
+        "title": "Ambil sendiri (anggota)",
+        "summary": "Anggota pesan duluan, bayar lewat QR e-wallet Anda dan unggah bukti; Anda mengeceknya, lalu dapur membuatnya.",
+        "s1": "Pengaturan → Ambil sendiri: unggah gambar jelas QR pembayaran Anda, aktifkan Ambil sendiri dan ketuk Simpan. Anggota harus aktif (Pengaturan → Fitur).",
+        "s2": "Salin tautan ambil sendiri atau cetak kode QR-nya. Pelanggan daftar (atau masuk) dengan nomor ponsel dan PIN: hanya anggota yang bisa memesan untuk diambil.",
+        "s3": "Pelanggan memesan, melihat jumlah pasti, membayar QR Anda di aplikasi e-wallet, dan mengunggah bukti pembayaran.",
+        "s4": "Kasir mendengar bunyi: ketuk Cek pembayaran, bandingkan jumlah, tanggal, dan nama rekening Anda, lalu ketuk Pembayaran OK. Pesanan masuk dapur dan struknya ada di Lunas hari ini.",
+        "s5": "Ada yang salah? Ketuk Tolak dan pilih alasan; pelanggan melihatnya di ponsel. Jika mereka sudah bayar, kembalikan dana dari aplikasi e-wallet Anda."
+      },
+      "phone-scanner": {
+        "title": "Pemindai ponsel",
+        "summary": "Pindai kartu anggota dan voucher dengan ponsel kafe; datanya muncul di layar pembayaran kasir.",
+        "s1": "Pengaturan → Pemindai ponsel: pastikan aktif, ketik nama (mis. Ponsel kasir) dan ketuk Tambah ponsel.",
+        "s2": "Di ponsel kafe, pindai kode QR yang muncul (atau buka tautannya). Izinkan kamera dan tambahkan halaman ke layar utama.",
+        "s3": "Saat pembayaran, ketuk Bayar di tablet kasir. Lalu di ponsel ketuk Pindai QR pelanggan dan pindai kartu anggota atau voucher pelanggan.",
+        "s4": "Anggota (dan voucher) muncul di layar pembayaran sendiri. Ponsel hilang? Ketuk Hapus: tautannya langsung tidak berfungsi."
+      },
+      "birthdays": {
+        "title": "Pesan ulang tahun",
+        "summary": "Lihat ulang tahun anggota bulan ini dan kirim ucapan dengan voucher ulang tahun lewat WhatsApp dalam satu ketukan.",
+        "s1": "Pengaturan → Loyalitas: tambahkan voucher dengan jenis Ulang tahun (mis. diskon 20%). Diberikan setahun sekali.",
+        "s2": "Tab Anggota → 🎂 Ulang tahun menampilkan anggota yang berulang tahun bulan ini (dan bulan depan, untuk persiapan).",
+        "s3": "Ketuk WhatsApp: obrolan terbuka dengan ucapan siap kirim; tinggal tekan kirim. Anggota mendapat voucher ulang tahun dan ditandai sudah diucapkan.",
+        "s4": "Ketuk Ubah pesan untuk menulis ucapan sendiri; pratinjau menunjukkan tampilannya. Hanya anggota yang setuju menerima pesan yang punya tombol WhatsApp."
+      },
+      "queue-display": {
+        "title": "Layar nomor antrean (TV)",
+        "summary": "Tampilkan nomor pesanan di TV kasir: disiapkan dan siap diambil, dengan bunyi.",
+        "s1": "Tab Dapur → Layar nomor antrean: ketik nama (mis. TV kasir), pilih pesanan yang ditampilkan, dan ketuk Tambah layar.",
+        "s2": "Di TV atau tablet, buka tautan layar di browser (atau pindai QR-nya) dan jadikan layar penuh. Ketuk layar sekali untuk menyalakan suara.",
+        "s3": "Saat dapur mengetuk Siap, nomor pesanan pindah ke \"Siap, silakan ambil\" dengan angka hijau besar dan bunyi lonceng. Nomornya ada di struk dan ponsel pelanggan.",
+        "s4": "Saat pelanggan mengambil, ketuk Disajikan di layar dapur dan nomornya hilang dari TV. Nomor siap juga hilang sendiri setelah 30 menit."
+      },
+      "feedback": {
+        "title": "Masukan dan ulasan Google",
+        "summary": "Pelanggan menilai kunjungan setelah membayar. Yang puas diajak ke Google, yang kurang puas memberi tahu Anda secara pribadi.",
+        "s1": "Pengaturan → Masukan: aktifkan \"Minta masukan\" dan tempel tautan ulasan Google Anda (Google Business Profile → Minta ulasan → Salin tautan).",
+        "s2": "Setelah tagihan meja dibayar, ponsel pelanggan menampilkan \"Bagaimana semuanya?\" dengan 5 bintang. Pelanggan bawa pulang bisa memindai QR masukan di kasir.",
+        "s3": "4–5 bintang: tombol besar \"Ulas kami di Google\". 1–3 bintang: pesan pribadi ke Anda dulu (Google tetap ditawarkan, sesuai aturan Google).",
+        "s4": "1–2 bintang membunyikan peringatan di kasir dengan meja dan komentarnya, agar staf bisa memperbaikinya. Laporan menampilkan rata-rata, jumlah bintang, dan setiap komentar."
+      },
+      "menu-times": {
+        "title": "Jam menu dan happy hour",
+        "summary": "Tampilkan sarapan hanya di pagi hari, dan turunkan harga otomatis saat happy hour.",
+        "s1": "Tab Menu → Jam menu: ketuk Ubah di samping kategori, aktifkan \"Hanya pada jam tertentu\", pilih hari dan jam, lalu Simpan.",
+        "s2": "Di luar jam itu kategori hilang dari menu QR dan ambil sendiri. Kasir melihatnya abu-abu sebagai \"Bukan sekarang\" tetapi tetap bisa menjualnya.",
+        "s3": "Tab Menu → Happy hour & promo → Tambah promo: nama, % diskon, kategori mana (tidak ada = semua), hari dan jam.",
+        "s4": "Selama promo, harga turun sendiri di menu QR, kasir, ambil sendiri, dan struk. Pelanggan melihat harga lama dicoret dan banner dengan jam berakhir."
+      },
+      "popups": {
+        "title": "Pop-up untuk pelanggan",
+        "summary": "Tampilkan promo, item baru, atau pengumuman saat pelanggan membuka menu.",
+        "s1": "Backend Portal → Pop-up → + Pop-up baru. Pilih template (Item baru, Happy hour, Tutup hari ini, Hari raya, Ikuti kami) atau mulai kosong.",
+        "s2": "Tambahkan gambar dan teks. Isi bahasa Inggris; tambahkan bahasa lain jika mau (bahasa kosong menampilkan bahasa Inggris).",
+        "s3": "Pilih tombol: tutup saja, buka item menu (pelanggan bisa langsung memesannya), buka kategori, atau buka tautan web.",
+        "s4": "Pilih tempat tampil (QR meja, ambil sendiri, kios), seberapa sering (setiap kunjungan, sekali sehari, hanya sekali), dan kapan (tanggal, hari, dan jam).",
+        "s5": "Simpan dan aktifkan. Gunakan sakelar untuk mematikannya kapan saja. Paket gratis: 1 pop-up aktif sekaligus; All-in Pro: tanpa batas."
+      }
+    }
+  }
+}

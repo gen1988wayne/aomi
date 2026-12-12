@@ -2,7 +2,7 @@
  * Receipt layout as a list of lines: one source for the on-screen receipt and
  * the thermal printout (rendered to an image by render.ts).
  */
-import { CURRENCIES, toDecimalString, type CurrencyCode } from "@/modules/money";
+import { CURRENCIES, formatAmount, type CurrencyCode } from "@/modules/money";
 
 export type ReceiptDocLike = {
   kind: "receipt" | "prebill";
@@ -39,6 +39,8 @@ export type ReceiptInfoLike = {
   logoPath: string | null;
   companyRegNo: string | null;
   sstRegNo: string | null;
+  /** Tax name on the bill: SST, VAT, PB1… (default SST). */
+  taxName?: string;
   address: string | null;
   phone: string | null;
   footer: string | null;
@@ -58,7 +60,7 @@ export type ReceiptLabels = {
   orders: string;
   subtotal: string;
   service: (pct: string) => string;
-  sst: (pct: string) => string;
+  sst: (pct: string, tax: string) => string;
   rounding: string;
   total: (symbol: string) => string;
   paidBy: string;
@@ -66,7 +68,7 @@ export type ReceiptLabels = {
   change: string;
   thanks: string;
   poweredBy: string;
-  sstNo: (no: string) => string;
+  sstNo: (no: string, tax: string) => string;
   tel: (phone: string) => string;
   billSubtotal: string;
   shareOf: (no: number, count: number) => string;
@@ -87,12 +89,12 @@ export type Line =
 const pct = (bp: number) => `${bp / 100}%`;
 
 export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currency: CurrencyCode, L: ReceiptLabels, formattedDate: string): Line[] {
-  const m = toDecimalString;
+  const m = (v: number) => formatAmount(v, currency);
   const out: Line[] = [];
   if (info.logoPath) out.push({ kind: "logo" });
   out.push({ kind: "center", text: info.businessName, bold: true, big: true });
   if (info.companyRegNo) out.push({ kind: "center", text: info.companyRegNo });
-  if (info.sstRegNo) out.push({ kind: "center", text: L.sstNo(info.sstRegNo) });
+  if (info.sstRegNo) out.push({ kind: "center", text: L.sstNo(info.sstRegNo, info.taxName || "SST") });
   for (const a of (info.address ?? "").split("\n").filter((x) => x.trim())) out.push({ kind: "center", text: a.trim() });
   if (info.phone) out.push({ kind: "center", text: L.tel(info.phone) });
   out.push({ kind: "rule" });
@@ -118,7 +120,7 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
     out.push({ kind: "pair", left, right: m(-doc.discount) });
   }
   if (doc.serviceCharge) out.push({ kind: "pair", left: L.service(pct(doc.serviceBp)), right: m(doc.serviceCharge) });
-  if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp)), right: m(doc.sst) });
+  if (doc.sst) out.push({ kind: "pair", left: L.sst(pct(doc.sstBp), info.taxName || "SST"), right: m(doc.sst) });
   if (doc.rounding) out.push({ kind: "pair", left: L.rounding, right: m(doc.rounding) });
   out.push({ kind: "pair", left: L.total(CURRENCIES[currency].symbol), right: m(doc.total), bold: true, big: true });
   if (doc.kind === "receipt" && doc.methodName) out.push({ kind: "pair", left: L.paidBy, right: doc.methodName });

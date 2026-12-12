@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { customerLocale } from "@/modules/features/features";
 import { LOCALE_COOKIE } from "@/modules/i18n/config";
+import { withFallback } from "@/modules/i18n/messages";
+import { guessLocale } from "@/modules/i18n/request";
 import { loadFeedbackOutlet } from "@/modules/feedback/data";
 import { FeedbackForm } from "./FeedbackForm";
 
@@ -15,8 +17,8 @@ export default async function FeedbackPage({ params, searchParams }: { params: P
   const sp = await searchParams;
   const outlet = await loadFeedbackOutlet(outletId);
   if (!outlet) notFound();
-  const locale = customerLocale(outlet.languages, (await cookies()).get(LOCALE_COOKIE)?.value);
-  const messages = (await import(`../../../../messages/${locale}.json`)).default;
+  const locale = customerLocale(outlet.languages, (await cookies()).get(LOCALE_COOKIE)?.value, await guessLocale(outlet.languages.locales));
+  const messages = await withFallback(locale);
   const r = Number(sp.r);
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

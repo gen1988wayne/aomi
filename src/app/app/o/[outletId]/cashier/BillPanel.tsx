@@ -4,7 +4,7 @@ import { useState, useTransition, type ReactNode } from "react";
 import { Sheet as Dialog } from "@/components/Sheet";
 import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
-import { calcTotals, cashChange, CURRENCIES, discountFor, formatMoney, manualDiscountFor, pointsFor, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
+import { calcTotals, cashChange, discountFor, formatAmount, formatMoney, formatMoneyShort, manualDiscountFor, pointsFor, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import { readFeatures } from "@/modules/features/features";
 import { offlineRef, picksFor, type PayOp } from "@/modules/offline/outbox";
@@ -68,14 +68,14 @@ export function BillPanel({
   const [editDiscount, setEditDiscount] = useState<null | { error: string | null }>(null);
   const discount = voucher ? (discountFor(bill.subtotal, voucher) ?? 0) : manual ? manualDiscountFor(bill.subtotal, manual) : 0;
   const tot = calcTotals(bill.subtotal, data.tax, cur, isCash, discount);
-  const willEarn = member && member.loyalty.pointsOn ? pointsFor(tot.total, member.loyalty.pointsPerUnit) : 0;
+  const willEarn = member && member.loyalty.pointsOn ? pointsFor(tot.total, member.loyalty.pointsPerUnit, cur) : 0;
   // Members need the server; orders taken offline must sync first.
   const memberOk = online && !bill.orders.some((o) => o.id.startsWith("local:"));
   const notServed = bill.orders.filter((o) => o.status !== "served").length;
 
   let cashMinor: number | null = null;
   try {
-    cashMinor = isCash && cashIn.trim() ? toMinor(cashIn) : null;
+    cashMinor = isCash && cashIn.trim() ? toMinor(cashIn, cur) : null;
   } catch {
     cashMinor = null;
   }
@@ -236,7 +236,7 @@ export function BillPanel({
                 {l.options.length ? <span className="block text-muted">{l.options.map((x) => x.choice).join(", ")}</span> : null}
                 {l.note ? <span className="block text-warn">“{l.note}”</span> : null}
               </span>
-              <span className="tabular-nums">{toDecimalString(l.unitPrice * l.qty)}</span>
+              <span className="tabular-nums">{formatAmount(l.unitPrice * l.qty, cur)}</span>
               <button
                 disabled={!online || o.id.startsWith("local:")}
                 className="min-h-7 px-1.5 font-bold text-bad disabled:opacity-40"
@@ -253,9 +253,9 @@ export function BillPanel({
       </div>
       <div className="flex flex-none flex-col gap-2 border-t border-line pt-2">
         <div className="text-sm">
-          <Line a={t("subtotal")} b={toDecimalString(plain.subtotal)} />
-          {plain.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(plain.serviceCharge)} /> : null}
-          {plain.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(plain.sst)} /> : null}
+          <Line a={t("subtotal")} b={formatAmount(plain.subtotal, cur)} />
+          {plain.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={formatAmount(plain.serviceCharge, cur)} /> : null}
+          {plain.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100, tax: data.receipt.taxName || "SST" })} b={formatAmount(plain.sst, cur)} /> : null}
           <div className="flex justify-between pt-1 text-[22px] leading-tight">
             <b>{t("total")}</b>
             <b className="tabular-nums">{formatMoney(plain.total, cur)}</b>
@@ -317,16 +317,16 @@ export function BillPanel({
                     <b>{l.qty}×</b> {l.name}
                     {l.options.length ? <span className="block text-muted">{l.options.map((x) => x.choice).join(", ")}</span> : null}
                   </span>
-                  <span className="tabular-nums">{toDecimalString(l.unitPrice * l.qty)}</span>
+                  <span className="tabular-nums">{formatAmount(l.unitPrice * l.qty, cur)}</span>
                 </div>
               ))}
               <div className="mt-1 text-sm">
-                <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
-                {discount && voucher ? <Line a={t("receipt.voucher", { name: voucher.name })} b={toDecimalString(-discount)} /> : null}
-                {discount && manual && !voucher ? <Line a={t("receipt.discount", { reason: manual.reason })} b={toDecimalString(-discount)} /> : null}
-                {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
-                {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
-                {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
+                <Line a={t("subtotal")} b={formatAmount(tot.subtotal, cur)} />
+                {discount && voucher ? <Line a={t("receipt.voucher", { name: voucher.name })} b={formatAmount(-discount, cur)} /> : null}
+                {discount && manual && !voucher ? <Line a={t("receipt.discount", { reason: manual.reason })} b={formatAmount(-discount, cur)} /> : null}
+                {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={formatAmount(tot.serviceCharge, cur)} /> : null}
+                {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100, tax: data.receipt.taxName || "SST" })} b={formatAmount(tot.sst, cur)} /> : null}
+                {tot.rounding ? <Line a={t("rounding")} b={formatAmount(tot.rounding, cur)} /> : null}
               </div>
               <div className="flex justify-between pt-1 text-[26px] leading-tight">
                 <b>{t("total")}</b>
@@ -358,7 +358,7 @@ export function BillPanel({
                 onClick={() => setEditDiscount({ error: null })}
               >
                 <span>🏷️ {manual ? t("discount.applied", { reason: manual.reason }) : t("discount.add")}</span>
-                {manual ? <span className="tabular-nums">−{toDecimalString(discount)}</span> : null}
+                {manual ? <span className="tabular-nums">−{formatAmount(discount, cur)}</span> : null}
               </button>
               <b>{t("paymentMethod")}</b>
               {methods.length ? (
@@ -384,9 +384,9 @@ export function BillPanel({
 
               {isCash ? (
                 <div className="flex flex-col gap-1">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <input
-                      className="inp min-h-12 w-auto min-w-0 flex-1 px-3 py-2 text-lg"
+                      className="inp min-h-12 w-auto min-w-[8rem] flex-1 basis-full px-3 py-2 text-lg sm:basis-0"
                       inputMode="decimal"
                       placeholder={t("cashGiven")}
                       aria-label={t("cashReceived")}
@@ -396,9 +396,9 @@ export function BillPanel({
                         setError(null);
                       }}
                     />
-                    {quickCashAmounts(tot.total).map((v) => (
-                      <button key={v} className="btn btn-sec min-h-12 flex-none px-2.5 py-1" onClick={() => setCashIn(toDecimalString(v))}>
-                        {CURRENCIES[cur].symbol} {v % 100 === 0 ? v / 100 : toDecimalString(v)}
+                    {quickCashAmounts(tot.total, cur).map((v) => (
+                      <button key={v} className="btn btn-sec min-h-12 flex-1 px-2.5 py-1 whitespace-nowrap sm:flex-none" onClick={() => setCashIn(toDecimalString(v, cur))}>
+                        {formatMoneyShort(v, cur)}
                       </button>
                     ))}
                   </div>

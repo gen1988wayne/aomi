@@ -4,6 +4,7 @@ import { loadMenu } from "@/modules/menu/data";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { MenuEditor } from "./MenuEditor";
+import { aiEnabled } from "@/modules/ai/server";
 import { MenuTimes, type CategoryHours, type PromoRow } from "./MenuTimes";
 import { createClient } from "@/lib/supabase/server";
 import { hhmm } from "@/modules/menu/schedule";
@@ -40,6 +41,7 @@ export default async function MenuPage({ params }: PageProps<"/app/o/[outletId]/
         items={menu.items}
         canEdit={can(ctx.role, "menu.edit")}
         canSoldOut={can(ctx.role, "orders.take")}
+        aiOn={aiEnabled()}
       />
       <MenuTimes outletId={outletId} categories={hours} promotions={promoRows} canEdit={can(ctx.role, "menu.edit")} />
     </>

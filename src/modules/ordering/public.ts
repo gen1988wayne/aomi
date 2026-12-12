@@ -13,6 +13,9 @@ export type PublicItem = {
   name: string;
   name_ms: string;
   name_zh: string;
+  name_th: string;
+  name_id: string;
+  name_vi: string;
   description: string;
   price: number;
   photoPath: string | null;
@@ -39,11 +42,11 @@ export type PublicTable = {
   };
   businessName: string;
   showPoweredBy: boolean;
-  categories: { id: string; name: string; name_ms: string; name_zh: string }[];
+  categories: { id: string; name: string; name_ms: string; name_zh: string; name_th: string; name_id: string; name_vi: string }[];
   /** Sold-out items and items outside their category's hours are left out. */
   items: PublicItem[];
   /** Promotions running now (banner). */
-  promotions: { name: string; name_ms: string; name_zh: string; percentBp: number; to: string }[];
+  promotions: { name: string; name_ms: string; name_zh: string; name_th: string; name_id: string; name_vi: string; percentBp: number; to: string }[];
   /** Pop-ups running now (each page picks the ones for its place). */
   popups: CustomerPopups;
 };
@@ -97,10 +100,10 @@ export async function loadPublicMenu(outletId: string): Promise<PublicMenu | nul
 async function menuFor(o: OutletRow): Promise<PublicMenu> {
   const db = createAdminClient()!;
   const [cats, items, addon, timing, popupLimit] = await Promise.all([
-    db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", o.id).order("sort"),
+    db.from("menu_categories").select("id, name, name_ms, name_zh, name_th, name_id, name_vi").eq("outlet_id", o.id).order("sort"),
     db
       .from("menu_items")
-      .select("id, category_id, name, name_ms, name_zh, description, price, photo_path, option_groups")
+      .select("id, category_id, name, name_ms, name_zh, name_th, name_id, name_vi, description, price, photo_path, option_groups")
       .eq("outlet_id", o.id)
       .eq("sold_out", false)
       .order("sort"),
@@ -133,7 +136,7 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
     businessName: o.businesses.name,
     showPoweredBy: addon.data !== true,
     categories: cats.data ?? [],
-    promotions: promotionsNow(timing).map((p) => ({ name: p.name, name_ms: p.name_ms, name_zh: p.name_zh, percentBp: p.percentBp, to: p.to })),
+    promotions: promotionsNow(timing).map((p) => ({ name: p.name, name_ms: p.name_ms, name_zh: p.name_zh, name_th: p.name_th ?? "", name_id: p.name_id ?? "", name_vi: p.name_vi ?? "", percentBp: p.percentBp, to: p.to })),
     popups,
     items: shownItems.map((r) => ({
       id: r.id,
@@ -141,6 +144,9 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
       name: r.name,
       name_ms: r.name_ms,
       name_zh: r.name_zh,
+      name_th: r.name_th,
+      name_id: r.name_id,
+      name_vi: r.name_vi,
       description: r.description,
       price: now.get(r.id)?.price ?? r.price,
       ...(now.get(r.id)?.promo ? { basePrice: r.price } : {}),

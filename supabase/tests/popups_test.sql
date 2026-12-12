@@ -71,3 +71,17 @@ select pg_temp.ok((select updated_at = '2026-01-01' from public.popups where tit
 update public.popups set title = 'Draft 2' where title = 'Draft';
 select pg_temp.ok((select updated_at > '2026-01-02' from public.popups where title = 'Draft 2'), 'edit: new version');
 reset role;
+
+-- More languages (Thai / Indonesian / Vietnamese): name and pop-up columns, bulk import, screen language.
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select public.import_menu_items(:'outlet', '[{"category":"Coffee","name":"Latte","name_th":"ลาเต้","name_id":"Latte susu","name_vi":"Cà phê sữa","price":990}]'::jsonb);
+select pg_temp.ok((select name_th = 'ลาเต้' and name_id = 'Latte susu' and name_vi = 'Cà phê sữa' from public.menu_items where name = 'Latte'), 'bulk import keeps Thai / Indonesian / Vietnamese names');
+update public.menu_categories set name_th = 'กาแฟ' where name = 'Coffee';
+select pg_temp.ok((select name_th = 'กาแฟ' from public.menu_categories where name = 'Coffee'), 'category Thai name');
+update public.popups set title_th = 'ใหม่', body_vi = 'Mới' where title = 'Draft 2';
+select pg_temp.ok((select title_th = 'ใหม่' and body_vi = 'Mới' from public.popups where title = 'Draft 2'), 'pop-up Thai / Vietnamese text');
+select pg_temp.ok(pg_temp.fails(format($q$update public.menu_items set name_th = repeat('x', 81) where outlet_id = %L$q$, :'outlet')), 'Thai name max 80');
+update public.profiles set locale = 'th' where id = '00000000-0000-0000-0000-00000000000a';
+reset role;
+select pg_temp.ok(pg_temp.fails($q$update public.profiles set locale = 'fr'$q$), 'unknown screen language refused');

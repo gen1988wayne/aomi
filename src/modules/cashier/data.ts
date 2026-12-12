@@ -16,6 +16,8 @@ export type ReceiptInfo = {
   logoPath: string | null;
   companyRegNo: string | null;
   sstRegNo: string | null;
+  /** SST, VAT, PB1… */
+  taxName: string;
   address: string | null;
   phone: string | null;
   footer: string | null;
@@ -139,7 +141,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const db = (await createClient())!;
   const { data: o, error } = await db
     .from("outlets")
-    .select("name, currency, timezone, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path, features")
+    .select("name, currency, timezone, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path, features")
     .eq("id", outletId)
     .single();
   if (error) throw error;
@@ -212,6 +214,7 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       logoPath: o.logo_path,
       companyRegNo: o.company_reg_no,
       sstRegNo: o.sst_reg_no,
+      taxName: o.tax_name || "SST",
       address: o.address,
       phone: o.phone,
       footer: o.receipt_footer,

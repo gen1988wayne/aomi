@@ -20,7 +20,7 @@ export type HelpTopic = {
 
 export const HELP_TOPICS: HelpTopic[] = [
   { id: "getting-started", group: "start", steps: 5, screen: "menu", related: ["menu", "tables", "printer"] },
-  { id: "menu", group: "start", steps: 5, screen: "menu", related: ["bulk-upload", "customer-qr"] },
+  { id: "menu", group: "start", steps: 6, screen: "menu", related: ["bulk-upload", "customer-qr"] },
   { id: "menu-times", group: "setup", steps: 4, screen: "menu", related: ["menu", "customer-qr"] },
   { id: "bulk-upload", group: "start", steps: 4, screen: "menu", related: ["menu"] },
   { id: "tables", group: "start", steps: 4, screen: "tables", related: ["customer-qr", "cashier"] },
@@ -41,7 +41,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "phone-scanner", group: "setup", steps: 4, screen: "settings?s=scanner", related: ["members", "payment"] },
   { id: "pickup", group: "setup", steps: 5, screen: "settings?s=pickup", related: ["members", "payment"] },
   { id: "printer", group: "setup", steps: 6, screen: "settings?s=printer", related: ["payment", "offline"] },
-  { id: "payments-taxes", group: "setup", steps: 4, screen: "settings?s=payments", related: ["payment"] },
+  { id: "payments-taxes", group: "setup", steps: 5, screen: "settings?s=payments", related: ["payment"] },
   { id: "staff", group: "setup", steps: 4, screen: "settings?s=staff", related: ["cancel-void"] },
   { id: "features", group: "setup", steps: 3, screen: "settings?s=features", related: ["split-bill", "customer-qr"] },
   { id: "branding", group: "setup", steps: 4, screen: "settings?s=branding", related: ["customer-qr", "popups"] },

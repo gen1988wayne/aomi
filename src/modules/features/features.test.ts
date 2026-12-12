@@ -33,9 +33,9 @@ describe("features", () => {
 import { customerLocale, readCustomerLanguages } from "./features";
 
 describe("customer page languages", () => {
-  it("offers all three when nothing is set", () => {
-    expect(readCustomerLanguages({})).toEqual({ locales: ["en", "ms", "zh"], defaultLocale: "en" });
-    expect(readCustomerLanguages({ locales: [] })).toEqual({ locales: ["en", "ms", "zh"], defaultLocale: "en" });
+  it("offers every language when nothing is set", () => {
+    expect(readCustomerLanguages({})).toEqual({ locales: ["en", "ms", "zh", "th", "id", "vi"], defaultLocale: "en" });
+    expect(readCustomerLanguages({ locales: [] })).toEqual({ locales: ["en", "ms", "zh", "th", "id", "vi"], defaultLocale: "en" });
   });
   it("keeps only known languages in a fixed order, with a valid default", () => {
     expect(readCustomerLanguages({ locales: ["zh", "xx", "en"], defaultLocale: "zh" })).toEqual({ locales: ["en", "zh"], defaultLocale: "zh" });

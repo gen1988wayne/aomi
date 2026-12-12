@@ -33,13 +33,13 @@ export function DiscountSheet({
   const tc = useTranslations("common");
   const tm = useTranslations("cashier");
   const [kind, setKind] = useState<"percent" | "amount">(current?.kind ?? "percent");
-  const [value, setValue] = useState(current ? (current.kind === "percent" ? String(current.value / 100) : toDecimalString(current.value)) : "");
+  const [value, setValue] = useState(current ? (current.kind === "percent" ? String(current.value / 100) : toDecimalString(current.value, currency)) : "");
   const [reason, setReason] = useState(current?.reason ?? "");
   const [pin, setPin] = useState("");
 
   let parsed: number | null = null;
   try {
-    parsed = value.trim() ? (kind === "percent" ? percentToBp(value) : toMinor(value)) : null;
+    parsed = value.trim() ? (kind === "percent" ? percentToBp(value) : toMinor(value, currency)) : null;
   } catch {
     parsed = null;
   }

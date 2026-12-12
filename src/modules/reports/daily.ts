@@ -3,7 +3,7 @@
  * sales from its receipts, and its printout. Voided receipts don't count as
  * sales but are listed. Amounts in minor units.
  */
-import { toDecimalString, CURRENCIES, type CurrencyCode } from "@/modules/money";
+import { formatAmount, CURRENCIES, type CurrencyCode } from "@/modules/money";
 import type { Line } from "@/modules/printing/layout";
 import { localDay, localTime, type ReportBill } from "./reports";
 
@@ -108,7 +108,7 @@ export type DailyLabels = {
 
 /** The daily report as printout lines (receipt printer or print dialog). */
 export function dailyReportLines(r: DailyReport, outletName: string, currency: CurrencyCode, L: DailyLabels, dateLabel: string, printedAt: string, cash: DailyCash | null, shifts: readonly DailyShift[] = []): Line[] {
-  const m = toDecimalString;
+  const m = (v: number) => formatAmount(v, currency);
   const sym = CURRENCIES[currency].symbol;
   const out: Line[] = [
     { kind: "logo" },

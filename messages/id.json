@@ -2148,7 +2148,13 @@
       "q6": "Apakah pelanggan saya akan melihat iklan?",
       "a6": "Tidak. Menu QR, halaman ambil sendiri, dan struk Anda tidak pernah menampilkan iklan. Pelanggan hanya melihat menu, brand, dan promo Anda sendiri, dan AOMI tidak pernah menjual data mereka.",
       "q7": "Apa itu AOMI AI?",
-      "a7": "Obrolan bantuan di dalam AOMI untuk pemilik dan manajer. Tanyakan dalam bahasa Anda; AOMI AI menunjukkan ke mana harus pergi dan bisa membuat perubahan sederhana setelah Anda konfirmasi. Gratis di semua paket, hingga {n} pertanyaan per hari."
+      "a7": "Obrolan bantuan di dalam AOMI untuk pemilik dan manajer. Tanyakan dalam bahasa Anda; AOMI AI menunjukkan ke mana harus pergi dan bisa membuat perubahan sederhana setelah Anda konfirmasi. Gratis di semua paket, hingga {n} pertanyaan per hari.",
+      "q8": "Apakah AOMI menghitung pajak (PB1), biaya layanan, dan pembulatan?",
+      "a8": "Ya. Atur pajak dan biaya layanan sekali saja. Setiap tagihan menambahkan biaya layanan ke subtotal, mengenakan pajak atas subtotal plus biaya layanan, dan membulatkan tagihan tunai ke satuan uang tunai setempat.",
+      "q9": "Bisakah pelanggan memesan untuk dibawa pulang atau ambil sendiri?",
+      "a9": "Bisa. Kasir menerima pesanan di konter dan bawa pulang, kios pesan mandiri di tablet menerima pesanan di konter, dan member bisa memesan lebih dulu dari ponsel untuk diambil sendiri.",
+      "q10": "Apa bedanya AOMI dengan GoFood, GrabFood, atau ShopeeFood?",
+      "a10": "Aplikasi pesan antar memotong komisi dari setiap pesanan dan memiliki pelanggan. AOMI adalah sistem pemesanan dan POS milik Anda sendiri untuk makan di tempat, konter, dan ambil sendiri: komisi 0%, merek Anda, dan pelanggan tetap milik Anda."
     },
     "final": {
       "title": "Siap menerima pesanan QR pertama Anda?",

@@ -1,10 +1,10 @@
 "use server";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { endPortalSession } from "@/modules/accounts/portal";
 import { safeNextPath } from "@/lib/safe-next";
+import { siteOrigin } from "@/lib/site";
 
 export type AuthState = { error?: string; info?: string; email?: string; name?: string };
 
@@ -38,8 +38,8 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (!pw.success) return { ...back, error: "weakPassword" };
   const supabase = await createClient();
   if (!supabase) return { ...back, error: "notConfigured" };
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  // Site's own address, not the request's Origin header (a client can set that and point the email link elsewhere).
+  const origin = await siteOrigin();
   const { data, error } = await supabase.auth.signUp({
     email: e.data,
     password: pw.data,
@@ -68,8 +68,8 @@ export async function requestPasswordReset(_prev: AuthState, formData: FormData)
   if (!e.success) return { error: "emailInvalid", email: rawEmail };
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email: rawEmail };
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  // Site's own address, not the request's Origin header (a client can set that and point the email link elsewhere).
+  const origin = await siteOrigin();
   const { error } = await supabase.auth.resetPasswordForEmail(e.data, { redirectTo: `${origin}/auth/callback?next=/reset-password` });
   if (error?.status === 429) return { error: "tooMany", email: rawEmail };
   return { info: "resetSent", email: rawEmail };
@@ -97,8 +97,8 @@ export async function resendConfirmation(_prev: AuthState, formData: FormData): 
   if (!e.success) return { error: "emailInvalid", email: rawEmail };
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email: rawEmail };
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  // Site's own address, not the request's Origin header (a client can set that and point the email link elsewhere).
+  const origin = await siteOrigin();
   const { error } = await supabase.auth.resend({ type: "signup", email: e.data, options: { emailRedirectTo: `${origin}/auth/callback?next=/onboarding` } });
   if (error?.status === 429) return { error: "tooMany", email: rawEmail };
   return { info: "confirmSent", email: rawEmail };

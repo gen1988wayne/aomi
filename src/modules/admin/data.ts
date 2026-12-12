@@ -1,6 +1,6 @@
 import "server-only";
 import { formatPhone, isPhoneOnlyEmail } from "@/modules/accounts/phone";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient, userIdByEmail } from "@/lib/supabase/admin";
 import { readFeatures, type Features } from "@/modules/features/features";
 import { isCurrencyCode, type CurrencyCode } from "@/modules/money";
 import { addonInForce } from "./roles";
@@ -119,18 +119,13 @@ async function emailsFor(ids: string[]): Promise<Map<string, string>> {
   return out;
 }
 
-/** Find a login by email (scans pages of users; fine while AOMI has thousands, not millions). */
+/** Find a login by email (one indexed lookup). */
 export async function findUserByEmail(
   email: string,
 ): Promise<{ id: string; email: string } | null> {
   const want = email.trim().toLowerCase();
-  for (let page = 1; page <= 50; page++) {
-    const { data } = await db().auth.admin.listUsers({ page, perPage: 200 });
-    const u = data.users.find((x) => (x.email ?? "").toLowerCase() === want);
-    if (u) return { id: u.id, email: u.email ?? want };
-    if (data.users.length < 200) break;
-  }
-  return null;
+  const id = await userIdByEmail(db(), want);
+  return id ? { id, email: want } : null;
 }
 
 export type BusinessFilter =

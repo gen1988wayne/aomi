@@ -19,6 +19,8 @@ export type ReportBill = {
   /** Voucher discount off the subtotal (0 if none). */
   discount?: number;
   voucherName?: string | null;
+  /** Manual discount's reason (when it isn't a voucher). */
+  discountReason?: string | null;
   serviceCharge: number;
   sst: number;
   rounding: number;
@@ -147,7 +149,10 @@ export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHead
  */
 function accountingLines(b: ReportBill) {
   const lines = b.items.map((i) => ({ desc: i.name, qty: i.qty, unit: i.unitPrice, amount: i.qty * i.unitPrice }));
-  if (b.discount) lines.push({ desc: `Voucher${b.voucherName ? `: ${b.voucherName}` : ""}`, qty: 1, unit: -b.discount, amount: -b.discount });
+  if (b.discount) {
+    const desc = b.voucherName || !b.discountReason ? `Voucher${b.voucherName ? `: ${b.voucherName}` : ""}` : `Discount: ${b.discountReason}`;
+    lines.push({ desc, qty: 1, unit: -b.discount, amount: -b.discount });
+  }
   if (b.serviceCharge) lines.push({ desc: "Service charge", qty: 1, unit: b.serviceCharge, amount: b.serviceCharge });
   if (b.sst) lines.push({ desc: "SST", qty: 1, unit: b.sst, amount: b.sst });
   if (b.rounding) lines.push({ desc: "Rounding", qty: 1, unit: b.rounding, amount: b.rounding });

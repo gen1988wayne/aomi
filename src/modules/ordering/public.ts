@@ -153,12 +153,14 @@ async function menuFor(o: OutletRow): Promise<PublicMenu> {
 export type CustomerOrder = { id: string; orderNo: string; status: "new" | "preparing" | "ready" | "served"; itemCount: number; createdAt: string };
 
 export type CallKind = "waiter" | "bill";
+/** An order waiting for staff to accept it (or just rejected). */
+export type HeldOrder = { id: string; itemCount: number; createdAt: string; rejected: boolean };
 /** paid: every item this phone ordered has been paid (then the page asks for feedback). */
-export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[]; paid: boolean };
+export type CustomerStatus = { orders: CustomerOrder[]; calls: CallKind[]; paid: boolean; held: HeldOrder[] };
 
 /** This browser's orders at this table today (not cancelled), and the table's waiting staff calls. */
 export async function loadCustomerStatus(token: string, session: string): Promise<CustomerStatus> {
-  const none: CustomerStatus = { orders: [], calls: [], paid: false };
+  const none: CustomerStatus = { orders: [], calls: [], paid: false, held: [] };
   if (!TOKEN_RE.test(token)) return none;
   const db = createAdminClient();
   if (!db) return none;
@@ -168,7 +170,23 @@ export async function loadCustomerStatus(token: string, session: string): Promis
   const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
   const { data: callRows } = await db.from("table_calls").select("kind").eq("table_id", t.id).is("done_at", null).gte("created_at", since);
   const calls = (callRows ?? []).map((c) => c.kind as CallKind);
-  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls, paid: false };
+  if (!/^[0-9a-f-]{36}$/i.test(session)) return { orders: [], calls, paid: false, held: [] };
+  // Waiting for staff, or rejected in the last 30 minutes (accepted ones are in orders).
+  const recent = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+  const { data: heldRows } = await db
+    .from("qr_pending")
+    .select("id, lines, created_at, decided_at, rejected")
+    .eq("table_id", t.id)
+    .eq("customer_session", session)
+    .gte("created_at", since)
+    .or(`decided_at.is.null,and(rejected.eq.true,decided_at.gte.${recent})`)
+    .order("created_at");
+  const held = (heldRows ?? []).map((h) => ({
+    id: h.id,
+    createdAt: h.created_at,
+    rejected: h.rejected,
+    itemCount: ((h.lines ?? []) as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
+  }));
   const { data } = await db
     .from("orders")
     .select("id, order_no, status, created_at, order_lines ( qty, bill_id )")
@@ -185,7 +203,9 @@ export async function loadCustomerStatus(token: string, session: string): Promis
     itemCount: (o.order_lines as { qty: number }[]).reduce((s, l) => s + l.qty, 0),
   }));
   const lines = (data ?? []).flatMap((o) => o.order_lines as { bill_id: string | null }[]);
-  return { orders, calls, paid: lines.length > 0 && lines.every((l) => l.bill_id) };
+  // Not "paid" while an order still waits for staff (no feedback request yet).
+  const waiting = held.some((h) => !h.rejected);
+  return { orders, calls, paid: !waiting && lines.length > 0 && lines.every((l) => l.bill_id), held };
 }
 
 export type ServerPriced =

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcTotals, discountFor, pointsFor, type TaxSettings } from "./index";
+import { calcTotals, discountFor, isValidManualDiscount, manualDiscountFor, pointsFor, type TaxSettings } from "./index";
 
 const TAX: TaxSettings = { serviceChargeBp: 1000, sstBp: 600, cashRounding: true };
 
@@ -25,5 +25,30 @@ describe("vouchers", () => {
     expect(pointsFor(10495, 1)).toBe(104);
     expect(pointsFor(5830, 10)).toBe(583);
     expect(pointsFor(99, 1)).toBe(0);
+  });
+});
+
+describe("manual discount at the till", () => {
+  it("percent rounds half up, amount is capped at the subtotal, no minimum spend", () => {
+    expect(manualDiscountFor(5000, { kind: "percent", value: 1000 })).toBe(500);
+    expect(manualDiscountFor(1234, { kind: "percent", value: 1500 })).toBe(185);
+    expect(manualDiscountFor(5000, { kind: "amount", value: 333 })).toBe(333);
+    expect(manualDiscountFor(5000, { kind: "amount", value: 99999 })).toBe(5000);
+    expect(manualDiscountFor(5000, { kind: "percent", value: 10000 })).toBe(5000);
+  });
+  it("comes off before service charge and SST, then cash rounding (same as the database)", () => {
+    // RM50, 10% off by card: 45 + 4.50 + 2.97 = 52.47
+    expect(calcTotals(5000, TAX, "MYR", false, manualDiscountFor(5000, { kind: "percent", value: 1000 })).total).toBe(5247);
+    // RM50, RM3.33 off in cash: 46.67 + 4.67 + 3.08 = 54.42 → 54.40
+    const cash = calcTotals(5000, TAX, "MYR", true, manualDiscountFor(5000, { kind: "amount", value: 333 }));
+    expect([cash.serviceCharge, cash.sst, cash.rounding, cash.total]).toEqual([467, 308, -2, 5440]);
+  });
+  it("rejects zero, negative, fractional, over-100% and unknown kinds", () => {
+    expect(isValidManualDiscount({ kind: "percent", value: 0 })).toBe(false);
+    expect(isValidManualDiscount({ kind: "amount", value: -100 })).toBe(false);
+    expect(isValidManualDiscount({ kind: "amount", value: 1.5 })).toBe(false);
+    expect(isValidManualDiscount({ kind: "percent", value: 10001 })).toBe(false);
+    expect(isValidManualDiscount({ kind: "bogus" as "amount", value: 100 })).toBe(false);
+    expect(() => manualDiscountFor(5000, { kind: "percent", value: 0 })).toThrow(RangeError);
   });
 });

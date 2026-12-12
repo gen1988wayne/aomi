@@ -52,16 +52,15 @@ export async function loginMember(outletId: string, phoneInput: string, pin: str
   if (!o || !db) return { ok: false, error: "off" };
   const phone = normalizePhone(String(phoneInput ?? ""));
   if (!phone || !PIN_RE.test(String(pin ?? ""))) return { ok: false, error: "wrong" };
-  const { data: m } = await db.from("members").select("id, pin_hash, pin_fails, pin_locked_until").eq("business_id", o.businessId).eq("phone", phone).maybeSingle();
+  const { data: m } = await db.from("members").select("id, pin_hash").eq("business_id", o.businessId).eq("phone", phone).maybeSingle();
   if (!m) return { ok: false, error: "wrong" };
-  if (m.pin_locked_until && new Date(m.pin_locked_until) > new Date()) return { ok: false, error: "locked" };
+  // Count the attempt first, atomically: parallel guesses can't skip the lockout.
+  const { data: allowed, error: attemptError } = await db.rpc("member_pin_attempt", { p_member: m.id, p_max: PIN_MAX_FAILS, p_lock_minutes: PIN_LOCK_MINUTES });
+  if (attemptError) return { ok: false, error: "failed" };
+  if (!allowed) return { ok: false, error: "locked" };
   if (!verifyPin(pin, m.pin_hash)) {
-    const fails = m.pin_fails + 1;
-    await db
-      .from("members")
-      .update(fails >= PIN_MAX_FAILS ? { pin_fails: 0, pin_locked_until: new Date(Date.now() + PIN_LOCK_MINUTES * 60_000).toISOString() } : { pin_fails: fails })
-      .eq("id", m.id);
-    return { ok: false, error: fails >= PIN_MAX_FAILS ? "locked" : "wrong" };
+    const { data: after } = await db.from("members").select("pin_locked_until").eq("id", m.id).single();
+    return { ok: false, error: after?.pin_locked_until ? "locked" : "wrong" };
   }
   await db.from("members").update({ pin_fails: 0, pin_locked_until: null }).eq("id", m.id);
   await setSession(m.id, o.businessId);

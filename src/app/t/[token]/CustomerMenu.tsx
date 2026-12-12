@@ -10,7 +10,7 @@ import { mediaUrl } from "@/modules/media/media";
 import { priceSelection } from "@/modules/menu/menu";
 import { formatMoney } from "@/modules/money";
 import { mergeCartLine, type CartLine } from "@/modules/ordering/ordering";
-import type { CallKind, CustomerOrder, PublicItem, PublicTable } from "@/modules/ordering/public";
+import type { CallKind, CustomerOrder, HeldOrder, PublicItem, PublicTable } from "@/modules/ordering/public";
 import { callStaff, placeQrOrder } from "./actions";
 import { ItemPicker } from "@/components/ItemPicker";
 import { CartLines, MenuHeader, MenuList } from "@/components/customer/MenuParts";
@@ -32,6 +32,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
   const [cat, setCat] = useState("all");
   const [cartOpen, setCartOpen] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [held, setHeld] = useState<HeldOrder[]>([]);
   const [calls, setCalls] = useState<CallKind[]>([]);
   // After everything is paid, ask once (per phone) how it was.
   const [paid, setPaid] = useState(false);
@@ -53,6 +54,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
         setOrders(s.orders);
         setPaid(!!s.paid);
         setCalls(s.calls);
+        setHeld(s.held ?? []);
       }
     } catch {}
   }, [token]);
@@ -103,7 +105,7 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
       if (r.ok) {
         setCart([]);
         setCartOpen(false);
-        setNotice({ key: "placed", values: { no: r.orderNo } });
+        setNotice(r.held ? { key: "held" } : { key: "placed", values: { no: r.orderNo } });
         poll();
         // The confirmation and live status are at the top of the page.
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -211,9 +213,17 @@ export function CustomerMenu({ token, data }: { token: string; data: PublicTable
             </button>
           </section>
         ) : null}
-        {orders.length ? (
+        {orders.length || held.length ? (
           <section className="card mx-[18px] mt-3.5 p-3.5">
             <h2 className="mb-1.5 text-[17px] font-bold">{t("yourOrders")}</h2>
+            {held.map((h) => (
+              <div key={h.id} className="flex items-center justify-between gap-2 py-1">
+                <span>{t("items", { count: h.itemCount })}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold ${h.rejected ? "bg-[color-mix(in_srgb,var(--bad)_14%,transparent)] text-bad" : "bg-soft"}`}>
+                  {t(h.rejected ? "heldRejected" : "heldWaiting")}
+                </span>
+              </div>
+            ))}
             {orders.map((o) => (
               <div key={o.id} className="flex items-center justify-between py-1">
                 <span>

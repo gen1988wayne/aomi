@@ -4,14 +4,15 @@ import { useState, useTransition, type ReactNode } from "react";
 import { Sheet as Dialog } from "@/components/Sheet";
 import type { BillRow, CashierData } from "@/modules/cashier/data";
 import type { TableBill } from "@/modules/cashier/view";
-import { calcTotals, cashChange, CURRENCIES, discountFor, formatMoney, pointsFor, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
+import { calcTotals, cashChange, CURRENCIES, discountFor, formatMoney, manualDiscountFor, pointsFor, quickCashAmounts, toDecimalString, toMinor } from "@/modules/money";
 import { usePrinter } from "@/modules/printing/usePrinter";
 import { readFeatures } from "@/modules/features/features";
 import { offlineRef, picksFor, type PayOp } from "@/modules/offline/outbox";
 import type { Outcome } from "@/modules/offline/useOutbox";
 import type { ReceiptDoc } from "./Receipt";
 import { StatusPill, useCashierText, type Sheet } from "./Cashier";
-import { payWithMember, type MemberHit } from "./actions";
+import { payWithMember, type MemberHit, type TillDiscount } from "./actions";
+import { DiscountSheet } from "./DiscountSheet";
 import { MemberBox } from "./MemberBox";
 
 export function BillPanel({
@@ -25,7 +26,10 @@ export function BillPanel({
   submitPay,
   top,
   unsent = false,
+  needsPin = false,
 }: {
+  /** Cashiers and waiters need a manager's PIN for a discount. */
+  needsPin?: boolean;
   /** New items not yet sent to the kitchen: they must be sent before paying. */
   unsent?: boolean;
   outletId: string;
@@ -59,7 +63,10 @@ export function BillPanel({
   const [member, setMember] = useState<MemberHit | null>(null);
   const [voucherCode, setVoucherCode] = useState<string | null>(null);
   const voucher = member?.vouchers.find((v) => v.code === voucherCode) ?? null;
-  const discount = voucher ? (discountFor(bill.subtotal, voucher) ?? 0) : 0;
+  // Manual discount (one per bill: choosing a voucher removes it, and the other way round).
+  const [manual, setManual] = useState<TillDiscount | null>(null);
+  const [editDiscount, setEditDiscount] = useState<null | { error: string | null }>(null);
+  const discount = voucher ? (discountFor(bill.subtotal, voucher) ?? 0) : manual ? manualDiscountFor(bill.subtotal, manual) : 0;
   const tot = calcTotals(bill.subtotal, data.tax, cur, isCash, discount);
   const willEarn = member && member.loyalty.pointsOn ? pointsFor(tot.total, member.loyalty.pointsPerUnit) : 0;
   // Members need the server; orders taken offline must sync first.
@@ -105,7 +112,7 @@ export function BillPanel({
   function doPay() {
     if (!confirm) return;
     const lines = bill.orders.flatMap((o) => o.lines);
-    if (member || voucherCode) {
+    if (member || voucherCode || manual) {
       const print = confirm.print;
       start(async () => {
         const r = await payWithMember(
@@ -117,9 +124,18 @@ export function BillPanel({
           crypto.randomUUID(),
           member?.id ?? null,
           voucherCode,
+          manual,
         );
         setConfirm(null);
-        if (!r.ok) return setError(t(`errors.${r.error}` as "errors.failed"));
+        if (!r.ok) {
+          const msg = t(`errors.${r.error}` as "errors.failed");
+          // PIN problems: reopen the discount so the PIN can be typed again.
+          if (manual && (r.error === "pinWrong" || r.error === "pinRequired" || r.error === "pinLocked")) {
+            setManual({ ...manual, pin: null });
+            return setEditDiscount({ error: msg });
+          }
+          return setError(msg);
+        }
         if (isCash) void printer.openDrawer();
         onPaid(r.data!, print);
       });
@@ -182,6 +198,8 @@ export function BillPanel({
     setCashIn("");
     setMember(null);
     setVoucherCode(null);
+    setManual(null);
+    setEditDiscount(null);
     setMethodId(methods.find((m) => m.cash)?.id ?? methods[0]?.id ?? "");
     setPaying(true);
   }
@@ -305,6 +323,7 @@ export function BillPanel({
               <div className="mt-1 text-sm">
                 <Line a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
                 {discount && voucher ? <Line a={t("receipt.voucher", { name: voucher.name })} b={toDecimalString(-discount)} /> : null}
+                {discount && manual && !voucher ? <Line a={t("receipt.discount", { reason: manual.reason })} b={toDecimalString(-discount)} /> : null}
                 {tot.serviceCharge ? <Line a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
                 {tot.sst ? <Line a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
                 {tot.rounding ? <Line a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
@@ -326,9 +345,21 @@ export function BillPanel({
                   disabled={!memberOk}
                   phoneScanner={feat.phoneScanner && (data.scannerPhones ?? 0) > 0}
                   onMember={setMember}
-                  onVoucher={setVoucherCode}
+                  onVoucher={(code) => {
+                    setVoucherCode(code);
+                    if (code) setManual(null);
+                  }}
                 />
               ) : null}
+              <button
+                className={`btn min-h-12 justify-between ${manual ? "" : "btn-sec"}`}
+                disabled={!memberOk}
+                title={memberOk ? undefined : t("needsInternet")}
+                onClick={() => setEditDiscount({ error: null })}
+              >
+                <span>🏷️ {manual ? t("discount.applied", { reason: manual.reason }) : t("discount.add")}</span>
+                {manual ? <span className="tabular-nums">−{toDecimalString(discount)}</span> : null}
+              </button>
               <b>{t("paymentMethod")}</b>
               {methods.length ? (
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label={t("paymentMethod")}>
@@ -392,6 +423,27 @@ export function BillPanel({
             </section>
           </div>
         </Dialog>
+      ) : null}
+
+      {editDiscount ? (
+        <DiscountSheet
+          currency={cur}
+          subtotal={bill.subtotal}
+          current={manual}
+          needsPin={needsPin}
+          error={editDiscount.error}
+          onClose={() => setEditDiscount(null)}
+          onRemove={() => {
+            setManual(null);
+            setEditDiscount(null);
+          }}
+          onApply={(d) => {
+            setManual(d);
+            setVoucherCode(null);
+            setEditDiscount(null);
+            setError(null);
+          }}
+        />
       ) : null}
 
       {confirm ? (

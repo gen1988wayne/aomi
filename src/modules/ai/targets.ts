@@ -17,7 +17,7 @@ export type AiTarget = {
 };
 
 const TAB_ABOUT: Record<string, string> = {
-  cashier: "Café screen → Cashier: table grid, take orders, bills, payments, split, move table, Counter (shift in/out, cash in/out, close counter), paid today, void.",
+  cashier: "Café screen → Cashier: table grid, take orders, bills, payments, manual discount (% or amount off with reason + manager PIN, in Pay), accept/reject QR orders waiting for staff, split, move table, Counter (shift in/out, cash in/out, close counter), paid today, void.",
   menu: "Café screen → Menu: items, photos, prices, categories, options (size, sugar, add-ons), sold out switch, bulk upload, menus by time of day, happy hour.",
   tables: "Café screen → Tables & QR: add/rename tables, table QR codes and links, Print QR (timed or permanent).",
   kitchen: "Café screen → Kitchen: open the kitchen screen on a tablet, queue number TV, self-order kiosks, kitchen printer.",
@@ -30,7 +30,7 @@ const SECTION_ABOUT: Record<string, string> = {
   business: "Backend Portal → Business: business and outlet name, company registration no., SST registration no., address, phone, receipt footer.",
   taxes: "Backend Portal → Taxes: SST %, service charge %, cash rounding to 5 sen.",
   payments: "Backend Portal → Payments: payment methods on/off (Cash, TNG, GrabPay, Card, DuitNow…), add custom methods, DuitNow/pay QR image.",
-  features: "Backend Portal → Features: switch features on/off (members, call waiter, request bill, feedback, split bill, move table, shifts, phone scanner), customer languages, 'How do you serve customers?' quick setup.",
+  features: "Backend Portal → Features: switch features on/off (members, call waiter, request bill, feedback, staff confirm new QR orders, split bill, move table, shifts, phone scanner), customer languages, 'How do you serve customers?' quick setup.",
   staff: "Backend Portal → Staff (owner only): add staff with name, Staff ID, role and PIN; change roles; remove staff.",
   loyalty: "Backend Portal → Loyalty: points per RM, stamps, vouchers.",
   feedback: "Backend Portal → Feedback: ask customers for feedback after payment, Google review link.",

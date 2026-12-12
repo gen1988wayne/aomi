@@ -10,6 +10,7 @@ export type CatalogEntry = { id: string; group: "ordering" | "cashier" | "custom
 export const FEATURE_CATALOG: CatalogEntry[] = [
   { id: "callWaiter", group: "ordering", icon: "🔔", switch: "callWaiter" },
   { id: "requestBill", group: "ordering", icon: "🧾", switch: "requestBill" },
+  { id: "confirmQr", group: "ordering", icon: "✅", switch: "confirmQr" },
   { id: "pickup", group: "ordering", icon: "🛍", setup: "settings?s=pickup" },
   { id: "menuTimes", group: "ordering", icon: "🕒", setup: "menu" },
   { id: "splitByItem", group: "cashier", icon: "✂️", switch: "splitByItem" },

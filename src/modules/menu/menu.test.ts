@@ -18,9 +18,12 @@ const g = (name: string, required: boolean, maxPicks: number, choices: [string, 
   name,
   name_ms: "",
   name_zh: "",
+  name_th: "",
+  name_id: "",
+  name_vi: "",
   required,
   maxPicks,
-  choices: choices.map(([n, p]) => ({ name: n, name_ms: "", name_zh: "", price: p })),
+  choices: choices.map(([n, p]) => ({ name: n, name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", price: p })),
 });
 const SIZE = g("Size", true, 1, [["Regular", 0], ["Large", 200]]);
 const ADDON = g("Add-on", false, 2, [["Egg", 150], ["Sambal", 100], ["Chicken", 400]]);

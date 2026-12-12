@@ -3,8 +3,7 @@
  * the subscription gateway (owners paying AOMI); prices and trials come from
  * AOMI Crew → Plans & prices. Pay-at-table uses a separate gateway later.
  */
-import type { AddonId } from "@/config/pricing";
-import type { CurrencyCode } from "@/modules/money";
+import type { AddonId, BillingCurrency } from "@/config/pricing";
 import { ADDON_IDS, type PlanSettings } from "@/modules/plans/plans";
 
 export type BillingProduct = AddonId | "all_in_pro";
@@ -13,7 +12,7 @@ export const BILLING_PRODUCTS: readonly BillingProduct[] = ["all_in_pro", ...ADD
 export const isBillingProduct = (v: unknown): v is BillingProduct => typeof v === "string" && (BILLING_PRODUCTS as readonly string[]).includes(v);
 
 /** What Stripe should charge for a product: amount (minor units), trial days. Null = not sold that way. */
-export function billingPrice(plans: PlanSettings, product: BillingProduct, interval: BillingInterval, currency: CurrencyCode): { amount: number; trialDays: number } | null {
+export function billingPrice(plans: PlanSettings, product: BillingProduct, interval: BillingInterval, currency: BillingCurrency): { amount: number; trialDays: number } | null {
   if (product === "all_in_pro") {
     const amount = interval === "year" ? plans.pro.yearly[currency] : plans.pro.monthly[currency];
     return amount > 0 ? { amount, trialDays: plans.trials.proDays } : null;

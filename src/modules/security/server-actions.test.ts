@@ -5,7 +5,7 @@
  * their own token, member or rate-limit check. A new action without one
  * fails here until it gets a guard (or is added below with a reason).
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -28,6 +28,7 @@ const GUARDS = [
   /\bownerOnly\(outletId\)/, // billing: the outlet's owner
   /\bloadKiosk\(token\)/, // kiosk tablet: secret kiosk token
   /\bloadFeedbackOutlet\(outletId\)[\s\S]{0,200}allowRateForIp/, // feedback page: feedback switched on + rate limited
+  /\btranslateGuard\(outletId\)/, // AOMI AI menu translate: getOutletContext + can(role, "menu.edit")
   /\bgetCurrentUser\(\)[\s\S]{0,300}(readPortalSession|listMyBusinesses|if \(!user)/, // portal: business login (+ portal session / own businesses)
 ];
 
@@ -45,10 +46,11 @@ const OPEN: Record<string, string> = {
 }
 
 function serverFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) return serverFiles(p);
-    return /\.tsx?$/.test(name) && !name.includes(".test.") && /^\s*["']use server["']/.test(readFileSync(p, "utf8")) ? [p] : [];
+  // Directory entries carry their type, so there is no separate stat-then-read.
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) return serverFiles(p);
+    return entry.isFile() && /\.tsx?$/.test(entry.name) && !entry.name.includes(".test.") && /^\s*["']use server["']/.test(readFileSync(p, "utf8")) ? [p] : [];
   });
 }
 

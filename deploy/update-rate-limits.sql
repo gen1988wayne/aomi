@@ -1,7 +1,7 @@
 -- AOMI update: Rate limits (blocks password/PIN guessing, fake sign-ups and order spam).
 -- Paste into Supabase → SQL Editor → New query → Run (once). Run the earlier update files first if you haven't.
 
--- ===== 20261226000037_rate_limits.sql =====
+-- ===== 20270103000045_rate_limits.sql =====
 -- Rate limits for public entry points (owner login/sign-up, member login/join,
 -- QR orders, pickup uploads, demo). One counter row per key and time window.
 -- Keys are hashed by the app (no phone numbers, emails or IPs stored).

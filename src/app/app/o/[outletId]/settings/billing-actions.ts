@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { portalFor } from "@/modules/accounts/portal-access";
 import { billingPrice, isBillingProduct, type BillingInterval } from "@/modules/payments/billing";
+import { billingCurrencyFor } from "@/config/pricing";
 import { getStripe } from "@/modules/payments/stripe";
 import { getPlans } from "@/modules/plans/server";
 import { getCurrentUser } from "@/modules/tenancy/data";
@@ -41,7 +42,7 @@ export async function startCheckout(outletId: string, product: string, interval:
   if (!isBillingProduct(product) || (interval !== "month" && interval !== "year")) return { ok: false, error: "notSold" };
   const { ctx, stripe, db, origin } = g;
   const plans = await getPlans();
-  const price = billingPrice(plans, product, interval, ctx.outlet.currency);
+  const price = billingPrice(plans, product, interval, billingCurrencyFor(ctx.outlet.currency));
   if (!price) return { ok: false, error: "notSold" };
   const { data: rows } = await db.from("outlet_addons").select("addon, status, current_period_end, stripe_subscription_id").eq("outlet_id", outletId);
   const live = (rows ?? []).filter((r) => (r.status === "active" || r.status === "trialing") && (!r.current_period_end || r.current_period_end > new Date().toISOString()));
@@ -68,7 +69,7 @@ export async function startCheckout(outletId: string, product: string, interval:
         {
           quantity: 1,
           price_data: {
-            currency: ctx.outlet.currency.toLowerCase(),
+            currency: billingCurrencyFor(ctx.outlet.currency).toLowerCase(),
             unit_amount: price.amount,
             recurring: { interval },
             product_data: { name: `AOMI ${product === "all_in_pro" ? "All-in Pro" : product.replace(/_/g, " ")} · ${ctx.outlet.name}` },

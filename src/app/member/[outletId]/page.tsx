@@ -5,6 +5,8 @@ import { NextIntlClientProvider } from "next-intl";
 import QRCode from "qrcode";
 import { customerLocale } from "@/modules/features/features";
 import { LOCALE_COOKIE } from "@/modules/i18n/config";
+import { withFallback } from "@/modules/i18n/messages";
+import { guessLocale } from "@/modules/i18n/request";
 import { memberCookieName, readMemberSession } from "@/modules/members/auth";
 import { loadMemberAccount, loadMemberOutlet, MEMBER_QR_PREFIX, VOUCHER_QR_PREFIX } from "@/modules/members/data";
 import { MemberPortal } from "./MemberPortal";
@@ -38,8 +40,8 @@ export default async function MemberPage({
       }
     : null;
   const pickupHref = pickupOpen(await loadPickupConfig(outlet.outletId)) && (await outletHas(outlet.outletId, "takeaway")) ? `/p/${outlet.outletId}` : null;
-  const locale = customerLocale(outlet.languages, jar.get(LOCALE_COOKIE)?.value);
-  const messages = (await import(`../../../../messages/${locale}.json`)).default;
+  const locale = customerLocale(outlet.languages, jar.get(LOCALE_COOKIE)?.value, await guessLocale(outlet.languages.locales));
+  const messages = await withFallback(locale);
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <MemberPortal outlet={outlet} account={account} codes={codes} pickupHref={pickupHref} backHref={backToken ? `/t/${backToken}` : sp.p === "1" ? `/p/${outlet.outletId}` : null} />

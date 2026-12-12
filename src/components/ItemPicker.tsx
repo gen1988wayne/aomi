@@ -14,6 +14,9 @@ export type PickableItem = {
   name: string;
   name_ms: string;
   name_zh: string;
+  name_th: string;
+  name_id: string;
+  name_vi: string;
   description: string;
   price: number;
   photoPath: string | null;

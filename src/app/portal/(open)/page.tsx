@@ -7,7 +7,7 @@ import { TellAomi } from "@/components/TellAomi";
 import { requirePortal } from "@/modules/accounts/portal-access";
 import type { PortalSection } from "@/modules/portal/links";
 import { mediaUrl } from "@/modules/media/media";
-import { formatMoney } from "@/modules/money";
+import { CURRENCIES, currencyOr, formatMoney } from "@/modules/money";
 import { loadSetupFacts } from "@/modules/setup/data";
 import { loadToday, type TodayOutlet } from "@/modules/today/data";
 
@@ -112,7 +112,7 @@ export default async function PortalHome() {
                             {x.open.tables ? ` · ${t("openLine", { n: x.open.tables })}` : ""}
                           </span>
                         ) : (
-                          <span className="text-sm text-muted">{o.currency === "MYR" ? "RM" : o.currency}</span>
+                          <span className="text-sm text-muted">{CURRENCIES[currencyOr(o.currency)].symbol}</span>
                         )}
                       </div>
                       <Link href={`/app/o/${o.id}/cashier`} className="btn min-h-12 w-full px-5 text-base sm:w-auto" data-testid="open-main">

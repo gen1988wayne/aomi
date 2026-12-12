@@ -1,7 +1,7 @@
 -- AOMI update: Stop PIN guessing on café tablets (one PIN check at a time per login; 20 wrong PINs a day locks the login).
 -- Paste into Supabase → SQL Editor → New query → Run (once). Run update-receipt-privacy.sql first if you haven't.
 
--- ===== 20261228000039_pin_guessing.sql =====
+-- ===== 20270105000047_pin_guessing.sql =====
 -- PIN guessing: café tablets confirm voids, refunds, shifts and cash moves
 -- with a 4–6 digit PIN. A wrong PIN already locks the login for 10 minutes
 -- after 5 tries. This update closes two gaps:

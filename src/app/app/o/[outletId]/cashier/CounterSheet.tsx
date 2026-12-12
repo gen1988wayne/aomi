@@ -94,7 +94,7 @@ export function CounterSheet({
   if (action === "in" || action === "out") {
     let minor: number | null = null;
     try {
-      minor = toMinor(amount);
+      minor = toMinor(amount, currency);
       if (minor < 1) minor = null;
     } catch {
       minor = null;

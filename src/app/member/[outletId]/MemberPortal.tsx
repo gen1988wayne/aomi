@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type CSSProperties } from "react";
 import { setLocale } from "@/app/actions";
 import { Sheet } from "@/components/Sheet";
-import { LOCALE_LABELS, type Locale } from "@/modules/i18n/config";
+import { type Locale } from "@/modules/i18n/config";
+import { LangPicker } from "@/components/customer/LangPicker";
 import { mediaUrl } from "@/modules/media/media";
 import type { MemberAccount, MemberOutlet, VoucherInfo } from "@/modules/members/data";
 import { formatPhone } from "@/modules/members/phone";
@@ -52,24 +53,16 @@ export function MemberPortal({
             <div className="font-bold">{outlet.businessName}</div>
             <div className="text-sm text-muted">{t("title")}</div>
           </div>
-          {outlet.languages.locales.length > 1 ? (
-            <div className="flex gap-1 rounded-xl bg-soft p-1">
-              {outlet.languages.locales.map((l) => (
-                <button
-                  key={l}
-                  aria-pressed={l === locale}
-                  className={`min-h-8 rounded-[9px] px-2 text-xs font-bold ${l === locale ? "bg-card shadow" : "text-muted"}`}
-                  onClick={() => {
-                    const fd = new FormData();
-                    fd.set("locale", l);
-                    start(() => setLocale(fd));
-                  }}
-                >
-                  {LOCALE_LABELS[l]}
-                </button>
-              ))}
-            </div>
-          ) : null}
+          <LangPicker
+            tone="light"
+            locales={outlet.languages.locales}
+            locale={locale}
+            onPick={(l) => {
+              const fd = new FormData();
+              fd.set("locale", l);
+              start(() => setLocale(fd));
+            }}
+          />
         </div>
         {backHref ? (
           <Link href={backHref} className="text-sm font-bold text-brand">

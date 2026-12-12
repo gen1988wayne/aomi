@@ -358,7 +358,10 @@
   },
   "currency": {
     "MYR": "Malaysian ringgit (RM)",
-    "USD": "US dollar (USD)"
+    "USD": "US dollar (USD)",
+    "THB": "Thai baht (฿)",
+    "IDR": "Indonesian rupiah (Rp)",
+    "VND": "Vietnamese dong (₫)"
   },
   "owner": {
     "allBusinesses": "All businesses",
@@ -414,7 +417,8 @@
         "s2": "Type the name in English (Malay and Chinese are optional), the price and the category. Add a photo if you like.",
         "s3": "Options: add groups like Size or Sugar level, with extra prices. Mark a group Required and set how many choices a customer can pick.",
         "s4": "Tap Save. The item appears on the QR menu and the cashier straight away.",
-        "s5": "Sold out? Switch the item off. It disappears from the QR menu at once. Switch it on again when it's back."
+        "s5": "Sold out? Switch the item off. It disappears from the QR menu at once. Switch it on again when it's back.",
+        "s6": "Other languages: tap ✨ Translate menu to fill every empty name (items, options, categories) with AOMI AI, or ✨ Translate empty names inside an item. Names you typed stay; check the new ones and change any you like."
       },
       "bulk-upload": {
         "title": "Upload your menu from Excel",
@@ -531,7 +535,8 @@
         "s1": "Settings → Taxes: set SST (e.g. 6%) and service charge (e.g. 10%). SST is charged on subtotal + service charge.",
         "s2": "Switch on cash rounding to round cash payments to the nearest 5 sen.",
         "s3": "Settings → Payments: switch payment methods on or off.",
-        "s4": "Add your own methods (e.g. ShopeePay, Boost, Bank transfer). You can delete the ones you added."
+        "s4": "Add your own methods (e.g. ShopeePay, Boost, Bank transfer). You can delete the ones you added.",
+        "s5": "Not in Malaysia? Settings → Taxes: pick your currency (Thai baht, Indonesian rupiah, Vietnamese dong…) before your first sale, then a quick pick like VAT 7% or PB1 10%. The tax name is printed on bills and receipts."
       },
       "staff": {
         "title": "Logins, staff IDs and PINs",
@@ -785,6 +790,26 @@
       "saved": "Saved.",
       "deleted": "Deleted.",
       "failed": "Couldn't save. Please try again."
+    },
+    "nameIn": "Name in {lang}",
+    "moreLanguages": "More languages",
+    "translate": {
+      "button": "✨ Translate empty names",
+      "working": "Translating…",
+      "done": "{count, plural, =0 {Nothing new to fill.} one {Filled # name with AOMI AI — check it, then tap Save.} other {Filled # names with AOMI AI — check them, then tap Save.}}",
+      "menuButton": "✨ Translate menu",
+      "menuConfirm": "Fill every empty name in your menu (items, options and categories) in your customers' languages with AOMI AI? Names you typed stay as they are, and you can change any name afterwards.",
+      "menuYes": "Yes, translate",
+      "notNow": "Not now",
+      "menuDone": "{count, plural, =0 {All names are already filled.} one {Filled # name. Open an item to check or change it.} other {Filled # names. Open an item to check or change them.}}",
+      "errors": {
+        "off": "AOMI AI is not switched on yet.",
+        "limit": "AOMI AI's daily limit is used up. Try again tomorrow.",
+        "notAllowed": "You can't change the menu.",
+        "invalid": "Something is wrong with these names.",
+        "nothing": "All names are already filled.",
+        "failed": "Couldn't translate right now. Please try again."
+      }
     }
   },
   "tables": {
@@ -837,7 +862,7 @@
     "sending": "Sending…",
     "cartEmpty": "Your order is empty.",
     "total": "Total",
-    "taxNote": "Service charge and SST, if any, are added to your bill.",
+    "taxNote": "Service charge and tax, if any, are added to your bill.",
     "placed": "Order {no} sent to the kitchen.",
     "less": "Less",
     "more": "More",
@@ -1046,7 +1071,7 @@
     "removeNamed": "Remove {name}",
     "subtotal": "Subtotal",
     "service": "Service charge {pct}%",
-    "sst": "SST {pct}%",
+    "sst": "{tax} {pct}%",
     "rounding": "Rounding",
     "total": "Total",
     "notServed": "{count, plural, =1 {1 order not served yet} other {# orders not served yet}}",
@@ -1124,7 +1149,7 @@
       "orders": "Orders",
       "subtotal": "Subtotal",
       "service": "Service charge {pct}",
-      "sst": "SST {pct}",
+      "sst": "{tax} {pct}",
       "rounding": "Rounding",
       "total": "TOTAL ({symbol})",
       "paidBy": "Paid by",
@@ -1132,7 +1157,7 @@
       "change": "Change",
       "thanks": "Thank you!",
       "poweredBy": "Powered by AOMI",
-      "sstNo": "SST no. {no}",
+      "sstNo": "{tax} no. {no}",
       "tel": "Tel: {phone}",
       "offline": "OFFLINE",
       "offlineNote": "Temporary number. The receipt number is given when back online.",
@@ -1208,7 +1233,7 @@
     "personN": "Person {n}",
     "paymentMethodFor": "Payment method for person {n}",
     "payShares": "Pay {count} shares",
-    "equalRoundingNote": "Cash shares are rounded to the nearest 5 sen.",
+    "equalRoundingNote": "Cash shares are rounded to the nearest {unit}.",
     "confirmEqualTitle": "Confirm split between {count} people",
     "confirmEqualBody": "Collect each person's payment, then tap Paid.",
     "paidPrintAll": "Paid · print receipts",
@@ -1354,7 +1379,8 @@
       "duplicate": "Two payment methods have the same name.",
       "needCash": "Cash must stay in the list.",
       "needQr": "Upload your payment QR first, then switch Self pickup on.",
-      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan.",
+      "currencyLocked": "The currency can't be changed after the first sale."
     },
     "business": {
       "title": "Business and receipt details",
@@ -1363,7 +1389,7 @@
       "outletName": "Outlet name",
       "companyRegNo": "Company reg. no.",
       "companyRegNoHint": "e.g. 202601012345 (1234567-A)",
-      "sstRegNo": "SST reg. no. (if registered)",
+      "sstRegNo": "Tax registration no. (if registered)",
       "address": "Address",
       "phone": "Phone",
       "receiptFooter": "Receipt footer",
@@ -1371,14 +1397,21 @@
     },
     "taxes": {
       "title": "Taxes and rounding",
-      "hint": "Service charge is added to the subtotal. SST is charged on the subtotal plus service charge.",
-      "sst": "SST (%)",
+      "hint": "Service charge is added to the subtotal. {tax} is charged on the subtotal plus service charge.",
+      "sst": "{tax} (%)",
       "service": "Service charge (%)",
       "rounding": "Cash rounding",
-      "roundingHint": "Rounds cash bills to the nearest 5 sen (Bank Negara rule). Card and e-wallet bills are not rounded.",
+      "roundingHint": "Rounds cash bills to the nearest {unit}. Card and e-wallet bills are not rounded.",
       "example": "Example: a {amount} bill",
-      "exampleLine": "Service charge {service}, SST {sst} → card {card}, cash {cash}",
-      "percentHint": "Enter a percentage like 6 or 6.5."
+      "exampleLine": "Service charge {service}, {tax} {sst} → card {card}, cash {cash}",
+      "percentHint": "Enter a percentage like 6 or 6.5.",
+      "currency": "Currency",
+      "currencyHint": "Menu prices are not converted when you change the currency — check them afterwards.",
+      "currencyLocked": "The currency can't be changed after the first sale.",
+      "presets": "Quick pick:",
+      "taxName": "Tax name",
+      "taxNameHint": "Printed on bills and receipts, e.g. SST, VAT, PB1 or PPN.",
+      "roundingNone": "This currency has no cash rounding."
     },
     "payments": {
       "title": "Payment methods",
@@ -1851,14 +1884,14 @@
       "isDefault": "Opens in this language",
       "makeDefault": "Open in this",
       "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
-      "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
+      "customersChoose": "Customers see the page in their phone's language when it's switched on here; otherwise it opens in the language marked above. They can switch any time. Menu items show their name in that language when you've added it."
     },
     "loyalty": {
       "title": "Points and stamp card",
       "hint": "Members earn these when the cashier adds them to a payment (phone number or member card QR).",
       "points": "Points",
-      "pointsHint": "Members get {n} point(s) for every RM1 paid.",
-      "perRm": "Points per RM1",
+      "pointsHint": "Members get {n} point(s) for every {unit} paid.",
+      "perRm": "Points per {unit}",
       "stamps": "Stamp card",
       "stampsHint": "1 stamp per paid visit. A full card ({n} stamps) gives the Stamp card reward voucher.",
       "stampsNeeded": "Stamps per card",
@@ -1892,7 +1925,7 @@
       "vName": "Name",
       "vNamePh": "e.g. RM5 off, Free drink, 10% off",
       "vType": "Discount",
-      "kindAmount": "RM off",
+      "kindAmount": "{symbol} off",
       "kindPercent": "% off",
       "vPercent": "Percent off",
       "vAmount": "Amount off ({symbol})",
@@ -2145,7 +2178,7 @@
       "items": "Items",
       "subtotal": "Subtotal",
       "service": "Service charge",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Rounding",
       "total": "Total",
       "method": "Payment method",
@@ -2495,7 +2528,7 @@
     "cartTitle": "Your pickup order",
     "placeOrder": "Place order & pay",
     "subtotal": "Subtotal",
-    "totalNote": "Service charge and SST (if any) are added. You'll see the exact amount to pay next.",
+    "totalNote": "Service charge and tax (if any) are added. You'll see the exact amount to pay next.",
     "when": "Pickup time",
     "times": {
       "asap": "As soon as possible",
@@ -3455,7 +3488,7 @@
       "subtotal": "Subtotal",
       "discount": "Discounts",
       "service": "Service charge",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "Rounding",
       "byMethod": "By payment method",
       "bestSellers": "Best sellers",

@@ -25,6 +25,7 @@ export function ReportsView({
   outletName,
   methods,
   historyLimited,
+  taxName = "SST",
   openNow = null,
 }: {
   period: Period;
@@ -36,6 +37,7 @@ export function ReportsView({
   outletName: string;
   methods: PaymentMethod[];
   historyLimited: boolean;
+  taxName?: string;
   /** Today only: unpaid bills at the tables right now. */
   openNow?: { count: number; total: number } | null;
 }) {
@@ -49,14 +51,14 @@ export function ReportsView({
 
   const exportSales = () => {
     const h = Object.fromEntries(
-      ["date", "time", "receipt", "table", "orders", "items", "subtotal", "discount", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, t(`csv.${k}` as "csv.date")]),
+      ["date", "time", "receipt", "table", "orders", "items", "subtotal", "discount", "service", "sst", "rounding", "total", "method", "status", "voided", "split"].map((k) => [k, t(`csv.${k}` as "csv.date", { tax: taxName })]),
     ) as Parameters<typeof salesRows>[2];
     const named = bills.map((b) => ({ ...b, methodName: text.methodName(b.methodId, b.methodName) }));
-    download(`${fileBase}-sales.csv`, toCsv(salesRows(named, timezone, h, text.tableName)));
+    download(`${fileBase}-sales.csv`, toCsv(salesRows(named, timezone, h, text.tableName, currency)));
   };
   const exportAccounting = (kind: "sql" | "bukku") => {
     const named = bills.map((b) => ({ ...b, methodName: text.methodName(b.methodId, b.methodName) }));
-    download(`${fileBase}-${kind === "sql" ? "sql-accounting" : "bukku"}-DRAFT.csv`, toCsv(kind === "sql" ? sqlAccountingRows(named, timezone) : bukkuRows(named, timezone)));
+    download(`${fileBase}-${kind === "sql" ? "sql-accounting" : "bukku"}-DRAFT.csv`, toCsv(kind === "sql" ? sqlAccountingRows(named, timezone, currency) : bukkuRows(named, timezone, currency)));
   };
 
   const kpis: [string, string][] = [

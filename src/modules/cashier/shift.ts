@@ -1,5 +1,5 @@
 /** Shift figures (from the database's shift_summary) and the printed end-of-day report. */
-import { toDecimalString, type CurrencyCode, CURRENCIES } from "@/modules/money";
+import { formatAmount, type CurrencyCode, CURRENCIES } from "@/modules/money";
 import type { Line } from "@/modules/printing/layout";
 
 export type ShiftSummary = {
@@ -40,7 +40,7 @@ export type ShiftLabels = {
 };
 
 export function shiftReportLines(s: ShiftSummary, outletName: string, currency: CurrencyCode, L: ShiftLabels, date: (iso: string) => string): Line[] {
-  const m = toDecimalString;
+  const m = (v: number) => formatAmount(v, currency);
   const sym = CURRENCIES[currency].symbol;
   const out: Line[] = [
     { kind: "center", text: outletName, bold: true, big: true },

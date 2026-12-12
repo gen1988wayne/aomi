@@ -2,7 +2,7 @@
  * Reports module (shared): sales summaries and exports from receipts.
  * Voided receipts never count. All times are the outlet's local time.
  */
-import { toDecimalString } from "@/modules/money";
+import { toDecimalString, type CurrencyCode } from "@/modules/money";
 
 export const PERIODS = ["today", "d7", "d30"] as const;
 export type Period = (typeof PERIODS)[number];
@@ -115,7 +115,7 @@ export type SalesHeaders = Record<
 > & { voided: string; split: string };
 
 /** One row per receipt (voided ones included and marked, so the export reconciles with the till). */
-export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHeaders, tableName: (l: string) => string): (string | number)[][] {
+export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHeaders, tableName: (l: string) => string, currency: CurrencyCode = "MYR"): (string | number)[][] {
   return [
     [h.date, h.time, h.receipt, h.table, h.orders, h.items, h.subtotal, h.discount, h.service, h.sst, h.rounding, h.total, h.method, h.status],
     ...[...bills]
@@ -127,12 +127,12 @@ export function salesRows(bills: readonly ReportBill[], tz: string, h: SalesHead
         tableName(b.tableLabel),
         b.orderNos.join(" "),
         b.items.map((i) => `${i.qty}x ${i.name}`).join("; "),
-        toDecimalString(b.subtotal),
-        toDecimalString(-(b.discount ?? 0)),
-        toDecimalString(b.serviceCharge),
-        toDecimalString(b.sst),
-        toDecimalString(b.rounding),
-        toDecimalString(b.total),
+        toDecimalString(b.subtotal, currency),
+        toDecimalString(-(b.discount ?? 0), currency),
+        toDecimalString(b.serviceCharge, currency),
+        toDecimalString(b.sst, currency),
+        toDecimalString(b.rounding, currency),
+        toDecimalString(b.total, currency),
         b.methodName,
         [b.voided ? h.voided : "", b.split ? h.split : ""].filter(Boolean).join(" "),
       ]),
@@ -154,24 +154,24 @@ function accountingLines(b: ReportBill) {
   return lines;
 }
 
-export function sqlAccountingRows(bills: readonly ReportBill[], tz: string): (string | number)[][] {
+export function sqlAccountingRows(bills: readonly ReportBill[], tz: string, currency: CurrencyCode = "MYR"): (string | number)[][] {
   return [
     ["DocDate", "DocNo", "Code", "Description", "Qty", "UnitPrice", "Amount", "PaymentMethod"],
     ...bills
       .filter((b) => !b.voided)
       .flatMap((b) =>
-        accountingLines(b).map((l) => [localDay(b.paidAt, tz), b.receiptNo, "CASH", l.desc, l.qty, toDecimalString(l.unit), toDecimalString(l.amount), b.methodName]),
+        accountingLines(b).map((l) => [localDay(b.paidAt, tz), b.receiptNo, "CASH", l.desc, l.qty, toDecimalString(l.unit, currency), toDecimalString(l.amount, currency), b.methodName]),
       ),
   ];
 }
 
-export function bukkuRows(bills: readonly ReportBill[], tz: string): (string | number)[][] {
+export function bukkuRows(bills: readonly ReportBill[], tz: string, currency: CurrencyCode = "MYR"): (string | number)[][] {
   return [
     ["Date", "Number", "Contact", "Description", "Quantity", "Unit Price", "Amount", "Payment Method"],
     ...bills
       .filter((b) => !b.voided)
       .flatMap((b) =>
-        accountingLines(b).map((l) => [localDay(b.paidAt, tz), b.receiptNo, "Walk-in customer", l.desc, l.qty, toDecimalString(l.unit), toDecimalString(l.amount), b.methodName]),
+        accountingLines(b).map((l) => [localDay(b.paidAt, tz), b.receiptNo, "Walk-in customer", l.desc, l.qty, toDecimalString(l.unit, currency), toDecimalString(l.amount, currency), b.methodName]),
       ),
   ];
 }

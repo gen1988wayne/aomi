@@ -3,7 +3,7 @@
  * Shared by the owner menu editor, customer QR page and cashier.
  */
 import { z } from "zod";
-import { lineUnitPrice, toMinor, type Minor } from "@/modules/money";
+import { lineUnitPrice, toDecimalString, toMinor, type CurrencyCode, type Minor } from "@/modules/money";
 
 export const MAX_GROUPS = 10;
 export const MAX_CHOICES = 30;
@@ -17,6 +17,9 @@ export const optionChoiceSchema = z.object({
   name,
   name_ms: optName,
   name_zh: optName,
+  name_th: optName,
+  name_id: optName,
+  name_vi: optName,
   price: minor,
 });
 export const optionGroupSchema = z
@@ -24,6 +27,9 @@ export const optionGroupSchema = z
     name,
     name_ms: optName,
     name_zh: optName,
+    name_th: optName,
+    name_id: optName,
+    name_vi: optName,
     required: z.boolean(),
     maxPicks: z.number().int().min(1).max(MAX_PICKS),
     choices: z.array(optionChoiceSchema).min(1).max(MAX_CHOICES),
@@ -40,6 +46,9 @@ export const menuItemInputSchema = z.object({
   name,
   name_ms: optName,
   name_zh: optName,
+  name_th: optName,
+  name_id: optName,
+  name_vi: optName,
   description: z.string().trim().max(300).optional().default(""),
   price: minor,
   categoryId: z.uuid().nullable(),
@@ -110,7 +119,7 @@ export function toggleChoice(groups: readonly OptionGroup[], selection: Selectio
 /** A problem found in imported data; `code` is a translation key under menu.bulk.rowErrors. */
 export type RowIssue = { code: string; values?: Record<string, string | number> };
 
-export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors: RowIssue[] } {
+export function parseOptionsSpec(spec: string, currency: CurrencyCode = "MYR"): { groups: OptionGroup[]; errors: RowIssue[] } {
   const groups: OptionGroup[] = [];
   const errors: RowIssue[] = [];
   for (const raw of spec.split(";")) {
@@ -128,16 +137,16 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
       let price = 0;
       if (p !== undefined && p.trim() !== "") {
         try {
-          price = toMinor(p.trim());
+          price = toMinor(p.trim(), currency);
         } catch {
           errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
           continue;
         }
         if (price < 0) errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
       }
-      choices.push({ name: n.trim(), name_ms: "", name_zh: "", price });
+      choices.push({ name: n.trim(), name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", price });
     }
-    const group = { name: m[1].trim(), name_ms: "", name_zh: "", required: !!m[2], maxPicks: Number(m[3] ?? 1), choices };
+    const group = { name: m[1].trim(), name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", required: !!m[2], maxPicks: Number(m[3] ?? 1), choices };
     const check = optionGroupSchema.safeParse(group);
     if (!check.success) {
       const msg = check.error.issues[0];
@@ -152,8 +161,8 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
 }
 
 /** Inverse of parseOptionsSpec, for exporting the menu back to a spreadsheet. */
-export function formatOptionsSpec(groups: readonly OptionGroup[]): string {
-  const price = (p: Minor) => (p % 100 === 0 ? String(p / 100) : (p / 100).toFixed(2));
+export function formatOptionsSpec(groups: readonly OptionGroup[], currency: CurrencyCode = "MYR"): string {
+  const price = (p: Minor) => toDecimalString(p, currency).replace(/\.00$/, "");
   return groups
     .map(
       (g) =>

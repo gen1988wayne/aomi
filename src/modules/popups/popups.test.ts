@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_DRAFT, isRunning, localDate, pick, runningPopups, seenKey, shouldShow, type Popup } from "./popups";
 
-const base: Popup = { ...EMPTY_DRAFT, id: "p1", active: true, sort: 0, updatedAt: "2026-12-05T01:00:00Z", title: { en: "Hi", ms: "", zh: "你好" } };
+const base: Popup = { ...EMPTY_DRAFT, id: "p1", active: true, sort: 0, updatedAt: "2026-12-05T01:00:00Z", title: { ...EMPTY_DRAFT.title, en: "Hi", zh: "你好" } };
 const mon10 = { day: 1, minutes: 600 };
 
 describe("which pop-ups run now", () => {

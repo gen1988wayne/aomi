@@ -1,0 +1,3202 @@
+{
+  "common": {
+    "language": "Ngôn ngữ",
+    "signOut": "Đăng xuất",
+    "loading": "Đang tải…",
+    "help": "Trợ giúp cho màn hình này",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "helpCentre": "Trợ giúp",
+    "demoBanner": "Quán demo: dùng chung và đặt lại mỗi ngày. Thành viên mẫu, mã PIN quản lý và Backend Portal (ID demo) đều dùng mã PIN {pin}.",
+    "demoSignup": "Tạo quán của bạn miễn phí →"
+  },
+  "currency": {
+    "MYR": "Ringgit Malaysia (RM)",
+    "USD": "Đô la Mỹ (USD)",
+    "THB": "Baht Thái (฿)",
+    "IDR": "Rupiah Indonesia (Rp)",
+    "VND": "Đồng Việt Nam (₫)"
+  },
+  "roles": {
+    "owner": "Chủ quán",
+    "manager": "Quản lý",
+    "cashier": "Thu ngân",
+    "kitchen": "Bếp",
+    "waiter": "Phục vụ"
+  },
+  "home": {
+    "title": "Gọi món bằng QR và POS cho quán ăn uống của bạn",
+    "lead": "Miễn phí đến {tables} bàn. Thiết lập thực đơn, in mã QR cho bàn và nhận đơn ngay hôm nay. AOMI thu 0% hoa hồng.",
+    "chooseLabel": "Bạn kinh doanh gì?",
+    "fnb": "Tôi kinh doanh ăn uống",
+    "fnbSub": "Quán cà phê, nhà hàng, tiệm trà",
+    "shop": "Tôi bán sản phẩm",
+    "shopSub": "AOMI Shop, sắp ra mắt",
+    "getStarted": "Bắt đầu miễn phí",
+    "haveAccount": "Đã dùng AOMI?",
+    "signIn": "Đăng nhập",
+    "tryDemo": "Dùng thử demo",
+    "portal": "Backend Portal"
+  },
+  "owner": {
+    "allBusinesses": "Tất cả doanh nghiệp",
+    "tabs": {
+      "cashier": "Thu ngân",
+      "menu": "Thực đơn",
+      "tables": "Bàn & QR",
+      "kitchen": "Bếp",
+      "reports": "Báo cáo",
+      "settings": "Cài đặt",
+      "members": "Thành viên"
+    },
+    "comingSoonTitle": "Sắp ra mắt",
+    "comingSoonBody": "Màn hình này sẽ được làm tiếp theo. Trong lúc chờ, hãy thiết lập thực đơn của bạn.",
+    "today": "Doanh thu hôm nay",
+    "todayTitle": "Doanh thu hôm nay trên điện thoại",
+    "portal": "Backend Portal",
+    "portalTitle": "Cài đặt chủ quán: nhân viên, thuế, tính năng"
+  },
+  "voice": {
+    "title": "Góp ý cho AOMI",
+    "hint": "Bạn thích gì? Còn thiếu hay khó hiểu điều gì? Đội AOMI đọc mọi tin nhắn.",
+    "rate": "Bạn chấm AOMI",
+    "stars": "{n} sao",
+    "placeholder": "vd. Thu ngân dễ dùng, nhưng tôi không tìm thấy…",
+    "send": "Gửi cho AOMI",
+    "thanks": "Cảm ơn bạn! Đội AOMI sẽ đọc.",
+    "failed": "Không gửi được. Vui lòng thử lại."
+  },
+  "planLock": {
+    "title": "{name} không có trong gói của chi nhánh này",
+    "addonOrPro": "Thêm với giá {price}/tháng, hoặc có tất cả với All-in Pro ({pro}/tháng).",
+    "proOnly": "Tính năng này thuộc gói All-in Pro ({pro}/tháng).",
+    "trial": "Dùng thử miễn phí: {days} ngày. Liên hệ AOMI để bật."
+  },
+  "suspended": {
+    "title": "Doanh nghiệp này đang tạm dừng",
+    "text": "Đội AOMI đã tạm dừng tài khoản này, nên thu ngân và gọi món của khách tạm thời tắt. Không có gì bị xóa. Vui lòng liên hệ hỗ trợ AOMI để bật lại."
+  },
+  "queue": {
+    "preparing": "Đang chuẩn bị",
+    "ready": "Đã xong, mời nhận món",
+    "tapForSound": "Chạm vào màn hình để bật âm thanh",
+    "removed": "Màn hình này đã bị gỡ. Ghép nối lại từ thẻ Bếp.",
+    "footer": "Số đơn của bạn có trên hóa đơn và trên điện thoại."
+  },
+  "scanner": {
+    "hint": "Hướng camera vào mã QR thẻ thành viên hoặc phiếu giảm giá.",
+    "stop": "Dừng",
+    "noCamera": "Không mở được camera. Hãy cho phép truy cập camera, hoặc nhập mã."
+  },
+  "printerLink": {
+    "title": "Máy in chưa kết nối",
+    "hint": "Máy tính bảng mất kết nối với {name} (máy ngủ, hoặc cáp bị rút). Chạm Kết nối máy in, chọn trong danh sách rồi chạm Connect.",
+    "connect": "Kết nối máy in",
+    "failed": "Chưa kết nối. Kiểm tra máy in đã bật và đã cắm cáp, rồi chạm Kết nối máy in lần nữa.",
+    "ready": "{name} đã sẵn sàng."
+  },
+  "onboarding": {
+    "title": "Thiết lập doanh nghiệp",
+    "lead": "Chỉ mất khoảng một phút. Bạn có thể đổi mọi thứ sau trong Cài đặt.",
+    "businessName": "Tên doanh nghiệp",
+    "businessNamePh": "vd. Leafy Lane Cafe",
+    "outletName": "Tên chi nhánh đầu tiên",
+    "outletNamePh": "vd. Leafy Lane – Quận 1",
+    "outletHint": "Để trống để dùng tên doanh nghiệp. Bạn có thể thêm chi nhánh sau.",
+    "currency": "Tiền tệ cho thực đơn và hóa đơn",
+    "language": "Ngôn ngữ chính",
+    "submit": "Tạo doanh nghiệp",
+    "errors": {
+      "nameRequired": "Vui lòng nhập tên doanh nghiệp (tối đa 80 ký tự).",
+      "outletTooLong": "Tên chi nhánh tối đa 80 ký tự."
+    },
+    "styleQuestion": "Bạn phục vụ khách theo cách nào?",
+    "styleLater": "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Tính năng."
+  },
+  "today": {
+    "title": "Doanh thu hôm nay",
+    "updated": "Cập nhật {time} · làm mới mỗi phút",
+    "back": "Tất cả doanh nghiệp",
+    "none": "Không có chi nhánh nào để hiển thị. Chỉ chủ quán và quản lý mới xem được doanh thu.",
+    "allOutlets": "Tất cả chi nhánh hôm nay",
+    "sendWhatsapp": "Gửi qua WhatsApp",
+    "reports": "Báo cáo",
+    "noCompare": "không có doanh thu cùng giờ tuần trước",
+    "up": "▲ {pct}% so với tuần trước",
+    "down": "▼ {pct}% so với tuần trước",
+    "receipts": "hóa đơn",
+    "average": "hóa đơn trung bình",
+    "openTables": "bàn đang mở",
+    "openAmount": "Chưa thanh toán ở các bàn đang mở: {amount}",
+    "top": "Bán chạy:",
+    "methods": "Thanh toán bằng:",
+    "tip": "Mẹo: thêm trang này vào màn hình chính của điện thoại để xem doanh thu chỉ với một chạm.",
+    "wa": {
+      "head": "📊 {name} · {day}, {time}",
+      "sales": "💰 Doanh thu: {amount} ({n} hóa đơn)",
+      "change": "📈 {text}",
+      "top": "⭐ Bán chạy: {items}",
+      "methods": "💳 {list}",
+      "open": "🍽 Bàn đang mở: {n} ({amount} chưa thanh toán)",
+      "foot": "Gửi từ AOMI"
+    },
+    "lastWeek": "Cùng giờ tuần trước: {amount}"
+  },
+  "kiosk": {
+    "tapToOrder": "Chạm để gọi món",
+    "payAtCounter": "Gọi món ở đây, thanh toán tại quầy",
+    "language": "Ngôn ngữ",
+    "whereEat": "Bạn dùng ở đâu?",
+    "dineIn": "Dùng tại quán",
+    "takeaway": "Mang đi",
+    "cancel": "Quay lại",
+    "startOver": "Làm lại",
+    "review": "Xem lại đơn ({count})",
+    "yourOrder": "Đơn của bạn",
+    "total": "Tổng",
+    "yourName": "Tên của bạn (không bắt buộc)",
+    "namePh": "Để chúng tôi gọi bạn",
+    "nameHint": "Chúng tôi sẽ gọi tên này cùng số của bạn khi món xong.",
+    "addMore": "Thêm món",
+    "placeOrder": "Đặt món",
+    "sending": "Đang gửi…",
+    "thanks": "Cảm ơn bạn!",
+    "yourNumber": "Số của bạn",
+    "goPay": "Vui lòng thanh toán tại quầy.",
+    "watchScreen": "Theo dõi số của bạn trên màn hình. Trang này sẽ tự làm mới.",
+    "newOrder": "Đơn mới",
+    "errors": {
+      "soldOut": "Xin lỗi, {name} vừa hết. Chúng tôi đã bỏ món này khỏi đơn của bạn.",
+      "changed": "{name} đã thay đổi. Vui lòng kiểm tra lại đơn.",
+      "tooMany": "Hiện có rất nhiều đơn. Vui lòng hỏi tại quầy.",
+      "notFound": "Máy gọi món này đã tắt. Vui lòng gọi món tại quầy.",
+      "invalid": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "failed": "Không gửi được đơn. Vui lòng thử lại hoặc gọi món tại quầy."
+    }
+  },
+  "scannerPhone": {
+    "off": "Máy quét điện thoại đang tắt. Nhờ chủ quán bật trong Cài đặt → Máy quét điện thoại.",
+    "hint": "Mở Thanh toán trên máy thu ngân, rồi quét mã QR thẻ thành viên hoặc voucher của khách tại đây. Thông tin sẽ tự hiện trên máy thu ngân.",
+    "scan": "Quét QR của khách",
+    "scanNext": "Quét mã tiếp theo",
+    "tryAgain": "Thử lại",
+    "sending": "Đang gửi tới thu ngân…",
+    "what": {
+      "member": "Thẻ thành viên",
+      "voucher": "Voucher"
+    },
+    "state": {
+      "waiting": "Đã gửi {what}",
+      "taken": "Thu ngân đã nhận {what}",
+      "expired": "{what} chưa được nhận"
+    },
+    "stateHint": {
+      "waiting": "Đang chờ màn hình thanh toán của thu ngân…",
+      "taken": "Bạn có thể quét mã tiếp theo.",
+      "expired": "Mở Thanh toán trên máy thu ngân và quét lại."
+    },
+    "errors": {
+      "notMember": "Đó không phải mã QR thẻ thành viên hoặc voucher. Nhờ khách mở trang thành viên của họ.",
+      "unpaired": "Điện thoại này đã bị gỡ. Ghép nối lại trong Cài đặt → Máy quét điện thoại.",
+      "off": "Máy quét điện thoại đã tắt trong Cài đặt.",
+      "rate": "Quét quá nhiều lần. Vui lòng đợi một chút.",
+      "failed": "Không gửi được. Kiểm tra Wi-Fi và thử lại."
+    }
+  },
+  "dashboard": {
+    "title": "Doanh nghiệp của bạn",
+    "empty": "Bạn chưa có doanh nghiệp nào.",
+    "createBusiness": "Tạo doanh nghiệp",
+    "outlets": "{count, plural, other {# cửa hàng}}",
+    "yourRole": "Vai trò của bạn: {role}",
+    "checklistTitle": "Sẵn sàng bán trong 10 phút",
+    "checklist": {
+      "business": "Tạo doanh nghiệp",
+      "menu": "Thêm thực đơn",
+      "tables": "In mã QR bàn",
+      "printer": "Kết nối máy in và ngăn kéo tiền",
+      "kitchen": "Ghép nối màn hình bếp"
+    },
+    "comingSoon": "Sắp ra mắt",
+    "today": "Doanh thu hôm nay",
+    "morning": "Chào buổi sáng, {name}",
+    "afternoon": "Chào buổi chiều, {name}",
+    "evening": "Chào buổi tối, {name}",
+    "lead": "Chọn cửa hàng bên dưới. Để nhận đơn và thanh toán, chạm Mở thu ngân.",
+    "todayLine": "Hôm nay: {amount} · {bills, plural, other {# hóa đơn}}",
+    "openLine": "{n, plural, other {# bàn đang mở}}",
+    "openCashier": "Mở thu ngân",
+    "openScreen": "Mở {screen}",
+    "tileHint": {
+      "cashier": "Nhận đơn và thanh toán",
+      "menu": "Món, giá và ảnh",
+      "tables": "In mã QR bàn",
+      "kitchen": "Màn hình bếp và quầy pha chế",
+      "members": "Điểm, voucher, sinh nhật",
+      "reports": "Doanh thu và xuất file",
+      "settings": "Máy in, thuế, thương hiệu"
+    },
+    "helpTitle": "Mới dùng AOMI?",
+    "helpText": "Hướng dẫn ngắn cho từng màn hình. Chạm nút ? trên bất kỳ màn hình nào để mở hướng dẫn.",
+    "startGuide": "Bắt đầu"
+  },
+  "feedback": {
+    "rateLabel": "Đánh giá của bạn",
+    "stars": "{n, plural, other {# sao}}",
+    "question": "Bạn thấy lần ghé thăm thế nào?",
+    "tapStar": "Chạm vào sao",
+    "thanksHappy": "Cảm ơn bạn! Chúng tôi rất vui vì bạn hài lòng.",
+    "googleAsk": "Chúng tôi sẽ rất biết ơn nếu bạn chia sẻ trên Google. Điều đó giúp người khác tìm thấy chúng tôi.",
+    "googleButton": "Đánh giá trên Google",
+    "googleSmall": "Hoặc đánh giá chúng tôi trên Google",
+    "commentOptional": "Bạn muốn nhắn gì thêm không? (không bắt buộc)",
+    "send": "Gửi",
+    "sentHappy": "Cảm ơn, chúng tôi đã nhận được lời nhắn!",
+    "sorry": "Rất tiếc vì trải nghiệm chưa tốt.",
+    "whatWrong": "Có gì chưa ổn? Chỉ chủ quán thấy nội dung này.",
+    "contact": "Số điện thoại hoặc email (không bắt buộc, nếu muốn được phản hồi)",
+    "contactPh": "vd. 090 123 4567",
+    "sendPrivate": "Gửi cho chủ quán",
+    "privateNote": "Riêng tư: gửi cho chủ quán, không phải Google.",
+    "sentUnhappy": "Cảm ơn bạn đã cho chúng tôi biết. Chủ quán sẽ đọc.",
+    "backToMenu": "Quay lại thực đơn",
+    "errors": {
+      "invalid": "Đã có lỗi. Vui lòng thử lại.",
+      "off": "Hiện chưa nhận phản hồi.",
+      "tooMany": "Quá nhiều tin nhắn lúc này. Vui lòng thử lại sau vài phút.",
+      "failed": "Không gửi được. Kiểm tra kết nối mạng và thử lại."
+    }
+  },
+  "demo": {
+    "title": "Dùng thử AOMI Eats",
+    "lead": "Mở một quán cà phê có sẵn thực đơn, bàn và doanh thu mẫu. Không cần đăng ký. Cứ thoải mái thử: mọi thao tác ở đây không ảnh hưởng đến cửa hàng thật của ai.",
+    "open": "Mở quán demo",
+    "opening": "Đang mở…",
+    "failed": "Không mở được demo. Vui lòng thử lại sau.",
+    "signedInWarning": "Bạn đang đăng nhập tài khoản của mình trên thiết bị này. Mở demo sẽ đăng xuất bạn trước; hãy đăng nhập lại sau đó.",
+    "resetNote": "Demo dùng chung và được làm mới mỗi ngày, nên thay đổi của bạn sẽ mất vào ngày mai.",
+    "try": {
+      "cashier": {
+        "title": "Thu ngân",
+        "text": "Mở bàn, thêm món, nhận thanh toán, tách hóa đơn, in biên lai."
+      },
+      "qr": {
+        "title": "Gọi món bằng QR",
+        "text": "Bàn & QR: quét mã bàn bằng điện thoại và gọi món như khách."
+      },
+      "kitchen": {
+        "title": "Màn hình bếp & quầy pha chế",
+        "text": "Mở màn hình trên máy tính bảng và xem đơn đến kèm âm báo."
+      },
+      "members": {
+        "title": "Thành viên & voucher",
+        "text": "Tìm thành viên 012-345 6701 khi thanh toán và dùng voucher."
+      },
+      "split": {
+        "title": "Tách, chuyển, hủy",
+        "text": "Tách theo món hoặc chia đều, chuyển bàn, hủy kèm lý do."
+      },
+      "reports": {
+        "title": "Báo cáo",
+        "text": "Doanh thu mẫu một tuần, món bán chạy và giờ cao điểm."
+      }
+    }
+  },
+  "setup": {
+    "title": "Sẵn sàng bán trong 10 phút",
+    "progress": "Xong {done}/{total}. Chạm Mở ở bước tiếp theo.",
+    "doneTitle": "Bạn đã sẵn sàng bán 🎉",
+    "doneHint": "Mọi thứ đã xong. Có thể thay đổi bất cứ lúc nào trong Cài đặt.",
+    "hide": "Ẩn",
+    "open": "Mở",
+    "how": "Làm thế nào?",
+    "notNeeded": "Không cần",
+    "steps": {
+      "menu": {
+        "name": "Thêm thực đơn",
+        "hint": "Tải thực đơn mẫu hoặc thêm món của bạn."
+      },
+      "receipt": {
+        "name": "Thêm thông tin biên lai",
+        "hint": "Mã số doanh nghiệp, địa chỉ và điện thoại, in trên mọi biên lai."
+      },
+      "taxes": {
+        "name": "Cài đặt thuế và phí phục vụ",
+        "hint": "Để 0 nếu không thu, rồi chạm Không cần."
+      },
+      "qr": {
+        "name": "Thử gọi món bằng QR",
+        "hint": "In hoặc mở mã QR bàn, quét bằng điện thoại và đặt một đơn."
+      },
+      "printer": {
+        "name": "Kết nối máy in biên lai",
+        "hint": "Trên máy tính bảng thu ngân này. Chạm In thử và Mở ngăn kéo."
+      },
+      "kitchen": {
+        "name": "Mở màn hình bếp",
+        "hint": "Thêm màn hình bếp và quét mã của nó trên máy tính bảng ở bếp."
+      },
+      "payment": {
+        "name": "Thử một lần thanh toán",
+        "hint": "Mở bàn có đơn thử, chạm Thanh toán và hoàn tất. Có thể hủy sau đó nếu muốn."
+      }
+    },
+    "showAll": "Hiện cả {total} bước",
+    "showLess": "Thu gọn",
+    "barTitle": "Sẵn sàng bán: xong {done}/{total}",
+    "barNext": "Tiếp theo: {step}"
+  },
+  "customer": {
+    "all": "Tất cả",
+    "other": "Khác",
+    "yourOrders": "Đơn của bạn",
+    "orderNo": "Đơn",
+    "items": "{count, plural, other {# món}}",
+    "menuEmpty": "Thực đơn đang được chuẩn bị.",
+    "poweredBy": "Vận hành bởi AOMI",
+    "viewOrder": "Xem đơn",
+    "yourCart": "Đơn của bạn",
+    "placeOrder": "Đặt món",
+    "sending": "Đang gửi…",
+    "cartEmpty": "Đơn của bạn đang trống.",
+    "total": "Tổng",
+    "taxNote": "Phí phục vụ và thuế (nếu có) sẽ được cộng vào hóa đơn.",
+    "placed": "Đơn {no} đã gửi tới bếp.",
+    "less": "Bớt",
+    "more": "Thêm",
+    "addToOrder": "Thêm vào đơn",
+    "required": "Bắt buộc",
+    "optional": "Tùy chọn",
+    "upTo": "chọn tối đa {n}",
+    "pleaseChoose": "Vui lòng chọn một.",
+    "note": "Ghi chú cho bếp",
+    "notePh": "vd. không hành",
+    "status": {
+      "new": "Đã nhận",
+      "preparing": "Đang làm",
+      "ready": "Đã xong",
+      "served": "Đã phục vụ"
+    },
+    "errors": {
+      "soldOut": "Xin lỗi, {name} vừa hết. Món đã được bỏ khỏi đơn của bạn.",
+      "changed": "Thực đơn vừa thay đổi. Vui lòng kiểm tra đơn và thử lại.",
+      "tooMany": "Bàn này đặt quá nhiều đơn. Vui lòng hỏi nhân viên.",
+      "invalid": "Đơn này có lỗi. Vui lòng thử lại.",
+      "notFound": "Mã QR bàn này không còn hiệu lực. Vui lòng hỏi nhân viên.",
+      "failed": "Không gửi được đơn. Kiểm tra kết nối và thử lại.",
+      "tooManyCalls": "Bạn đã gọi nhiều lần. Vui lòng vẫy tay gọi nhân viên.",
+      "callFailed": "Không liên lạc được nhân viên. Kiểm tra mạng và thử lại.",
+      "expired": "Mã QR này đã hết hạn. Vui lòng xin mã mới từ nhân viên."
+    },
+    "promotion": "Khuyến mãi {n}",
+    "callWaiter": "🔔 Gọi phục vụ",
+    "requestBill": "🧾 Xin hóa đơn",
+    "waiterOnTheWay": "✓ Đã gọi phục vụ",
+    "billOnTheWay": "✓ Đã xin hóa đơn",
+    "waiterCalled": "Chúng tôi đã báo nhân viên. Sẽ có người đến bàn bạn ngay.",
+    "billRequested": "Chúng tôi đã báo nhân viên. Hóa đơn sẽ đến ngay.",
+    "memberButton": "⭐ Thành viên",
+    "feedbackAsk": "Đã thanh toán, cảm ơn bạn! Mọi thứ thế nào?",
+    "feedbackStars": "{n, plural, other {# sao}}",
+    "feedbackLater": "Để sau",
+    "promoLine": "{name}: giảm {pct}% đến {until}",
+    "expiredTitle": "Mã QR này đã hết hạn",
+    "expiredBody": "Vui lòng xin nhân viên mã QR mới cho {table}. Cảm ơn bạn! · {business}",
+    "permanentOffBody": "{business} dùng mã QR in riêng cho mỗi lượt khách. Vui lòng xin nhân viên mã QR mới cho {table}.",
+    "qrUntil": "QR có hiệu lực đến {time}",
+    "qrUntilPaid": "QR có hiệu lực đến khi thanh toán (muộn nhất {time})"
+  },
+  "tableQr": {
+    "button": "In QR",
+    "title": "In QR cho {table}",
+    "howLong": "QR này dùng được bao lâu?",
+    "d": {
+      "h1": "1 giờ",
+      "h2": "2 giờ",
+      "h3": "3 giờ",
+      "day": "1 ngày",
+      "paid": "Đến khi thanh toán",
+      "perm": "Vĩnh viễn"
+    },
+    "dh": {
+      "h1": "Uống nhanh",
+      "h2": "Bữa ăn bình thường",
+      "h3": "Bữa trưa dài hoặc nhóm đông",
+      "day": "24 giờ",
+      "paid": "Hết hạn khi thanh toán hóa đơn (tối đa 12 giờ)",
+      "perm": "QR cố định của bàn"
+    },
+    "format": "In bằng",
+    "f": {
+      "slip": "Máy in biên lai",
+      "card": "Thẻ (A4 / máy in bất kỳ)"
+    },
+    "noPrinter": "Máy tính bảng này không có máy in biên lai: sẽ in dạng thẻ. Cài đặt máy in trong Cài đặt → Máy in.",
+    "wifi": "Thêm thông tin Wi-Fi (không bắt buộc)",
+    "wifiName": "Tên Wi-Fi",
+    "wifiPass": "Mật khẩu Wi-Fi",
+    "wifiHint": "In bên dưới QR. Chỉ lưu trên máy tính bảng này.",
+    "password": "Mật khẩu",
+    "print": "In",
+    "close": "Đóng",
+    "endNow": "Kết thúc QR có thời hạn ngay",
+    "ended": "Đã kết thúc QR có thời hạn. Bản in cũ của bàn này không còn nhận đơn.",
+    "activeNow": "QR có thời hạn của bàn này dùng được đến {time}. In mã mới sẽ kết thúc mã này.",
+    "scan": "Quét để gọi món · Scan to order",
+    "validUntil": "Hiệu lực đến {time}",
+    "validPaid": "Hiệu lực đến khi thanh toán (muộn nhất {time})",
+    "printedTimed": "Đã in. QR này dùng được đến {time}.",
+    "printedPerm": "Đã in QR cố định của bàn.",
+    "slipFailed": "Không in được trên máy in biên lai. Kiểm tra máy in, hoặc chọn Thẻ.",
+    "popupBlocked": "Trình duyệt đã chặn cửa sổ in. Cho phép cửa sổ bật lên cho AOMI và thử lại.",
+    "badge": "QR có thời hạn đến {time}",
+    "permTitle": "Mã QR bàn cố định",
+    "permOn": "Bật: QR cố định trên mỗi bàn nhận đơn. In QR có thời hạn nếu muốn mã tự hết hạn.",
+    "permOff": "Tắt: chỉ QR có thời hạn mới in mới nhận đơn. Mã cũ đã in hoặc chụp lại sẽ hiện \"xin nhân viên mã QR mới\".",
+    "permOnSaved": "Đã bật mã QR cố định.",
+    "permOffSaved": "Đã tắt mã QR cố định. Hãy in QR có thời hạn cho mỗi bàn có khách.",
+    "permOffBadge": "QR cố định đã tắt · in QR có thời hạn",
+    "errors": {
+      "notAllowed": "Bạn không thể in mã QR với tài khoản này.",
+      "invalid": "Bàn này có vấn đề. Tải lại và thử lại.",
+      "saveFailed": "Không tạo được QR. Vui lòng thử lại."
+    }
+  },
+  "pickup": {
+    "title": "Tự đến lấy",
+    "closed": "Hiện chưa nhận đơn tự đến lấy. Vui lòng gọi món tại quầy.",
+    "membersOnly": "Tự đến lấy dành cho thành viên",
+    "membersOnlyHint": "Đăng ký miễn phí (hoặc đăng nhập) để đặt trước, thanh toán bằng ví điện tử và tích điểm.",
+    "hello": "Tự đến lấy · Xin chào {name}",
+    "myCard": "Thẻ của tôi",
+    "howItWorks": "Đặt món, thanh toán bằng QR của quán, tải ảnh chụp thanh toán lên. Chúng tôi bắt đầu làm khi đã kiểm tra thanh toán.",
+    "yourPickups": "Đơn tự đến lấy của bạn",
+    "items": "{count, plural, other {# món}}",
+    "state": {
+      "waiting": "Chờ thanh toán",
+      "checking": "Đang kiểm tra thanh toán",
+      "preparing": "Đã thanh toán · đang làm",
+      "ready": "Sẵn sàng để lấy!",
+      "collected": "Đã lấy",
+      "rejected": "Không được chấp nhận",
+      "cancelled": "Đã hủy"
+    },
+    "stateHint": {
+      "waiting": "Thanh toán và tải ảnh chụp lên để gửi cho quán.",
+      "checking": "Quán đang kiểm tra thanh toán của bạn.",
+      "preparing": "Đơn của bạn đang được làm.",
+      "ready": "Hãy đến quầy và đưa số đơn.",
+      "collected": "Cảm ơn bạn!",
+      "cancelled": "Đơn này đã bị hủy."
+    },
+    "rejectedWhy": "Lý do: {reason}. Vui lòng liên hệ quán.",
+    "reasons": {
+      "notReceived": "chưa nhận được tiền",
+      "wrongAmount": "chuyển sai số tiền",
+      "unclear": "ảnh chụp không rõ",
+      "soldOut": "món đã hết",
+      "closed": "quán sắp đóng cửa"
+    },
+    "payNow": "Thanh toán & tải ảnh lên",
+    "changeScreenshot": "Đổi ảnh chụp",
+    "cartTitle": "Đơn tự đến lấy của bạn",
+    "placeOrder": "Đặt & thanh toán",
+    "subtotal": "Tạm tính",
+    "totalNote": "Phí phục vụ và thuế (nếu có) sẽ được cộng thêm. Bạn sẽ thấy số tiền chính xác ở bước tiếp theo.",
+    "when": "Giờ lấy",
+    "times": {
+      "15": "Sau 15 phút",
+      "30": "Sau 30 phút",
+      "45": "Sau 45 phút",
+      "60": "Sau 1 giờ",
+      "asap": "Càng sớm càng tốt"
+    },
+    "note": "Ghi chú cho quán (không bắt buộc)",
+    "notePh": "vd. ít đường, không ống hút",
+    "payTitle": "Thanh toán {no}",
+    "amountToPay": "Số tiền cần trả",
+    "step1": "Lưu hoặc chụp màn hình mã QR này",
+    "qrAlt": "Mã QR thanh toán của quán",
+    "saveQr": "Mở QR để lưu",
+    "saveQrHint": "Mẹo: trong ứng dụng ví, chạm Quét → biểu tượng ảnh rồi chọn QR đã lưu.",
+    "step2": "Chuyển đúng {amount} bằng ứng dụng ví điện tử",
+    "step2Hint": "Ví điện tử hoặc ứng dụng ngân hàng của bạn.",
+    "step3": "Tải ảnh chụp thanh toán lên",
+    "uploadScreenshot": "Tải ảnh lên",
+    "uploading": "Đang tải lên…",
+    "cancelOrder": "Hủy đơn này",
+    "cancelConfirm": "Hủy đơn này? Nếu bạn đã thanh toán, vui lòng liên hệ quán.",
+    "keep": "Giữ đơn",
+    "errors": {
+      "invalid": "Đã có lỗi. Vui lòng thử lại.",
+      "off": "Hiện chưa nhận đơn tự đến lấy.",
+      "login": "Vui lòng đăng nhập lại.",
+      "tooMany": "Bạn có 3 đơn đang chờ. Hãy thanh toán hoặc hủy một đơn trước.",
+      "failed": "Không gửi được. Kiểm tra mạng và thử lại.",
+      "tooBig": "Ảnh quá lớn. Hãy thử ảnh chụp màn hình.",
+      "decided": "Quán đã xử lý đơn này.",
+      "unreadable": "Không đọc được ảnh. Vui lòng chọn ảnh chụp màn hình (JPG hoặc PNG)."
+    }
+  },
+  "member": {
+    "title": "Thành viên",
+    "backToMenu": "Quay lại thực đơn",
+    "join": "Đăng ký",
+    "login": "Đăng nhập",
+    "joinHint": "Đăng ký miễn phí: tích điểm mỗi lần thanh toán, nhận quà chào mừng và quà sinh nhật.",
+    "loginHint": "Đăng nhập bằng số điện thoại và mã PIN.",
+    "name": "Tên của bạn",
+    "phone": "Số điện thoại",
+    "birthday": "Ngày sinh (không bắt buộc, để nhận quà sinh nhật)",
+    "newPin": "Tạo mã PIN (4–6 số)",
+    "pin": "PIN",
+    "pinAgain": "Nhập lại mã PIN",
+    "marketing": "Gửi cho tôi khuyến mãi và ưu đãi sinh nhật qua WhatsApp hoặc SMS.",
+    "forgotPin": "Quên PIN? Hỏi nhân viên tại quầy.",
+    "joinButton": "Đăng ký ngay",
+    "loginButton": "Đăng nhập",
+    "hello": "Xin chào {name}",
+    "points": "điểm",
+    "memberCard": "Thẻ thành viên",
+    "showCashier": "Đưa cho thu ngân khi thanh toán để tích điểm.",
+    "stampCard": "Thẻ tích dấu",
+    "stampsOf": "{n}/{total} dấu",
+    "stampsLeft": "{n, plural, =0 {Đủ thẻ! Phần thưởng ở mục Voucher của tôi.} other {Còn # lần ghé để nhận thưởng.}}",
+    "myVouchers": "Voucher của tôi",
+    "noVouchers": "Chưa có voucher.",
+    "useVoucher": "Dùng",
+    "validUntil": "Hiệu lực đến {date}",
+    "swapPoints": "Đổi điểm lấy voucher",
+    "costPoints": "{n} điểm",
+    "swap": "Đổi",
+    "swapped": "Xong! {name} đã ở mục Voucher của tôi.",
+    "logout": "Đăng xuất",
+    "scanHint": "Đưa cho thu ngân quét, hoặc đọc mã.",
+    "percentOff": "Giảm {pct}%",
+    "amountOff": "Giảm {amount}",
+    "minSpend": "Đơn tối thiểu {amount}",
+    "errors": {
+      "invalid": "Còn thiếu thông tin. Vui lòng kiểm tra và thử lại.",
+      "phone": "Vui lòng nhập số điện thoại hợp lệ.",
+      "pin": "Mã PIN phải từ 4 đến 6 số.",
+      "pinMismatch": "Hai mã PIN không khớp.",
+      "name": "Vui lòng nhập tên.",
+      "phoneTaken": "Số này đã là thành viên. Hãy đăng nhập.",
+      "wrong": "Số điện thoại hoặc PIN không đúng.",
+      "locked": "Sai quá nhiều lần. Vui lòng đợi 15 phút hoặc hỏi nhân viên.",
+      "points": "Chưa đủ điểm.",
+      "off": "Quán chưa có chương trình thành viên.",
+      "failed": "Đã có lỗi. Vui lòng thử lại.",
+      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói."
+    },
+    "orderPickup": "Đặt trước để tự đến lấy"
+  },
+  "auth": {
+    "signInTitle": "Chủ quán đăng nhập",
+    "signUpTitle": "Tạo tài khoản AOMI",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 8 ký tự",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "noAccount": "Mới dùng AOMI?",
+    "haveAccount": "Đã có tài khoản?",
+    "checkEmail": "Sắp xong! Chúng tôi đã gửi liên kết tới {email}. Chạm vào liên kết để xác nhận email, sau đó bạn có thể đăng nhập.",
+    "errors": {
+      "invalid": "Sai email hoặc mật khẩu.",
+      "emailInvalid": "Vui lòng nhập email hợp lệ.",
+      "weakPassword": "Mật khẩu phải có ít nhất 8 ký tự.",
+      "generic": "Đã có lỗi. Vui lòng thử lại.",
+      "notConfigured": "Máy chủ này chưa cài đặt đăng nhập.",
+      "disabled": "Tài khoản đăng nhập này đã bị tắt. Vui lòng hỏi chủ quán.",
+      "phoneInvalid": "Vui lòng nhập số điện thoại hợp lệ, vd. 090 123 4567.",
+      "phoneTaken": "Số điện thoại này đã có tài khoản AOMI. Vui lòng đăng nhập.",
+      "emailTaken": "Email này đã có tài khoản AOMI. Vui lòng đăng nhập.",
+      "nameRequired": "Vui lòng nhập tên.",
+      "wrongPassword": "Sai mật khẩu. Vui lòng thử lại.",
+      "notConfirmed": "Vui lòng xác nhận email trước: chạm vào liên kết chúng tôi đã gửi.",
+      "resetLink": "Liên kết đặt lại đã hết hạn hoặc đã được dùng. Hãy yêu cầu liên kết mới.",
+      "confirmLink": "Liên kết xác nhận đã hết hạn hoặc đã được dùng. Đăng nhập để gửi lại.",
+      "mismatch": "Hai mật khẩu không khớp.",
+      "samePassword": "Chọn mật khẩu khác mật khẩu cũ.",
+      "tooMany": "Gửi quá nhiều email. Vui lòng đợi vài phút rồi thử lại."
+    },
+    "portalName": "AOMI Backend Portal",
+    "name": "Tên của bạn",
+    "remembered": "Bạn sẽ luôn đăng nhập trên thiết bị này.",
+    "signedInAs": "Đăng nhập với tên",
+    "cafeTitle": "Đăng nhập vào quán",
+    "toPortal": "Chủ quán? Vào Backend Portal",
+    "toCafe": "Mở màn hình quán",
+    "alreadyTitle": "Bạn đã đăng nhập",
+    "noCafeYet": "Tài khoản này chưa có quán. Để mở quán, hãy đăng nhập bằng tài khoản đã dùng để cài đặt quán.",
+    "otherAccount": "Đăng nhập bằng tài khoản khác",
+    "continueCafe": "Tiếp tục tới màn hình quán",
+    "setUpCafe": "Tạo quán mới với tài khoản này",
+    "businessEmail": "Email doanh nghiệp",
+    "portalStep": "Tiếp theo bạn sẽ nhập ID và PIN của chủ quán hoặc quản lý.",
+    "forgot": "Quên mật khẩu?",
+    "forgotTitle": "Quên mật khẩu?",
+    "forgotLead": "Nhập email doanh nghiệp. Chúng tôi sẽ gửi liên kết để đặt mật khẩu mới.",
+    "sendLink": "Gửi liên kết đặt lại",
+    "backToLogin": "Quay lại đăng nhập",
+    "resetSent": "Nếu {email} có tài khoản AOMI, liên kết đặt lại đang được gửi. Kiểm tra hộp thư (và thư rác). Liên kết chỉ dùng được một lần.",
+    "resetTitle": "Đặt mật khẩu mới",
+    "resetLead": "Cho {email}. Các thiết bị đang dùng vẫn hoạt động; thiết bị mới cần mật khẩu mới.",
+    "newPassword": "Mật khẩu mới",
+    "newPasswordAgain": "Nhập lại",
+    "savePassword": "Lưu mật khẩu mới",
+    "resendConfirm": "Gửi lại email xác nhận",
+    "confirmSent": "Đã gửi lại tới {email}. Kiểm tra hộp thư (và thư rác).",
+    "noEmail": "Không nhận được email? Kiểm tra thư rác hoặc gửi lại."
+  },
+  "portal": {
+    "name": "Backend Portal",
+    "lead": "Thiết lập cách quán vận hành tại đây: tính năng, nhân viên, thuế, thanh toán và thương hiệu. Công việc hằng ngày (đơn, thực đơn, máy in) làm trên màn hình quán.",
+    "menu": "Menu portal",
+    "outlet": "Cửa hàng",
+    "switchOutlet": "Đổi cửa hàng",
+    "openCafe": "Mở màn hình quán",
+    "nav": {
+      "home": "Trang chủ",
+      "today": "Doanh thu hôm nay",
+      "account": "Đăng nhập"
+    },
+    "group": {
+      "business": "Doanh nghiệp",
+      "features": "Tính năng",
+      "people": "Con người",
+      "brand": "Giao diện & gói",
+      "numbers": "Số liệu",
+      "menu": "Thực đơn"
+    },
+    "item": {
+      "business": "Thông tin doanh nghiệp",
+      "taxes": "Thuế & biên lai",
+      "payments": "Phương thức thanh toán",
+      "features": "Bật/tắt tính năng",
+      "pickup": "Tự đến lấy",
+      "loyalty": "Khách thân thiết & voucher",
+      "feedback": "Phản hồi",
+      "scanner": "Máy quét điện thoại",
+      "staff": "Nhân viên",
+      "branding": "Thương hiệu & ngôn ngữ",
+      "plan": "Gói & tiện ích",
+      "reports": "Báo cáo doanh thu",
+      "menu": "Thực đơn & ảnh",
+      "popups": "Pop-up"
+    },
+    "tile": {
+      "features": "Bật hoặc tắt tính năng",
+      "staff": "Đăng nhập, vai trò và PIN",
+      "taxes": "Thuế, phí phục vụ, làm tròn",
+      "payments": "Tiền mặt, ví điện tử, thẻ",
+      "business": "Tên, địa chỉ, biên lai",
+      "branding": "Logo, màu sắc, ngôn ngữ",
+      "reports": "Doanh thu, xuất file, kế toán",
+      "plan": "Gói và tiện ích của bạn",
+      "menu": "Món, giá, ảnh, hết hàng",
+      "popups": "Khuyến mãi khi khách mở thực đơn"
+    },
+    "cafe": {
+      "choose": "Chọn cửa hàng",
+      "portal": "Backend Portal"
+    },
+    "account": {
+      "title": "Đăng nhập",
+      "lead": "Cách đội ngũ của bạn đăng nhập.",
+      "businessLogin": "Tài khoản doanh nghiệp (màn hình quán)",
+      "email": "Email",
+      "businessLoginHint": "Dùng email và mật khẩu này để đăng nhập trên máy tính bảng của quán và điện thoại của bạn (một lần mỗi thiết bị).",
+      "portalLogin": "ID Backend Portal",
+      "youAre": "Bạn đã mở portal với tên {name}.",
+      "portalLoginHint": "ID và PIN của chủ quán và quản lý được quản lý trong Nhân viên.",
+      "openStaff": "Mở Nhân viên",
+      "passwordTitle": "Đổi mật khẩu doanh nghiệp",
+      "passwordLead": "Các thiết bị đã đăng nhập bằng email doanh nghiệp vẫn hoạt động; thiết bị mới cần mật khẩu mới.",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "passwordHint": "Ít nhất 8 ký tự",
+      "savePassword": "Đổi mật khẩu",
+      "saved": "Đã lưu.",
+      "errors": {
+        "notAllowed": "Chỉ chủ quán mới đổi được. Mở portal bằng Owner ID.",
+        "wrongPassword": "Sai mật khẩu.",
+        "weakPassword": "Mật khẩu phải có ít nhất 8 ký tự (và khác mật khẩu cũ).",
+        "failed": "Không lưu được. Vui lòng thử lại."
+      }
+    },
+    "lock": "Khóa"
+  },
+  "unlock": {
+    "portal": "Backend Portal",
+    "title": "Nhập ID và PIN",
+    "lead": "Chủ quán và quản lý mở Backend Portal bằng ID và PIN riêng.",
+    "id": "ID của bạn",
+    "pin": "PIN",
+    "open": "Mở Backend Portal",
+    "who": "Chỉ chủ quán và quản lý mới mở được Backend Portal. Hỏi chủ quán nếu bạn quên ID hoặc PIN.",
+    "cafeLogin": "Tài khoản doanh nghiệp:",
+    "otherAccount": "Đăng nhập bằng tài khoản khác",
+    "wrongLeft": "Sai ID hoặc PIN. Còn {left, plural, other {# lần thử}}.",
+    "demoHint": "Quán demo: ID demo, PIN 1234",
+    "createTitle": "Tạo Owner ID và PIN",
+    "createLead": "Lần đầu vào Backend Portal của {business}. Chọn Owner ID và PIN. Bạn sẽ dùng chúng để mở portal trên thiết bị này hoặc điện thoại của mình.",
+    "yourName": "Tên của bạn",
+    "ownerId": "Owner ID",
+    "ownerIdPh": "vd. heiya.boss",
+    "idHint": "2–20 chữ cái hoặc số (có thể dùng . _ -). Dễ nhớ với bạn.",
+    "newPin": "PIN (4–6 số)",
+    "pinAgain": "Nhập lại PIN",
+    "pinHint": "Đừng chia sẻ với nhân viên. PIN của bạn cũng dùng để duyệt hủy tại quầy thu ngân.",
+    "create": "Lưu và mở Backend Portal",
+    "errors": {
+      "wrong": "Sai ID hoặc PIN.",
+      "locked": "Nhập sai PIN quá nhiều lần. Thử lại sau 10 phút.",
+      "noAccess": "ID này không mở được Backend Portal. Chỉ chủ quán và quản lý mới mở được.",
+      "login": "Vui lòng đăng nhập bằng email doanh nghiệp trước.",
+      "mismatch": "Hai mã PIN không khớp.",
+      "codeFormat": "Dùng 2–20 chữ cái hoặc số (cho phép . _ -).",
+      "codeTaken": "Có người trong đội đã dùng ID này.",
+      "pinFormat": "Dùng 4 đến 6 số.",
+      "pinTaken": "Có người trong đội đã dùng PIN này. Hãy chọn PIN khác.",
+      "failed": "Không lưu được. Vui lòng thử lại."
+    }
+  },
+  "kitchen": {
+    "title": "Bếp",
+    "addScreen": "Thêm màn hình bếp",
+    "editScreen": "Sửa màn hình bếp",
+    "defaultName": "Bếp",
+    "defaultBarName": "Quầy pha chế",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Chạm lần nữa để xóa",
+    "emptyTitle": "Chưa có màn hình bếp",
+    "emptyBody": "Thêm màn hình, rồi quét mã của nó trên bất kỳ máy tính bảng nào trong bếp. Đơn mới sẽ hiện ở đó kèm âm báo lớn.",
+    "lastSeen": "Hoạt động lần cuối {time}",
+    "notPaired": "Chưa mở",
+    "shows": "Hiển thị: {list}",
+    "showsAll": "Hiển thị tất cả món",
+    "onlySome": "Chỉ các danh mục này",
+    "showItems": "Món được hiển thị",
+    "step1": "Trên máy tính bảng ở bếp, mở camera và quét mã này.",
+    "step2": "Chạm Bắt đầu trên màn hình để bật âm báo.",
+    "step3": "Cắm sạc máy tính bảng và để màn hình luôn sáng.",
+    "qrFor": "Mã QR cho {name}",
+    "openHere": "Mở tại đây",
+    "name": "Tên màn hình",
+    "alertSound": "Âm báo (chạm để nghe)",
+    "sound": {
+      "bell": "Chuông",
+      "beep": "Bíp",
+      "chime": "Chuông gió",
+      "siren": "Còi"
+    },
+    "howTitle": "Cách phiếu di chuyển",
+    "howBody": "Đơn mới hiện màu đỏ kèm âm báo. Chạm Bắt đầu khi bắt đầu nấu, Xong khi hoàn tất và Đã phục vụ khi món tới bàn. Khách thấy từng bước trực tiếp trên điện thoại. Dùng ↩ để hoàn tác.",
+    "tapToStart": "Chạm để bắt đầu",
+    "tapToStartHint": "Bật âm báo đơn hàng.",
+    "offline": "Mất mạng, đang thử lại…",
+    "none": "Không có đơn",
+    "minutes": "{n} phút",
+    "back": "Lùi lại",
+    "col": {
+      "new": "Mới",
+      "preparing": "Đang làm",
+      "ready": "Xong"
+    },
+    "action": {
+      "new": "Bắt đầu",
+      "preparing": "Xong",
+      "ready": "Đã phục vụ"
+    },
+    "errors": {
+      "notAllowed": "Bạn không có quyền thay đổi màn hình bếp.",
+      "invalid": "Vui lòng kiểm tra thông tin.",
+      "saveFailed": "Không lưu được. Vui lòng thử lại."
+    },
+    "uncovered": "Các danh mục này không có trên màn hình bếp nào nên đơn sẽ không hiện ở đâu: {list}. Sửa một màn hình để thêm.",
+    "routingBody": "Khi có nhiều màn hình, mỗi màn hình chỉ chuyển món của mình. Ví dụ quầy pha chế có thể đánh dấu đồ uống Xong trong khi bếp vẫn đang nấu. Khách và thu ngân chỉ thấy đơn Xong khi mọi màn hình đã xong.",
+    "printer": {
+      "title": "Máy in bếp",
+      "hint": "In mỗi đơn mới trên máy in trong bếp. Máy tính bảng này nhớ máy in riêng của nó.",
+      "none": "Chưa có máy in.",
+      "forget": "Quên máy in",
+      "auto": "Tự động in đơn mới",
+      "autoHint": "Mỗi đơn in một lần, chỉ gồm món của màn hình này. Đơn đã có trên màn hình sẽ không in.",
+      "paper": "Giấy",
+      "test": "In thử",
+      "testOk": "Đã gửi tới máy in.",
+      "button": "Máy in",
+      "autoOn": "Đang tự động in",
+      "problem": "Máy in gặp sự cố",
+      "reprint": "In lại",
+      "reprintMark": "IN LẠI"
+    },
+    "queue": {
+      "title": "Màn hình số thứ tự (TV)",
+      "hint": "Hiện số đơn trên TV hoặc máy tính bảng ở quầy: \"Đang làm\" và \"Xong, mời nhận\". Có chuông khi bếp chạm Xong. Mở liên kết trên trình duyệt của TV (hoặc quét QR), rồi chạm màn hình một lần để bật âm thanh.",
+      "name": "Tên màn hình",
+      "namePh": "vd. TV quầy",
+      "add": "Thêm màn hình",
+      "showLabel": "Đơn nào",
+      "show": {
+        "counter": "Chỉ đơn tại quầy, mang đi & tự đến lấy",
+        "all": "Tất cả đơn (gồm cả bàn)"
+      },
+      "qr": "Mã QR cho {name}",
+      "lastSeen": "Hoạt động lần cuối {when}",
+      "notSeen": "Chưa mở",
+      "open": "Mở",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "remove": "Gỡ",
+      "removeConfirm": "Có, gỡ",
+      "added": "Đã thêm màn hình. Mở liên kết trên TV.",
+      "removed": "Đã gỡ màn hình.",
+      "saved": "Đã lưu.",
+      "failed": "Không lưu được. Vui lòng thử lại."
+    },
+    "kiosk": {
+      "title": "Kiosk tự gọi món",
+      "hint": "Máy tính bảng ở quầy để khách tự gọi món và trả tiền tại quầy. Đơn có số K (K001), hiện ở thu ngân như hóa đơn tại quầy và tới bếp cùng màn hình số thứ tự.",
+      "how1": "Nhập tên (vd. Kiosk phía trước) và chạm Thêm kiosk.",
+      "how2": "Trên máy tính bảng kiosk, mở liên kết hoặc quét mã QR. Sau đó thêm vào màn hình chính và cắm sạc.",
+      "how3": "Khách chạm để gọi món; thu ngân thấy \"K012 · Ali 🥡\" và nhận tiền.",
+      "name": "Tên kiosk",
+      "namePh": "vd. Kiosk phía trước",
+      "add": "Thêm kiosk",
+      "added": "Đã thêm kiosk. Mở liên kết trên máy tính bảng kiosk.",
+      "open": "Mở kiosk",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "remove": "Gỡ",
+      "removeConfirm": "Có, gỡ",
+      "removed": "Đã gỡ kiosk. Liên kết không còn hoạt động.",
+      "lastSeen": "Đơn gần nhất {when}",
+      "notSeen": "Chưa dùng",
+      "qr": "Mã QR kiosk cho {name}",
+      "failed": "Không lưu được. Vui lòng thử lại."
+    }
+  },
+  "menu": {
+    "title": "Thực đơn",
+    "addItem": "Thêm món",
+    "categories": "Danh mục",
+    "bulkUpload": "Tải lên hàng loạt",
+    "loadSample": "Tải thực đơn mẫu",
+    "emptyTitle": "Thực đơn đang trống",
+    "emptyBody": "Thêm từng món, tải lên file Excel hoặc Google Sheets, hoặc bắt đầu từ thực đơn quán cà phê mẫu rồi chỉnh sửa.",
+    "itemCount": "{count, plural, other {# món}}",
+    "noOptions": "Không có tùy chọn",
+    "available": "{name} còn hàng",
+    "soldOut": "Hết hàng",
+    "soldOutHint": "Tắt món để hiện là hết hàng trên thực đơn QR. Dấu * là nhóm tùy chọn bắt buộc.",
+    "uncategorized": "Chưa phân loại",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Chạm lần nữa để xóa",
+    "deleted": "Đã xóa món",
+    "saved": "Đã lưu",
+    "newItem": "Món mới",
+    "editItem": "Sửa: {name}",
+    "nameEn": "Tên (tiếng Anh)",
+    "nameMs": "Tên tiếng Mã Lai",
+    "nameZh": "Tên tiếng Trung",
+    "price": "Giá ({symbol})",
+    "category": "Danh mục",
+    "description": "Mô tả",
+    "options": "Tùy chọn",
+    "addGroup": "Nhóm tùy chọn",
+    "translations": "Tên tiếng Mã Lai & Trung",
+    "inMalay": "Mã Lai",
+    "inChinese": "Trung",
+    "groupName": "Tên nhóm",
+    "groupNamePh": "Tên nhóm, vd. Size",
+    "required": "Bắt buộc",
+    "maxPicks": "Chọn tối đa",
+    "deleteGroup": "Xóa nhóm",
+    "addChoice": "Lựa chọn",
+    "choiceName": "Lựa chọn",
+    "choiceNamePh": "Lựa chọn, vd. Lớn",
+    "choicePrice": "Giá thêm ({symbol})",
+    "removeChoice": "Xóa lựa chọn",
+    "optionsHint": "Thêm nhóm như Size, Mức đường hoặc Topping. Mỗi nhóm có thể bắt buộc hoặc tùy chọn.",
+    "categoriesHint": "Danh mục hiện thành các tab trên thực đơn của khách theo thứ tự này. Món trong danh mục bị xóa sẽ chuyển sang Chưa phân loại.",
+    "categoryName": "Tên danh mục",
+    "addCategory": "Danh mục",
+    "removeCategory": "Xóa danh mục",
+    "moveUp": "Lên trên",
+    "moveDown": "Xuống dưới",
+    "sampleAdded": "Đã thêm {count} món mẫu. Sửa giá và ảnh cho phù hợp với quán bạn.",
+    "errors": {
+      "notAllowed": "Bạn không có quyền sửa thực đơn.",
+      "invalid": "Một số thông tin không hợp lệ. Vui lòng kiểm tra và thử lại.",
+      "saveFailed": "Không lưu được. Kiểm tra kết nối và thử lại.",
+      "duplicateCategory": "Có hai danh mục trùng tên.",
+      "nameRequired": "Vui lòng nhập tên.",
+      "priceInvalid": "Vui lòng nhập giá như 9.90.",
+      "groupIncomplete": "Mỗi nhóm tùy chọn cần có tên và ít nhất một lựa chọn.",
+      "duplicateChoice": "Một nhóm tùy chọn có lựa chọn bị trùng.",
+      "photoUpload": "Không tải ảnh lên được. Vui lòng thử lại.",
+      "photoRead": "Không đọc được ảnh. Vui lòng chọn ảnh JPG hoặc PNG."
+    },
+    "bulk": {
+      "title": "Tải lên thực đơn hàng loạt",
+      "step1": "Tải mẫu (hoặc sao chép sang Google Sheets) và điền mỗi món một dòng.",
+      "step2": "Ở cột options, viết <code>Group:Choice=price|Choice=price</code>. Thêm <code>*</code> sau tên nhóm nếu bắt buộc và <code>(2)</code> để cho chọn 2. Ngăn cách các nhóm bằng <code>;</code>",
+      "step3": "Lưu dạng .xlsx hoặc .csv rồi chọn tại đây. Bạn sẽ xem trước trước khi lưu.",
+      "downloadTemplate": "Tải mẫu",
+      "copyForSheets": "Sao chép cho Google Sheets",
+      "copied": "Đã sao chép. Dán vào ô A1",
+      "columns": "Cột: {columns}",
+      "chooseFile": "Chọn file Excel (.xlsx) hoặc CSV",
+      "summary": "{ok}/{total} dòng sẵn sàng.",
+      "skipped": "{count, plural, other {# dòng bị lỗi và sẽ bị bỏ qua.}}",
+      "import": "{count, plural, =0 {Nhập} other {Nhập # món}}",
+      "importing": "Đang nhập…",
+      "imported": "{count, plural, other {Đã nhập # món}}",
+      "col": {
+        "row": "Dòng",
+        "category": "Danh mục",
+        "name": "Tên",
+        "price": "Giá",
+        "options": "Tùy chọn",
+        "check": "Kiểm tra"
+      },
+      "errors": {
+        "noRows": "File không có dòng món nào.",
+        "missingColumns": "Dòng đầu phải là tên cột, ít nhất \"name\" và \"price\".",
+        "tooManyRows": "Tối đa 1.000 món mỗi lần tải.",
+        "tooBig": "File lớn hơn 5 MB.",
+        "fileType": "Vui lòng chọn file .xlsx hoặc .csv.",
+        "unreadable": "Không đọc được file. Lưu lại dạng .xlsx hoặc .csv."
+      },
+      "rowErrors": {
+        "missingName": "Thiếu tên",
+        "nameTooLong": "Tên dài quá 80 ký tự",
+        "missingPrice": "Thiếu giá",
+        "priceNotNumber": "Giá \"{value}\" không phải số",
+        "priceNegative": "Giá không được âm",
+        "categoryTooLong": "Danh mục dài quá 60 ký tự",
+        "descriptionTooLong": "Mô tả dài quá 300 ký tự",
+        "duplicateRow": "Trùng món với dòng {line}",
+        "optionFormat": "Tùy chọn \"{part}\" không theo dạng Group:Choice=price",
+        "optionPrice": "Giá \"{value}\" trong nhóm \"{group}\" không hợp lệ",
+        "optionNoChoices": "Nhóm \"{group}\" không có lựa chọn",
+        "optionDuplicate": "Nhóm \"{group}\" có lựa chọn bị trùng",
+        "optionInvalid": "Nhóm \"{group}\" không hợp lệ",
+        "tooManyGroups": "Tối đa {max} nhóm tùy chọn mỗi món"
+      }
+    },
+    "photo": "Ảnh",
+    "removePhoto": "Xóa ảnh",
+    "uploading": "Đang tải lên…",
+    "times": {
+      "hoursTitle": "Giờ thực đơn",
+      "hoursHint": "Chỉ hiện danh mục vào giờ nhất định, vd. Bữa sáng 07:00–11:00. Ngoài giờ sẽ ẩn khỏi thực đơn QR và tự đến lấy; thu ngân vẫn bán được.",
+      "noCategories": "Hãy thêm danh mục vào thực đơn trước.",
+      "allDay": "Cả ngày, mỗi ngày",
+      "change": "Đổi",
+      "limited": "Chỉ vào giờ nhất định",
+      "days": "Ngày",
+      "from": "Từ",
+      "to": "Đến",
+      "everyDay": "mỗi ngày",
+      "weekdays": "T2–T6",
+      "weekends": "T7–CN",
+      "day": {
+        "0": "CN",
+        "1": "T2",
+        "2": "T3",
+        "3": "T4",
+        "4": "T5",
+        "5": "T6",
+        "6": "T7"
+      },
+      "promoTitle": "Giờ vàng & khuyến mãi",
+      "promoHint": "Giảm % giá món vào giờ định sẵn, vd. đồ uống giảm 20% ngày thường 15:00–17:00. Giá tự đổi trên thực đơn QR, thu ngân và biên lai.",
+      "addPromo": "Thêm khuyến mãi",
+      "noPromos": "Chưa có khuyến mãi.",
+      "allItems": "tất cả món",
+      "active": "Bật",
+      "promoName": "Tên",
+      "promoNamePh": "vd. Giờ vàng",
+      "percent": "% giảm",
+      "which": "Danh mục nào",
+      "noneMeansAll": "Không chọn = tất cả món.",
+      "promoRule": "Giảm giá tính trên giá món; topping giữ nguyên giá. Nếu hai khuyến mãi trùng giờ, dùng mức lớn hơn. Giờ kết thúc sớm hơn giờ bắt đầu nghĩa là kéo qua nửa đêm.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "delete": "Xóa",
+      "saved": "Đã lưu.",
+      "deleted": "Đã xóa.",
+      "failed": "Không lưu được. Vui lòng thử lại."
+    },
+    "nameIn": "Tên bằng {lang}",
+    "moreLanguages": "Ngôn ngữ khác",
+    "translate": {
+      "button": "✨ Dịch tên còn trống",
+      "working": "Đang dịch…",
+      "done": "{count, plural, =0 {Không có gì mới để điền.} other {AOMI AI đã điền # tên — hãy kiểm tra rồi chạm Lưu.}}",
+      "menuButton": "✨ Dịch thực đơn",
+      "menuConfirm": "Dùng AOMI AI điền mọi tên còn trống trong thực đơn (món, tùy chọn và danh mục) bằng ngôn ngữ của khách? Tên bạn đã nhập giữ nguyên, và bạn có thể sửa bất kỳ tên nào sau đó.",
+      "menuYes": "Có, dịch",
+      "notNow": "Để sau",
+      "menuDone": "{count, plural, =0 {Mọi tên đã được điền.} other {Đã điền # tên. Mở món để kiểm tra hoặc sửa.}}",
+      "errors": {
+        "off": "AOMI AI chưa được bật.",
+        "limit": "Đã dùng hết lượt AOMI AI hôm nay. Hãy thử lại vào ngày mai.",
+        "notAllowed": "Bạn không thể sửa thực đơn.",
+        "invalid": "Các tên này có vấn đề.",
+        "nothing": "Mọi tên đã được điền.",
+        "failed": "Hiện không dịch được. Vui lòng thử lại."
+      }
+    }
+  },
+  "tables": {
+    "title": "Bàn & QR",
+    "addTable": "Thêm bàn",
+    "printAll": "In mã QR",
+    "count": "{count, plural, other {# bàn}}",
+    "freeBanner": "Gói miễn phí: tối đa {limit} bàn. Cần thêm? Bật tiện ích <b>Bàn QR không giới hạn</b> ({price}/tháng).",
+    "tableN": "Bàn {n}",
+    "qrFor": "Mã QR cho {table}",
+    "scanToOrder": "Quét để xem thực đơn và gọi món",
+    "copyLink": "Sao chép liên kết",
+    "open": "Mở",
+    "copied": "Đã sao chép liên kết",
+    "rename": "Đổi tên",
+    "newQr": "Mã QR mới",
+    "delete": "Xóa",
+    "saved": "Đã lưu",
+    "deleted": "Đã xóa bàn",
+    "qrReset": "Đã tạo mã QR mới. In ra và thay mã cũ.",
+    "deleteTitle": "Xóa {table}?",
+    "deleteBody": "Mã QR của bàn sẽ ngừng hoạt động.",
+    "newQrTitle": "Tạo mã QR mới cho {table}?",
+    "newQrBody": "Mã QR và liên kết cũ ngừng hoạt động ngay. Dùng khi mã bị sao chép hoặc lạm dụng, rồi in mã mới.",
+    "printHint": "In trang này (chỉ in mã QR) và đặt mỗi mã lên bàn tương ứng. Mỗi mã mở thực đơn của bàn đó.",
+    "labelField": "Tên bàn",
+    "labelHint": "Số như 12, hoặc tên như Sân 2. Tối đa 20 ký tự.",
+    "upgradeTitle": "Mở thêm bàn",
+    "upgradeBody": "Gói miễn phí có {limit} bàn QR. Tiện ích <b>Bàn QR không giới hạn</b> bỏ giới hạn với giá {price}/tháng, hoặc nhận mọi tiện ích với All-in Pro Plan giá {allIn}/tháng.",
+    "upgradeSoon": "Đăng ký trực tuyến sắp ra mắt. Trong giai đoạn thử nghiệm, hãy liên hệ AOMI để bật.",
+    "errors": {
+      "notAllowed": "Bạn không có quyền sửa bàn.",
+      "limit": "Đã đạt giới hạn số bàn.",
+      "duplicate": "Bàn khác đã dùng tên này.",
+      "invalid": "Vui lòng nhập tên tối đa 20 ký tự.",
+      "saveFailed": "Không lưu được. Vui lòng thử lại."
+    }
+  },
+  "cashier": {
+    "title": "Thu ngân",
+    "gridHint": "Chạm vào bàn để nhận đơn, thêm vào hóa đơn, tách, chuyển bàn hoặc thanh toán.",
+    "counterOrder": "Đơn tại quầy / mang đi",
+    "orderCount": "{count, plural, other {# đơn}}",
+    "freeTable": "Trống · chạm để gọi món",
+    "paidToday": "Đã thanh toán hôm nay",
+    "noPayments": "Hôm nay chưa có thanh toán.",
+    "col": {
+      "receipt": "Biên lai",
+      "table": "Bàn",
+      "time": "Giờ",
+      "method": "Phương thức",
+      "total": "Tổng"
+    },
+    "split": "Tách",
+    "voided": "Đã hủy",
+    "reprint": "In lại",
+    "void": "Hủy biên lai",
+    "cancelledToday": "Đã hủy và xóa hôm nay",
+    "cancelledOrder": "Đã hủy đơn {no}",
+    "removedItem": "Đã xóa {qty} × {name}",
+    "tables": "Bàn",
+    "moveTable": "Chuyển bàn",
+    "splitBill": "Tách hóa đơn",
+    "searchMenu": "Tìm món",
+    "all": "Tất cả",
+    "soldOut": "Hết hàng",
+    "options": "tùy chọn",
+    "noItems": "Chưa có món. Thêm thực đơn ở tab Thực đơn.",
+    "newItems": "Món mới",
+    "sendToKitchen": "Gửi bếp",
+    "tapToAdd": "Chạm vào món bên trái để thêm vào đơn của bàn này.",
+    "noOpenBill": "Bàn này không có đơn chưa thanh toán.",
+    "unsentWarning": "Món mới chưa được gửi. Chạm Bàn lần nữa để rời đi mà không gửi.",
+    "sent": "Đã gửi bếp · {no}",
+    "paidMsg": "Đã thanh toán · biên lai {no}",
+    "moved": "Đã chuyển {from} sang {to}",
+    "bill": "Hóa đơn",
+    "printBill": "In hóa đơn",
+    "cancelOrder": "Hủy đơn",
+    "removeItem": "Xóa món",
+    "removeNamed": "Xóa {name}",
+    "subtotal": "Tạm tính",
+    "service": "Phí phục vụ {pct}%",
+    "sst": "{tax} {pct}%",
+    "rounding": "Làm tròn",
+    "total": "Tổng",
+    "notServed": "{count, plural, other {# đơn chưa phục vụ}}",
+    "paymentMethod": "Phương thức thanh toán",
+    "noMethods": "Bật một phương thức thanh toán trong Cài đặt.",
+    "cashReceived": "Tiền khách đưa",
+    "change": "Tiền thối",
+    "short": "Thiếu {amount}",
+    "paidPrint": "Đã thanh toán · in biên lai",
+    "paidNoPrint": "Đã thanh toán, không in",
+    "confirmTitle": "Xác nhận thanh toán",
+    "confirmBody": "{table} · {amount} bằng {method}",
+    "confirmChange": "Thối lại: {amount}",
+    "confirmPaid": "Xác nhận đã thanh toán",
+    "back": "Quay lại",
+    "reason": "Lý do",
+    "noteOptional": "Ghi chú (không bắt buộc)",
+    "notePh": "vd. khách nói quá mặn",
+    "confirmCancel": "Xác nhận hủy",
+    "removeTitle": "Xóa {name}?",
+    "cancelTitle": "Hủy đơn {no}?",
+    "voidTitle": "Hủy biên lai {no}?",
+    "cancelSub": "{count, plural, other {# món}} · {amount} · {table}",
+    "voidSub": "Hóa đơn sẽ mở lại ở trạng thái chưa thanh toán để bạn sửa món hoặc thu tiền lại.",
+    "howMany": "Số lượng cần xóa (trên {max})",
+    "removedMsg": "Đã xóa món",
+    "cancelledMsg": "Đã hủy đơn {no}",
+    "voidedMsg": "Đã hủy biên lai. Hóa đơn được mở lại.",
+    "reasons": {
+      "changedMind": "Khách đổi ý",
+      "outOfStock": "Hết hàng",
+      "wrongOrder": "Gọi nhầm",
+      "duplicate": "Đơn trùng",
+      "wrongMethod": "Sai phương thức thanh toán",
+      "other": "Khác"
+    },
+    "methods": {
+      "cash": "Tiền mặt",
+      "card": "Thẻ",
+      "tng": "Touch 'n Go",
+      "grab": "GrabPay",
+      "duitnow": "DuitNow QR"
+    },
+    "splitTitle": "Tách hóa đơn · {table}",
+    "splitHint": "Chọn phần khách này trả. Phần còn lại vẫn ở hóa đơn của bàn.",
+    "selectAll": "Chọn tất cả",
+    "clear": "Bỏ chọn",
+    "less": "Bớt",
+    "more": "Thêm",
+    "customerPays": "Khách này trả",
+    "payAmount": "Trả {amount}",
+    "confirmSplitTitle": "Xác nhận thanh toán tách",
+    "confirmSplitBody": "Trả {amount} cho các món đã chọn bằng {method}?",
+    "moveTitle": "Chuyển {table} sang…",
+    "moveHint": "Mọi đơn chưa thanh toán sẽ chuyển sang bàn bạn chọn. Nếu bàn đó đã có hóa đơn, hai hóa đơn sẽ gộp lại.",
+    "free": "Trống",
+    "move": "Chuyển",
+    "moveConfirm": "Chuyển {from} sang {to}?",
+    "mergeNote": "Bàn đó đã có hóa đơn. Hai hóa đơn sẽ gộp lại.",
+    "takeaway": "Mang đi",
+    "customerName": "Tên hoặc số của khách",
+    "openMenu": "Mở thực đơn",
+    "counterHint": "Mở thực đơn để bạn nhập đơn. Đơn sẽ tới bếp như đơn QR.",
+    "print": "In",
+    "done": "Xong",
+    "printNote": "Mở hộp thoại in. Để in thẳng ra máy in biên lai, hãy cài đặt trong Cài đặt → Máy in.",
+    "receipt": {
+      "receipt": "Biên lai",
+      "receiptSplit": "Biên lai (Tách)",
+      "prebill": "Hóa đơn (chưa thanh toán)",
+      "voided": "ĐÃ HỦY",
+      "receiptNo": "Số biên lai",
+      "table": "Bàn",
+      "date": "Ngày",
+      "orders": "Đơn",
+      "subtotal": "Tạm tính",
+      "service": "Phí phục vụ {pct}",
+      "sst": "{tax} {pct}",
+      "rounding": "Làm tròn",
+      "total": "TỔNG ({symbol})",
+      "paidBy": "Thanh toán bằng",
+      "cashReceived": "Tiền khách đưa",
+      "change": "Tiền thối",
+      "thanks": "Cảm ơn quý khách!",
+      "poweredBy": "Powered by AOMI",
+      "sstNo": "Số {tax} {no}",
+      "tel": "ĐT: {phone}",
+      "offline": "NGOẠI TUYẾN",
+      "offlineNote": "Số tạm thời. Số biên lai sẽ được cấp khi có mạng lại.",
+      "billSubtotal": "Tạm tính hóa đơn",
+      "shareOf": "Phần {no}/{count}",
+      "voucher": "Voucher: {name}",
+      "pointsEarned": "Điểm nhận được"
+    },
+    "errors": {
+      "notAllowed": "Bạn không có quyền làm việc này.",
+      "invalid": "Có thông tin không hợp lệ. Vui lòng kiểm tra và thử lại.",
+      "failed": "Không lưu được. Kiểm tra kết nối và thử lại.",
+      "soldOut": "Có món vừa hết. Xóa món đó rồi gửi lại.",
+      "changed": "Thực đơn đã thay đổi. Vui lòng thêm lại món.",
+      "state": "Việc này đã được làm trên thiết bị khác. Màn hình đã được làm mới.",
+      "paid": "Một phần đơn này đã thanh toán. Hãy xóa từng món thay vào đó.",
+      "reason": "Vui lòng chọn lý do.",
+      "short": "Tiền khách đưa ít hơn tổng.",
+      "cashInvalid": "Nhập tiền khách đưa như 50 hoặc 50.00.",
+      "method": "Phương thức thanh toán đó đã tắt.",
+      "empty": "Bàn này không có gì cần thanh toán.",
+      "line": "Hóa đơn đã thay đổi trên thiết bị khác. Vui lòng kiểm tra và thử lại.",
+      "qty": "Vui lòng kiểm tra số lượng.",
+      "pinWrong": "Sai PIN. Vui lòng thử lại.",
+      "pinRequired": "Cần PIN của quản lý.",
+      "pinLocked": "Nhập sai PIN quá nhiều lần. Thử lại sau 10 phút.",
+      "noManagerPin": "Chưa đặt PIN quản lý. Chủ quán đặt PIN trong Backend Portal → Nhân viên.",
+      "shiftOpen": "Cửa hàng này đã có ca đang mở.",
+      "shiftClosed": "Ca này đã đóng.",
+      "amount": "Vui lòng nhập số tiền hợp lệ.",
+      "shares": "Chia cho 2 đến 20 người.",
+      "voucherUnknown": "Không tìm thấy mã voucher.",
+      "voucherUsed": "Voucher này đã được dùng.",
+      "voucherExpired": "Voucher này đã hết hạn.",
+      "voucherOther": "Voucher này thuộc về thành viên khác.",
+      "memberUnknown": "Không có thành viên với số này. Khách có thể đăng ký từ thực đơn QR.",
+      "minSpend": "Hóa đơn chưa đạt mức tối thiểu của voucher.",
+      "pickupSoldOut": "Có món trong đơn này đã hết. Từ chối với lý do \"món đã hết\", hoặc bật lại món.",
+      "pickupDecided": "Đã có người xử lý đơn tự đến lấy này."
+    },
+    "printedUsb": "Đã gửi tới máy in biên lai.",
+    "printerUnreachable": "Máy in USB không phản hồi. Kiểm tra cáp và nguồn. Đã mở hộp thoại in thay thế.",
+    "printNoteUsb": "In trên {name}.",
+    "kitchenTicket": "BẾP",
+    "savedOffline": "Mất mạng: đơn đã lưu trên máy tính bảng này. Đơn sẽ tới màn hình bếp khi có mạng lại. Hãy báo bếp ngay.",
+    "savedOfflinePrinted": "Mất mạng: đã in phiếu bếp. Đơn sẽ tới màn hình bếp khi có mạng lại.",
+    "offlineBanner": "Mất mạng. Đơn và thanh toán được lưu trên máy tính bảng này và gửi đi khi có mạng lại.",
+    "pendingSync": "{count, plural, other {# thao tác đang chờ đồng bộ.}}",
+    "syncNow": "Đồng bộ ngay",
+    "failedOrder": "Không gửi được đơn cho {table}:",
+    "failedPay": "Không lưu được thanh toán cho {table}:",
+    "dismiss": "Bỏ qua",
+    "waitingSync": "Chờ đồng bộ",
+    "needsInternet": "Cần có mạng",
+    "notSynced": "chưa gửi",
+    "paidOffline": "Đã thanh toán khi mất mạng. Số biên lai sẽ được cấp khi có mạng lại.",
+    "managerPin": "PIN quản lý",
+    "managerPinHint": "Quản lý hoặc chủ quán nhập PIN để duyệt.",
+    "shiftOpened": "Đã mở ca.",
+    "shiftSince": "Ca · từ {time}",
+    "openShift": "Mở ca",
+    "noShift": "Chưa mở ca. Mở ca để bắt đầu ngày với tiền đầu ca.",
+    "calls": {
+      "waiter": "Gọi phục vụ",
+      "bill": "Xin hóa đơn",
+      "done": "Xong"
+    },
+    "splitByItem": "Theo món",
+    "splitEqually": "Chia đều",
+    "equalHint": "Mọi người trả phần bằng nhau của cả hóa đơn, mỗi người có phương thức thanh toán và biên lai riêng.",
+    "billTotal": "Tổng hóa đơn",
+    "howManyPeople": "Bao nhiêu người?",
+    "personN": "Người {n}",
+    "paymentMethodFor": "Phương thức thanh toán của người {n}",
+    "payShares": "Trả {count} phần",
+    "equalRoundingNote": "Phần trả tiền mặt được làm tròn đến {unit} gần nhất.",
+    "confirmEqualTitle": "Xác nhận chia cho {count} người",
+    "confirmEqualBody": "Thu tiền của từng người, rồi chạm Đã thanh toán.",
+    "paidPrintAll": "Đã thanh toán · in biên lai",
+    "paidEqualMsg": "Đã thanh toán {count} phần (biên lai {first} đến {last}).",
+    "printAll": "In tất cả",
+    "receiptsLabel": "Biên lai",
+    "voidShares": "Hóa đơn này được chia đều, nên cả {count} phần sẽ bị hủy và món trở lại bàn.",
+    "cashGiven": "Tiền khách đưa",
+    "sendFirst": "Gửi món mới tới bếp trước (hoặc xóa đi), rồi mới thanh toán.",
+    "paymentTitle": "Thanh toán · {table}",
+    "orderedItems": "Món đã gọi",
+    "printerProblem": {
+      "noPrinter": "Máy tính bảng này không tìm thấy máy in USB. Kiểm tra cáp đã cắm và máy in đã bật, rồi chạm Kết nối máy in ở đầu màn hình thu ngân.",
+      "busy": "Máy in đang được tab hoặc ứng dụng AOMI khác dùng. Đóng các tab AOMI khác trên máy tính bảng này (chỉ để một tab) và thử lại.",
+      "noAnswer": "Máy in USB không phản hồi. Kiểm tra máy in đã bật, còn giấy và đã đóng nắp, rồi thử lại."
+    },
+    "dialogInstead": "Đã mở hộp thoại in thay thế.",
+    "newItemsCount": "{count, plural, other {# món mới}}",
+    "member": {
+      "title": "Thành viên",
+      "placeholder": "Số điện thoại hoặc mã voucher",
+      "find": "Tìm",
+      "scan": "Quét QR",
+      "remove": "Bỏ",
+      "points": "{n} điểm",
+      "stamps": "{n}/{total} dấu",
+      "vouchers": "Voucher của thành viên",
+      "noVouchers": "Không có voucher để dùng.",
+      "off": "Giảm {amount}",
+      "minSpendNotMet": "Tối thiểu {amount}",
+      "willEarn": "{name} nhận {n} điểm",
+      "phoneHint": "Hoặc quét bằng điện thoại của quán: thông tin tự hiện ở đây."
+    },
+    "pickup": {
+      "screenshotIn": "Có ảnh thanh toán ✓ · kiểm tra",
+      "waitingPay": "chờ thanh toán",
+      "check": "Kiểm tra thanh toán",
+      "view": "Xem",
+      "title": "Tự đến lấy {no}",
+      "shouldPay": "Khách cần trả",
+      "screenshot": "Ảnh chụp thanh toán",
+      "checkHint": "Kiểm tra số tiền ({amount}), ngày giờ và đã chuyển vào tài khoản của bạn. Chạm ảnh để phóng to.",
+      "noScreenshot": "Chưa có ảnh. Khách vẫn cần thanh toán và tải ảnh lên.",
+      "paidWith": "Thanh toán bằng",
+      "noMethod": "Bật phương thức ví điện tử hoặc thẻ trong Cài đặt → Thanh toán.",
+      "acceptHint": "Chấp nhận sẽ gửi đơn tới bếp và ghi nhận đã thanh toán (kèm điểm thành viên).",
+      "accept": "Thanh toán OK · gửi bếp",
+      "working": "Đang xử lý…",
+      "reject": "Từ chối",
+      "whyReject": "Vì sao? Khách sẽ thấy nội dung này trên điện thoại.",
+      "otherReason": "Khác…",
+      "otherPh": "Nhập lý do",
+      "rejectHint": "Nếu khách đã trả, hãy hoàn tiền từ ứng dụng ví của bạn.",
+      "rejectConfirm": "Từ chối đơn",
+      "back": "Quay lại",
+      "accepted": "Đã chấp nhận đơn tự đến lấy và gửi bếp. Biên lai ở mục Đã thanh toán hôm nay.",
+      "rejected": "Đã từ chối đơn tự đến lấy. Khách đã được thông báo."
+    },
+    "feedback": {
+      "counter": "Quầy",
+      "seen": "Đã xem"
+    },
+    "notNow": "Để sau",
+    "tableQr": "QR bàn",
+    "closeCounter": "Đóng quầy",
+    "counterBtn": "Quầy",
+    "lockTitle": "Bắt đầu ca của bạn",
+    "lockHint": "Đếm tiền trong ngăn kéo và nhập PIN để bắt đầu dùng thu ngân. Đơn QR và kiosk vẫn tới bếp.",
+    "lockLast": "Ca trước: {name} để lại {amount} ({time}).",
+    "lockButton": "👋 Vào ca",
+    "board": {
+      "kitchenCounts": "{new} mới · {cooking} đang nấu · {ready} xong",
+      "kitchenIdle": "Đã phục vụ hết",
+      "filterLabel": "Hiện bàn",
+      "filter": {
+        "all": "Tất cả",
+        "busy": "Có khách",
+        "free": "Trống",
+        "needs": "Cần bạn"
+      },
+      "tables": "Bàn",
+      "counter": "Quầy & mang đi",
+      "tag": {
+        "waiter": "Gọi phục vụ",
+        "bill": "Xin hóa đơn",
+        "ready": "Sẵn sàng phục vụ",
+        "new": "{count} mới"
+      },
+      "orders": "{count, plural, other {# đơn}}",
+      "seated": "ngồi {time}",
+      "since": "{time}",
+      "waiting": "chờ {time}",
+      "free": "Trống",
+      "freeCalling": "Đang gọi bạn",
+      "empty": {
+        "all": "Chưa có bàn. Thêm trong Bàn & QR.",
+        "busy": "Hiện không có bàn nào có khách.",
+        "free": "Bàn nào cũng có khách.",
+        "needs": "Hiện không có gì cần bạn. 👍"
+      },
+      "legend": {
+        "eating": "Đang ăn",
+        "ready": "Món đã xong",
+        "bill": "Xin hóa đơn",
+        "calling": "Gọi nhân viên",
+        "bar": "Thanh = mỗi đơn: đỏ mới · vàng đang nấu · xanh xong"
+      },
+      "paidSummary": "{count, plural, other {# biên lai}}",
+      "showList": "Hiện danh sách",
+      "hideList": "Ẩn danh sách",
+      "dur": {
+        "min": "{min} phút",
+        "hours": "{h} giờ {m} phút"
+      }
+    }
+  },
+  "reports": {
+    "title": "Báo cáo",
+    "noAccess": "Báo cáo dành cho chủ quán và quản lý.",
+    "period": "Khoảng thời gian",
+    "periods": {
+      "today": "Hôm nay",
+      "d7": "7 ngày",
+      "d30": "30 ngày"
+    },
+    "historyNote": "Gói miễn phí lưu lịch sử bán hàng 31 ngày.",
+    "kpi": {
+      "sales": "Doanh thu",
+      "receipts": "Biên lai",
+      "orders": "Đơn",
+      "average": "Hóa đơn trung bình",
+      "openNow": "Hóa đơn đang mở ({count})"
+    },
+    "bestSellers": "Bán chạy",
+    "methods": "Phương thức thanh toán",
+    "busyHours": "Giờ cao điểm",
+    "busyHoursSub": "Doanh thu theo giờ thanh toán",
+    "daily": "Doanh thu theo ngày",
+    "dailySub": "Doanh thu mỗi ngày trong khoảng này",
+    "empty": "Chưa có doanh thu trong khoảng này.",
+    "showTable": "Hiện dạng bảng",
+    "item": "Món",
+    "qtyAmount": "Đã bán · số tiền",
+    "method": "Phương thức",
+    "amountCount": "Số tiền · biên lai",
+    "hour": "Giờ",
+    "day": "Ngày",
+    "sales": "Doanh thu",
+    "receiptsN": "{count, plural, other {# biên lai}}",
+    "export": "Xuất file",
+    "exportHint": "{count, plural, =0 {Không có biên lai trong khoảng này.} other {# biên lai trong khoảng này.}}",
+    "exportExcel": "Doanh thu cho Excel (.csv)",
+    "exportPdf": "In hoặc lưu PDF",
+    "exportSql": "SQL Accounting (bản nháp)",
+    "exportBukku": "Bukku (bản nháp)",
+    "draftNote": "File SQL Accounting và Bukku là bản nháp. Các cột sẽ được khớp với mẫu nhập chính thức của từng hệ thống trước khi ra mắt. Hãy hỏi kế toán trước khi nhập.",
+    "csv": {
+      "date": "Ngày",
+      "time": "Giờ",
+      "receipt": "Biên lai",
+      "table": "Bàn",
+      "orders": "Đơn",
+      "items": "Món",
+      "subtotal": "Tạm tính",
+      "service": "Phí phục vụ",
+      "sst": "{tax}",
+      "rounding": "Làm tròn",
+      "total": "Tổng",
+      "method": "Phương thức thanh toán",
+      "status": "Trạng thái",
+      "voided": "Đã hủy",
+      "split": "Tách",
+      "discount": "Giảm giá"
+    },
+    "feedback": {
+      "title": "Phản hồi của khách",
+      "none": "Chưa có đánh giá trong khoảng này. Bật phản hồi trong Cài đặt → Phản hồi.",
+      "count": "{n, plural, other {# đánh giá}}",
+      "google": "{n} người mở đánh giá Google",
+      "counterLink": "Liên kết quầy",
+      "contact": "Liên hệ: {contact}"
+    }
+  },
+  "shift": {
+    "title": "Ca hiện tại",
+    "since": "Mở lúc {time}",
+    "shouldBeInDrawer": "Nên có trong ngăn kéo",
+    "cashIn": "Nạp tiền",
+    "cashOut": "Rút tiền",
+    "close": "Đóng ca",
+    "cashInTitle": "Tiền bỏ vào ngăn kéo",
+    "cashOutTitle": "Tiền lấy ra khỏi ngăn kéo",
+    "amount": "Số tiền ({symbol})",
+    "reason": "Lý do",
+    "reasonInPh": "vd. thêm tiền lẻ từ ngân hàng",
+    "reasonOutPh": "vd. trả tiền đá",
+    "save": "Lưu",
+    "amountInvalid": "Vui lòng nhập số tiền như 50 hoặc 12.50.",
+    "savedIn": "Đã thêm {amount} vào ngăn kéo.",
+    "savedOut": "Đã lấy {amount} khỏi ngăn kéo.",
+    "openTitle": "Mở ca",
+    "openHint": "Đếm tiền trong ngăn kéo trước khi bắt đầu (tiền đầu ca). Đếm tiền giấy và xu, hoặc nhập tổng.",
+    "openButton": "Mở ca với {amount}",
+    "closeTitle": "Đóng ca",
+    "closeHint": "Đếm toàn bộ tiền trong ngăn kéo ngay bây giờ. AOMI sẽ so với số tiền đáng lẽ phải có.",
+    "closeNote": "Ghi chú (không bắt buộc)",
+    "closeNotePh": "vd. thối nhầm đồng xu 2",
+    "closeButton": "Đóng ca",
+    "countByNotes": "Đếm tiền giấy & xu",
+    "enterTotal": "Nhập tổng",
+    "piecesOf": "Số tờ/xu {value}",
+    "countedTotal": "Đã đếm",
+    "totalCash": "Tổng tiền mặt ({symbol})",
+    "reportTitle": "Báo cáo ca",
+    "resultExact": "Tiền mặt khớp ✓",
+    "resultOver": "Dư {amount}",
+    "resultShort": "Thiếu {amount}",
+    "reportNote": "Báo cáo các ca trước ở Báo cáo → Các ca trước.",
+    "pastShifts": "Các ca trước",
+    "noPastShifts": "Không có ca đã đóng trong khoảng này.",
+    "viewReport": "Báo cáo",
+    "col": {
+      "closed": "Đóng",
+      "expected": "Dự kiến",
+      "counted": "Đã đếm",
+      "difference": "Chênh lệch"
+    },
+    "report": {
+      "title": "BÁO CÁO CA",
+      "opened": "Mở",
+      "closed": "Đóng",
+      "openingCash": "Tiền đầu ca",
+      "cashSales": "Doanh thu tiền mặt",
+      "cashIn": "Nạp tiền",
+      "cashOut": "Rút tiền",
+      "expected": "Tiền mặt dự kiến",
+      "counted": "Tiền mặt đã đếm",
+      "over": "Dư",
+      "short": "Thiếu",
+      "exact": "Khớp",
+      "salesByMethod": "Doanh thu theo phương thức",
+      "receipts": "Biên lai",
+      "voids": "Biên lai đã hủy",
+      "note": "Ghi chú"
+    }
+  },
+  "daily": {
+    "closeTitle": "Đóng quầy",
+    "closeLead": "Cuối ngày {date}. Chúng tôi sẽ kiểm tra hóa đơn, đếm tiền và hiện báo cáo hôm nay.",
+    "unpaid": "{count, plural, other {# bàn vẫn còn hóa đơn chưa thanh toán}}",
+    "unpaidHint": "Các hóa đơn sẽ để mở sang ngày mai. Vẫn đóng, hoặc quay lại thu tiền trước.",
+    "allPaid": "Mọi hóa đơn đã thanh toán.",
+    "stepCount": "Đếm ngăn kéo tiền",
+    "stepReport": "Xem báo cáo ngày hôm nay",
+    "stepPrint": "In hoặc không (có thể in sau trong Báo cáo)",
+    "nextCount": "Tiếp: đếm tiền",
+    "closeAnyway": "Vẫn đóng",
+    "closeNow": "Đóng quầy",
+    "countTitle": "Đếm ngăn kéo tiền",
+    "countHint": "Đếm tiền giấy và xu trong ngăn kéo (hoặc nhập tổng).",
+    "note": "Ghi chú (không bắt buộc)",
+    "notePh": "vd. thối xu 2 cho tờ 50",
+    "title": "Báo cáo ngày · {date}",
+    "closed": "Đã đóng quầy. Đây là báo cáo hôm nay.",
+    "askPrint": "In báo cáo ngày?",
+    "print": "In",
+    "noPrint": "Không, cảm ơn",
+    "done": "Xong",
+    "laterInReports": "Bạn có thể in sau trong Báo cáo → Báo cáo ngày.",
+    "printed": "Đã gửi tới máy in.",
+    "close": "Đóng",
+    "cashExact": "Ngăn kéo tiền: khớp ✓",
+    "cashOver": "Ngăn kéo tiền: dư {amount}",
+    "cashShort": "Ngăn kéo tiền: thiếu {amount}",
+    "reportsTitle": "Báo cáo ngày (cuối ngày)",
+    "reportsHint": "Xem hoặc in báo cáo của bất kỳ ngày nào: doanh thu, phương thức thanh toán, thuế, hủy, bán chạy và kiểm tiền.",
+    "pickDay": "Ngày",
+    "today": "Hôm nay",
+    "viewPrint": "Xem & in",
+    "p": {
+      "title": "BÁO CÁO NGÀY",
+      "date": "Ngày",
+      "printedAt": "In lúc",
+      "sales": "Tổng doanh thu",
+      "receipts": "Biên lai",
+      "orders": "Đơn",
+      "average": "Hóa đơn trung bình",
+      "subtotal": "Tạm tính",
+      "discount": "Giảm giá",
+      "service": "Phí phục vụ",
+      "sst": "{tax}",
+      "rounding": "Làm tròn",
+      "byMethod": "Theo phương thức thanh toán",
+      "bestSellers": "Bán chạy",
+      "voids": "Biên lai đã hủy",
+      "receiptRange": "Biên lai",
+      "cash": "NGĂN KÉO TIỀN",
+      "openingCash": "Tiền đầu ca",
+      "cashSales": "Doanh thu tiền mặt",
+      "cashIn": "Nạp tiền",
+      "cashOut": "Rút tiền",
+      "expected": "Dự kiến",
+      "counted": "Đã đếm",
+      "over": "Dư",
+      "short": "Thiếu",
+      "exact": "Khớp",
+      "noSales": "Hôm nay không có doanh thu",
+      "shifts": "Ca"
+    }
+  },
+  "counter": {
+    "title": "Quầy",
+    "pin": "PIN của bạn",
+    "pinHint": "PIN nhân viên của riêng bạn — ghi lại ai đã làm.",
+    "pinWrong": "Sai PIN. Thử lại.",
+    "pinLocked": "Sai PIN quá nhiều lần. Đợi 10 phút.",
+    "remarkNeeded": "Vui lòng ghi chú.",
+    "cashIn": "Nạp tiền",
+    "cashOut": "Rút tiền",
+    "save": "Lưu",
+    "savedIn": "Đã lưu nạp {amount}.",
+    "savedOut": "Đã lưu rút {amount}.",
+    "amount": "Số tiền ({symbol})",
+    "remark": "Ghi chú (bắt buộc)",
+    "remarkInPh": "vd. Tiền lẻ từ ngân hàng",
+    "remarkOutPh": "vd. Trả tiền đá",
+    "quick": {
+      "float": "Tiền đầu ca / tiền lẻ",
+      "change": "Tiền lẻ từ ngân hàng",
+      "topUp": "Chủ quán nạp thêm",
+      "supplier": "Trả nhà cung cấp",
+      "bank": "Nộp ngân hàng",
+      "petty": "Chi lặt vặt",
+      "refund": "Hoàn tiền cho khách"
+    },
+    "shiftIn": "Vào ca",
+    "shiftOut": "Ra ca",
+    "shiftedIn": "Đã bắt đầu ca. Quầy là của bạn.",
+    "startShift": "👋 Bắt đầu ca",
+    "endShift": "🔄 Kết thúc ca",
+    "shiftInHint": "Đếm tiền trong ngăn kéo, rồi nhập PIN.",
+    "shiftOutHint": "Đếm tiền trong ngăn kéo trước khi bàn giao.",
+    "handover": "{name} để lại {amount} trong ngăn kéo lúc {time}.",
+    "handoverNoCount": "Ca trước kết thúc lúc {time} mà không đếm tiền.",
+    "handoverOver": "Bạn đếm được nhiều hơn {amount} so với ca trước để lại.",
+    "handoverShort": "Bạn đếm được ít hơn {amount} so với ca trước để lại. Hãy hỏi nhân viên ca trước.",
+    "note": "Ghi chú (không bắt buộc)",
+    "onShift": "👤 {name} trong ca từ {time} · nên có {amount} trong ngăn kéo",
+    "noOne": "Chưa ai vào ca. Vào ca để bắt đầu dùng thu ngân.",
+    "closeCounter": "Đóng quầy",
+    "hint": {
+      "in": "Bỏ tiền vào ngăn kéo",
+      "out": "Lấy tiền ra khỏi ngăn kéo",
+      "shiftOut": "Đếm ngăn kéo và bàn giao",
+      "shiftIn": "Đếm ngăn kéo và bắt đầu",
+      "close": "Cuối ngày + báo cáo ngày"
+    }
+  },
+  "members": {
+    "title": "Thành viên",
+    "featureOff": "Thành viên & điểm đang tắt, nên khách chưa thể đăng ký.",
+    "turnOn": "Bật trong Cài đặt → Tính năng",
+    "count": "{count, plural, other {# thành viên}}",
+    "loyaltySettings": "Điểm, dấu & voucher",
+    "search": "Tìm theo tên hoặc số điện thoại",
+    "find": "Tìm",
+    "noMatch": "Không có thành viên phù hợp.",
+    "empty": "Chưa có thành viên. Đặt mã QR đăng ký ở quầy và trên bàn.",
+    "col": {
+      "name": "Tên",
+      "phone": "Điện thoại",
+      "points": "Điểm",
+      "stamps": "Dấu",
+      "visits": "Lượt ghé",
+      "lastVisit": "Ghé lần cuối"
+    },
+    "joinTitle": "Mã QR đăng ký",
+    "joinHint": "In ra đặt ở quầy, hoặc chia sẻ liên kết. Khách cũng có thể đăng ký từ thực đơn QR ở bàn.",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép!",
+    "openLink": "Mở",
+    "pointsN": "{n} điểm",
+    "stampsN": "{n}/{total} dấu",
+    "visitsN": "{n, plural, other {# lượt ghé}}",
+    "joined": "Đăng ký {date}",
+    "marketingYes": "Đồng ý nhận khuyến mãi",
+    "marketingNo": "Không nhận khuyến mãi",
+    "adjustTitle": "Cộng hoặc trừ điểm",
+    "adjustPoints": "Điểm (+ hoặc −)",
+    "reason": "Lý do",
+    "reasonPh": "Lý do, vd. xin lỗi vì để chờ lâu",
+    "save": "Lưu",
+    "pointsSaved": "Đã cập nhật điểm.",
+    "giveTitle": "Tặng voucher",
+    "give": "Tặng",
+    "voucherGiven": "Đã tặng voucher. Voucher đã có trong trang thành viên.",
+    "resetTitle": "Quên PIN",
+    "resetHint": "Để khách nhập PIN mới tại đây.",
+    "newPin": "PIN mới",
+    "setPin": "Đặt PIN mới",
+    "pinReset": "Đã lưu PIN mới.",
+    "vouchersTitle": "Voucher",
+    "noVouchers": "Không có voucher.",
+    "used": "Đã dùng",
+    "expired": "Hết hạn",
+    "until": "đến {date}",
+    "historyTitle": "Lịch sử",
+    "noHistory": "Chưa có lịch sử.",
+    "reason_earn": "Ghé quán",
+    "reason_redeem": "Đổi điểm",
+    "reason_void": "Hủy biên lai",
+    "reason_adjust": "Nhân viên điều chỉnh",
+    "reason_stamp_reward": "Đủ thẻ tích dấu",
+    "errors": {
+      "notAllowed": "Chỉ chủ quán và quản lý mới làm được việc này.",
+      "invalid": "Vui lòng kiểm tra các con số.",
+      "points": "Không đủ điểm để trừ.",
+      "reason": "Vui lòng nhập lý do.",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói."
+    },
+    "views": "Xem thành viên",
+    "allMembers": "Tất cả thành viên",
+    "birthdays": {
+      "title": "Sinh nhật",
+      "editMessage": "Sửa tin nhắn",
+      "message": "Tin nhắn sinh nhật",
+      "placeholders": "Dùng {name}, {cafe}, {voucher} và {link}: sẽ được điền cho từng thành viên.",
+      "preview": "Xem trước",
+      "save": "Lưu tin nhắn",
+      "useStandard": "Dùng tin nhắn mặc định",
+      "saved": "Đã lưu tin nhắn.",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "voucherNote": "Chạm WhatsApp cũng tặng thành viên voucher sinh nhật \"{voucher}\" (mỗi năm một lần).",
+      "noVoucher": "Chưa có voucher sinh nhật. Thêm trong Cài đặt → Khách thân thiết (loại: Sinh nhật) để có quà tặng.",
+      "nextHint": "Sinh nhật tháng sau, để lên kế hoạch. Nút WhatsApp hiện trong tháng sinh nhật.",
+      "none": "Tháng này không có thành viên sinh nhật.",
+      "today": "hôm nay",
+      "greeted": "đã chúc",
+      "voucherGiven": "đã tặng voucher",
+      "whatsapp": "WhatsApp",
+      "sendAgain": "Gửi lại",
+      "noConsent": "Không đồng ý",
+      "noConsentHint": "Thành viên này không đồng ý nhận tin nhắn khi đăng ký.",
+      "standard": "Chúc mừng sinh nhật {name}! 🎂 {cafe} có quà sinh nhật cho bạn: {voucher}. Đưa mã QR thành viên tại quầy trong tháng này: {link}",
+      "standardNoVoucher": "Chúc mừng sinh nhật {name}! 🎂 Cả nhà {cafe} chúc bạn một năm thật tuyệt. Ghé quán ăn mừng cùng chúng tôi nhé! {link}"
+    }
+  },
+  "ai": {
+    "button": "AOMI AI",
+    "title": "AOMI AI",
+    "subtitle": "Hỏi cách làm bất cứ việc gì trong AOMI",
+    "close": "Đóng",
+    "clear": "Cuộc trò chuyện mới",
+    "hello": "Xin chào! Tôi là AOMI AI 👋 Hãy hỏi cách làm bất cứ việc gì trong AOMI — tôi sẽ chỉ chỗ, hoặc cài đặt giúp bạn.",
+    "placeholder": "Nhập câu hỏi…",
+    "send": "Gửi",
+    "thinking": "Đang suy nghĩ…",
+    "doIt": "Có, làm đi",
+    "notNow": "Để sau",
+    "done": "Xong! Đã lưu.",
+    "skipped": "Được, không thay đổi gì.",
+    "askTeam": "Hỏi đội AOMI",
+    "teamSent": "Đã gửi tới đội AOMI. Chúng tôi sẽ phản hồi bạn.",
+    "openPortal": "Mở Backend Portal",
+    "disclaimer": "AOMI AI có thể sai. Hãy kiểm tra trước khi lưu.",
+    "left": "Còn {n} câu hỏi hôm nay",
+    "refused": "Xin lỗi, tôi không giúp được việc này. Bạn có thể hỏi đội AOMI.",
+    "suggest": {
+      "shift": "Vào ca và ra ca thế nào?",
+      "split": "Tách hóa đơn thế nào?",
+      "void": "Hủy biên lai thế nào?",
+      "soldOut": "Đánh dấu món hết hàng",
+      "options": "Thêm size và topping thế nào?",
+      "bulk": "Tải thực đơn từ Excel",
+      "qr": "Khách gọi món bằng QR thế nào?",
+      "printQr": "In QR bàn dùng 3 giờ",
+      "kitchen": "Cài đặt màn hình bếp thế nào?",
+      "kiosk": "Kiosk tự gọi món hoạt động thế nào?",
+      "daily": "Báo cáo ngày ở đâu?",
+      "export": "Xuất doanh thu ra Excel",
+      "printer": "Giúp tôi kết nối máy in",
+      "dark": "Chuyển sang chế độ tối",
+      "next": "Tôi nên cài đặt gì tiếp theo?",
+      "staff": "Thêm nhân viên thế nào?",
+      "sst": "Cài đặt thuế và phí phục vụ thế nào?"
+    },
+    "places": {
+      "portalMenu": "Thực đơn (Backend Portal)",
+      "portalReports": "Báo cáo (Backend Portal)"
+    },
+    "errors": {
+      "off": "AOMI AI chưa được bật.",
+      "limit": "Bạn đã dùng hết câu hỏi AOMI AI hôm nay. Thử lại ngày mai, hoặc dùng Trung tâm trợ giúp.",
+      "invalid": "Vui lòng nhập câu hỏi ngắn hơn.",
+      "failed": "AOMI AI chưa trả lời được lúc này. Vui lòng thử lại."
+    },
+    "run": {
+      "portal": "Cài đặt này nằm trong Backend Portal. Mở bằng ID + PIN trước, rồi chạm Có lần nữa.",
+      "notAllowed": "Tài khoản của bạn không đổi được cài đặt này.",
+      "notFound": "Tôi không tìm thấy trong danh sách của bạn. Kiểm tra tên và hỏi lại.",
+      "many": "Có nhiều món trùng khớp. Vui lòng nói tên đầy đủ.",
+      "exists": "Phương thức thanh toán đó đã có trong danh sách.",
+      "invalid": "Giá trị đó có vẻ không đúng. Vui lòng kiểm tra và hỏi lại.",
+      "failed": "Không lưu được. Vui lòng thử lại."
+    }
+  },
+  "popups": {
+    "title": "Pop-up",
+    "intro": "Pop-up hiện khi khách mở thực đơn QR, trang tự đến lấy hoặc kiosk: một ảnh, lời nhắn ngắn và một nút.",
+    "unlimited": "Gói của bạn: không giới hạn pop-up.",
+    "limit": "Đang bật {on}/{n} pop-up (gói miễn phí).",
+    "limitReached": "Bạn đã bật {n} pop-up. Lưu pop-up này ở trạng thái tắt, hoặc tắt một pop-up khác trước.",
+    "emptyTitle": "Chưa có pop-up",
+    "emptyBody": "Báo cho khách về đồ uống mới, giờ vàng hoặc ngày nghỉ ngay khi họ mở thực đơn.",
+    "new": "Pop-up mới",
+    "chooseTitle": "Bắt đầu từ",
+    "blank": "Trống",
+    "blankHint": "Tự viết.",
+    "cancel": "Hủy",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteSure": "Có, xóa",
+    "moveUp": "Lên trên",
+    "moveDown": "Xuống dưới",
+    "switch": "Hiện “{name}”",
+    "saved": "Đã lưu.",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "saveOn": "Lưu và bật",
+    "saveOff": "Lưu, để tắt",
+    "status": {
+      "off": "Tắt",
+      "ended": "Đã kết thúc",
+      "showing": "Đang hiện",
+      "waiting": "Bật · chờ đến giờ"
+    },
+    "places": {
+      "table": "QR bàn",
+      "pickup": "Tự đến lấy",
+      "kiosk": "Kiosk"
+    },
+    "frequency": {
+      "visit": "Mỗi lượt",
+      "day": "Mỗi ngày một lần",
+      "once": "Chỉ một lần"
+    },
+    "frequencyHint": {
+      "visit": "Mỗi lần mở thực đơn.",
+      "day": "Tối đa mỗi ngày một lần trên mỗi điện thoại.",
+      "once": "Một lần trên mỗi điện thoại (hiện lại sau khi bạn sửa)."
+    },
+    "kioskNote": "Trên kiosk, pop-up hiện cho mỗi khách mới.",
+    "picture": "Ảnh",
+    "pictureHint": "Không bắt buộc. Ảnh vuông hoặc dọc trông đẹp nhất.",
+    "addPicture": "Thêm ảnh",
+    "changePicture": "Đổi ảnh",
+    "removePicture": "Xóa",
+    "uploading": "Đang tải lên…",
+    "words": "Nội dung",
+    "wordsLang": "Ngôn ngữ",
+    "lang": {
+      "en": "English",
+      "ms": "Melayu",
+      "zh": "中文"
+    },
+    "fallback": "Để trống để hiện nội dung tiếng Anh.",
+    "titleLabel": "Tiêu đề",
+    "titlePlaceholder": "vd. Mới: Matcha Latte",
+    "bodyLabel": "Lời nhắn",
+    "buttonTitle": "Nút",
+    "actions": {
+      "close": "Chỉ đóng",
+      "item": "Gọi một món",
+      "category": "Mở danh mục",
+      "link": "Mở liên kết"
+    },
+    "whichItem": "Món",
+    "itemHint": "Khách chạm nút và có thể thêm món thẳng vào đơn.",
+    "whichCategory": "Danh mục",
+    "linkLabel": "Liên kết web",
+    "buttonText": "Chữ trên nút ({lang})",
+    "whereTitle": "Ở đâu",
+    "howOften": "Bao lâu một lần",
+    "whenTitle": "Khi nào",
+    "startsOn": "Ngày bắt đầu",
+    "endsOn": "Ngày kết thúc",
+    "datesHint": "Để trống ngày để chạy đến khi bạn tắt.",
+    "days": "Ngày",
+    "day": {
+      "sun": "CN",
+      "mon": "T2",
+      "tue": "T3",
+      "wed": "T4",
+      "thu": "T5",
+      "fri": "T6",
+      "sat": "T7"
+    },
+    "allDay": "Cả ngày",
+    "from": "Từ",
+    "to": "Đến",
+    "preview": "Xem trước",
+    "previewTitle": "Tiêu đề của bạn",
+    "previewHint": "Khách sẽ thấy như thế này. Nút ghi “{button}”.",
+    "errors": {
+      "notAllowed": "Mở Backend Portal bằng ID và PIN để sửa pop-up.",
+      "invalid": "Vui lòng kiểm tra pop-up và thử lại.",
+      "plan": "Gói của bạn cho phép bật {n} pop-up cùng lúc. Tắt một cái trước, hoặc nâng cấp lên All-in Pro.",
+      "link": "Vui lòng nhập liên kết web, vd. instagram.com/quancuaban",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "title": "Vui lòng viết tiêu đề bằng tiếng Anh.",
+      "upload": "Không tải ảnh lên được. Vui lòng thử lại.",
+      "read": "File đó không phải ảnh chúng tôi đọc được."
+    },
+    "customer": {
+      "close": "Đóng",
+      "button": {
+        "close": "OK",
+        "item": "Gọi ngay",
+        "category": "Xem thực đơn",
+        "link": "Mở"
+      }
+    },
+    "templates": {
+      "newItem": {
+        "name": "Món mới",
+        "hint": "Giới thiệu đồ uống hoặc món mới, kèm nút Gọi ngay.",
+        "title": "Món mới trên thực đơn!",
+        "body": "Thử ngay hôm nay. Chạm bên dưới để thêm vào đơn."
+      },
+      "happyHour": {
+        "name": "Giờ vàng",
+        "hint": "Báo cho khách về khuyến mãi của một danh mục.",
+        "title": "Giờ vàng đã bắt đầu!",
+        "body": "Một số đồ uống đang được khuyến mãi."
+      },
+      "closed": {
+        "name": "Đóng cửa / thông báo",
+        "hint": "Nghỉ lễ, bếp đóng sớm hoặc thông báo hết hàng.",
+        "title": "Thông báo",
+        "body": "Chúng tôi nghỉ vào ngày lễ. Hẹn gặp lại!"
+      },
+      "festive": {
+        "name": "Chúc mừng lễ",
+        "hint": "Tết, Trung thu, Giáng sinh…",
+        "title": "Chúc mừng ngày lễ!",
+        "body": "Cảm ơn bạn đã đồng hành cùng chúng tôi. Chúc bạn và gia đình luôn vui khỏe."
+      },
+      "follow": {
+        "name": "Theo dõi chúng tôi",
+        "hint": "Dẫn khách tới Instagram, TikTok hoặc Facebook của bạn.",
+        "title": "Theo dõi chúng tôi",
+        "body": "Xem đồ uống mới và khuyến mãi sớm nhất."
+      }
+    }
+  },
+  "landing": {
+    "meta": {
+      "title": "AOMI Eats · Gọi món bằng QR và POS miễn phí cho quán cà phê",
+      "description": "Khách gọi món tại bàn bằng mã QR, bếp thấy ngay và thu ngân chốt hóa đơn. Miễn phí mãi mãi đến {tables} bàn, 0% hoa hồng. Có tiếng Việt, Anh, Mã Lai, Trung, Thái và Indonesia."
+    },
+    "nav": {
+      "why": "Vì sao chọn AOMI",
+      "features": "Tính năng",
+      "howItWorks": "Cách hoạt động",
+      "pricing": "Bảng giá",
+      "faq": "Hỏi đáp",
+      "ai": "AOMI AI"
+    },
+    "badge": "Sản xuất tại Malaysia · 0% hoa hồng",
+    "trust": {
+      "free": "Gói miễn phí mãi mãi",
+      "noCard": "Không cần thẻ tín dụng",
+      "langs": "Tiếng Việt, English, Melayu, 中文, ไทย, Indonesia",
+      "noAds": "Không quảng cáo, mãi mãi"
+    },
+    "mock": {
+      "table": "Bàn 5",
+      "latte": "Latte đá",
+      "nasi": "Cơm gà",
+      "kaya": "Bánh mì kaya",
+      "total": "Tổng",
+      "order": "Đặt món",
+      "kitchen": "Bếp",
+      "new": "Đơn mới"
+    },
+    "ads": {
+      "title": "Không quảng cáo. Mãi mãi.",
+      "body": "Thực đơn QR chỉ hiện món ăn, thương hiệu và khuyến mãi của chính bạn. AOMI không bao giờ hiện quảng cáo cho bạn hay khách của bạn, và không bao giờ bán dữ liệu của họ."
+    },
+    "why": {
+      "title": "Vì sao các quán chọn AOMI",
+      "lead": "Được xây dựng cùng các quán cà phê thật ở Malaysia. Bốn lý do chủ quán chuyển sang.",
+      "qr": {
+        "title": "Gọi món bằng QR, không cần app",
+        "body": "Khách quét QR trên bàn và gọi món bằng điện thoại của mình. Nhân viên đỡ chạy, ít gọi nhầm, giá trị đơn cao hơn."
+      },
+      "commission": {
+        "title": "0% hoa hồng",
+        "body": "Mọi đồng khách trả đều là của bạn. Bạn chỉ trả phí cổng thanh toán của chính mình, không chia phần cho chúng tôi."
+      },
+      "free": {
+        "title": "Miễn phí mãi mãi",
+        "body": "POS, thực đơn, màn hình bếp và {tables} bàn QR không tốn đồng nào. Chỉ thêm tiện ích trả phí khi quán phát triển."
+      },
+      "fast": {
+        "title": "Sẵn sàng trong 10 phút",
+        "body": "Dùng điện thoại hoặc máy tính bảng sẵn có. Tải thực đơn mẫu, in mã QR và nhận đơn đầu tiên ngay hôm nay."
+      }
+    },
+    "flow": {
+      "title": "Gọi món QR tại bàn hoạt động thế nào",
+      "lead": "Từ điện thoại của khách tới bếp tới hóa đơn, theo thời gian thực.",
+      "s1": {
+        "title": "Khách quét và gọi món",
+        "body": "Quét QR trên bàn, chọn món và tùy chọn, rồi gửi đơn."
+      },
+      "s2": {
+        "title": "Bếp nhận ngay",
+        "body": "Máy tính bảng ở bếp reo với phiếu mới. Đồ uống có thể chuyển tới quầy pha chế."
+      },
+      "s3": {
+        "title": "Thu ngân chốt hóa đơn",
+        "body": "Mọi đơn đều vào hóa đơn của bàn. Thu tiền và in biên lai."
+      }
+    },
+    "ai": {
+      "badge": "Mới",
+      "title": "Gặp AOMI AI, trợ lý cài đặt của bạn",
+      "lead": "Hỏi bất cứ điều gì về vận hành quán trong AOMI bằng ngôn ngữ của bạn. AOMI AI trả lời bằng ngôn ngữ của bạn và có thể thay đổi giúp bạn.",
+      "p1": "Chỉ đúng chỗ cần vào, một chạm là mở đúng màn hình.",
+      "p2": "Làm việc đơn giản giúp bạn, như đánh dấu món hết hàng hay cài thuế, chỉ sau khi bạn chạm \"Có, làm đi\".",
+      "p3": "Không trả lời được? Câu hỏi sẽ được chuyển tới đội AOMI.",
+      "note": "Miễn phí ở mọi gói, tối đa {n} câu hỏi mỗi ngày.",
+      "q1": "Đánh dấu Cơm gà hết hàng",
+      "a1": "Tôi sẽ đánh dấu Cơm gà hết hàng. Món sẽ biến mất khỏi thực đơn QR ngay.",
+      "yes": "Có, làm đi",
+      "no": "Để sau",
+      "q2": "In QR bàn thế nào?",
+      "a2": "Mở Bàn & QR, rồi chạm In mã QR.",
+      "link": "Bàn & QR →"
+    },
+    "features": {
+      "title": "Mọi thứ để vận hành quán, trong một ứng dụng",
+      "lead": "Khách gọi món tại bàn, bếp thấy ngay và thu ngân chốt hóa đơn. Chạy trên mọi điện thoại, máy tính bảng hay máy tính.",
+      "qr": {
+        "title": "Gọi món QR tại bàn",
+        "body": "Mỗi bàn có mã QR riêng. Khách quét, xem thực đơn có ảnh, chọn tùy chọn và gọi món. Không cần tải app."
+      },
+      "pos": {
+        "title": "POS thu ngân",
+        "body": "Hóa đơn theo bàn, đơn tại quầy và mang đi, tách hóa đơn, chuyển hoặc gộp bàn, hủy, và thanh toán bằng tiền mặt, QR, ví điện tử hoặc thẻ."
+      },
+      "kitchen": {
+        "title": "Màn hình bếp",
+        "body": "Đơn mới tới bất kỳ máy tính bảng nào kèm âm báo lớn. Chạm để chuyển phiếu từ Mới sang Đang làm, Xong và Đã phục vụ. Gửi đồ uống tới quầy pha chế."
+      },
+      "menu": {
+        "title": "Thực đơn có tùy chọn",
+        "body": "Ảnh, tên nhiều ngôn ngữ, size, mức đường và topping. Đánh dấu hết hàng chỉ một chạm. Tải cả thực đơn từ Excel."
+      },
+      "print": {
+        "title": "Biên lai và ngăn kéo tiền",
+        "body": "In hóa đơn, biên lai và phiếu bếp trên máy in nhiệt. Ngăn kéo tự mở khi trả tiền mặt. Thuế, phí phục vụ và làm tròn được tính sẵn."
+      },
+      "reports": {
+        "title": "Báo cáo doanh thu",
+        "body": "Hôm nay, 7 và 30 ngày: doanh thu, món bán chạy, phương thức thanh toán và giờ cao điểm. Xuất ra Excel, PDF, SQL Accounting và Bukku."
+      },
+      "offline": {
+        "title": "Chạy khi mất mạng",
+        "body": "Mất internet? Thu ngân và bếp vẫn hoạt động và đồng bộ khi có mạng lại."
+      },
+      "brand": {
+        "title": "Thương hiệu của bạn",
+        "body": "Logo, ảnh bìa, voucher và màu thương hiệu trên trang của khách. Chế độ sáng hoặc tối."
+      },
+      "staff": {
+        "title": "Nhân viên và PIN quản lý",
+        "body": "Tài khoản cho thu ngân, bếp và phục vụ. Hủy món cần PIN quản lý, kèm lý do được ghi lại."
+      }
+    },
+    "steps": {
+      "title": "Sẵn sàng trong 10 phút",
+      "lead": "Không cần mua thiết bị, không cần thợ lắp đặt. Làm theo 4 bước sau.",
+      "s1": {
+        "title": "Đăng ký miễn phí",
+        "body": "Tạo tài khoản, rồi thêm tên doanh nghiệp và cửa hàng. Chọn đơn vị tiền tệ."
+      },
+      "s2": {
+        "title": "Thêm thực đơn",
+        "body": "Tải thực đơn mẫu để thử, thêm từng món, hoặc tải thực đơn Excel / Google Sheets của bạn."
+      },
+      "s3": {
+        "title": "In mã QR bàn",
+        "body": "Thêm bàn và in tờ mã QR. Dán một mã lên mỗi bàn."
+      },
+      "s4": {
+        "title": "Mở thu ngân và bếp",
+        "body": "Mở thu ngân trên máy tính bảng, ghép nối máy tính bảng ở bếp bằng cách quét mã, và bắt đầu nhận đơn."
+      },
+      "cta": "Bắt đầu bước 1 ngay"
+    },
+    "pricing": {
+      "title": "Giá đơn giản, theo cửa hàng",
+      "lead": "Bắt đầu miễn phí và luôn miễn phí. Dùng thử All-in Pro miễn phí {proDays} ngày, hoặc thêm từng tiện ích với {days} ngày dùng thử. Hủy bất cứ lúc nào.",
+      "freeName": "Miễn phí mãi mãi",
+      "freeSub": "Cho mọi quán, mãi mãi",
+      "freeList": {
+        "pos": "POS thu ngân và biên lai",
+        "menu": "Thực đơn, tùy chọn và tải Excel",
+        "kitchen": "Màn hình bếp",
+        "tables": "{tables} bàn QR",
+        "points": "Điểm và thành viên cơ bản",
+        "reports": "Báo cáo doanh thu {days} ngày",
+        "brand": "Logo, màu sắc và ảnh bìa của bạn"
+      },
+      "freeCta": "Bắt đầu miễn phí",
+      "proName": "All-in Pro",
+      "proBadge": "Đáng giá nhất",
+      "perMonth": "/tháng",
+      "proYear": "hoặc {year}/năm",
+      "proSub": "Mọi thứ trong gói Miễn phí, cộng tất cả tiện ích:",
+      "proCta": "Dùng thử {days} ngày miễn phí",
+      "addonsTitle": "Hoặc chọn từng tiện ích",
+      "addonPrice": "{price}/tháng",
+      "note": "Giá theo cửa hàng. 0% hoa hồng trên doanh thu ở mọi gói. Phí cổng thanh toán do cổng của bạn thu.",
+      "currency": "Hiện giá bằng",
+      "proOnly": "Chỉ Pro",
+      "proTrial": "Miễn phí {days} ngày",
+      "proOnlyNote": "{names} chỉ có trong All-in Pro."
+    },
+    "faq": {
+      "title": "Câu hỏi",
+      "q1": "Gói miễn phí có thật sự miễn phí?",
+      "a1": "Có. POS, thực đơn, màn hình bếp, {tables} bàn QR và báo cáo {days} ngày miễn phí mãi mãi. Không cần thẻ tín dụng.",
+      "q2": "Tôi cần thiết bị gì?",
+      "a2": "Bất kỳ điện thoại, máy tính bảng hay máy tính nào có trình duyệt. Máy in biên lai nhiệt và ngăn kéo tiền là tùy chọn, có thể thêm sau.",
+      "q3": "Khách có cần tải app không?",
+      "a3": "Không. Khách quét mã QR trên bàn và thực đơn mở trong trình duyệt điện thoại, tự động bằng ngôn ngữ của họ.",
+      "q4": "AOMI có lấy hoa hồng trên đơn không?",
+      "a4": "Không, 0% hoa hồng. Bạn chỉ trả phí thông thường của cổng thanh toán cho thẻ và ví điện tử.",
+      "q5": "Nếu mất internet thì sao?",
+      "a5": "Màn hình thu ngân và bếp vẫn chạy khi mất mạng. Đơn và thanh toán tự đồng bộ khi có kết nối lại.",
+      "q6": "Khách của tôi có thấy quảng cáo không?",
+      "a6": "Không. Thực đơn QR, trang tự đến lấy và biên lai không bao giờ có quảng cáo. Khách chỉ thấy thực đơn, thương hiệu và khuyến mãi của bạn, và AOMI không bao giờ bán dữ liệu của họ.",
+      "q7": "AOMI AI là gì?",
+      "a7": "Trợ lý trò chuyện trong AOMI cho chủ quán và quản lý. Hỏi bằng ngôn ngữ của bạn; AOMI AI chỉ chỗ cần vào và có thể thực hiện thay đổi đơn giản sau khi bạn xác nhận. Miễn phí ở mọi gói, tối đa {n} câu hỏi mỗi ngày."
+    },
+    "final": {
+      "title": "Sẵn sàng nhận đơn QR đầu tiên?",
+      "body": "Cài đặt quán trong 10 phút. Miễn phí mãi mãi, 0% hoa hồng.",
+      "cta": "Bắt đầu miễn phí"
+    },
+    "footer": {
+      "tagline": "POS và gọi món QR tại bàn miễn phí cho quán cà phê và nhà hàng.",
+      "help": "Trung tâm trợ giúp",
+      "signIn": "Đăng nhập",
+      "signUp": "Đăng ký",
+      "rights": "© {year} AOMI. Sản xuất tại Malaysia.",
+      "portal": "Backend Portal (chủ quán)"
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "sections": "Mục cài đặt",
+    "saved": "Đã lưu",
+    "nav": {
+      "business": "Doanh nghiệp",
+      "taxes": "Thuế",
+      "payments": "Thanh toán",
+      "branding": "Thương hiệu",
+      "display": "Hiển thị",
+      "plan": "Gói & tiện ích",
+      "printer": "Máy in",
+      "pin": "PIN quản lý",
+      "staff": "Nhân viên",
+      "features": "Tính năng",
+      "loyalty": "Khách thân thiết",
+      "pickup": "Tự đến lấy",
+      "scanner": "Máy quét điện thoại",
+      "feedback": "Phản hồi",
+      "popups": "Pop-up"
+    },
+    "errors": {
+      "notAllowed": "Bạn không có quyền thay đổi mục này.",
+      "invalid": "Một số thông tin không hợp lệ. Vui lòng kiểm tra.",
+      "percent": "Nhập phần trăm như 6 hoặc 6.5 (tối đa 30).",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "duplicate": "Có hai phương thức thanh toán trùng tên.",
+      "needCash": "Tiền mặt phải luôn có trong danh sách.",
+      "needQr": "Tải mã QR thanh toán lên trước, rồi bật Tự đến lấy.",
+      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói.",
+      "currencyLocked": "Không thể đổi tiền tệ sau lần bán đầu tiên."
+    },
+    "business": {
+      "title": "Thông tin doanh nghiệp và biên lai",
+      "hint": "Các thông tin này in trên mọi biên lai.",
+      "businessName": "Tên doanh nghiệp",
+      "outletName": "Tên cửa hàng",
+      "companyRegNo": "Mã số doanh nghiệp",
+      "companyRegNoHint": "vd. 0312345678",
+      "sstRegNo": "Mã số thuế (nếu đã đăng ký)",
+      "address": "Địa chỉ",
+      "phone": "Điện thoại",
+      "receiptFooter": "Chân biên lai",
+      "receiptFooterHint": "vd. Cảm ơn quý khách! Theo dõi chúng tôi @leafylane"
+    },
+    "taxes": {
+      "title": "Thuế và làm tròn",
+      "hint": "Phí phục vụ được cộng vào tạm tính. Thuế ({tax}) tính trên tạm tính cộng phí phục vụ.",
+      "sst": "{tax} (%)",
+      "service": "Phí phục vụ (%)",
+      "rounding": "Làm tròn tiền mặt",
+      "roundingHint": "Làm tròn hóa đơn tiền mặt đến {unit} gần nhất. Thẻ và ví điện tử không làm tròn.",
+      "example": "Ví dụ: hóa đơn {amount}",
+      "exampleLine": "Phí phục vụ {service}, {tax} {sst} → thẻ {card}, tiền mặt {cash}",
+      "percentHint": "Nhập phần trăm như 6 hoặc 6.5.",
+      "currency": "Tiền tệ",
+      "currencyHint": "Khi đổi tiền tệ, giá thực đơn không được quy đổi — hãy kiểm tra lại sau đó.",
+      "currencyLocked": "Không thể đổi tiền tệ sau lần bán đầu tiên.",
+      "presets": "Chọn nhanh:",
+      "taxName": "Tên thuế",
+      "taxNameHint": "In trên hóa đơn và biên lai, vd. VAT, SST, PB1 hoặc PPN.",
+      "roundingNone": "Tiền tệ này không làm tròn tiền mặt."
+    },
+    "payments": {
+      "title": "Phương thức thanh toán",
+      "hint": "Các phương thức đang bật sẽ hiện ở thu ngân theo thứ tự này.",
+      "added": "Tự thêm",
+      "delete": "Xóa",
+      "moveUp": "Lên trên",
+      "moveDown": "Xuống dưới",
+      "newPh": "Phương thức mới, vd. MoMo, ZaloPay, Chuyển khoản",
+      "newLabel": "Tên phương thức thanh toán mới",
+      "add": "Thêm phương thức",
+      "exists": "Phương thức này đã có trong danh sách."
+    },
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "Hiện trên biên lai và trang gọi món của khách. PNG vuông là đẹp nhất.",
+      "uploadLogo": "Tải logo lên",
+      "remove": "Xóa",
+      "cover": "Ảnh bìa",
+      "coverHint": "Ảnh ngang ở đầu trang gọi món của khách.",
+      "uploadCover": "Tải ảnh ngang lên",
+      "color": "Màu thương hiệu",
+      "colorNamed": "Màu {color}",
+      "custom": "Tùy chỉnh",
+      "vouchers": "Ảnh voucher",
+      "vouchersHint": "Khuyến mãi trượt ngang ở đầu thực đơn của khách. Tối đa 5 ảnh.",
+      "voucherN": "Voucher {n}",
+      "removeVoucher": "Xóa voucher {n}",
+      "addVoucher": "Thêm voucher",
+      "uploading": "Đang tải lên…",
+      "uploadFailed": "Không tải ảnh lên được. Vui lòng thử lại.",
+      "readFailed": "Không đọc được ảnh. Vui lòng chọn JPG hoặc PNG."
+    },
+    "display": {
+      "title": "Hiển thị",
+      "hint": "Chọn nền cho màn hình của chủ quán và trang gọi món của khách. Màn hình bếp luôn tối để phiếu nổi bật.",
+      "light": "Chế độ sáng",
+      "lightHint": "Nền trắng",
+      "dark": "Chế độ tối",
+      "darkHint": "Nền tối"
+    },
+    "pin": {
+      "title": "PIN quản lý",
+      "hint": "Thu ngân và phục vụ cần PIN của chủ quán hoặc quản lý để xóa món, hủy đơn và hủy biên lai. Mỗi chủ quán và quản lý tự đặt PIN riêng. Chủ quán và quản lý không cần tự nhập.",
+      "isSet": "Đã đặt PIN.",
+      "notSet": "Bạn chưa đặt PIN. Cho đến khi chủ quán hoặc quản lý đặt PIN, thu ngân không thể xóa món hay hủy.",
+      "newPin": "PIN mới (4–6 số)",
+      "again": "Nhập lại",
+      "format": "Dùng 4 đến 6 số.",
+      "mismatch": "Hai mã PIN không khớp.",
+      "saved": "Đã lưu PIN. Đừng chia sẻ cho thu ngân.",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "set": "Đặt PIN",
+      "change": "Đổi PIN",
+      "taken": "Người khác đã dùng PIN này. Hãy chọn PIN khác."
+    },
+    "features": {
+      "title": "Tính năng",
+      "hint": "Tắt những gì quán không dùng để màn hình gọn gàng. Thay đổi có hiệu lực ngay.",
+      "group": {
+        "customer": "Trang QR của khách",
+        "cashier": "Thu ngân"
+      },
+      "callWaiter": {
+        "name": "Nút gọi phục vụ",
+        "hint": "Khách có thể gọi nhân viên tới bàn."
+      },
+      "requestBill": {
+        "name": "Nút xin hóa đơn",
+        "hint": "Khách có thể xin hóa đơn từ điện thoại."
+      },
+      "splitByItem": {
+        "name": "Tách hóa đơn theo món",
+        "hint": "Mỗi khách trả cho món họ chọn."
+      },
+      "splitEqual": {
+        "name": "Chia đều hóa đơn",
+        "hint": "Chia cả hóa đơn cho 2–20 người."
+      },
+      "moveTable": {
+        "name": "Chuyển bàn",
+        "hint": "Chuyển hóa đơn sang bàn khác hoặc gộp hai bàn."
+      },
+      "shifts": {
+        "name": "Đóng ca",
+        "hint": "Tiền đầu ca, nạp/rút tiền và kiểm tiền cuối ngày."
+      },
+      "members": {
+        "name": "Thành viên & điểm",
+        "hint": "Khách đăng ký bằng số điện thoại, tích điểm và dấu, và dùng voucher."
+      },
+      "phoneScanner": {
+        "name": "Máy quét điện thoại",
+        "hint": "Dùng điện thoại của quán để quét thẻ thành viên và voucher cho thu ngân."
+      },
+      "feedback": {
+        "name": "Phản hồi sau thanh toán",
+        "hint": "Khách đánh giá lượt ghé; khách hài lòng được mời lên Google."
+      }
+    },
+    "languages": {
+      "title": "Ngôn ngữ trang của khách",
+      "hint": "Chọn các ngôn ngữ khách có thể chọn trên trang gọi món QR, và ngôn ngữ mở mặc định.",
+      "name": {
+        "en": "English",
+        "ms": "Bahasa Melayu",
+        "zh": "中文 (tiếng Trung)"
+      },
+      "isDefault": "Mở bằng ngôn ngữ này",
+      "makeDefault": "Mở bằng ngôn ngữ này",
+      "oneOnly": "Chỉ bật một ngôn ngữ nên nút chọn ngôn ngữ được ẩn trên trang của khách.",
+      "customersChoose": "Khách thấy trang bằng ngôn ngữ điện thoại của họ nếu ngôn ngữ đó được bật ở đây; nếu không, trang mở bằng ngôn ngữ đánh dấu ở trên. Khách có thể đổi bất cứ lúc nào. Món trong thực đơn hiện tên bằng ngôn ngữ đó khi bạn đã thêm."
+    },
+    "pickup": {
+      "title": "Tự đến lấy cho thành viên",
+      "hint": "Thành viên đặt món từ điện thoại, thanh toán qua mã QR ví của bạn và tải ảnh chụp thanh toán lên. Bạn kiểm tra ở thu ngân.",
+      "how1": "Tải mã QR thanh toán của quán lên bên dưới và bật Tự đến lấy.",
+      "how2": "Chia sẻ liên kết tự đến lấy hoặc in mã QR (quầy, Instagram, WhatsApp).",
+      "how3": "Thành viên đặt và thanh toán; thu ngân nghe chuông và chạm Kiểm tra thanh toán.",
+      "how4": "Thanh toán OK → đơn tới bếp, thành viên được cộng điểm. Điện thoại của khách hiện Sẵn sàng để lấy khi bếp đánh dấu xong.",
+      "membersOff": "Thành viên đang tắt (Cài đặt → Tính năng). Tự đến lấy chỉ dành cho thành viên.",
+      "enabled": "Bật tự đến lấy",
+      "qrTitle": "Mã QR thanh toán của bạn",
+      "qrHint": "Ảnh rõ nét mã QR thanh toán của quán. Khách quét hoặc lưu lại để thanh toán.",
+      "noQr": "Chưa có QR",
+      "uploadQr": "Tải ảnh QR lên",
+      "changeQr": "Đổi ảnh",
+      "note": "Chữ dưới QR (không bắt buộc)",
+      "notePh": "vd. VietQR · Leafy Lane Cafe",
+      "linkTitle": "Liên kết tự đến lấy",
+      "linkHint": "Chia sẻ liên kết này hoặc in mã QR. Khách đăng nhập bằng số điện thoại và PIN.",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "open": "Mở",
+      "linkOff": "Khách sẽ thấy \"chưa phục vụ\" cho đến khi bạn bật Tự đến lấy và lưu."
+    },
+    "scanner": {
+      "title": "Máy quét điện thoại",
+      "hint": "Dùng điện thoại của quán để quét thẻ thành viên và voucher của khách. Tiện khi camera máy tính bảng thu ngân khó với tới.",
+      "how1": "Thêm điện thoại bên dưới và quét mã QR bằng chính điện thoại đó (hoặc mở liên kết). Thêm vào màn hình chính.",
+      "how2": "Khi thanh toán, mở Thanh toán trên máy tính bảng thu ngân.",
+      "how3": "Quét QR thẻ thành viên hoặc voucher của khách bằng điện thoại: thông tin tự hiện ở thu ngân.",
+      "enabled": "Bật máy quét điện thoại",
+      "phones": "Điện thoại đã ghép nối",
+      "none": "Chưa có điện thoại. Thêm bên dưới.",
+      "name": "Tên điện thoại",
+      "namePh": "vd. Điện thoại quầy",
+      "add": "Thêm điện thoại",
+      "pairQr": "Mã QR ghép nối cho {name}",
+      "pairHint": "Quét mã QR này bằng điện thoại của quán để cài đặt. Ai có liên kết này đều gửi được lượt quét, nên chỉ để trên điện thoại của quán.",
+      "lastUsed": "Dùng lần cuối {when}",
+      "notUsed": "Chưa dùng",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "open": "Mở",
+      "remove": "Gỡ",
+      "removeConfirm": "Có, gỡ",
+      "added": "Đã thêm điện thoại. Quét QR bằng điện thoại đó.",
+      "removed": "Đã gỡ điện thoại. Liên kết không còn hoạt động."
+    },
+    "feedback": {
+      "title": "Phản hồi sau thanh toán",
+      "hint": "Sau khi thanh toán, khách đánh giá lượt ghé từ trang QR ở bàn (hoặc liên kết phản hồi ở quầy).",
+      "on": "Xin phản hồi",
+      "how1": "Khách hài lòng (4–5 ★) thấy nút đánh giá bạn trên Google.",
+      "how2": "Khách chưa hài lòng (1–3 ★) có thể gửi tin nhắn riêng cho bạn trước. Thu ngân nhận cảnh báo với 1–2 ★ để nhân viên xử lý ngay.",
+      "how3": "Xem điểm trung bình và mọi bình luận trong Báo cáo.",
+      "googleTitle": "Liên kết đánh giá Google của bạn",
+      "googleHint": "Nơi khách hài lòng viết đánh giá.",
+      "googleLabel": "Liên kết đánh giá Google",
+      "googleFind": "Tìm trong Google Business Profile: tìm tên quán trên Google khi đã đăng nhập → \"Yêu cầu đánh giá\" → Sao chép liên kết. Có dạng https://g.page/r/…/review.",
+      "googleRule": "Quy định của Google: mọi khách phải được tự do đánh giá bạn trên Google. AOMI hiện tin nhắn riêng trước cho khách chưa hài lòng, kèm liên kết nhỏ \"Hoặc đánh giá chúng tôi trên Google\", nên bạn vẫn đúng quy định.",
+      "linkTitle": "Liên kết phản hồi ở quầy",
+      "linkHint": "Cho khách mang đi và tại quầy: in QR này lên thẻ nhỏ hoặc thêm liên kết vào chân biên lai.",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "open": "Mở"
+    },
+    "portalNote": {
+      "title": "Cài đặt của chủ quán nằm trong Backend Portal",
+      "owner": "Thuế, phương thức thanh toán, nhân viên, tính năng, thương hiệu và gói được cài đặt trong Backend Portal.",
+      "staff": "Thuế, thanh toán, nhân viên và tính năng do chủ quán cài đặt trong AOMI Backend Portal.",
+      "open": "Mở Backend Portal"
+    },
+    "plan": {
+      "free": "Gói miễn phí",
+      "allIn": "All-in Pro Plan",
+      "current": "Hiện tại",
+      "freeIncludes": "Miễn phí mãi mãi: POS, thực đơn, màn hình bếp, {tables} bàn QR, điểm cơ bản, báo cáo {days} ngày và thương hiệu. 0% hoa hồng.",
+      "perMonth": "{price} / tháng mỗi cửa hàng",
+      "on": "Bật",
+      "off": "Tắt",
+      "allInPrice": "All-in Pro Plan: mọi thứ bên dưới với giá {month}/tháng hoặc {year}/năm ({usd}/tháng).",
+      "trial": "All-in Pro có {proDays} ngày dùng thử miễn phí. Mỗi tiện ích lẻ có {days} ngày dùng thử. Hủy bất cứ lúc nào.",
+      "soon": "Đăng ký trực tuyến chưa được bật. Trong giai đoạn thử nghiệm, hãy liên hệ AOMI để bật tiện ích.",
+      "addons": {
+        "unlimited_tables": "Bàn QR không giới hạn",
+        "takeaway": "Đặt mang đi / tự đến lấy",
+        "crm_vouchers": "CRM & voucher",
+        "unlimited_history": "Lịch sử bán hàng không giới hạn & xuất file",
+        "staff_management": "Quản lý nhân viên",
+        "remove_branding": "Bỏ \"Powered by AOMI\"",
+        "custom_domain": "Tên miền riêng"
+      },
+      "proOnly": "Chỉ có trong All-in Pro",
+      "pilot": "Thử nghiệm: mọi tính năng đang miễn phí (trừ \"Bỏ Powered by AOMI\" và tên miền riêng).",
+      "proIncludes": "Tất cả: bàn QR không giới hạn, mang đi & tự đến lấy, CRM & voucher, lịch sử không giới hạn, quản lý nhân viên, không có \"Powered by AOMI\", tên miền riêng.",
+      "billingPeriod": "Chu kỳ thanh toán",
+      "monthly": "Hằng tháng",
+      "yearly": "Hằng năm",
+      "save2": "Tặng 2 tháng",
+      "perMonthShort": "tháng",
+      "perYearShort": "năm",
+      "startTrial": "Bắt đầu {days} ngày dùng thử",
+      "tryDays": "Dùng thử {days} ngày miễn phí",
+      "subscribe": "Đăng ký",
+      "trialNote": "Miễn phí {days} ngày. Thêm thẻ bất cứ lúc nào trước khi hết hạn dùng thử để tiếp tục; hủy bất cứ lúc nào.",
+      "addonsTitle": "Tiện ích",
+      "inPro": "Có trong All-in Pro",
+      "pilotOn": "Miễn phí khi thử nghiệm",
+      "trialing": "Dùng thử miễn phí",
+      "active": "Đang dùng",
+      "trialUntil": "Dùng thử đến {date}",
+      "renewsOn": "Đang dùng · gia hạn {date}",
+      "endsOn": "Dùng đến {date} (đã hủy)",
+      "byAomi": "Do AOMI bật",
+      "manageTitle": "Thanh toán",
+      "manageHint": "Đổi thẻ, xem hóa đơn, chuyển tháng/năm hoặc hủy (trang bảo mật của Stripe).",
+      "manage": "Quản lý thanh toán",
+      "stripeNote": "Thanh toán được Stripe xử lý an toàn. AOMI không bao giờ thấy số thẻ của bạn.",
+      "flash": {
+        "success": "Cảm ơn bạn! Gói đăng ký đang được thiết lập; sẽ hiện ở đây trong vòng một phút.",
+        "cancel": "Đã hủy thanh toán. Không bị trừ tiền."
+      },
+      "errors": {
+        "notAllowed": "Mở Backend Portal bằng Owner ID để quản lý gói.",
+        "notReady": "Đăng ký trực tuyến chưa được bật.",
+        "notSold": "Mục này không bán riêng.",
+        "already": "Cửa hàng này đã bật mục này.",
+        "demo": "Quán demo không thể đăng ký. Hãy tạo quán miễn phí của riêng bạn để thử.",
+        "noCustomer": "Chưa có tài khoản thanh toán: hãy đăng ký trước.",
+        "failed": "Không mở được trang thanh toán. Vui lòng thử lại."
+      }
+    },
+    "staff": {
+      "title": "Nhân viên",
+      "add": "Thêm nhân viên",
+      "addButton": "Thêm",
+      "hint": "Cấp cho mỗi người một ID và PIN. Chủ quán và quản lý mở Backend Portal bằng ID + PIN, và PIN của họ dùng để duyệt hủy ở thu ngân.",
+      "you": "bạn",
+      "allOutlets": "Tất cả cửa hàng",
+      "roleFor": "Vai trò của {name}",
+      "roleChanged": "Đã đổi vai trò.",
+      "resetPassword": "Đặt lại mật khẩu",
+      "remove": "Gỡ",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "name": "Tên",
+      "namePh": "vd. Minh",
+      "email": "Email đăng nhập",
+      "emailPh": "vd. minh@quancuaban.vn",
+      "emailHint": "Chỉ dùng để đăng nhập. Không cần là hộp thư thật; không có email nào được gửi.",
+      "password": "Mật khẩu",
+      "passwordHint": "Ít nhất 8 ký tự. Báo trực tiếp cho nhân viên.",
+      "newPassword": "Mật khẩu mới",
+      "role": "Vai trò",
+      "outlets": "Cửa hàng được dùng",
+      "added": "Đã thêm {name}.",
+      "passwordReset": "Đã đổi mật khẩu cho {name}.",
+      "removed": "Đã gỡ {name}.",
+      "resetTitle": "Mật khẩu mới cho {name}",
+      "removeTitle": "Gỡ {name}?",
+      "removeBody": "Họ mất quyền truy cập doanh nghiệp này. Tài khoản AOMI riêng của họ vẫn còn.",
+      "removeBodyLogin": "Họ mất quyền truy cập, và tài khoản bạn tạo cho họ sẽ bị tắt. Các đơn cũ vẫn còn trong sổ sách.",
+      "rolesTitle": "Mỗi vai trò làm được gì",
+      "roleInfo": {
+        "manager": "mọi thứ trong Backend Portal trừ Nhân viên và Gói. PIN của họ dùng để duyệt hủy.",
+        "cashier": "nhận đơn và thanh toán. Xóa món, hủy đơn và hủy biên lai cần PIN quản lý.",
+        "kitchen": "chỉ thấy màn hình bếp.",
+        "waiter": "nhận đơn tại bàn và đánh dấu món hết hàng."
+      },
+      "errors": {
+        "notAllowed": "Chỉ chủ quán mới quản lý được nhân viên.",
+        "invalid": "Vui lòng kiểm tra thông tin.",
+        "failed": "Không lưu được. Vui lòng thử lại.",
+        "alreadyStaff": "Người này đã là nhân viên của bạn.",
+        "weakPassword": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "emailInvalid": "Vui lòng nhập email như minh@quancuaban.vn.",
+        "nameRequired": "Vui lòng nhập tên.",
+        "pickOutlet": "Chọn ít nhất một cửa hàng.",
+        "ownAccount": "Người này đăng nhập bằng tài khoản riêng, nên chỉ họ mới đổi được mật khẩu.",
+        "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói.",
+        "pinFormat": "Dùng 4 đến 6 số.",
+        "pinTaken": "Người khác đã dùng PIN này. Hãy chọn PIN khác.",
+        "codeFormat": "Dùng 2–20 chữ cái hoặc số (cho phép . _ -).",
+        "codeTaken": "Có người trong đội đã dùng ID này."
+      },
+      "pin": "PIN (4–6 số)",
+      "pinHint": "Họ nhập trên máy tính bảng của quán. Mỗi người cần PIN khác nhau.",
+      "pinSet": "Đã đặt PIN",
+      "pinNone": "Chưa có PIN",
+      "newPin": "PIN mới (4–6 số)",
+      "staffId": "Staff ID",
+      "staffIdPh": "vd. minh",
+      "staffIdHint": "2–20 chữ cái hoặc số. Quản lý dùng để mở Backend Portal.",
+      "noId": "Chưa có ID",
+      "loginTitle": "ID và PIN cho {name}",
+      "newPinOptional": "PIN mới (để trống để giữ PIN hiện tại)",
+      "loginSaved": "Đã lưu ID và PIN cho {name}.",
+      "pinOnly": "Đăng nhập bằng Staff ID"
+    },
+    "loyalty": {
+      "title": "Điểm và thẻ tích dấu",
+      "hint": "Thành viên nhận được khi thu ngân thêm họ vào thanh toán (số điện thoại hoặc QR thẻ thành viên).",
+      "points": "Điểm",
+      "pointsHint": "Thành viên nhận {n} điểm cho mỗi {unit} thanh toán.",
+      "perRm": "Điểm cho mỗi {unit}",
+      "stamps": "Thẻ tích dấu",
+      "stampsHint": "1 dấu mỗi lượt ghé có thanh toán. Đủ thẻ ({n} dấu) nhận voucher thưởng thẻ tích dấu.",
+      "stampsNeeded": "Số dấu mỗi thẻ",
+      "needStampVoucher": "Thêm voucher có cách nhận là \"Thưởng thẻ tích dấu\" để thẻ đầy có phần thưởng.",
+      "saved": "Đã lưu",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "vouchersTitle": "Voucher",
+      "vouchersHint": "Thành viên thấy voucher dưới dạng mã QR. Thu ngân quét (hoặc nhập mã) khi thanh toán. Tắt voucher để ngừng tặng; thành viên vẫn giữ voucher đã có.",
+      "addVoucher": "Thêm voucher",
+      "editVoucher": "Sửa voucher",
+      "noVouchers": "Chưa có voucher. Mẹo: bắt đầu bằng quà chào mừng và quà sinh nhật.",
+      "percentOff": "Giảm {pct}%",
+      "amountOff": "Giảm {amount}",
+      "costN": "{n} điểm",
+      "minN": "tối thiểu {amount}",
+      "validN": "hiệu lực {n} ngày",
+      "source": {
+        "points": "Đổi bằng điểm",
+        "welcome": "Quà chào mừng (khi đăng ký)",
+        "birthday": "Quà sinh nhật (tháng sinh nhật)",
+        "stamps": "Thưởng thẻ tích dấu",
+        "manual": "Do bạn tặng"
+      },
+      "sourceHint": {
+        "points": "Thành viên đổi điểm trong trang thành viên.",
+        "welcome": "Mỗi thành viên mới nhận một lần, ngay sau khi đăng ký.",
+        "birthday": "Tặng mỗi năm một lần vào tháng sinh nhật của thành viên.",
+        "stamps": "Tự động tặng khi thẻ tích dấu đầy.",
+        "manual": "Bạn tặng cho thành viên được chọn trong tab Thành viên."
+      },
+      "vName": "Tên",
+      "vNamePh": "vd. Giảm RM5, Đồ uống miễn phí, Giảm 10%",
+      "vType": "Giảm giá",
+      "kindAmount": "Giảm tiền ({symbol})",
+      "kindPercent": "Giảm %",
+      "vPercent": "Phần trăm giảm",
+      "vAmount": "Số tiền giảm ({symbol})",
+      "vMin": "Chi tiêu tối thiểu (không bắt buộc)",
+      "vSource": "Cách thành viên nhận",
+      "vCost": "Số điểm cần",
+      "vDays": "Hiệu lực (ngày)",
+      "errValue": "Vui lòng nhập số tiền hoặc phần trăm hợp lệ.",
+      "errCost": "Vui lòng nhập số điểm cần để đổi."
+    },
+    "hub": {
+      "styleTitle": "Bạn phục vụ khách theo cách nào?",
+      "styleHint": "Chọn kiểu gần với quán bạn nhất. Các tính năng bên dưới sẽ được bật hoặc tắt giúp bạn. Bạn vẫn có thể thay đổi từng mục.",
+      "style": {
+        "simple": {
+          "icon": "🌱",
+          "name": "Đơn giản",
+          "hint": "Chỉ đơn hàng và thanh toán. Bật thêm sau."
+        },
+        "table": {
+          "icon": "🍽",
+          "name": "Phục vụ tại bàn",
+          "hint": "Bàn QR, gọi phục vụ, xin hóa đơn, tách và chuyển bàn."
+        },
+        "counter": {
+          "icon": "🛍",
+          "name": "Tại quầy & mang đi",
+          "hint": "Khách gọi và lấy món tại quầy. Không có công cụ bàn."
+        },
+        "both": {
+          "icon": "✨",
+          "name": "Cả hai",
+          "hint": "Bàn và quầy: bật tất cả."
+        }
+      },
+      "current": "Kiểu hiện tại của bạn",
+      "ownMix": "Kiểu tự phối: bạn đã tự đổi một số công tắc.",
+      "confirm": "Chuyển sang \"{style}\"? Các công tắc tính năng bên dưới sẽ thay đổi (thực đơn, bàn và dữ liệu vẫn giữ nguyên).",
+      "apply": "Có, chuyển",
+      "cancel": "Hủy",
+      "styleApplied": "Xong. Đã cập nhật tính năng.",
+      "group": {
+        "ordering": "Gọi món",
+        "cashier": "Tại thu ngân",
+        "customers": "Khách hàng & thân thiết",
+        "kitchen": "Bếp & màn hình"
+      },
+      "state": {
+        "on": "Bật",
+        "off": "Tắt",
+        "setup": "Cần cài đặt"
+      },
+      "setUp": "Cài đặt",
+      "saved": "Đã lưu.",
+      "failed": "Không lưu được. Vui lòng thử lại.",
+      "voteLabel": "Mục này có hữu ích với bạn không?",
+      "useful": "Hữu ích với tôi",
+      "notForMe": "Không dành cho tôi",
+      "voteHint": "👍 / 👎 cho đội AOMI biết tính năng nào hữu ích, để chúng tôi cải thiện đúng chỗ.",
+      "note": {
+        "pickupQr": "Tải mã QR thanh toán lên để hoàn tất",
+        "menuTimes": "{promos} khuyến mãi đang bật · {cats} giờ danh mục",
+        "phones": "Đã ghép {n} điện thoại",
+        "noPhone": "Ghép một điện thoại để dùng",
+        "noGoogle": "Thêm liên kết đánh giá Google",
+        "screens": "Đã ghép {n}",
+        "popups": "Đang bật {n}"
+      },
+      "f": {
+        "callWaiter": {
+          "name": "Nút gọi phục vụ",
+          "hint": "Khách chạm nút trên thực đơn QR để gọi nhân viên."
+        },
+        "requestBill": {
+          "name": "Nút xin hóa đơn",
+          "hint": "Khách xin hóa đơn từ điện thoại."
+        },
+        "pickup": {
+          "name": "Tự đến lấy cho thành viên",
+          "hint": "Thành viên đặt trước, thanh toán qua QR ví của bạn, rồi đến lấy."
+        },
+        "menuTimes": {
+          "name": "Giờ thực đơn & giờ vàng",
+          "hint": "Bữa sáng chỉ vào buổi sáng; giảm % vào giờ định sẵn."
+        },
+        "splitByItem": {
+          "name": "Tách hóa đơn theo món",
+          "hint": "Mỗi khách trả phần mình đã dùng."
+        },
+        "splitEqual": {
+          "name": "Chia đều hóa đơn",
+          "hint": "Chia hóa đơn cho 2–20 người."
+        },
+        "moveTable": {
+          "name": "Chuyển / gộp bàn",
+          "hint": "Chuyển hóa đơn sang bàn khác hoặc gộp hai bàn."
+        },
+        "shifts": {
+          "name": "Đóng ca",
+          "hint": "Tiền đầu ca, nạp/rút tiền, kiểm tiền cuối ngày."
+        },
+        "phoneScanner": {
+          "name": "Máy quét điện thoại",
+          "hint": "Điện thoại của quán quét thẻ thành viên và voucher."
+        },
+        "members": {
+          "name": "Thành viên, điểm & voucher",
+          "hint": "Khách đăng ký bằng điện thoại và tích điểm."
+        },
+        "feedback": {
+          "name": "Phản hồi & đánh giá Google",
+          "hint": "Xin đánh giá sau thanh toán; khách hài lòng được dẫn tới Google."
+        },
+        "kitchenScreens": {
+          "name": "Màn hình bếp & quầy pha chế",
+          "hint": "Đơn hiện trên máy tính bảng ở bếp hoặc quầy pha chế."
+        },
+        "queueDisplay": {
+          "name": "TV số thứ tự",
+          "hint": "Hiện số đang làm và đã xong ở quầy."
+        },
+        "kiosk": {
+          "name": "Kiosk tự gọi món",
+          "hint": "Khách gọi món trên máy tính bảng ở quầy và trả tiền tại quầy."
+        },
+        "popups": {
+          "name": "Pop-up",
+          "hint": "Hiện ảnh và lời nhắn khi khách mở thực đơn QR, trang tự đến lấy hoặc kiosk."
+        }
+      }
+    },
+    "printer": {
+      "title": "Máy in của máy tính bảng này",
+      "forget": "Quên máy in",
+      "mode": {
+        "dialog": "Hộp thoại in",
+        "usb": "Cáp USB",
+        "epson": "Mạng (Wi-Fi / LAN)",
+        "rawbt": "Ứng dụng RawBT"
+      },
+      "paper": "Khổ giấy",
+      "drawerOnCash": "Mở ngăn kéo tiền khi trả tiền mặt",
+      "testPrint": "In thử",
+      "testDrawer": "Mở ngăn kéo",
+      "drawerOpened": "Đã mở ngăn kéo.",
+      "connected": "Đã kết nối máy in. Chạm In thử.",
+      "connectFailed": "Không kết nối được. Rút cáp ra cắm lại, rồi thử lại.",
+      "changeUsb": "Chọn máy in khác",
+      "connectUsb": "Kết nối máy in USB",
+      "showAll": "Không có trong danh sách? Hiện tất cả thiết bị USB",
+      "noUsb": "In qua USB cần Chrome trên máy tính bảng Android (hoặc máy tính). Trên iPad, hãy dùng máy in mạng Epson.",
+      "ipLabel": "Địa chỉ IP máy in",
+      "saveIp": "Lưu",
+      "ipSaved": "Đã lưu: {ip}. Giờ làm bước tiếp theo.",
+      "ipInvalid": "Đó có vẻ không phải địa chỉ IP. Nên có dạng 192.168.1.50.",
+      "ipFirst": "Nhập và lưu địa chỉ IP trước (bước ở trên).",
+      "openPrinterPage": "Mở trang máy in",
+      "getRawbt": "Tải RawBT trên Google Play",
+      "useRawbt": "Dùng RawBT trên máy tính bảng này",
+      "rawbtSaved": "Máy tính bảng này giờ in qua RawBT. Chạm In thử.",
+      "androidOnly": "Ứng dụng RawBT dành cho máy tính bảng Android. Mở trang này bằng Chrome trên máy tính bảng Android.",
+      "art": {
+        "power": {
+          "title": "Bật nguồn",
+          "text": "Cắm dây nguồn và bật máy in."
+        },
+        "paper": {
+          "title": "Lắp giấy",
+          "text": "Mở nắp, đặt cuộn giấy 80 mm sao cho giấy ra từ phía dưới, đóng nắp."
+        },
+        "usbCable": {
+          "title": "Cắm cáp",
+          "text": "Nối cổng USB của máy in với máy tính bảng bằng cáp USB-C (OTG) hoặc hub. Hub có sạc giúp máy tính bảng luôn có điện."
+        },
+        "drawerCable": {
+          "title": "Ngăn kéo tiền",
+          "text": "Cắm cáp ngăn kéo tiền vào cổng ngăn kéo của máy in (ghi DK hoặc DRAWER, trông như ổ cắm điện thoại). Không phải cổng LAN."
+        },
+        "tapConnect": {
+          "title": "Kết nối trong AOMI",
+          "text": "Chạm Kết nối máy in USB, chọn máy in trong danh sách và chạm Kết nối. Nếu Android hỏi mở bằng ứng dụng nào, chọn Chrome. Không thấy gì? Bật OTG (Cài đặt → Kết nối khác → OTG); một số máy tính bảng tự tắt OTG sau một lúc."
+        },
+        "testPrint": {
+          "title": "Thử",
+          "text": "Chạm In thử. Một biên lai mẫu sẽ in ra, và Mở ngăn kéo sẽ bật ngăn kéo."
+        },
+        "lanRouter": {
+          "title": "Vào mạng của bạn",
+          "text": "Cắm cáp mạng từ máy in vào router Wi-Fi. (Máy Wi-Fi: cài Wi-Fi bằng ứng dụng miễn phí TM Utility của Epson.) Máy tính bảng phải dùng cùng Wi-Fi."
+        },
+        "statusSheet": {
+          "title": "Tìm địa chỉ IP",
+          "text": "Tắt máy in. Giữ nút FEED, bật máy, thả ra sau 3 giây. Máy in ra một tờ thông tin: tìm địa chỉ IP, vd. 192.168.1.50."
+        },
+        "typeIp": {
+          "title": "Nhập IP",
+          "text": "Nhập địa chỉ IP của máy in tại đây và chạm Lưu."
+        },
+        "trust": {
+          "title": "Tin cậy máy in (một lần)",
+          "text": "Chạm Mở trang máy in. Nếu Chrome cảnh báo kết nối không riêng tư, chạm Nâng cao, rồi Tiếp tục. Sau đó quay lại tab này. Nếu Chrome xin quyền truy cập mạng cục bộ, chạm Cho phép."
+        },
+        "playStore": {
+          "title": "Cài RawBT",
+          "text": "Trên máy tính bảng Android, cài ứng dụng miễn phí RawBT từ Google Play."
+        },
+        "bridgeApp": {
+          "title": "Thêm máy in trong RawBT",
+          "text": "Mở RawBT → Settings → Connection. Chọn Network (nhập IP máy in, cổng 9100) hoặc Bluetooth (ghép nối máy in). Chạm Test trong RawBT để kiểm tra."
+        },
+        "useBridge": {
+          "title": "Dùng RawBT trong AOMI",
+          "text": "Chạm Dùng RawBT trên máy tính bảng này. Khi Chrome hỏi mở RawBT, tích Luôn luôn."
+        },
+        "builtIn": {
+          "title": "Sắp ra mắt",
+          "text": "Chúng tôi sẽ hỗ trợ Sunmi và iMin qua ứng dụng AOMI cho Android. Hiện tại, hãy dùng máy in USB với máy tính bảng."
+        },
+        "lanCable": {
+          "title": "Cắm vào router",
+          "text": "Cắm cáp LAN từ cổng LAN của máy in vào cổng LAN của router internet. Không phải cổng WAN/Internet. Bật máy in. (Dùng Bluetooth? Chuyển sang bước 4.)"
+        },
+        "lanSelfTest": {
+          "title": "In trang tự kiểm tra",
+          "text": "Tắt máy in. Giữ FEED, bật máy, thả ra sau 3 giây. Tờ in ra cho biết IP của máy in (mặc định của Xprinter là 192.168.123.100) và DHCP có bật không."
+        },
+        "lanMatch": {
+          "title": "Cùng mạng với máy tính bảng",
+          "text": "Trên máy tính bảng: Cài đặt → Wi-Fi → chạm vào mạng để xem IP, vd. 192.168.1.23. Ba số đầu phải giống của máy in (192.168.1.x). Nếu không, đặt IP cố định cho máy in như 192.168.1.200 bằng công cụ PC miễn phí của Xprinter (máy in nối với laptop qua USB). Đừng dùng Wi-Fi Khách của router: nó chặn máy in."
+        },
+        "pdHub": {
+          "title": "Giữ máy tính bảng luôn sạc",
+          "text": "Máy tính bảng chỉ có một cổng USB-C. Dùng hub USB-C có sạc PD (Ugreen, Baseus, Orico…): sạc cắm vào cổng PD của hub, máy in vào cổng USB-A, hub vào máy tính bảng. Cắm sạc trước và kiểm tra pin đang sạc."
+        },
+        "rawbtUsb": {
+          "title": "Chọn máy in trong RawBT",
+          "text": "Mở RawBT → Settings → Connection → USB và chọn máy in. Nếu Android xin quyền, tích \"Luôn luôn\" rồi OK. Chạm Test trong RawBT: một trang sẽ được in."
+        },
+        "btPair": {
+          "title": "Ghép nối máy in",
+          "text": "Bật máy in. Trên máy tính bảng: Cài đặt → Bluetooth → chọn máy in (PIN thường là 0000 hoặc 1234)."
+        },
+        "rawbtBt": {
+          "title": "Chọn trong RawBT",
+          "text": "Mở RawBT → Settings → Connection → Bluetooth và chọn máy in. Chạm Test trong RawBT: một trang sẽ được in."
+        },
+        "pcDriver": {
+          "title": "Cài máy in trên máy tính",
+          "text": "Kết nối máy in và cài driver từ trang web của hãng, rồi in trang thử của Windows/Mac để kiểm tra."
+        },
+        "pcDialog": {
+          "title": "In qua hộp thoại in",
+          "text": "Chạm Dùng hộp thoại in. Mỗi biên lai mở hộp thoại in: chọn máy in biên lai, giấy 80 mm, lề None. Tích \"Ghi nhớ\" nếu trình duyệt có."
+        }
+      },
+      "recommendTitle": "Máy in khuyên dùng",
+      "recommendHint": "Chưa biết mua gì? Các máy này chạy với AOMI. Chạm Cài đặt để xem đúng các bước. Đã thử = đã kiểm tra ở các quán thử nghiệm. Hãy mua từ người bán có bảo hành chính hãng.",
+      "status": {
+        "tested": "Đã thử ✓",
+        "supported": "Hỗ trợ",
+        "soon": "Sắp ra mắt"
+      },
+      "connect": {
+        "usb": "USB",
+        "epson": "Wi-Fi / LAN",
+        "rawbt": "qua RawBT",
+        "soon": "Sắp ra mắt"
+      },
+      "use": {
+        "counter": "Biên lai quầy + ngăn kéo",
+        "kitchen": "Phiếu bếp / quầy pha chế",
+        "mobile": "Nhân viên mang theo, sự kiện ngoài trời"
+      },
+      "kitchenNote": "Máy in bếp và quầy pha chế: mở màn hình bếp / quầy trên máy tính bảng của nó, chạm 🖨 Máy in, chọn USB, Epson qua LAN / Wi-Fi, hoặc RawBT (xem bảng trên) và bật tự động in. In mà không cần máy tính bảng (in qua đám mây) sắp ra mắt.",
+      "findShopee": "Tìm trên Shopee",
+      "notes": {
+        "cheapest": "Rẻ nhất. Giấy hẹp 58 mm và không có dao cắt tự động: hợp với quầy nhỏ.",
+        "portable": "Pin + Bluetooth, qua RawBT trên Android. Không dành cho bếp: phải luôn ghép với điện thoại.",
+        "cloud": "Tốt nhất cho bếp: sẽ tự in đơn qua internet, không cần máy tính bảng (in qua đám mây sắp ra mắt).",
+        "network": "Cũng dùng được với iPad qua Wi-Fi / LAN."
+      },
+      "findHub": "Tìm hub PD trên Shopee",
+      "wiz": {
+        "change": "Đổi máy in",
+        "notSet": "Chưa cài đặt: thiết bị này in bằng hộp thoại in của trình duyệt. Trả lời 2–3 câu hỏi nhanh bên dưới.",
+        "dialogMode": "Hộp thoại in (máy in đã cài trên thiết bị này)",
+        "back": "Quay lại",
+        "close": "Đóng",
+        "thisDevice": "Thiết bị này",
+        "recommended": "Khuyên dùng",
+        "next": "Tiếp",
+        "done": "Xong, đã sẵn sàng",
+        "allSet": "🎉 Đã xong! Biên lai giờ in trên máy in này.",
+        "stepOf": "Bước {n}/{total}",
+        "buyTitle": "Cần máy in? Xem các mẫu dùng được",
+        "useDialog": "Dùng hộp thoại in",
+        "dialogSaved": "Xong. Biên lai sẽ mở hộp thoại in; chọn máy in ở đó.",
+        "q": {
+          "device": "Đây là thiết bị gì?",
+          "printer": "Bạn có máy in loại nào?",
+          "method": "Bạn muốn kết nối thế nào?"
+        },
+        "device": {
+          "ipad": {
+            "name": "iPad",
+            "hint": "Dùng với máy in Epson qua Wi-Fi / LAN của quán."
+          },
+          "android": {
+            "name": "Máy tính bảng Android",
+            "hint": "Dùng với máy in USB, Wi-Fi / LAN và Bluetooth."
+          },
+          "computer": {
+            "name": "Máy tính",
+            "hint": "Windows hoặc Mac tại quầy."
+          }
+        },
+        "kind": {
+          "usb": {
+            "name": "Máy in cáp USB",
+            "hint": "Xprinter, Rongta, Zywell… cắm vào máy tính bảng."
+          },
+          "epson": {
+            "name": "Epson qua Wi-Fi / LAN",
+            "hint": "TM-m30III, TM-T82X… cắm vào router."
+          },
+          "lanOther": {
+            "name": "Hãng khác qua Wi-Fi / LAN",
+            "hint": "Máy in giá rẻ có cổng LAN, qua ứng dụng miễn phí RawBT."
+          },
+          "bluetooth": {
+            "name": "Máy in Bluetooth",
+            "hint": "Máy in nhỏ cầm tay, qua ứng dụng miễn phí RawBT."
+          },
+          "builtIn": {
+            "name": "Máy in tích hợp trong máy tính bảng",
+            "hint": "Sunmi, iMin: sắp ra mắt."
+          },
+          "pcDriver": {
+            "name": "Máy in đã cài trên máy tính này",
+            "hint": "Bất kỳ máy in nào đã cài driver. In qua hộp thoại in."
+          }
+        },
+        "method": {
+          "usbRawbt": {
+            "name": "Ứng dụng RawBT",
+            "good": "Không cần kết nối lại, kể cả khi máy tính bảng ngủ.",
+            "note": "Cài một ứng dụng miễn phí một lần."
+          },
+          "usbChrome": {
+            "name": "Trực tiếp trong Chrome",
+            "good": "Không cần ứng dụng.",
+            "note": "Sau khi máy tính bảng ngủ, chạm \"Kết nối máy in\" trên màn hình thu ngân."
+          }
+        },
+        "ipad": {
+          "title": "iPad in tới máy in Epson trong mạng của quán",
+          "lead": "Apple không cho trang web dùng máy in USB hoặc Bluetooth, nên trên iPad hãy dùng Epson cắm vào router (LAN) hoặc kết nối Wi-Fi. Các mẫu này dùng được:",
+          "models": "LAN / Wi-Fi · dùng được với iPad",
+          "anyEpson": "Hầu hết máy in biên lai Epson TM có cổng LAN hoặc Wi-Fi cũng dùng được (TM-T82IV, TM-T20IV…).",
+          "haveOne": "Tôi có rồi: chỉ cách làm",
+          "noEpson": "Không có Epson?",
+          "airprint": "Bạn vẫn in biên lai qua hộp thoại in của iPad (máy in AirPrint), nhưng ngăn kéo tiền sẽ không tự mở. Với máy in USB, hãy dùng máy tính bảng Android ở quầy."
+        }
+      }
+    }
+  },
+  "help": {
+    "centreTitle": "Trung tâm trợ giúp",
+    "centreHint": "Cách dùng AOMI Eats. Tìm kiếm hoặc chọn một chủ đề.",
+    "search": "Tìm trợ giúp, vd. tách hóa đơn, máy in",
+    "noResults": "Không tìm thấy. Thử từ khác.",
+    "groups": {
+      "start": "Bắt đầu",
+      "daily": "Dùng hằng ngày",
+      "setup": "Cài đặt"
+    },
+    "openScreen": "Mở màn hình này",
+    "related": "Chủ đề liên quan",
+    "steps": "Từng bước",
+    "allTopics": "Tất cả chủ đề trợ giúp",
+    "videoSoon": "Video sắp ra mắt. Chúng tôi đang quay trong giai đoạn thử nghiệm.",
+    "videoTitle": "Video hướng dẫn: {topic}",
+    "notFound": "Chủ đề trợ giúp này không tồn tại.",
+    "stepN": "Bước {n}",
+    "title": "Hướng dẫn: {topic}",
+    "topics": {
+      "getting-started": {
+        "title": "Bắt đầu trong 10 phút",
+        "summary": "Cài đặt thực đơn, bàn và máy in, rồi nhận đơn đầu tiên.",
+        "s1": "Thực đơn: chạm Tải thực đơn mẫu để bắt đầu nhanh, hoặc tự thêm món (Thực đơn → Thêm món).",
+        "s2": "Bàn & QR: in mã QR của từng bàn và dán lên bàn. Gói miễn phí có 5 bàn.",
+        "s3": "Cài đặt → Doanh nghiệp: thêm mã số doanh nghiệp, địa chỉ và điện thoại cho biên lai. Cài đặt → Thuế: đặt thuế và phí phục vụ.",
+        "s4": "Cài đặt → Máy in: kết nối máy in biên lai và chạm In thử.",
+        "s5": "Bếp: thêm màn hình bếp và quét mã của nó trên máy tính bảng ở bếp. Bạn đã sẵn sàng nhận đơn!"
+      },
+      "menu": {
+        "title": "Thêm và sửa món",
+        "summary": "Ảnh, tên nhiều ngôn ngữ, giá, danh mục và tùy chọn.",
+        "s1": "Vào Thực đơn và chạm Thêm món.",
+        "s2": "Nhập tên tiếng Anh (các ngôn ngữ khác không bắt buộc), giá và danh mục. Thêm ảnh nếu muốn.",
+        "s3": "Tùy chọn: thêm nhóm như Size hoặc Mức đường, kèm giá thêm. Đánh dấu nhóm Bắt buộc và đặt số lựa chọn khách được chọn.",
+        "s4": "Chạm Lưu. Món hiện ngay trên thực đơn QR và thu ngân.",
+        "s5": "Hết hàng? Tắt món. Món biến mất khỏi thực đơn QR ngay. Bật lại khi có hàng.",
+        "s6": "Ngôn ngữ khác: chạm ✨ Dịch thực đơn để AOMI AI điền mọi tên còn trống (món, tùy chọn, danh mục), hoặc ✨ Dịch tên còn trống trong từng món. Tên bạn đã nhập giữ nguyên; hãy kiểm tra tên mới và sửa nếu cần."
+      },
+      "bulk-upload": {
+        "title": "Tải thực đơn từ Excel",
+        "summary": "Thêm nhiều món một lúc từ file Excel hoặc Google Sheets.",
+        "s1": "Vào Thực đơn → Tải lên hàng loạt và tải file mẫu.",
+        "s2": "Điền mỗi món một dòng: tên, giá, danh mục (và tên ngôn ngữ khác nếu có). Từ Google Sheets, dùng Tệp → Tải xuống → .xlsx hoặc .csv.",
+        "s3": "Tải file lên. AOMI hiện bản xem trước và đánh dấu các dòng bị lỗi.",
+        "s4": "Sửa lỗi (hoặc bỏ qua các dòng đó) và chạm Nhập."
+      },
+      "tables": {
+        "title": "Bàn và mã QR",
+        "summary": "Mỗi bàn có mã QR riêng. Khách quét để gọi món.",
+        "s1": "Vào Bàn & QR và thêm bàn (vd. 1, 2, 3 hoặc Sân 1).",
+        "s2": "In mã QR và dán một mã lên mỗi bàn. Bạn cũng có thể sao chép liên kết của bàn.",
+        "s3": "Gói miễn phí có 5 bàn. Tiện ích Bàn không giới hạn bỏ giới hạn.",
+        "s4": "Khách quét và gọi món. Đơn hiện trên màn hình thu ngân và bếp."
+      },
+      "cashier": {
+        "title": "Nhận đơn ở thu ngân",
+        "summary": "Mở bàn, thêm món, gửi bếp.",
+        "s1": "Chạm vào bàn (trống hoặc có hóa đơn). Với mang đi, chạm + Đơn tại quầy / mang đi và nhập tên khách.",
+        "s2": "Chạm món bên trái để thêm. Món có tùy chọn sẽ mở bảng chọn.",
+        "s3": "Kiểm tra món mới bên phải. Đổi số lượng bằng − và +.",
+        "s4": "Chạm Gửi bếp. Đơn được thêm vào hóa đơn của bàn như một đơn mới.",
+        "s5": "Trang bàn hiện cả hóa đơn: mọi đơn, giờ và trạng thái, và tổng."
+      },
+      "payment": {
+        "title": "Thanh toán và in biên lai",
+        "summary": "Chọn phương thức, thối tiền, in.",
+        "s1": "Mở bàn và chạm Thanh toán.",
+        "s2": "Kiểm tra món và tổng, rồi chọn phương thức thanh toán (Tiền mặt, Thẻ, QR, ví điện tử…).",
+        "s3": "Tiền mặt: nhập số tiền khách đưa, hoặc chạm số tiền nhanh. AOMI hiện tiền thối.",
+        "s4": "Chạm Đã thanh toán · in biên lai (hoặc Đã thanh toán, không in) và xác nhận. Với tiền mặt, ngăn kéo sẽ mở.",
+        "s5": "Cần biên lai lần nữa? Dùng In lại ở mục Đã thanh toán hôm nay, bên dưới các bàn."
+      },
+      "split-bill": {
+        "title": "Tách hóa đơn",
+        "summary": "Theo món, hoặc chia đều cho mọi người.",
+        "s1": "Mở bàn, chạm Thanh toán, rồi Tách hóa đơn.",
+        "s2": "Theo món: chọn phần khách này trả. Phần còn lại vẫn ở bàn.",
+        "s3": "Chia đều: chọn số người và phương thức của từng người. Mỗi người nhận biên lai riêng (Phần 1/3…).",
+        "s4": "Hủy biên lai tách sẽ trả món về bàn. Hủy một phần chia đều sẽ hủy tất cả các phần."
+      },
+      "move-table": {
+        "title": "Chuyển hoặc gộp bàn",
+        "summary": "Khách đổi chỗ? Chuyển hóa đơn theo.",
+        "s1": "Mở bàn và chạm Chuyển bàn.",
+        "s2": "Chọn bàn mới. Bàn trống và bàn có khách đều được hiện.",
+        "s3": "Chuyển sang bàn có khách sẽ gộp hai hóa đơn thành một."
+      },
+      "cancel-void": {
+        "title": "Xóa món, hủy đơn, hủy biên lai",
+        "summary": "Mọi thay đổi cần lý do. Thu ngân cần PIN quản lý.",
+        "s1": "Xóa một món: chạm ✕ bên cạnh. Hủy cả đơn: chạm Hủy đơn.",
+        "s2": "Chọn lý do và thêm ghi chú nếu muốn. Thu ngân và phục vụ cần PIN của chủ quán hoặc quản lý.",
+        "s3": "Hủy biên lai đã thanh toán: ở mục Đã thanh toán hôm nay, chạm Hủy biên lai. Hóa đơn trở lại bàn ở trạng thái chưa thanh toán.",
+        "s4": "Mọi lần xóa, hủy đơn và hủy biên lai đều được liệt kê bên dưới các bàn, kèm lý do."
+      },
+      "shift": {
+        "title": "Ca làm và Quầy",
+        "summary": "Vào ca, nạp/rút tiền, ra ca và đóng quầy — mỗi việc dùng PIN của riêng bạn.",
+        "s1": "Đầu ca: thu ngân hiện “Bắt đầu ca của bạn”. Chạm Vào ca, đếm tiền trong ngăn kéo và nhập PIN của bạn.",
+        "s2": "Có tiền thêm vào hoặc lấy ra (tiền lẻ từ ngân hàng, trả nhà cung cấp): chạm 🧾 Quầy → Nạp tiền hoặc Rút tiền, nhập số tiền, ghi chú và PIN.",
+        "s3": "Bàn giao cho nhân viên khác: 🧾 Quầy → Ra ca, đếm ngăn kéo và nhập PIN. Người tiếp theo vào ca bằng PIN và số đếm của họ.",
+        "s4": "AOMI hiện số tiền nên có trong ngăn kéo và dư hay thiếu, và cảnh báo người tiếp theo nếu số đếm khác.",
+        "s5": "Cuối ngày: 🧾 Quầy → Đóng quầy. Đếm ngăn kéo, rồi hiện báo cáo ngày với từng ca và người làm ca."
+      },
+      "customer-qr": {
+        "title": "Khách thấy gì trên trang QR",
+        "summary": "Thực đơn, giỏ hàng, trạng thái đơn trực tiếp, gọi phục vụ.",
+        "s1": "Khách quét mã QR của bàn bằng camera điện thoại. Không cần app.",
+        "s2": "Trang tự mở bằng ngôn ngữ điện thoại của khách. Khách có thể đổi ngôn ngữ (chọn ngôn ngữ bật trong Thương hiệu & ngôn ngữ), xem thực đơn, chọn tùy chọn và đặt món.",
+        "s3": "Khách thấy trạng thái đơn trực tiếp: Đã nhận → Đang làm → Xong → Đã phục vụ.",
+        "s4": "Gọi phục vụ và Xin hóa đơn báo cho thu ngân bằng chuông. Tắt trong Cài đặt → Tính năng nếu không cần."
+      },
+      "kitchen": {
+        "title": "Màn hình bếp",
+        "summary": "Đơn hiện trên máy tính bảng ở bếp kèm âm báo lớn.",
+        "s1": "Vào Bếp và chạm Thêm màn hình bếp. Chọn tên và âm báo.",
+        "s2": "Trên máy tính bảng ở bếp, quét mã QR của màn hình và chạm Bắt đầu để bật âm báo.",
+        "s3": "Chạm Bắt đầu khi bắt đầu nấu, Xong khi hoàn tất và Đã phục vụ khi món tới bàn. Khách thấy từng bước.",
+        "s4": "Quầy pha chế và bếp: thêm màn hình thứ hai và chọn danh mục mỗi màn hình hiện (vd. đồ uống tới quầy pha chế).",
+        "s5": "Mỗi màn hình chỉ chuyển món của mình. Đơn Xong khi mọi màn hình đã xong.",
+        "s6": "Muốn có phiếu giấy? Trên màn hình bếp chạm 🖨 Máy in, kết nối máy in và bật Tự động in đơn mới. Mỗi đơn in một lần."
+      },
+      "reports": {
+        "title": "Báo cáo doanh thu và xuất file",
+        "summary": "Hôm nay, 7 ngày, 30 ngày, bán chạy, giờ cao điểm.",
+        "s1": "Vào Báo cáo và chọn Hôm nay, 7 ngày hoặc 30 ngày.",
+        "s2": "Xem tổng doanh thu, đơn, món bán chạy, phương thức thanh toán và giờ cao điểm.",
+        "s3": "Xuất ra Excel hoặc PDF, hoặc định dạng SQL Accounting hay Bukku cho kế toán.",
+        "s4": "Các ca trước liệt kê từng ca đã đóng kèm số tiền đếm. Gói miễn phí lưu doanh thu 31 ngày."
+      },
+      "offline": {
+        "title": "Khi mất internet",
+        "summary": "Vẫn nhận đơn và thanh toán. AOMI sẽ đồng bộ sau.",
+        "s1": "Nếu mất internet, thu ngân hiện Mất mạng. Bạn vẫn nhận đơn và thanh toán được.",
+        "s2": "Với máy in USB, phiếu bếp và biên lai vẫn in được (với số tạm).",
+        "s3": "Khi có mạng lại, mọi thứ tự gửi đi. Chuyển bàn, tách hóa đơn và hủy biên lai cần có internet."
+      },
+      "printer": {
+        "title": "Kết nối máy in biên lai",
+        "summary": "Cáp USB, Epson qua mạng, hoặc hãng khác với RawBT.",
+        "s1": "Trên máy tính bảng thu ngân, vào Cài đặt → Máy in.",
+        "s2": "Chọn cách máy in kết nối: cáp USB, Epson qua Wi-Fi / LAN, hoặc hãng khác qua ứng dụng RawBT.",
+        "s3": "Làm theo các bước có hình, rồi chạm In thử và Mở ngăn kéo.",
+        "s4": "Máy tính bảng chỉ có một cổng USB-C? Dùng hub USB-C có sạc PD: sạc vào cổng PD, máy in vào USB-A, hub vào máy tính bảng. Cắm sạc trước.",
+        "s5": "Không tìm thấy máy in hoặc máy dừng sau một lúc? Bật OTG (Cài đặt → Kết nối khác → OTG) và kiểm tra cáp.",
+        "s6": "Máy in không phản hồi? Đóng các tab AOMI khác, kiểm tra nguồn, giấy và nắp, rồi thử lại. Thông báo sẽ cho biết lỗi ở đâu."
+      },
+      "payments-taxes": {
+        "title": "Phương thức thanh toán, thuế và phí phục vụ",
+        "summary": "Đặt thuế và các cách khách có thể trả tiền.",
+        "s1": "Cài đặt → Thuế: đặt SST (vd. 6%) và phí phục vụ (vd. 10%). Thuế tính trên tạm tính + phí phục vụ.",
+        "s2": "Bật làm tròn tiền mặt để làm tròn thanh toán tiền mặt đến 5 sen gần nhất.",
+        "s3": "Cài đặt → Thanh toán: bật hoặc tắt các phương thức thanh toán.",
+        "s4": "Thêm phương thức của riêng bạn (vd. MoMo, ZaloPay, Chuyển khoản). Bạn có thể xóa các phương thức đã thêm.",
+        "s5": "Không ở Malaysia? Cài đặt → Thuế: chọn tiền tệ (Đồng Việt Nam, Baht, Rupiah…) trước lần bán đầu tiên, rồi chọn nhanh như VAT 8% hoặc VAT 10%. Tên thuế được in trên hóa đơn và biên lai."
+      },
+      "staff": {
+        "title": "Đăng nhập, Staff ID và PIN",
+        "summary": "Email doanh nghiệp trên màn hình quán; ID + PIN cho Backend Portal.",
+        "s1": "Máy tính bảng của quán đăng nhập một lần bằng email và mật khẩu doanh nghiệp. Màn hình quán mở ngay.",
+        "s2": "Chạm Backend Portal. Lần đầu, tạo Owner ID và PIN. Trên điện thoại của bạn: đăng nhập bằng email doanh nghiệp một lần, sau đó dùng ID + PIN.",
+        "s3": "Backend Portal → Nhân viên: thêm từng người với tên, Staff ID, vai trò và PIN. Quản lý mở được Backend Portal (trừ Nhân viên và Gói) và PIN của họ dùng để duyệt hủy.",
+        "s4": "Có người nghỉ việc? Gỡ trong Nhân viên. ID và PIN của họ ngừng hoạt động; doanh thu cũ vẫn ở trong báo cáo."
+      },
+      "features": {
+        "title": "Bật hoặc tắt tính năng",
+        "summary": "Giữ màn hình gọn: ẩn những gì không dùng.",
+        "s1": "Vào Cài đặt → Tính năng.",
+        "s2": "Tắt những gì không cần: Gọi phục vụ, Xin hóa đơn, Tách hóa đơn, Chuyển bàn hoặc Đóng ca.",
+        "s3": "Thay đổi có hiệu lực ngay trên thu ngân và điện thoại của khách."
+      },
+      "branding": {
+        "title": "Logo, màu sắc và chế độ tối",
+        "summary": "Làm trang QR và biên lai mang phong cách quán bạn.",
+        "s1": "Cài đặt → Thương hiệu: tải logo và ảnh bìa ngang lên.",
+        "s2": "Thêm tối đa 5 ảnh khuyến mãi. Chúng hiện ở đầu thực đơn QR.",
+        "s3": "Chọn màu thương hiệu. Các nút trên trang QR dùng màu này.",
+        "s4": "Cài đặt → Hiển thị: chọn chế độ Sáng (trắng) hoặc Tối. Màn hình bếp luôn tối."
+      },
+      "settings": {
+        "title": "Backend Portal và cài đặt quán",
+        "summary": "Cài đặt của chủ quán nằm trong Backend Portal; màn hình quán giữ các cài đặt hằng ngày.",
+        "s1": "Backend Portal (ID + PIN): thông tin doanh nghiệp, thuế, phương thức thanh toán, thực đơn & ảnh, tính năng, nhân viên, thương hiệu, gói và báo cáo.",
+        "s2": "Màn hình quán → Cài đặt: máy in và hiển thị Sáng/Tối.",
+        "s3": "Chạm ? ở bất kỳ mục nào để xem trợ giúp."
+      },
+      "members": {
+        "title": "Thành viên, điểm và voucher",
+        "summary": "Khách đăng ký bằng điện thoại, tích điểm và dấu, và dùng voucher.",
+        "s1": "Cài đặt → Tính năng: bật Thành viên & điểm. Cài đặt → Khách thân thiết: đặt điểm cho mỗi RM1, thẻ tích dấu, và thêm voucher (quà chào mừng, quà sinh nhật, đổi điểm…).",
+        "s2": "Khách đăng ký từ nút ⭐ Thành viên trên thực đơn QR ở bàn, hoặc mã QR đăng ký trong tab Thành viên: số điện thoại, tên, ngày sinh (không bắt buộc) và PIN riêng.",
+        "s3": "Khi thanh toán, chạm Thanh toán, nhập số điện thoại của thành viên hoặc chạm Quét QR thẻ thành viên. Điểm và dấu được cộng khi thanh toán xong.",
+        "s4": "Để dùng voucher, khách đưa mã QR voucher: chạm Quét QR (hoặc nhập mã). Giảm giá được trừ trước phí phục vụ và thuế.",
+        "s5": "Trong tab Thành viên bạn có thể tìm thành viên, cộng hoặc trừ điểm kèm lý do, tặng voucher và đặt PIN mới nếu khách quên."
+      },
+      "pickup": {
+        "title": "Tự đến lấy (thành viên)",
+        "summary": "Thành viên đặt trước, thanh toán qua QR ví của bạn và tải ảnh lên; bạn kiểm tra, rồi bếp làm.",
+        "s1": "Cài đặt → Tự đến lấy: tải ảnh rõ nét mã QR thanh toán, bật Tự đến lấy và chạm Lưu. Phải bật Thành viên (Cài đặt → Tính năng).",
+        "s2": "Sao chép liên kết tự đến lấy hoặc in mã QR. Khách đăng ký (hoặc đăng nhập) bằng số điện thoại và PIN: chỉ thành viên mới đặt tự đến lấy được.",
+        "s3": "Khách đặt món, xem số tiền chính xác, thanh toán QR của bạn bằng ứng dụng ví và tải ảnh chụp thanh toán lên.",
+        "s4": "Thu ngân nghe chuông: chạm Kiểm tra thanh toán, so số tiền, ngày và tên tài khoản, rồi chạm Thanh toán OK. Đơn tới bếp và biên lai nằm ở Đã thanh toán hôm nay.",
+        "s5": "Có gì sai? Chạm Từ chối và chọn lý do; khách sẽ thấy trên điện thoại. Nếu khách đã trả, hãy hoàn tiền từ ứng dụng ví của bạn."
+      },
+      "phone-scanner": {
+        "title": "Máy quét điện thoại",
+        "summary": "Quét thẻ thành viên và voucher bằng điện thoại của quán; thông tin hiện trên màn hình thanh toán của thu ngân.",
+        "s1": "Cài đặt → Máy quét điện thoại: đảm bảo đã bật, nhập tên (vd. Điện thoại quầy) và chạm Thêm điện thoại.",
+        "s2": "Trên điện thoại của quán, quét mã QR hiện ra (hoặc mở liên kết). Cho phép camera và thêm trang vào màn hình chính.",
+        "s3": "Khi thanh toán, chạm Thanh toán trên máy tính bảng thu ngân. Rồi trên điện thoại chạm Quét QR của khách và quét thẻ thành viên hoặc voucher.",
+        "s4": "Thành viên (và voucher) tự hiện trên màn hình thanh toán. Mất điện thoại? Chạm Gỡ: liên kết ngừng hoạt động ngay."
+      },
+      "birthdays": {
+        "title": "Tin nhắn sinh nhật",
+        "summary": "Xem sinh nhật thành viên tháng này và gửi lời chúc kèm voucher sinh nhật qua WhatsApp chỉ một chạm.",
+        "s1": "Cài đặt → Khách thân thiết: thêm voucher loại Sinh nhật (vd. giảm 20%). Mỗi năm tặng một lần.",
+        "s2": "Tab Thành viên → 🎂 Sinh nhật hiện thành viên có sinh nhật tháng này (và tháng sau, để chuẩn bị).",
+        "s3": "Chạm WhatsApp: cuộc trò chuyện mở sẵn lời chúc; chỉ cần bấm gửi. Thành viên nhận voucher sinh nhật và được đánh dấu đã chúc.",
+        "s4": "Chạm Sửa tin nhắn để tự viết lời chúc; bản xem trước cho thấy hiển thị. Chỉ thành viên đồng ý nhận tin nhắn mới có nút WhatsApp."
+      },
+      "queue-display": {
+        "title": "Màn hình số thứ tự (TV)",
+        "summary": "Hiện số đơn trên TV ở quầy: đang làm và sẵn sàng nhận, kèm chuông.",
+        "s1": "Tab Bếp → Màn hình số thứ tự: nhập tên (vd. TV quầy), chọn đơn sẽ hiện và chạm Thêm màn hình.",
+        "s2": "Trên TV hoặc máy tính bảng, mở liên kết của màn hình trong trình duyệt (hoặc quét mã QR) và để toàn màn hình. Chạm màn hình một lần để bật âm thanh.",
+        "s3": "Khi bếp chạm Xong, số đơn chuyển sang \"Xong, mời nhận\" bằng số lớn màu xanh và chuông reo. Số này có trên biên lai và điện thoại của khách.",
+        "s4": "Khi khách nhận món, chạm Đã phục vụ trên màn hình bếp và số sẽ rời khỏi TV. Số đã xong cũng tự biến mất sau 30 phút."
+      },
+      "feedback": {
+        "title": "Phản hồi và đánh giá Google",
+        "summary": "Khách đánh giá sau khi thanh toán. Khách hài lòng được mời lên Google, khách chưa hài lòng nhắn riêng cho bạn.",
+        "s1": "Cài đặt → Phản hồi: bật \"Xin phản hồi\" và dán liên kết đánh giá Google (Google Business Profile → Yêu cầu đánh giá → Sao chép liên kết).",
+        "s2": "Sau khi hóa đơn của bàn được thanh toán, điện thoại của khách hiện \"Mọi thứ thế nào?\" với 5 sao. Khách mang đi có thể quét QR phản hồi ở quầy.",
+        "s3": "4–5 sao: nút lớn \"Đánh giá trên Google\". 1–3 sao: tin nhắn riêng cho bạn trước (vẫn có Google theo quy định của Google).",
+        "s4": "1–2 sao sẽ báo động ở thu ngân kèm bàn và bình luận để nhân viên xử lý. Báo cáo hiện điểm trung bình, số sao và mọi bình luận."
+      },
+      "menu-times": {
+        "title": "Giờ thực đơn và giờ vàng",
+        "summary": "Chỉ hiện bữa sáng vào buổi sáng, và tự giảm giá trong giờ vàng.",
+        "s1": "Tab Thực đơn → Giờ thực đơn: chạm Đổi cạnh danh mục, bật \"Chỉ vào giờ nhất định\", chọn ngày và giờ, rồi Lưu.",
+        "s2": "Ngoài giờ đó danh mục biến mất khỏi thực đơn QR và tự đến lấy. Thu ngân thấy màu xám \"Chưa đến giờ\" nhưng vẫn bán được.",
+        "s3": "Tab Thực đơn → Giờ vàng & khuyến mãi → Thêm khuyến mãi: tên, % giảm, danh mục nào (không chọn = tất cả), ngày và giờ.",
+        "s4": "Trong thời gian khuyến mãi, giá tự giảm trên thực đơn QR, thu ngân, tự đến lấy và biên lai. Khách thấy giá cũ bị gạch và biểu ngữ báo giờ kết thúc."
+      },
+      "popups": {
+        "title": "Pop-up cho khách",
+        "summary": "Hiện khuyến mãi, món mới hoặc thông báo ngay khi khách mở thực đơn.",
+        "s1": "Backend Portal → Pop-up → + Pop-up mới. Chọn mẫu (Món mới, Giờ vàng, Hôm nay nghỉ, Chúc mừng lễ, Theo dõi chúng tôi) hoặc bắt đầu trống.",
+        "s2": "Thêm ảnh và nội dung. Điền tiếng Anh; thêm ngôn ngữ khác nếu muốn (ngôn ngữ trống sẽ hiện tiếng Anh).",
+        "s3": "Chọn nút: chỉ đóng, mở một món (khách có thể gọi ngay), mở danh mục, hoặc mở liên kết web.",
+        "s4": "Chọn nơi hiện (QR bàn, tự đến lấy, kiosk), tần suất (mỗi lượt, mỗi ngày một lần, chỉ một lần) và thời gian (ngày, thứ và giờ).",
+        "s5": "Lưu và bật. Dùng công tắc để tắt bất cứ lúc nào. Gói miễn phí: bật 1 pop-up cùng lúc; All-in Pro: không giới hạn."
+      }
+    }
+  }
+}

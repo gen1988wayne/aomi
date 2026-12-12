@@ -10,13 +10,13 @@ import { presetFeatures, SERVICE_STYLES, type ServiceStyle } from "@/modules/fea
 import { CATALOG_IDS } from "@/modules/features/catalog";
 import { cleanFeatures, readCustomerLanguages } from "@/modules/features/features";
 import { isLocale } from "@/modules/i18n/config";
-import { percentToBp } from "@/modules/money";
+import { isCurrencyCode, percentToBp } from "@/modules/money";
 import { businessHas, outletHas } from "@/modules/plans/server";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { portalFor } from "@/modules/accounts/portal-access";
 import { can, type Permission } from "@/modules/tenancy/roles";
 
-export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" };
+export type SettingsResult = { ok: true } | { ok: false; error: "notAllowed" | "invalid" | "percent" | "failed" | "duplicate" | "needCash" | "needQr" | "plan" | "currencyLocked" };
 
 /**
  * Portal settings (the default) need the Backend Portal open for this
@@ -66,9 +66,20 @@ export async function saveBusiness(outletId: string, input: z.input<typeof busin
   return error ? { ok: false, error: "failed" } : done(outletId);
 }
 
-export async function saveTaxes(outletId: string, input: { sst: string; service: string; cashRounding: boolean }): Promise<SettingsResult> {
+export async function saveTaxes(
+  outletId: string,
+  input: { sst: string; service: string; cashRounding: boolean; taxName?: string; currency?: string },
+): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
+  // Left out (e.g. AOMI AI changing a rate): keep the outlet's tax name.
+  const taxName = input.taxName === undefined ? undefined : input.taxName.trim();
+  if (taxName !== undefined && (!taxName || taxName.length > 12)) return { ok: false, error: "invalid" };
+  if (input.currency !== undefined && input.currency !== g.ctx.outlet.currency) {
+    if (!isCurrencyCode(input.currency)) return { ok: false, error: "invalid" };
+    const { error } = await g.db.rpc("set_outlet_currency", { p_outlet: outletId, p_currency: input.currency });
+    if (error) return { ok: false, error: error.message.includes("currency_locked") ? "currencyLocked" : "failed" };
+  }
   let sst: number, service: number;
   try {
     sst = percentToBp(input.sst || "0");
@@ -79,7 +90,7 @@ export async function saveTaxes(outletId: string, input: { sst: string; service:
   if (sst > 3000 || service > 3000) return { ok: false, error: "percent" };
   const { error } = await g.db
     .from("outlets")
-    .update({ sst_bp: sst, service_charge_bp: service, cash_rounding: !!input.cashRounding })
+    .update({ sst_bp: sst, service_charge_bp: service, cash_rounding: !!input.cashRounding, ...(taxName ? { tax_name: taxName } : {}) })
     .eq("id", outletId);
   return error ? { ok: false, error: "failed" } : done(outletId);
 }

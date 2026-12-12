@@ -1,13 +1,25 @@
 import { cookies, headers } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
-import { isLocale, LOCALE_COOKIE, negotiateLocale } from "./config";
+import { detectLocale, isLocale, LOCALE_COOKIE, DEFAULT_LOCALE, type Locale } from "./config";
+import { withFallback } from "./messages";
+
+/** The visitor's country from Vercel's edge (empty when running locally). */
+export async function visitorCountry(): Promise<string | null> {
+  return (await headers()).get("x-vercel-ip-country");
+}
+
+/** First-visit guess from the browser language and country, limited to `allowed`. */
+export async function guessLocale(allowed?: readonly Locale[]): Promise<Locale | null> {
+  const h = await headers();
+  return detectLocale(h.get("accept-language"), h.get("x-vercel-ip-country"), allowed);
+}
 
 export default getRequestConfig(async () => {
   const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
-  const locale = isLocale(fromCookie) ? fromCookie : negotiateLocale((await headers()).get("accept-language"));
+  const locale = isLocale(fromCookie) ? fromCookie : ((await guessLocale()) ?? DEFAULT_LOCALE);
   return {
     locale,
-    messages: (await import(`../../../messages/${locale}.json`)).default,
+    messages: await withFallback(locale),
     timeZone: "Asia/Kuala_Lumpur",
   };
 });

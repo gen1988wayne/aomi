@@ -5,7 +5,7 @@ import { Qty } from "@/components/ItemPicker";
 import { Sheet } from "@/components/Sheet";
 import type { BillRow, CashierData, ReceiptInfo } from "@/modules/cashier/data";
 import { cleanCounterName, type GridEntry, type OpenLine, type OpenOrder, type TableBill } from "@/modules/cashier/view";
-import { calcTotals, formatMoney, MAX_EQUAL_SHARES, splitEqually, toDecimalString, type CurrencyCode } from "@/modules/money";
+import { calcTotals, CURRENCIES, formatMoney, MAX_EQUAL_SHARES, splitEqually, formatAmount, type CurrencyCode } from "@/modules/money";
 import { cancelOrder, moveTable, pay, payEqual, removeLine, voidBill } from "./actions";
 import { useCashierText, type Selected } from "./Cashier";
 import { printerName, usePrinter } from "@/modules/printing/usePrinter";
@@ -283,7 +283,7 @@ function ItemSplit({
             <b>{l.name}</b> <span className="text-muted">{o.orderNo}</span>
             {l.options.length ? <div className="text-muted">{l.options.map((x) => x.choice).join(", ")}</div> : null}
             <div className="tabular-nums">
-              {toDecimalString(l.unitPrice)} × {l.qty}
+              {formatAmount(l.unitPrice, data.currency)} × {l.qty}
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -308,10 +308,10 @@ function ItemSplit({
         </div>
       ))}
       <div>
-        <Row a={t("subtotal")} b={toDecimalString(tot.subtotal)} />
-        {tot.serviceCharge ? <Row a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={toDecimalString(tot.serviceCharge)} /> : null}
-        {tot.sst ? <Row a={t("sst", { pct: data.tax.sstBp / 100 })} b={toDecimalString(tot.sst)} /> : null}
-        {tot.rounding ? <Row a={t("rounding")} b={toDecimalString(tot.rounding)} /> : null}
+        <Row a={t("subtotal")} b={formatAmount(tot.subtotal, data.currency)} />
+        {tot.serviceCharge ? <Row a={t("service", { pct: data.tax.serviceChargeBp / 100 })} b={formatAmount(tot.serviceCharge, data.currency)} /> : null}
+        {tot.sst ? <Row a={t("sst", { pct: data.tax.sstBp / 100, tax: data.receipt.taxName || "SST" })} b={formatAmount(tot.sst, data.currency)} /> : null}
+        {tot.rounding ? <Row a={t("rounding")} b={formatAmount(tot.rounding, data.currency)} /> : null}
         <div className="flex justify-between py-1 text-xl">
           <b>{t("customerPays")}</b>
           <b className="tabular-nums">{formatMoney(tot.total, data.currency)}</b>
@@ -455,7 +455,7 @@ function EqualSplit({
           <b className="min-w-[10ch] text-right text-[17px] tabular-nums">{formatMoney(sh.total, cur)}</b>
         </div>
       ))}
-      {shares.some((sh) => sh.rounding) ? <p className="m-0 text-[13px] text-muted">{t("equalRoundingNote")}</p> : null}
+      {shares.some((sh) => sh.rounding) ? <p className="m-0 text-[13px] text-muted">{t("equalRoundingNote", { unit: formatMoney(CURRENCIES[data.currency].cashRoundingUnit, data.currency) })}</p> : null}
       {error ? <p role="alert" className="m-0 font-semibold text-bad">{error}</p> : null}
     </Sheet>
   );

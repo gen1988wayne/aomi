@@ -1,25 +1,34 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { hhmm, localClock } from "@/modules/menu/schedule";
-import { localDate, runningPopups, type Popup, type PopupAction, type PopupFrequency, type PopupPlace, type PublicPopup } from "./popups";
+import { NAME_LOCALES, type NameLocale } from "@/modules/i18n/config";
+import { emptyTexts, localDate, runningPopups, type Texts, type Popup, type PopupAction, type PopupFrequency, type PopupPlace, type PublicPopup } from "./popups";
 
 export const POPUP_COLUMNS =
-  "id, title, title_ms, title_zh, body, body_ms, body_zh, button_text, button_text_ms, button_text_zh, image_path, action, item_id, category_id, link_url, places, frequency, starts_on, ends_on, days, start_time, end_time, active, sort, updated_at";
+  "id, title, title_ms, title_zh, title_th, title_id, title_vi, body, body_ms, body_zh, body_th, body_id, body_vi, button_text, button_text_ms, button_text_zh, button_text_th, button_text_id, button_text_vi, image_path, action, item_id, category_id, link_url, places, frequency, starts_on, ends_on, days, start_time, end_time, active, sort, updated_at";
 
 type Row = {
-  id: string; title: string; title_ms: string; title_zh: string; body: string; body_ms: string; body_zh: string;
-  button_text: string; button_text_ms: string; button_text_zh: string; image_path: string | null; action: string;
+  id: string; title: string; body: string; button_text: string; image_path: string | null; action: string;
   item_id: string | null; category_id: string | null; link_url: string | null; places: string[]; frequency: string;
   starts_on: string | null; ends_on: string | null; days: number[]; start_time: string | null; end_time: string | null;
   active: boolean; sort: number; updated_at: string;
-};
+} & Record<`${"title" | "body" | "button_text"}_${NameLocale}`, string | null | undefined>;
+
+/** title / title_ms / … columns → { en, ms, … } (missing → ""). */
+const texts = (r: Row, col: "title" | "body" | "button_text"): Texts =>
+  ({ en: r[col], ...Object.fromEntries(NAME_LOCALES.map((l) => [l, r[`${col}_${l}`] ?? ""])) }) as Texts;
+
+/** { en, ms, … } → title / title_ms / … columns. */
+export function textColumns(col: "title" | "body" | "button_text", t: Texts): Record<string, string> {
+  return { [col]: t.en, ...Object.fromEntries(NAME_LOCALES.map((l) => [`${col}_${l}`, t[l] ?? ""])) };
+}
 
 export function rowToPopup(r: Row): Popup {
   return {
     id: r.id,
-    title: { en: r.title, ms: r.title_ms, zh: r.title_zh },
-    body: { en: r.body, ms: r.body_ms, zh: r.body_zh },
-    button: { en: r.button_text, ms: r.button_text_ms, zh: r.button_text_zh },
+    title: texts(r, "title"),
+    body: texts(r, "body"),
+    button: texts(r, "button_text"),
     imagePath: r.image_path,
     action: r.action as PopupAction,
     itemId: r.item_id,
@@ -65,7 +74,7 @@ export async function customerPopups(db: SupabaseClient, outletId: string, timez
         id: p.id,
         title: p.title,
         body: p.body,
-        button: dead ? { en: "", ms: "", zh: "" } : p.button,
+        button: dead ? emptyTexts() : p.button,
         imagePath: p.imagePath,
         action: dead ? ("close" as const) : p.action,
         itemId: dead ? null : p.itemId,

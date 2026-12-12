@@ -28,6 +28,7 @@ const GUARDS = [
   /\bownerOnly\(outletId\)/, // billing: the outlet's owner
   /\bloadKiosk\(token\)/, // kiosk tablet: secret kiosk token
   /\bloadFeedbackOutlet\(outletId\)[\s\S]{0,200}allowRateForIp/, // feedback page: feedback switched on + rate limited
+  /\btranslateGuard\(outletId\)/, // AOMI AI menu translate: getOutletContext + can(role, "menu.edit")
   /\bgetCurrentUser\(\)[\s\S]{0,300}(readPortalSession|listMyBusinesses|if \(!user)/, // portal: business login (+ portal session / own businesses)
 ];
 

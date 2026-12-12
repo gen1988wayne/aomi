@@ -30,7 +30,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
   const db = (await createClient())!;
   const [{ bills, historyLimited }, { data: o }, { data: shifts }, feedback] = await Promise.all([
     loadReportBills(outletId, since),
-    db.from("outlets").select("payment_methods, logo_path").eq("id", outletId).single(),
+    db.from("outlets").select("payment_methods, logo_path, tax_name").eq("id", outletId).single(),
     db
       .from("shifts")
       .select("id, opened_at, closed_at, expected_cash, counted_cash")
@@ -75,6 +75,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
           logoPath={(o as { logo_path?: string | null } | null)?.logo_path ?? null}
           currency={ctx.outlet.currency}
           methods={(o?.payment_methods as PaymentMethod[]) ?? []}
+          taxName={(o as { tax_name?: string } | null)?.tax_name || "SST"}
         />
       </div>
       <ReportsView
@@ -87,6 +88,7 @@ export default async function ReportsPage({ params, searchParams }: PageProps<"/
         timezone={ctx.outlet.timezone}
         outletName={ctx.outlet.name}
         methods={(o?.payment_methods as PaymentMethod[]) ?? []}
+        taxName={(o as { tax_name?: string } | null)?.tax_name || "SST"}
         historyLimited={historyLimited}
       />
       <div className="mt-3.5">

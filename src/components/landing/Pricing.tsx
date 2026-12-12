@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { PRICING_CURRENCIES } from "@/config/pricing";
+import { PRICING_CURRENCIES, type BillingCurrency } from "@/config/pricing";
 import { ADDON_IDS, type PlanSettings } from "@/modules/plans/plans";
 import { CURRENCIES, formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 
@@ -25,7 +25,7 @@ function Check() {
 export function Pricing({ plans }: { plans: PlanSettings }) {
   const t = useTranslations("landing.pricing");
   const tAddons = useTranslations("settings.plan.addons");
-  const [cur, setCur] = useState<CurrencyCode>("MYR");
+  const [cur, setCur] = useState<BillingCurrency>("MYR");
   const limits = { tables: plans.limits.freeTables, days: plans.limits.freeHistoryDays };
   const proDays = plans.trials.proDays;
   const singles = ADDON_IDS.filter((id) => plans.addons[id].sold);

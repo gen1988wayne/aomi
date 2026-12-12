@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Sheet } from "@/components/Sheet";
 import { formatMoney, type CurrencyCode } from "@/modules/money";
-import { BULK_COLUMNS, parseCSV, TEMPLATE_ROWS, toCSV, validateBulkRows, type BulkResult } from "@/modules/menu";
+import { BULK_COLUMNS, parseCSV, templateRows, toCSV, validateBulkRows, type BulkResult } from "@/modules/menu";
 import { importItems } from "./actions";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -40,7 +40,7 @@ export function BulkUploadSheet({
 
   function downloadTemplate() {
     // BOM so Excel opens Chinese names correctly.
-    const blob = new Blob(["﻿" + toCSV(TEMPLATE_ROWS)], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["﻿" + toCSV(templateRows(currency))], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "aomi-menu-template.csv";
@@ -49,7 +49,7 @@ export function BulkUploadSheet({
   }
 
   async function copyForSheets() {
-    await navigator.clipboard.writeText(TEMPLATE_ROWS.map((r) => r.join("\t")).join("\n"));
+    await navigator.clipboard.writeText(templateRows(currency).map((r) => r.join("\t")).join("\n"));
     setCopied(true);
   }
 
@@ -60,7 +60,7 @@ export function BulkUploadSheet({
     if (file.size > MAX_FILE_BYTES) return setError(t("errors.tooBig"));
     try {
       const table = await readTable(file);
-      const r = validateBulkRows(table);
+      const r = validateBulkRows(table, currency);
       if (r.headerError) setError(t(`errors.${r.headerError}` as "errors.noRows"));
       else setResult(r);
     } catch (e) {

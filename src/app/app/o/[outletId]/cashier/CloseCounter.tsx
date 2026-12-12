@@ -24,6 +24,7 @@ export function CloseCounterSheet({
   unpaid,
   outletName,
   logoPath,
+  taxName,
   tableName,
   onClose,
   onFinished,
@@ -36,6 +37,7 @@ export function CloseCounterSheet({
   unpaid: { label: string; subtotal: number }[];
   outletName: string;
   logoPath: string | null;
+  taxName?: string;
   tableName: (label: string) => string;
   onClose: () => void;
   onFinished: () => void;
@@ -71,6 +73,7 @@ export function CloseCounterSheet({
         logoPath={logoPath}
         currency={currency}
         methods={methods}
+        taxName={taxName}
         asking
         onClose={() => {
           onFinished();

@@ -7,7 +7,7 @@ import { getDailyReport, type DailyReportData } from "./actions";
 import { DailyReportSheet } from "./DailyReportSheet";
 
 /** Reports → Daily report: pick a day, view it and print it (any time, also after closing without printing). */
-export function DailyReportPicker({ outletId, days, outletName, logoPath, currency, methods }: { outletId: string; days: string[]; outletName: string; logoPath: string | null; currency: CurrencyCode; methods: PaymentMethod[] }) {
+export function DailyReportPicker({ outletId, days, outletName, logoPath, currency, methods, taxName }: { outletId: string; days: string[]; outletName: string; logoPath: string | null; currency: CurrencyCode; methods: PaymentMethod[]; taxName?: string }) {
   const t = useTranslations("daily");
   const f = useFormatter();
   const [day, setDay] = useState(days[0]);
@@ -30,7 +30,7 @@ export function DailyReportPicker({ outletId, days, outletName, logoPath, curren
       <button className="btn" disabled={pending} onClick={() => start(async () => setData(await getDailyReport(outletId, day)))} data-testid="daily-view">
         {t("viewPrint")}
       </button>
-      {data ? <DailyReportSheet data={data} outletName={outletName} logoPath={logoPath} currency={currency} methods={methods} onClose={() => setData(null)} /> : null}
+      {data ? <DailyReportSheet data={data} outletName={outletName} logoPath={logoPath} currency={currency} methods={methods} taxName={taxName} onClose={() => setData(null)} /> : null}
     </section>
   );
 }

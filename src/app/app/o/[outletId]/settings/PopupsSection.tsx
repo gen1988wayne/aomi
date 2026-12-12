@@ -5,7 +5,7 @@ import { useState, useTransition, type CSSProperties, type ReactNode } from "rea
 import { Switch } from "@/components/Sheet";
 import { PopupCard } from "@/components/customer/PopupCard";
 import { createClient } from "@/lib/supabase/client";
-import { pickLocalized, type Locale } from "@/modules/i18n/config";
+import { LOCALE_LABELS, LOCALES, pickLocalized, type Locale } from "@/modules/i18n/config";
 import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import {
@@ -23,12 +23,12 @@ import {
 } from "@/modules/popups/popups";
 import { deletePopup, movePopup, savePopup, setPopupActive, type PopupResult } from "./popup-actions";
 
-type Named = { id: string; name: string; name_ms: string; name_zh: string };
+type Named = { id: string; name: string; name_ms: string; name_zh: string; name_th?: string; name_id?: string; name_vi?: string };
 export type PopupItem = Named & { categoryId: string | null };
 /** Template texts in all three languages (from the translation files). */
 export type TemplateTexts = Record<PopupTemplateId, { title: Texts; body: Texts }>;
 
-const LANGS = ["en", "ms", "zh"] as const;
+const LANGS = LOCALES;
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
 export function PopupsSection({
@@ -348,7 +348,7 @@ function PopupEditor({
         <section className="card flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">✍️ {t("words")}</h2>
-            <div role="tablist" aria-label={t("wordsLang")} className="flex gap-1 rounded-xl bg-soft p-1">
+            <div role="tablist" aria-label={t("wordsLang")} className="flex flex-wrap gap-1 rounded-xl bg-soft p-1">
               {LANGS.map((l) => (
                 <button
                   key={l}
@@ -361,7 +361,7 @@ function PopupEditor({
                   }}
                   data-testid={`popup-lang-${l}`}
                 >
-                  {t(`lang.${l}`)}
+                  {LOCALE_LABELS[l]}
                   {l !== "en" && !d.title[l] ? " ·" : ""}
                 </button>
               ))}
@@ -370,11 +370,11 @@ function PopupEditor({
           {lang !== "en" ? <p className="m-0 text-xs text-muted">{t("fallback")}</p> : null}
           <label className="field">
             {t("titleLabel")}
-            <input className="inp" value={d.title[lang]} maxLength={60} placeholder={lang !== "en" ? d.title.en : t("titlePlaceholder")} onChange={(e) => setText("title", e.target.value)} data-testid="popup-title" />
+            <input className="inp" value={d.title[lang] ?? ""} maxLength={60} placeholder={lang !== "en" ? d.title.en : t("titlePlaceholder")} onChange={(e) => setText("title", e.target.value)} data-testid="popup-title" />
           </label>
           <label className="field">
             {t("bodyLabel")}
-            <textarea className="inp min-h-[84px]" value={d.body[lang]} maxLength={300} placeholder={lang !== "en" ? d.body.en : ""} onChange={(e) => setText("body", e.target.value)} data-testid="popup-body" />
+            <textarea className="inp min-h-[84px]" value={d.body[lang] ?? ""} maxLength={300} placeholder={lang !== "en" ? d.body.en : ""} onChange={(e) => setText("body", e.target.value)} data-testid="popup-body" />
           </label>
         </section>
 
@@ -437,7 +437,7 @@ function PopupEditor({
             {t("buttonText", { lang: t(`lang.${lang}`) })}
             <input
               className="inp"
-              value={d.button[lang]}
+              value={d.button[lang] ?? ""}
               maxLength={30}
               placeholder={t(`customer.button.${d.action}`)}
               onChange={(e) => setText("button", e.target.value)}
@@ -552,10 +552,10 @@ function PopupEditor({
 
       <aside className="flex flex-col items-center gap-2 lg:sticky lg:top-4 lg:self-start">
         <b className="text-sm text-muted">{t("preview")}</b>
-        <div className="flex gap-1 rounded-xl bg-soft p-1">
+        <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-soft p-1">
           {LANGS.map((l) => (
             <button key={l} className={`min-h-8 rounded-[9px] px-2.5 text-xs font-bold ${previewLang === l ? "bg-card shadow" : "text-muted"}`} onClick={() => setPreviewLang(l)}>
-              {t(`lang.${l}`)}
+              {LOCALE_LABELS[l]}
             </button>
           ))}
         </div>

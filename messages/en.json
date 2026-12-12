@@ -3031,6 +3031,7 @@
             "QR table orders: customers do not need an account. We keep the order, and a random code in the customer's browser so they can follow their order status.",
             "Members (if the cafe uses them): phone number, name, birthday (optional), a PIN the member chooses (stored only as a hash), whether they agreed to receive promotions, and their points, stamps, vouchers and visits.",
             "Self-pickup orders: the member's name, phone number, the order, and the payment screenshot they upload, which only that cafe's staff can see.",
+            "Tax invoice requests (if the cafe offers them): the customer's name, tax number or ID number, address, email and phone, which only that cafe's owner and managers can see, so the cafe can issue the invoice. The cafe may need to keep invoice records under tax law.",
             "Technical data: the cookies and device storage listed below, and basic server logs (such as IP address and browser type) kept by our hosting providers for security."
           ]
         },

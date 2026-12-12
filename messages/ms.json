@@ -3031,6 +3031,7 @@
             "Pesanan QR di meja: pelanggan tidak perlu akaun. Kami menyimpan pesanan, dan satu kod rawak dalam pelayar pelanggan supaya mereka boleh mengikuti status pesanan.",
             "Ahli (jika kafe menggunakannya): nombor telefon, nama, tarikh lahir (pilihan), PIN yang dipilih oleh ahli (disimpan hanya sebagai hash), sama ada mereka bersetuju menerima promosi, serta mata, setem, baucar dan lawatan mereka.",
             "Pesanan ambil sendiri: nama dan nombor telefon ahli, pesanan, dan tangkapan skrin bayaran yang dimuat naik, yang hanya boleh dilihat oleh staf kafe itu.",
+            "Permintaan invois cukai (jika kafe menawarkannya): nama, nombor cukai atau nombor pengenalan, alamat, e-mel dan telefon pelanggan, yang hanya boleh dilihat oleh pemilik dan pengurus kafe itu, supaya kafe boleh mengeluarkan invois. Kafe mungkin perlu menyimpan rekod invois di bawah undang-undang cukai.",
             "Data teknikal: kuki dan storan peranti yang disenaraikan di bawah, serta log pelayan asas (seperti alamat IP dan jenis pelayar) yang disimpan oleh penyedia hos kami untuk keselamatan."
           ]
         },

@@ -28,6 +28,8 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "bad signature" }, { status: 400 });
   }
+  // A live key only trusts live events (test-mode events never change real plans).
+  if (process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") && !event.livemode) return NextResponse.json({ received: true, ignored: "test event" });
   // Seen before? Stripe retries; answer OK without doing it twice.
   const { error: dup } = await db.from("billing_events").insert({ id: event.id, type: event.type });
   if (dup) return NextResponse.json({ received: true, duplicate: true });

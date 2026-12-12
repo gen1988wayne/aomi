@@ -50,8 +50,12 @@ export const SINGLE_ADDONS = (Object.keys(ADDONS) as AddonId[]).filter((id) => A
 /** Add-ons that come only with All-in Pro. */
 export const PRO_ONLY_ADDONS = (Object.keys(ADDONS) as AddonId[]).filter((id) => ADDONS[id].monthly === null);
 
+/** AOMI's own prices (plans and add-ons) exist in RM and USD only. */
+export type BillingCurrency = "MYR" | "USD";
 /** Currencies the public price list can be shown in (USD prices are drafts). */
-export const PRICING_CURRENCIES: readonly CurrencyCode[] = ["MYR", "USD"];
+export const PRICING_CURRENCIES: readonly BillingCurrency[] = ["MYR", "USD"];
+/** Malaysian outlets pay AOMI in RM; outlets in baht, rupiah, dong or USD pay in USD. */
+export const billingCurrencyFor = (c: CurrencyCode): BillingCurrency => (c === "MYR" ? "MYR" : "USD");
 
 /** Founding offer idea: first 50 businesses, 30% off for life. */
 export const FOUNDING_OFFER = { slots: 50, discountBp: 3000 } as const;

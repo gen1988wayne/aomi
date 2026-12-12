@@ -4,12 +4,12 @@ import { CAFE_SECTIONS, PORTAL_SECTIONS, settingsHref, type CafeSection, type Po
 import { getTranslations } from "next-intl/server";
 import { ScreenHead } from "@/components/HelpButton";
 import { createClient } from "@/lib/supabase/server";
-import { ADDONS, type AddonId } from "@/config/pricing";
+import { ADDONS, billingCurrencyFor, type AddonId } from "@/config/pricing";
 import { PlanLock } from "@/components/PlanLock";
 import { businessHas, getPlans, outletHas } from "@/modules/plans/server";
 import { ALWAYS_PAID } from "@/modules/plans/plans";
 import type { PaymentMethod } from "@/modules/cashier/data";
-import { bpToPercent } from "@/modules/money";
+import { bpToPercent, currencyOr } from "@/modules/money";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -35,6 +35,8 @@ import { PopupsSection, type PopupItem, type TemplateTexts } from "./PopupsSecti
 import { loadPopups } from "@/modules/popups/data";
 import { localDate, POPUP_PLACES, POPUP_TEMPLATES, runningPopups } from "@/modules/popups/popups";
 import { localClock } from "@/modules/menu/schedule";
+import { withFallback } from "@/modules/i18n/messages";
+import { LOCALES } from "@/modules/i18n/config";
 
 type Section = PortalSection | CafeSection;
 
@@ -54,7 +56,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   const [{ data: o, error }, { data: addons }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
+      .select("name, currency, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end, cancel_at_period_end, source").eq("outlet_id", outletId),
@@ -177,12 +179,12 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     };
   }
   // Pop-ups: the list, the menu (for "open this item" buttons) and template texts in all three languages.
-  let popupData: { popups: Awaited<ReturnType<typeof loadPopups>>; running: string[]; today: string; items: PopupItem[]; categories: { id: string; name: string; name_ms: string; name_zh: string }[]; limit: number | null; templates: TemplateTexts } | null = null;
+  let popupData: { popups: Awaited<ReturnType<typeof loadPopups>>; running: string[]; today: string; items: PopupItem[]; categories: { id: string; name: string; name_ms: string; name_zh: string; name_th?: string; name_id?: string; name_vi?: string }[]; limit: number | null; templates: TemplateTexts } | null = null;
   if (section === "popups") {
     const [popups, its, cats, tz, lim] = await Promise.all([
       loadPopups(db, outletId),
-      db.from("menu_items").select("id, name, name_ms, name_zh, category_id").eq("outlet_id", outletId).order("sort"),
-      db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", outletId).order("sort"),
+      db.from("menu_items").select("id, name, name_ms, name_zh, name_th, name_id, name_vi, category_id").eq("outlet_id", outletId).order("sort"),
+      db.from("menu_categories").select("id, name, name_ms, name_zh, name_th, name_id, name_vi").eq("outlet_id", outletId).order("sort"),
       db.from("outlets").select("timezone").eq("id", outletId).maybeSingle(),
       db.rpc("popup_limit", { p_outlet: outletId }),
     ]);
@@ -192,18 +194,15 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     const running = new Set(POPUP_PLACES.flatMap((pl) => runningPopups(popups, pl, today, clock).map((p) => p.id)));
     // Each language's own file (the request's translations are only in the screen's language).
     type Tpl = Record<string, { title: string; body: string }>;
-    const [en, ms, zh] = await Promise.all(
-      (["en", "ms", "zh"] as const).map(async (l) => ((await import(`../../../../../../messages/${l}.json`)).default.popups.templates as Tpl)),
-    );
-    const templates = Object.fromEntries(
-      POPUP_TEMPLATES.map(({ id }) => [id, { title: { en: en[id].title, ms: ms[id].title, zh: zh[id].title }, body: { en: en[id].body, ms: ms[id].body, zh: zh[id].body } }]),
-    ) as TemplateTexts;
+    const all = await Promise.all(LOCALES.map(async (l) => [l, (await withFallback(l)).popups.templates as Tpl] as const));
+    const per = (id: (typeof POPUP_TEMPLATES)[number]["id"], k: "title" | "body") => Object.fromEntries(all.map(([l, tp]) => [l, l !== "en" && tp[id][k] === all[0][1][id][k] ? "" : tp[id][k]]));
+    const templates = Object.fromEntries(POPUP_TEMPLATES.map(({ id }) => [id, { title: per(id, "title"), body: per(id, "body") }])) as TemplateTexts;
     const limit = typeof lim.data === "number" && lim.data < 1000 ? lim.data : null;
     popupData = {
       popups,
       running: [...running],
       today,
-      items: (its.data ?? []).map((i) => ({ id: i.id, name: i.name, name_ms: i.name_ms, name_zh: i.name_zh, categoryId: i.category_id })),
+      items: (its.data ?? []).map((i) => ({ id: i.id, name: i.name, name_ms: i.name_ms, name_zh: i.name_zh, name_th: i.name_th, name_id: i.name_id, name_vi: i.name_vi, categoryId: i.category_id })),
       categories: cats.data ?? [],
       limit,
       templates,
@@ -212,7 +211,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   // Plan & add-ons: prices from AOMI Crew → Plans & prices, this outlet's subscriptions (Stripe).
   let planData: { prices: PlanPrices; rows: PlanRow[]; hasCustomer: boolean } | null = null;
   if (section === "plan") {
-    const cur = o.currency === "USD" ? "USD" : "MYR";
+    const cur = billingCurrencyFor(currencyOr(o.currency));
     const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).maybeSingle();
     planData = {
       hasCustomer: !!biz?.stripe_customer_id,
@@ -236,6 +235,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     logoPath: o.logo_path,
     companyRegNo: o.company_reg_no,
     sstRegNo: o.sst_reg_no,
+    taxName: o.tax_name || "SST",
     address: o.address,
     phone: o.phone,
     footer: o.receipt_footer,
@@ -273,14 +273,19 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
           />
         ) : null}
         {section === "taxes" ? (
-          <TaxesForm outletId={outletId} initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding }} currency={o.currency} />
+          <TaxesForm
+            outletId={outletId}
+            initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding, taxName: o.tax_name || "SST" }}
+            currency={o.currency}
+            hasSales={((await db.from("bills").select("id", { count: "exact", head: true }).eq("outlet_id", outletId)).count ?? 0) > 0}
+          />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}
         {section === "features" && hub ? <FeaturesHub outletId={outletId} features={feat} statuses={hub.statuses} votes={hub.votes} style={matchStyle(feat)} canEdit={can(ctx.role, "outlet.settings")} /> : null}
         {section === "loyalty" ? (
           <LoyaltySection
             outletId={outletId}
-            currency={o.currency === "USD" ? "USD" : "MYR"}
+            currency={currencyOr(o.currency)}
             initial={loyalty}
             vouchers={voucherTypes}
             lock={(await businessHas(ctx.business.id, "crm_vouchers")) ? null : <PlanLock addon="crm_vouchers" plans={plans} />}
@@ -336,7 +341,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
         {section === "plan" && planData ? (
           <PlanSection
             outletId={outletId}
-            currency={o.currency === "USD" ? "USD" : "MYR"}
+            currency={currencyOr(o.currency)}
             prices={planData.prices}
             rows={planData.rows}
             ready={billingReady()}
@@ -346,7 +351,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
             now={new Date().toISOString()}
           />
         ) : null}
-        {section === "printer" ? <PrinterSetup currency={o.currency === "USD" ? "USD" : "MYR"} info={receiptInfo} /> : null}
+        {section === "printer" ? <PrinterSetup currency={currencyOr(o.currency)} info={receiptInfo} /> : null}
         {area === "cafe" ? (
           <section className="card mt-4 flex flex-col gap-2" data-testid="portal-note">
             <h2 className="text-lg font-bold">🔐 {t("portalNote.title")}</h2>

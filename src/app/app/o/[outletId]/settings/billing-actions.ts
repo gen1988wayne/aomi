@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { portalFor } from "@/modules/accounts/portal-access";
 import { billingPrice, isBillingProduct, type BillingInterval } from "@/modules/payments/billing";
+import { billingCurrencyFor } from "@/config/pricing";
 import { getStripe } from "@/modules/payments/stripe";
 import { getPlans } from "@/modules/plans/server";
 import { getCurrentUser } from "@/modules/tenancy/data";
@@ -23,6 +24,17 @@ async function ownerOnly(outletId: string) {
   return { ctx, stripe, db, origin };
 }
 
+/** The saved Stripe customer exists for this key (test and live mode have separate customers). */
+async function customerExists(stripe: NonNullable<ReturnType<typeof getStripe>>, id: string): Promise<boolean> {
+  try {
+    const c = await stripe.customers.retrieve(id);
+    return !("deleted" in c && c.deleted);
+  } catch (e) {
+    if ((e as { code?: string }).code === "resource_missing") return false;
+    throw e;
+  }
+}
+
 /** Stripe Checkout for All-in Pro (monthly / yearly) or a single add-on (monthly), with its free trial the first time. */
 export async function startCheckout(outletId: string, product: string, interval: BillingInterval): Promise<BillingResult> {
   const g = await ownerOnly(outletId);
@@ -30,7 +42,7 @@ export async function startCheckout(outletId: string, product: string, interval:
   if (!isBillingProduct(product) || (interval !== "month" && interval !== "year")) return { ok: false, error: "notSold" };
   const { ctx, stripe, db, origin } = g;
   const plans = await getPlans();
-  const price = billingPrice(plans, product, interval, ctx.outlet.currency);
+  const price = billingPrice(plans, product, interval, billingCurrencyFor(ctx.outlet.currency));
   if (!price) return { ok: false, error: "notSold" };
   const { data: rows } = await db.from("outlet_addons").select("addon, status, current_period_end, stripe_subscription_id").eq("outlet_id", outletId);
   const live = (rows ?? []).filter((r) => (r.status === "active" || r.status === "trialing") && (!r.current_period_end || r.current_period_end > new Date().toISOString()));
@@ -40,6 +52,8 @@ export async function startCheckout(outletId: string, product: string, interval:
   try {
     const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).single();
     let customer = biz?.stripe_customer_id as string | null;
+    // A customer saved while Stripe was in test mode doesn't exist in live mode (and the other way round): start a new one.
+    if (customer && !(await customerExists(stripe, customer))) customer = null;
     if (!customer) {
       const user = await getCurrentUser();
       const c = await stripe.customers.create({ email: user?.email ?? undefined, name: ctx.business.name, metadata: { business_id: ctx.business.id } });
@@ -55,7 +69,7 @@ export async function startCheckout(outletId: string, product: string, interval:
         {
           quantity: 1,
           price_data: {
-            currency: ctx.outlet.currency.toLowerCase(),
+            currency: billingCurrencyFor(ctx.outlet.currency).toLowerCase(),
             unit_amount: price.amount,
             recurring: { interval },
             product_data: { name: `AOMI ${product === "all_in_pro" ? "All-in Pro" : product.replace(/_/g, " ")} · ${ctx.outlet.name}` },
@@ -85,7 +99,7 @@ export async function openBillingPortal(outletId: string): Promise<BillingResult
   if ("error" in g) return { ok: false, error: g.error! };
   const { ctx, stripe, db, origin } = g;
   const { data: biz } = await db.from("businesses").select("stripe_customer_id").eq("id", ctx.business.id).single();
-  if (!biz?.stripe_customer_id) return { ok: false, error: "noCustomer" };
+  if (!biz?.stripe_customer_id || !(await customerExists(stripe, biz.stripe_customer_id))) return { ok: false, error: "noCustomer" };
   try {
     const s = await stripe.billingPortal.sessions.create({ customer: biz.stripe_customer_id, return_url: `${origin}/portal/o/${outletId}/settings?s=plan` });
     return { ok: true, url: s.url };

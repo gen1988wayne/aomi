@@ -1,6 +1,9 @@
 import { SITE_URL } from "@/lib/site";
 import { toDecimalString } from "@/modules/money";
 import type { Plans } from "@/modules/plans/server";
+import { HREFLANG, PAGE_LOCALES } from "@/modules/i18n/site-urls";
+
+const LANGS = PAGE_LOCALES["/"].map((l) => HREFLANG[l]);
 
 type Props = {
   /** Address of this language version, e.g. "/ms". */
@@ -35,7 +38,7 @@ export function StructuredData({ path, lang, name, description, faq, plans }: Pr
       url: `${SITE_URL}/`,
       name: "AOMI Eats",
       publisher: { "@id": org },
-      inLanguage: ["en", "ms", "zh-Hans"],
+      inLanguage: LANGS,
     },
     {
       "@type": "SoftwareApplication",
@@ -46,7 +49,7 @@ export function StructuredData({ path, lang, name, description, faq, plans }: Pr
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Point of sale and QR ordering",
       operatingSystem: "Web browser (Android, iOS, Windows, macOS)",
-      inLanguage: ["en", "ms", "zh-Hans"],
+      inLanguage: LANGS,
       areaServed: "MY",
       publisher: { "@id": org },
       image: `${SITE_URL}/opengraph-image.png`,

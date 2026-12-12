@@ -3,10 +3,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { createBusiness } from "./actions";
 import { SERVICE_STYLES } from "@/modules/features/presets";
-import { CURRENCY_CODES } from "@/modules/money";
-import { LOCALES, LOCALE_LABELS } from "@/modules/i18n/config";
+import { CURRENCY_CODES, type CurrencyCode } from "@/modules/money";
+import { LOCALES, LOCALE_NAMES } from "@/modules/i18n/config";
 
-export function OnboardingForm() {
+export function OnboardingForm({ defaultCurrency = "MYR" }: { defaultCurrency?: CurrencyCode }) {
   const t = useTranslations("onboarding");
   const th = useTranslations("settings.hub");
   const tc = useTranslations("currency");
@@ -29,7 +29,7 @@ export function OnboardingForm() {
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="field">
           {t("currency")}
-          <select className="inp" name="currency" defaultValue="MYR">
+          <select className="inp" name="currency" defaultValue={defaultCurrency}>
             {CURRENCY_CODES.map((c) => (
               <option key={c} value={c}>
                 {tc(c)}
@@ -42,7 +42,7 @@ export function OnboardingForm() {
           <select className="inp" name="locale" defaultValue={locale}>
             {LOCALES.map((l) => (
               <option key={l} value={l}>
-                {LOCALE_LABELS[l]}
+                {LOCALE_NAMES[l]}
               </option>
             ))}
           </select>

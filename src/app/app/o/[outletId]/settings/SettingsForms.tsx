@@ -7,11 +7,11 @@ import { createClient } from "@/lib/supabase/client";
 import type { PaymentMethod } from "@/modules/cashier/data";
 import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
-import { calcTotals, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
+import { calcTotals, CURRENCIES, CURRENCY_CODES, currencyOr, formatMoney, percentToBp, type CurrencyCode } from "@/modules/money";
 import { useCashierText } from "../cashier/Cashier";
 import { saveBranding, saveBusiness, saveCustomerLanguages, savePaymentMethods, saveTaxes, saveTheme, savePickup, saveFeedbackSettings, type SettingsResult } from "./actions";
 import type { CustomerLanguages } from "@/modules/features/features";
-import { LOCALES, type Locale } from "@/modules/i18n/config";
+import { LOCALE_NAMES, LOCALES, type Locale } from "@/modules/i18n/config";
 
 function useSaver() {
   const t = useTranslations("settings");
@@ -81,24 +81,50 @@ export function BusinessForm({ outletId, initial }: { outletId: string; initial:
 }
 
 // --------------------------------------------------------------------- taxes
-export function TaxesForm({ outletId, initial, currency }: { outletId: string; initial: { sst: string; service: string; cashRounding: boolean }; currency: string }) {
+/** Common tax set-ups per currency (name + rate), offered as quick picks. */
+const TAX_PRESETS: Record<CurrencyCode, { name: string; pct: string }[]> = {
+  MYR: [{ name: "SST", pct: "6" }, { name: "SST", pct: "8" }],
+  THB: [{ name: "VAT", pct: "7" }],
+  IDR: [{ name: "PB1", pct: "10" }, { name: "PPN", pct: "11" }],
+  VND: [{ name: "VAT", pct: "8" }, { name: "VAT", pct: "10" }],
+  USD: [{ name: "Tax", pct: "0" }, { name: "GST", pct: "9" }],
+};
+/** A typical bill for the example line. */
+const EXAMPLE_BILL: Record<CurrencyCode, number> = { MYR: 2340, USD: 2340, THB: 24500, IDR: 37500, VND: 85000 };
+
+export function TaxesForm({
+  outletId,
+  initial,
+  currency,
+  hasSales,
+}: {
+  outletId: string;
+  initial: { sst: string; service: string; cashRounding: boolean; taxName: string };
+  currency: string;
+  /** The outlet already has receipts: its currency can't change. */
+  hasSales: boolean;
+}) {
   const t = useTranslations("settings.taxes");
   const tc = useTranslations("common");
-  const [f, setF] = useState(initial);
+  const tCur = useTranslations("currency");
+  const [f, setF] = useState({ ...initial, currency: currencyOr(currency) });
   const s = useSaver();
-  const cur: CurrencyCode = currency === "USD" ? "USD" : "MYR";
+  const cur = f.currency;
+  const tax = f.taxName.trim() || "SST";
+  const bill = EXAMPLE_BILL[cur];
   let preview: { card: ReturnType<typeof calcTotals>; cash: ReturnType<typeof calcTotals> } | null = null;
   try {
-    const tax = { sstBp: percentToBp(f.sst || "0"), serviceChargeBp: percentToBp(f.service || "0"), cashRounding: f.cashRounding };
-    preview = { card: calcTotals(2340, tax, cur, false), cash: calcTotals(2340, tax, cur, true) };
+    const rates = { sstBp: percentToBp(f.sst || "0"), serviceChargeBp: percentToBp(f.service || "0"), cashRounding: f.cashRounding };
+    preview = { card: calcTotals(bill, rates, cur, false), cash: calcTotals(bill, rates, cur, true) };
   } catch {
     preview = null;
   }
   const example: ReactNode = preview ? (
     <div className="rounded-xl bg-soft p-3 text-sm">
-      <b>{t("example", { amount: formatMoney(2340, cur) })}</b>
+      <b>{t("example", { amount: formatMoney(bill, cur) })}</b>
       <div>
         {t("exampleLine", {
+          tax,
           service: formatMoney(preview.card.serviceCharge, cur),
           sst: formatMoney(preview.card.sst, cur),
           card: formatMoney(preview.card.total, cur),
@@ -109,11 +135,46 @@ export function TaxesForm({ outletId, initial, currency }: { outletId: string; i
   ) : (
     <p className="m-0 text-sm font-semibold text-bad">{t("percentHint")}</p>
   );
+  const unit = CURRENCIES[cur].cashRoundingUnit;
   return (
-    <Card title={t("title")} hint={t("hint")}>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <Card title={t("title")} hint={t("hint", { tax })}>
+      <label className="field">
+        {t("currency")}
+        <select
+          className="inp"
+          value={cur}
+          disabled={hasSales}
+          data-testid="outlet-currency"
+          onChange={(e) => setF({ ...f, currency: currencyOr(e.target.value) })}
+        >
+          {CURRENCY_CODES.map((c) => (
+            <option key={c} value={c}>
+              {tCur(c)}
+            </option>
+          ))}
+        </select>
+        <span className="text-xs font-normal">{hasSales ? t("currencyLocked") : t("currencyHint")}</span>
+      </label>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-muted">{t("presets")}</span>
+        {TAX_PRESETS[cur].map((p) => (
+          <button
+            key={`${p.name}${p.pct}`}
+            type="button"
+            className="btn btn-sec min-h-9 px-3 py-1.5 text-sm"
+            onClick={() => setF({ ...f, taxName: p.name, sst: p.pct })}
+          >
+            {p.name} {p.pct}%
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
         <label className="field">
-          {t("sst")}
+          {t("taxName")}
+          <input className="inp" value={f.taxName} maxLength={12} placeholder="SST" onChange={(e) => setF({ ...f, taxName: e.target.value })} />
+        </label>
+        <label className="field">
+          {t("sst", { tax })}
           <input className="inp" inputMode="decimal" value={f.sst} onChange={(e) => setF({ ...f, sst: e.target.value })} />
         </label>
         <label className="field">
@@ -121,16 +182,17 @@ export function TaxesForm({ outletId, initial, currency }: { outletId: string; i
           <input className="inp" inputMode="decimal" value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })} />
         </label>
       </div>
+      <span className="-mt-1 text-xs text-muted">{t("taxNameHint")}</span>
       <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
         <div>
           <b>{t("rounding")}</b>
-          <div className="text-sm text-muted">{t("roundingHint")}</div>
+          <div className="text-sm text-muted">{unit > 1 ? t("roundingHint", { unit: formatMoney(unit, cur) }) : t("roundingNone")}</div>
         </div>
         <Switch on={f.cashRounding} label={t("rounding")} onChange={(v) => setF({ ...f, cashRounding: v })} />
       </div>
       {example}
       {s.status}
-      <button className="btn self-start" disabled={s.pending} onClick={() => s.run(() => saveTaxes(outletId, f))}>
+      <button className="btn self-start" disabled={s.pending || !f.taxName.trim()} onClick={() => s.run(() => saveTaxes(outletId, f))}>
         {tc("save")}
       </button>
     </Card>
@@ -387,7 +449,7 @@ export function CustomerLanguagesForm({ outletId, initial }: { outletId: string;
           return (
             <div key={l} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
               <span>
-                <b className="block">{t(`name.${l}`)}</b>
+                <b className="block">{LOCALE_NAMES[l]}</b>
                 {on && v.defaultLocale === l ? <span className="text-[13px] font-semibold text-ok">{t("isDefault")}</span> : null}
               </span>
               <span className="flex items-center gap-3">
@@ -396,7 +458,7 @@ export function CustomerLanguagesForm({ outletId, initial }: { outletId: string;
                     {t("makeDefault")}
                   </button>
                 ) : null}
-                <Switch on={on} label={t(`name.${l}`)} disabled={s.pending || (on && v.locales.length === 1)} onChange={(x) => toggle(l, x)} />
+                <Switch on={on} label={LOCALE_NAMES[l]} disabled={s.pending || (on && v.locales.length === 1)} onChange={(x) => toggle(l, x)} />
               </span>
             </div>
           );

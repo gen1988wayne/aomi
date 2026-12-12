@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AomiWordmark } from "./AomiLogo";
 import { LOCALES, LOCALE_LABELS } from "@/modules/i18n/config";
-import { localizedPath } from "@/modules/i18n/site-urls";
+import { HREFLANG, localizedPath } from "@/modules/i18n/site-urls";
 
 /** Footer of the public website (landing page, Privacy Policy, Terms). */
 export async function SiteFooter() {
@@ -32,7 +32,7 @@ export async function SiteFooter() {
         <div className="flex flex-col gap-1 md:items-end">
           <nav aria-label={tc("language")} className="flex gap-3 font-bold">
             {LOCALES.map((l) => (
-              <a key={l} href={localizedPath("/", l)} hrefLang={l === "zh" ? "zh-Hans" : l} className="hover:text-ink">
+              <a key={l} href={localizedPath("/", l)} hrefLang={HREFLANG[l]} className="hover:text-ink">
                 {LOCALE_LABELS[l]}
               </a>
             ))}

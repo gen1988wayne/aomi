@@ -362,7 +362,10 @@
   },
   "currency": {
     "MYR": "马来西亚令吉 (RM)",
-    "USD": "美元 (USD)"
+    "USD": "美元 (USD)",
+    "THB": "泰铢 (฿)",
+    "IDR": "印尼盾 (Rp)",
+    "VND": "越南盾 (₫)"
   },
   "owner": {
     "allBusinesses": "所有商家",
@@ -418,7 +421,8 @@
         "s2": "输入英文名称（马来文和中文可选）、价格和类别。可以加照片。",
         "s3": "选项：添加如「大小」「甜度」等选项组，可以加价。可设为必选，并设定顾客最多可选几项。",
         "s4": "点保存。菜品会立即出现在扫码菜单和收银画面。",
-        "s5": "卖完了？把菜品关掉，它会立即从扫码菜单消失。有货时再打开。"
+        "s5": "卖完了？把菜品关掉，它会立即从扫码菜单消失。有货时再打开。",
+        "s6": "其他语言：点 ✨ 翻译菜单，用 AOMI AI 填写所有空白名称（品项、选项、分类），或在品项里点 ✨ 翻译空白名称。您输入的名称不变；请检查新名称，需要时修改。"
       },
       "bulk-upload": {
         "title": "用 Excel 上传菜单",
@@ -535,7 +539,8 @@
         "s1": "设置 → 税务：设置 SST（例如 6%）和服务费（例如 10%）。SST 按 小计 + 服务费 计算。",
         "s2": "打开现金四舍五入，现金付款会调整到最接近的 5 仙。",
         "s3": "设置 → 付款：打开或关闭付款方式。",
-        "s4": "添加自己的付款方式（例如 ShopeePay、Boost、银行转账）。自己添加的可以删除。"
+        "s4": "添加自己的付款方式（例如 ShopeePay、Boost、银行转账）。自己添加的可以删除。",
+        "s5": "不在马来西亚？设置 → 税：在第一笔销售前选择货币（泰铢、印尼盾、越南盾…），再用快速选择如 VAT 7% 或 PB1 10%。税名会印在账单和收据上。"
       },
       "staff": {
         "title": "登录、员工 ID 和 PIN",
@@ -789,6 +794,26 @@
       "saved": "已保存。",
       "deleted": "已删除。",
       "failed": "保存失败，请再试一次。"
+    },
+    "nameIn": "{lang}名称",
+    "moreLanguages": "更多语言",
+    "translate": {
+      "button": "✨ 翻译空白名称",
+      "working": "翻译中…",
+      "done": "{count, plural, =0 {没有需要填写的。} other {AOMI AI 已填写 # 个名称 — 请检查后点保存。}}",
+      "menuButton": "✨ 翻译菜单",
+      "menuConfirm": "用 AOMI AI 把菜单里所有空白名称（品项、选项和分类）翻译成顾客的语言？您已输入的名称不会改变，之后也可以随时修改。",
+      "menuYes": "好，翻译",
+      "notNow": "暂时不要",
+      "menuDone": "{count, plural, =0 {所有名称都已填写。} other {已填写 # 个名称。打开品项即可检查或修改。}}",
+      "errors": {
+        "off": "AOMI AI 尚未开启。",
+        "limit": "AOMI AI 今天的次数已用完，请明天再试。",
+        "notAllowed": "您无法修改菜单。",
+        "invalid": "这些名称有问题。",
+        "nothing": "所有名称都已填写。",
+        "failed": "暂时无法翻译，请再试一次。"
+      }
     }
   },
   "tables": {
@@ -841,7 +866,7 @@
     "sending": "发送中…",
     "cartEmpty": "订单是空的。",
     "total": "合计",
-    "taxNote": "服务费和 SST（如有）会加在账单上。",
+    "taxNote": "服务费和税（如有）会加在账单上。",
     "placed": "订单 {no} 已送到厨房。",
     "less": "减少",
     "more": "增加",
@@ -1049,7 +1074,7 @@
     "removeNamed": "移除 {name}",
     "subtotal": "小计",
     "service": "服务费 {pct}%",
-    "sst": "SST {pct}%",
+    "sst": "{tax} {pct}%",
     "rounding": "四舍五入",
     "total": "合计",
     "notServed": "{count, plural, other {# 张订单还没上桌}}",
@@ -1127,7 +1152,7 @@
       "orders": "订单",
       "subtotal": "小计",
       "service": "服务费 {pct}",
-      "sst": "SST {pct}",
+      "sst": "{tax} {pct}",
       "rounding": "四舍五入",
       "total": "合计（{symbol}）",
       "paidBy": "付款方式",
@@ -1135,7 +1160,7 @@
       "change": "找零",
       "thanks": "谢谢光临！",
       "poweredBy": "由 AOMI 提供",
-      "sstNo": "SST 号码 {no}",
+      "sstNo": "{tax} 号码 {no}",
       "tel": "电话：{phone}",
       "offline": "离线",
       "offlineNote": "临时编号，联网后会分配正式收据号。",
@@ -1211,7 +1236,7 @@
     "personN": "第 {n} 人",
     "paymentMethodFor": "第 {n} 人的付款方式",
     "payShares": "支付 {count} 份",
-    "equalRoundingNote": "现金付款的份额会四舍五入到最接近的 5 仙。",
+    "equalRoundingNote": "现金付款的份额会四舍五入到最接近的 {unit}。",
     "confirmEqualTitle": "确认由 {count} 人平分",
     "confirmEqualBody": "向每个人收款后，再点「已付款」。",
     "paidPrintAll": "已付款 · 打印收据",
@@ -1357,7 +1382,8 @@
       "duplicate": "有两个付款方式名称相同。",
       "needCash": "现金必须保留在列表中。",
       "needQr": "请先上传收款二维码，再打开自取。",
-      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。"
+      "plan": "这需要这个分店没有的方案或附加功能。请看 设置 → 方案。",
+      "currencyLocked": "有第一笔销售后就不能更换货币。"
     },
     "business": {
       "title": "商家与收据资料",
@@ -1366,7 +1392,7 @@
       "outletName": "分店名称",
       "companyRegNo": "公司注册号",
       "companyRegNoHint": "例如：202601012345 (1234567-A)",
-      "sstRegNo": "SST 注册号（如已注册）",
+      "sstRegNo": "税务登记号（如已注册）",
       "address": "地址",
       "phone": "电话",
       "receiptFooter": "收据底部文字",
@@ -1374,14 +1400,21 @@
     },
     "taxes": {
       "title": "税费与四舍五入",
-      "hint": "服务费加在小计上。SST 按小计加服务费计算。",
-      "sst": "SST（%）",
+      "hint": "服务费加在小计上。{tax} 按小计加服务费计算。",
+      "sst": "{tax}（%）",
       "service": "服务费（%）",
       "rounding": "现金四舍五入",
-      "roundingHint": "现金账单四舍五入到最接近的 5 仙（国家银行规定）。刷卡和电子钱包账单不四舍五入。",
+      "roundingHint": "现金账单四舍五入到最接近的 {unit}。刷卡和电子钱包不进位。",
       "example": "例子：{amount} 的账单",
-      "exampleLine": "服务费 {service}，SST {sst} → 刷卡 {card}，现金 {cash}",
-      "percentHint": "请输入百分比，例如 6 或 6.5。"
+      "exampleLine": "服务费 {service}，{tax} {sst} → 刷卡 {card}，现金 {cash}",
+      "percentHint": "请输入百分比，例如 6 或 6.5。",
+      "currency": "货币",
+      "currencyHint": "更换货币时，菜单价格不会自动换算 — 之后请检查。",
+      "currencyLocked": "有第一笔销售后就不能更换货币。",
+      "presets": "快速选择：",
+      "taxName": "税名",
+      "taxNameHint": "印在账单和收据上，例如 SST、VAT、PB1 或 PPN。",
+      "roundingNone": "这个货币没有现金进位。"
     },
     "payments": {
       "title": "付款方式",
@@ -1854,14 +1887,14 @@
       "isDefault": "默认用这个语言打开",
       "makeDefault": "设为默认",
       "oneOnly": "只开了一种语言，所以顾客页面不会显示语言按钮。",
-      "customersChoose": "顾客可以在已开启的语言之间切换。如果你已添加菜品的该语言名称，就会显示出来。"
+      "customersChoose": "如果顾客手机的语言在这里已开启，页面会自动用该语言显示；否则使用上面标记的语言。顾客随时可以切换。若您已填写该语言的菜品名称，菜单会显示对应名称。"
     },
     "loyalty": {
       "title": "积分和集印章卡",
       "hint": "收银员在付款时加入会员（手机号码或会员卡二维码），会员就能获得这些。",
       "points": "积分",
-      "pointsHint": "会员每付 RM1 获得 {n} 积分。",
-      "perRm": "每 RM1 积分",
+      "pointsHint": "会员每付 {unit} 获得 {n} 积分。",
+      "perRm": "每 {unit} 积分",
       "stamps": "集印章卡",
       "stampsHint": "每次付款消费得 1 个印章。集满（{n} 个）可获得「集印章奖励」优惠券。",
       "stampsNeeded": "每张卡印章数",
@@ -1895,7 +1928,7 @@
       "vName": "名称",
       "vNamePh": "例如：减 RM5、免费饮料、9 折",
       "vType": "优惠方式",
-      "kindAmount": "减 RM",
+      "kindAmount": "减 {symbol}",
       "kindPercent": "打折 %",
       "vPercent": "折扣百分比",
       "vAmount": "减免金额（{symbol}）",
@@ -2148,7 +2181,7 @@
       "items": "菜品",
       "subtotal": "小计",
       "service": "服务费",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "四舍五入",
       "total": "合计",
       "method": "付款方式",
@@ -2496,7 +2529,7 @@
     "cartTitle": "你的自取订单",
     "placeOrder": "下单并付款",
     "subtotal": "小计",
-    "totalNote": "会加上服务费和 SST（如有）。下一步会显示准确的付款金额。",
+    "totalNote": "会加上服务费和税（如有）。下一步会显示准确的付款金额。",
     "when": "取餐时间",
     "times": {
       "asap": "尽快",
@@ -3455,7 +3488,7 @@
       "subtotal": "小计",
       "discount": "折扣",
       "service": "服务费",
-      "sst": "SST",
+      "sst": "{tax}",
       "rounding": "凑整",
       "byMethod": "按付款方式",
       "bestSellers": "热销品",

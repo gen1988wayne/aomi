@@ -18,7 +18,7 @@ export type AiTarget = {
 
 const TAB_ABOUT: Record<string, string> = {
   cashier: "Café screen → Cashier: table grid, take orders, bills, payments, split, move table, Counter (shift in/out, cash in/out, close counter), paid today, void.",
-  menu: "Café screen → Menu: items, photos, prices, categories, options (size, sugar, add-ons), sold out switch, bulk upload, menus by time of day, happy hour.",
+  menu: "Café screen → Menu: items, photos, prices, categories, options (size, sugar, add-ons), sold out switch, bulk upload, menus by time of day, happy hour, names in 6 languages (EN/MS/ZH/TH/ID/VI) with ✨ Translate menu (AOMI AI fills every empty name) and ✨ Translate empty names inside an item.",
   tables: "Café screen → Tables & QR: add/rename tables, table QR codes and links, Print QR (timed or permanent).",
   kitchen: "Café screen → Kitchen: open the kitchen screen on a tablet, queue number TV, self-order kiosks, kitchen printer.",
   members: "Café screen → Members: customer members, points, vouchers, birthdays.",
@@ -28,7 +28,7 @@ const TAB_ABOUT: Record<string, string> = {
 
 const SECTION_ABOUT: Record<string, string> = {
   business: "Backend Portal → Business: business and outlet name, company registration no., SST registration no., address, phone, receipt footer.",
-  taxes: "Backend Portal → Taxes: SST %, service charge %, cash rounding to 5 sen.",
+  taxes: "Backend Portal → Taxes: currency (RM, USD, Thai baht, Indonesian rupiah, Vietnamese dong; can only change before the first sale), tax name (SST, VAT, PB1, PPN…) with quick picks like VAT 7% or PB1 10%, tax %, service charge %, cash rounding (5 sen, 25 satang, Rp100, ₫1.000).",
   payments: "Backend Portal → Payments: payment methods on/off (Cash, TNG, GrabPay, Card, DuitNow…), add custom methods, DuitNow/pay QR image.",
   features: "Backend Portal → Features: switch features on/off (members, call waiter, request bill, feedback, split bill, move table, shifts, phone scanner), customer languages, 'How do you serve customers?' quick setup.",
   staff: "Backend Portal → Staff (owner only): add staff with name, Staff ID, role and PIN; change roles; remove staff.",
@@ -37,7 +37,7 @@ const SECTION_ABOUT: Record<string, string> = {
   pickup: "Backend Portal → Self pickup: takeaway / self-pickup ordering page and its settings.",
   scanner: "Backend Portal → Phone scanner: use phones to scan member QR codes.",
   branding: "Backend Portal → Branding: logo, cover photo, voucher images, brand colour, customer page look.",
-  popups: "Backend Portal → Pop-ups: a pop-up (picture + short text in EN/MS/ZH + a button) customers see when they open the QR menu, self-pickup page or kiosk. Button can close, open a menu item (order now), open a category or a web link. Each pop-up has an on/off switch, start/end dates, days and hours, and how often (every visit / once a day / only once). Templates: new item, happy hour, closed today, festive, follow us. Free plan: 1 pop-up on at a time; All-in Pro: unlimited.",
+  popups: "Backend Portal → Pop-ups: a pop-up (picture + short text in any of the 6 languages + a button) customers see when they open the QR menu, self-pickup page or kiosk. Button can close, open a menu item (order now), open a category or a web link. Each pop-up has an on/off switch, start/end dates, days and hours, and how often (every visit / once a day / only once). Templates: new item, happy hour, closed today, festive, follow us. Free plan: 1 pop-up on at a time; All-in Pro: unlimited.",
   plan: "Backend Portal → Plan & add-ons (owner only): All-in Pro, add-ons, free trial, billing.",
   printer: "Café screen → Settings → Printer: set up the receipt printer step by step, test print, open cash drawer.",
   display: "Café screen → Settings → Display: day mode or dark mode.",

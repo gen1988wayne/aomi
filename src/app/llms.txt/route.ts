@@ -8,7 +8,7 @@ import { getPlans } from "@/modules/plans/server";
 /** Re-read prices from Plans & prices at most hourly. */
 export const revalidate = 3600;
 
-const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;
+const FEATURES = ["qr", "kiosk", "pickup", "pos", "kitchen", "queue", "print", "staff", "offline", "members", "popups", "menu", "reports", "brand", "langs"] as const;
 const FREE_LIST = ["pos", "menu", "kitchen", "tables", "points", "reports", "brand"] as const;
 const FAQ = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 

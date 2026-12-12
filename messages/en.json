@@ -43,7 +43,7 @@
     "trust": {
       "free": "Free forever plan",
       "noCard": "No credit card needed",
-      "langs": "English, Bahasa Melayu, 中文",
+      "langs": "6 languages, incl. BM & 中文",
       "noAds": "No ads, ever"
     },
     "mock": {
@@ -129,7 +129,7 @@
       },
       "menu": {
         "title": "Menu with options",
-        "body": "Photos, names in 3 languages, sizes, sugar levels and add-ons. Mark items sold out in one tap. Upload your whole menu from Excel."
+        "body": "Photos, names in 6 languages, sizes, sugar levels and add-ons. Mark items sold out in one tap. Upload your whole menu from Excel."
       },
       "print": {
         "title": "Receipts and cash drawer",
@@ -150,6 +150,35 @@
       "staff": {
         "title": "Staff and manager PIN",
         "body": "Logins for cashier, kitchen and waiters. Voids and cancels need a manager PIN, with reasons recorded."
+      },
+      "groups": {
+        "order": "Take orders",
+        "run": "Run the counter and kitchen",
+        "grow": "Bring customers back"
+      },
+      "kiosk": {
+        "title": "Self-order kiosk",
+        "body": "Put a tablet on the counter. Customers order themselves, choose dine in or take away, and get a number to pay at the counter."
+      },
+      "queue": {
+        "title": "Queue number TV",
+        "body": "Show Preparing and Ready order numbers on any TV or tablet, with a chime when an order is ready."
+      },
+      "pickup": {
+        "title": "Order ahead for pickup",
+        "body": "Members order from their phone and pay with your e-wallet QR. You check the payment and accept, and the kitchen gets the order."
+      },
+      "members": {
+        "title": "Members and points",
+        "body": "Customers join with their phone number and collect points or stamps. Points and membership are free; vouchers and birthday treats come with All-in Pro."
+      },
+      "popups": {
+        "title": "Pop-up promotions",
+        "body": "Show a picture promo when customers open your menu: a new item, happy hour or a festive offer, at the times you choose."
+      },
+      "langs": {
+        "title": "6 languages, local currencies",
+        "body": "Owner screens, QR menu and receipts in English, Malay, Chinese, Thai, Indonesian and Vietnamese. AOMI AI can translate your menu names. RM, USD, baht, rupiah or dong."
       }
     },
     "steps": {
@@ -201,6 +230,21 @@
       "proOnly": "Pro only",
       "proTrial": "{days} days free",
       "proOnlyNote": "{names} comes only with All-in Pro."
+    },
+    "calc": {
+      "title": "How much do app commissions cost you?",
+      "lead": "Delivery and ordering apps take a cut of every order. Enter your numbers to see what you'd keep when customers order through your own AOMI QR menu, kiosk and pickup page instead.",
+      "currency": "Currency",
+      "sales": "Monthly sales through apps that charge commission",
+      "rate": "Their commission (%)",
+      "youPay": "You pay them about",
+      "perMonth": "a month",
+      "perYear": "That's {amount} a year.",
+      "keep": "With AOMI you keep it",
+      "keepBody": "AOMI takes 0% commission on every order.",
+      "invalid": "Enter your monthly sales and a commission between 0 and 100%.",
+      "note": "An estimate for orders your customers could place with you directly. Card and e-wallet providers still charge their own fees.",
+      "cta": "Get started free"
     },
     "faq": {
       "title": "Questions",

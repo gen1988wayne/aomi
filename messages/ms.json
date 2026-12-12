@@ -43,7 +43,7 @@
     "trust": {
       "free": "Pelan percuma selamanya",
       "noCard": "Tiada kad kredit diperlukan",
-      "langs": "English, Bahasa Melayu, 中文",
+      "langs": "6 bahasa, termasuk BM & 中文",
       "noAds": "Tiada iklan, selamanya"
     },
     "mock": {
@@ -129,7 +129,7 @@
       },
       "menu": {
         "title": "Menu dengan pilihan",
-        "body": "Gambar, nama dalam 3 bahasa, saiz, tahap gula dan tambahan. Tanda item habis dengan satu ketik. Muat naik seluruh menu dari Excel."
+        "body": "Gambar, nama dalam 6 bahasa, saiz, tahap gula dan tambahan. Tanda item habis dengan satu ketik. Muat naik seluruh menu dari Excel."
       },
       "print": {
         "title": "Resit dan laci tunai",
@@ -150,6 +150,35 @@
       "staff": {
         "title": "Staf dan PIN pengurus",
         "body": "Log masuk untuk juruwang, dapur dan pelayan. Batal pesanan perlukan PIN pengurus, dengan sebab direkodkan."
+      },
+      "groups": {
+        "order": "Terima pesanan",
+        "run": "Urus kaunter dan dapur",
+        "grow": "Bawa pelanggan kembali"
+      },
+      "kiosk": {
+        "title": "Kiosk pesanan sendiri",
+        "body": "Letakkan tablet di kaunter. Pelanggan memesan sendiri, pilih makan di sini atau bungkus, dan dapat nombor untuk bayar di kaunter."
+      },
+      "queue": {
+        "title": "TV nombor giliran",
+        "body": "Papar nombor pesanan Disediakan dan Siap di mana-mana TV atau tablet, dengan bunyi apabila pesanan siap."
+      },
+      "pickup": {
+        "title": "Pesan awal, ambil sendiri",
+        "body": "Ahli memesan dari telefon dan bayar dengan QR e-dompet anda. Anda semak bayaran dan terima, kemudian dapur menerima pesanan."
+      },
+      "members": {
+        "title": "Ahli dan mata ganjaran",
+        "body": "Pelanggan menyertai dengan nombor telefon dan mengumpul mata atau setem. Mata dan keahlian adalah percuma; baucar dan hadiah hari lahir datang dengan All-in Pro."
+      },
+      "popups": {
+        "title": "Promosi pop-up",
+        "body": "Papar promosi bergambar apabila pelanggan membuka menu anda: item baharu, happy hour atau tawaran perayaan, pada masa yang anda pilih."
+      },
+      "langs": {
+        "title": "6 bahasa, mata wang tempatan",
+        "body": "Skrin pemilik, menu QR dan resit dalam English, Melayu, Cina, Thai, Indonesia dan Vietnam. AOMI AI boleh menterjemah nama menu anda. RM, USD, baht, rupiah atau dong."
       }
     },
     "steps": {
@@ -201,6 +230,21 @@
       "proOnly": "Pro sahaja",
       "proTrial": "{days} hari percuma",
       "proOnlyNote": "{names} hanya didapati dalam All-in Pro."
+    },
+    "calc": {
+      "title": "Berapa kos komisen aplikasi kepada anda?",
+      "lead": "Aplikasi penghantaran dan pesanan mengambil potongan daripada setiap pesanan. Masukkan angka anda untuk melihat berapa yang anda simpan apabila pelanggan memesan melalui menu QR, kiosk dan halaman ambil sendiri AOMI anda.",
+      "currency": "Mata wang",
+      "sales": "Jualan bulanan melalui aplikasi yang mengenakan komisen",
+      "rate": "Komisen mereka (%)",
+      "youPay": "Anda membayar mereka kira-kira",
+      "perMonth": "sebulan",
+      "perYear": "Iaitu {amount} setahun.",
+      "keep": "Dengan AOMI, wang itu milik anda",
+      "keepBody": "AOMI mengambil 0% komisen atas setiap pesanan.",
+      "invalid": "Masukkan jualan bulanan anda dan komisen antara 0 hingga 100%.",
+      "note": "Anggaran bagi pesanan yang boleh dibuat terus dengan anda. Penyedia kad dan e-dompet masih mengenakan caj mereka sendiri.",
+      "cta": "Mula secara percuma"
     },
     "faq": {
       "title": "Soalan lazim",

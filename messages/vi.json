@@ -1974,7 +1974,7 @@
     "trust": {
       "free": "Gói miễn phí mãi mãi",
       "noCard": "Không cần thẻ tín dụng",
-      "langs": "Tiếng Việt, English, Melayu, 中文, ไทย, Indonesia",
+      "langs": "6 ngôn ngữ, có tiếng Việt",
       "noAds": "Không quảng cáo, mãi mãi"
     },
     "mock": {
@@ -2081,6 +2081,35 @@
       "staff": {
         "title": "Nhân viên và PIN quản lý",
         "body": "Tài khoản cho thu ngân, bếp và phục vụ. Hủy món cần PIN quản lý, kèm lý do được ghi lại."
+      },
+      "groups": {
+        "order": "Nhận đơn",
+        "run": "Quản lý quầy và bếp",
+        "grow": "Kéo khách quay lại"
+      },
+      "kiosk": {
+        "title": "Kiosk tự gọi món",
+        "body": "Đặt một máy tính bảng ở quầy. Khách tự gọi món, chọn ăn tại chỗ hoặc mang đi, rồi nhận số để thanh toán tại quầy."
+      },
+      "queue": {
+        "title": "TV gọi số",
+        "body": "Hiển thị số đơn Đang làm và Đã xong trên bất kỳ TV hay máy tính bảng nào, kèm chuông báo khi đơn xong."
+      },
+      "pickup": {
+        "title": "Đặt trước, tự đến lấy",
+        "body": "Thành viên đặt món trên điện thoại và thanh toán bằng mã QR ví điện tử của bạn. Bạn kiểm tra thanh toán rồi nhận đơn, bếp nhận được đơn."
+      },
+      "members": {
+        "title": "Thành viên và điểm thưởng",
+        "body": "Khách tham gia bằng số điện thoại và tích điểm hoặc tem. Điểm và thành viên miễn phí; voucher và quà sinh nhật có trong All-in Pro."
+      },
+      "popups": {
+        "title": "Khuyến mãi pop-up",
+        "body": "Hiện quảng cáo có hình khi khách mở thực đơn: món mới, giờ vàng hay ưu đãi dịp lễ, vào thời gian bạn chọn."
+      },
+      "langs": {
+        "title": "6 ngôn ngữ, tiền tệ địa phương",
+        "body": "Màn hình chủ quán, thực đơn QR và biên lai bằng tiếng Anh, Mã Lai, Trung, Thái, Indonesia và Việt. AOMI AI có thể dịch tên món. Hỗ trợ RM, USD, baht, rupiah hoặc đồng."
       }
     },
     "steps": {
@@ -2132,6 +2161,21 @@
       "proOnly": "Chỉ Pro",
       "proTrial": "Miễn phí {days} ngày",
       "proOnlyNote": "{names} chỉ có trong All-in Pro."
+    },
+    "calc": {
+      "title": "Hoa hồng ứng dụng tốn của bạn bao nhiêu?",
+      "lead": "Ứng dụng giao đồ ăn và gọi món trích phần trăm mỗi đơn. Nhập số liệu của bạn để xem bạn giữ lại được bao nhiêu khi khách đặt qua thực đơn QR, kiosk và trang tự đến lấy AOMI của riêng bạn.",
+      "currency": "Tiền tệ",
+      "sales": "Doanh thu hằng tháng qua các ứng dụng thu hoa hồng",
+      "rate": "Hoa hồng của họ (%)",
+      "youPay": "Bạn trả cho họ khoảng",
+      "perMonth": "mỗi tháng",
+      "perYear": "Tức là {amount} mỗi năm.",
+      "keep": "Với AOMI, số tiền đó là của bạn",
+      "keepBody": "AOMI thu 0% hoa hồng trên mỗi đơn.",
+      "invalid": "Nhập doanh thu hằng tháng và mức hoa hồng từ 0 đến 100%.",
+      "note": "Ước tính cho các đơn khách có thể đặt trực tiếp với bạn. Nhà cung cấp thẻ và ví điện tử vẫn thu phí riêng.",
+      "cta": "Bắt đầu miễn phí"
     },
     "faq": {
       "title": "Câu hỏi",

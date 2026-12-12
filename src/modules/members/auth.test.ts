@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-process.env.MEMBER_SESSION_SECRET = "test-secret";
+process.env.AOMI_SESSION_SECRET = "test-secret-at-least-32-characters-long";
 const { hashPin, verifyPin, readMemberSession, signMemberSession } = await import("./auth");
 
 const M = "11111111-2222-3333-4444-555555555555";
@@ -32,5 +32,16 @@ describe("member session cookie", () => {
     expect(readMemberSession(forged, B)).toBeNull();
     expect(readMemberSession(undefined, B)).toBeNull();
     expect(readMemberSession("a.b.c", B)).toBeNull();
+  });
+
+  it("stays valid after a key change while the old key is kept as previous", () => {
+    const old = process.env.AOMI_SESSION_SECRET;
+    const { value } = signMemberSession(M, B);
+    process.env.AOMI_SESSION_SECRET = "a-brand-new-secret-of-at-least-32-chars";
+    expect(readMemberSession(value, B)).toBeNull();
+    process.env.AOMI_SESSION_SECRET_PREVIOUS = old;
+    expect(readMemberSession(value, B)).toBe(M);
+    process.env.AOMI_SESSION_SECRET = old;
+    delete process.env.AOMI_SESSION_SECRET_PREVIOUS;
   });
 });

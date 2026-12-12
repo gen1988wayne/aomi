@@ -3,6 +3,10 @@ on:
   push:
   pull_request:
 
+# Least privilege: CI only reads the code.
+permissions:
+  contents: read
+
 jobs:
   app:
     runs-on: ubuntu-latest
@@ -13,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Fail on known high or critical security holes in packages the app ships with.
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

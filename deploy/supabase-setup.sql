@@ -4497,3 +4497,159 @@ begin
 end $$;
 revoke execute on function public.set_outlet_currency(uuid, text) from public, anon;
 grant execute on function public.set_outlet_currency(uuid, text) to authenticated;
+
+-- ===== 20270103000045_rate_limits.sql =====
+-- Rate limits for public entry points (owner login/sign-up, member login/join,
+-- QR orders, pickup uploads, demo). One counter row per key and time window.
+-- Keys are hashed by the app (no phone numbers, emails or IPs stored).
+-- Only the server (service role) can call it; customers and staff cannot.
+
+create table public.rate_limits (
+  key text primary key check (char_length(key) <= 200),
+  window_start timestamptz not null,
+  hits integer not null
+);
+alter table public.rate_limits enable row level security;
+revoke all on public.rate_limits from anon, authenticated;
+
+-- Counts one hit for p_key. Returns true while the key is within p_limit hits
+-- per p_window_seconds (fixed window), false once it is over.
+create function public.rate_limit_hit(p_key text, p_limit integer, p_window_seconds integer) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_hits integer;
+  v_expired timestamptz := now() - make_interval(secs => p_window_seconds);
+begin
+  if p_key is null or char_length(p_key) not between 1 and 200 or p_limit < 1 or p_window_seconds not between 1 and 86400 then
+    raise exception 'Bad rate limit' using errcode = 'P0001';
+  end if;
+  insert into public.rate_limits as r (key, window_start, hits) values (p_key, now(), 1)
+  on conflict (key) do update set
+    window_start = case when r.window_start <= v_expired then now() else r.window_start end,
+    hits = case when r.window_start <= v_expired then 1 else r.hits + 1 end
+  returning hits into v_hits;
+  -- Now and then, clear counters older than the longest window (1 day).
+  if random() < 0.01 then
+    delete from public.rate_limits where window_start < now() - interval '1 day';
+  end if;
+  return v_hits <= p_limit;
+end $$;
+
+revoke execute on function public.rate_limit_hit(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.rate_limit_hit(text, integer, integer) to service_role;
+
+-- ===== 20270104000046_receipt_privacy.sql =====
+-- Payment screenshots (pickup-receipts bucket) are private customer data.
+-- 1. Only staff who take payments (owner, manager, cashier) may view them;
+--    kitchen and waiter logins may not.
+-- 2. They are deleted automatically some days after the pickup is finished
+--    (accepted, rejected or cancelled). The server's daily cleanup calls the
+--    two functions below; only the server (service role) can.
+
+create or replace function public.can_view_outlet_file(p_path text) returns boolean
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  parts text[] := string_to_array(p_path, '/');
+  uuid_re constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+begin
+  if array_length(parts, 1) <> 3 or parts[1] !~ uuid_re or parts[2] !~ uuid_re then return false; end if;
+  return public.has_business_role(parts[1]::uuid, '{owner,manager,cashier}')
+    and public.can_access_outlet(parts[1]::uuid, parts[2]::uuid);
+end $$;
+
+-- Finished pickups whose screenshot is older than p_days (oldest first).
+create function public.expired_pickup_receipts(p_days integer, p_limit integer)
+returns table (id uuid, receipt_path text)
+language sql stable security definer set search_path = '' as $$
+  select p.id, p.receipt_path from public.pickup_orders p
+  where p.receipt_path is not null
+    and p.status in ('accepted', 'rejected', 'cancelled')
+    and coalesce(p.decided_at, p.receipt_at, p.created_at) < now() - make_interval(days => greatest(p_days, 1))
+  order by coalesce(p.decided_at, p.receipt_at, p.created_at)
+  limit least(greatest(p_limit, 1), 1000)
+$$;
+
+-- After the files are deleted: forget their paths (only finished pickups, only if unchanged).
+create function public.forget_pickup_receipts(p_ids uuid[], p_paths text[]) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare v_count integer;
+begin
+  update public.pickup_orders p set receipt_path = null
+  from unnest(p_ids, p_paths) as x(id, path)
+  where p.id = x.id and p.receipt_path = x.path and p.status in ('accepted', 'rejected', 'cancelled');
+  get diagnostics v_count = row_count;
+  return v_count;
+end $$;
+
+revoke execute on function public.expired_pickup_receipts(integer, integer) from public, anon, authenticated;
+revoke execute on function public.forget_pickup_receipts(uuid[], text[]) from public, anon, authenticated;
+grant execute on function public.expired_pickup_receipts(integer, integer) to service_role;
+grant execute on function public.forget_pickup_receipts(uuid[], text[]) to service_role;
+
+-- ===== 20270105000047_pin_guessing.sql =====
+-- PIN guessing: café tablets confirm voids, refunds, shifts and cash moves
+-- with a 4–6 digit PIN. A wrong PIN already locks the login for 10 minutes
+-- after 5 tries. This update closes two gaps:
+-- 1. Many PINs sent at the same moment could all be checked before any
+--    wrong try was recorded. Now each login's PIN checks run one at a time.
+-- 2. 5 tries every 10 minutes is still ~720 a day. Now a login is also
+--    locked after 20 wrong PINs in 24 hours (the owner or a manager can still
+--    approve on their own login without a PIN).
+-- Same functions as before (portal_ids / counter_staff), plus the two checks.
+
+create or replace function public.pin_guard(p_business uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  -- One PIN check at a time per login and business (released at the end of the request).
+  perform pg_advisory_xact_lock(hashtextextended('aomi-pin:' || p_business::text || ':' || coalesce(auth.uid()::text, '-'), 0));
+  if (select count(*) from public.pin_attempts
+      where business_id = p_business and user_id = auth.uid() and not ok and at > now() - interval '10 minutes') >= 5
+     or (select count(*) from public.pin_attempts
+      where business_id = p_business and user_id = auth.uid() and not ok and at > now() - interval '24 hours') >= 20 then
+    raise exception 'Too many wrong PINs' using errcode = 'P0001', hint = 'pinLocked';
+  end if;
+end $$;
+revoke execute on function public.pin_guard(uuid) from public, anon, authenticated;
+
+create index if not exists pin_attempts_wrong_idx on public.pin_attempts (business_id, user_id, at desc) where not ok;
+
+-- A typed PIN is always checked; with no PIN, owners and managers approve on their own login.
+create or replace function public.approve_action(p_business uuid, p_pin text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_approver uuid;
+begin
+  if p_pin is null or p_pin = '' then
+    if public.has_business_role(p_business, '{owner,manager}') then return v_uid; end if;
+    raise exception 'Manager PIN required' using errcode = 'P0001', hint = 'pinRequired';
+  end if;
+  perform public.pin_guard(p_business);
+  if not exists (select 1 from public.business_members where business_id = p_business and role in ('owner', 'manager') and pin_hash is not null) then
+    raise exception 'No manager PIN set' using errcode = 'P0001', hint = 'noManagerPin';
+  end if;
+  select user_id into v_approver from public.business_members
+  where business_id = p_business and role in ('owner', 'manager') and pin_hash = public.pin_digest(pin_salt, p_pin)
+  limit 1;
+  insert into public.pin_attempts (business_id, user_id, ok) values (p_business, v_uid, v_approver is not null);
+  return v_approver;
+end $$;
+
+-- The team member whose PIN this is (owner / manager / cashier / waiter with access to the outlet), or null.
+create or replace function public.staff_for_pin(p_business uuid, p_outlet uuid, p_pin text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_staff uuid;
+begin
+  perform public.pin_guard(p_business);
+  if coalesce(p_pin, '') ~ '^[0-9]{4,6}$' then
+    select m.user_id into v_staff from public.business_members m
+    where m.business_id = p_business and m.pin_hash is not null and m.pin_hash = public.pin_digest(m.pin_salt, p_pin)
+      and m.role in ('owner', 'manager', 'cashier', 'waiter')
+      and (m.outlet_ids is null or p_outlet = any (m.outlet_ids))
+    limit 1;
+  end if;
+  insert into public.pin_attempts (business_id, user_id, ok) values (p_business, auth.uid(), v_staff is not null);
+  return v_staff;
+end $$;
+revoke execute on function public.staff_for_pin(uuid, uuid, text) from public, anon, authenticated;

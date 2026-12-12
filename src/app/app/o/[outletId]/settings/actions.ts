@@ -272,7 +272,7 @@ export async function savePickup(outletId: string, input: z.input<typeof pickupS
 export async function setPhoneScanner(outletId: string, on: boolean): Promise<SettingsResult> {
   const g = await guard(outletId);
   if (!g) return { ok: false, error: "notAllowed" };
-  return saveOutletOptions(g.db, outletId, { phoneScanner: !!on });
+  return saveOutletOptions(g.db, outletId, { phoneScanner: on === true });
 }
 
 /** Pair a new cafe phone: returns nothing; the page shows its link and QR. */

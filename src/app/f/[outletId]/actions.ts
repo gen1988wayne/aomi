@@ -4,8 +4,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { COMMENT_MAX } from "@/modules/feedback/feedback";
 import { loadFeedbackOutlet } from "@/modules/feedback/data";
 import { sessionBill } from "@/modules/ordering/public";
+import { allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
-export type FeedbackResult = { ok: true; id: string } | { ok: false; error: "invalid" | "off" | "tooMany" | "failed" };
+export type FeedbackResult = { ok: true; id: string } | { ok: false; error: "invalid" | "off" | "tooMany" | "robot" | "failed" };
 
 const input = z.object({
   rating: z.number().int().min(1).max(5),
@@ -23,6 +25,8 @@ export async function submitFeedback(outletId: string, raw: z.input<typeof input
   const outlet = await loadFeedbackOutlet(outletId);
   const db = createAdminClient();
   if (!outlet || !db) return { ok: false, error: "off" };
+  if (await isLikelyBot()) return { ok: false, error: "robot" };
+  if (!(await allowRateForIp("feedbackIp"))) return { ok: false, error: "tooMany" };
   const table = p.data.token && p.data.session ? await sessionBill(p.data.token, p.data.session) : null;
   const fromTable = table && table.outletId === outlet.id ? table : null;
   const { data, error } = await db.rpc("submit_feedback", {

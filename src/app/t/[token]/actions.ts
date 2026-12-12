@@ -3,10 +3,11 @@ import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cartSchema, type CartLine } from "@/modules/ordering/ordering";
 import { loadPublicTable, priceCustomerCart } from "@/modules/ordering/public";
+import { allowRateForIp } from "@/modules/security/rate-limit";
 
 export type PlaceOrderResult =
   | { ok: true; orderNo: string }
-  | { ok: false; error: "invalid" | "notFound" | "soldOut" | "changed" | "tooMany" | "failed" | "expired"; itemId?: string };
+  | { ok: false; error: "invalid" | "notFound" | "soldOut" | "changed" | "tooMany" | "busy" | "failed" | "expired"; itemId?: string };
 
 /** Customer places an order from the table's QR page. Prices come from the server menu. */
 export async function placeQrOrder(token: string, session: string, cart: CartLine[]): Promise<PlaceOrderResult> {
@@ -18,6 +19,7 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
   if (!pub || !db) return { ok: false, error: "notFound" };
   // Timed QR ran out (or permanent QR codes are switched off): ask staff for a new one.
   if (pub.qr.expired) return { ok: false, error: "expired" };
+  if (!(await allowRateForIp("qrOrderIp"))) return { ok: false, error: "busy" };
 
   const priced = await priceCustomerCart(pub, parsedCart.data);
   if (!priced.ok) return { ok: false, error: priced.error, itemId: priced.itemId };
@@ -51,6 +53,7 @@ export async function callStaff(token: string, kind: "waiter" | "bill"): Promise
   if (!pub || !db) return { ok: false, error: "notFound" };
   if (pub.qr.expired) return { ok: false, error: "expired" };
   if (!pub.outlet.features[kind === "waiter" ? "callWaiter" : "requestBill"]) return { ok: false, error: "invalid" };
+  if (!(await allowRateForIp("callStaffIp"))) return { ok: false, error: "tooMany" };
   const { error } = await db.rpc("call_table", { p_table: pub.table.id, p_kind: kind });
   if (error) return { ok: false, error: error.hint === "rate" ? "tooMany" : "failed" };
   return { ok: true };

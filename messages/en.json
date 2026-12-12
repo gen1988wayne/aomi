@@ -267,7 +267,9 @@
       "confirmLink": "This confirmation link has expired or was already used. Log in to send a new one.",
       "mismatch": "The two passwords are different.",
       "samePassword": "Choose a password different from your old one.",
-      "tooMany": "Too many emails just now. Please wait a few minutes and try again."
+      "tooMany": "Too many emails just now. Please wait a few minutes and try again.",
+      "tooManyTries": "Too many tries. Please wait 15 minutes and try again.",
+      "robot": "We couldn't confirm you're a person. Refresh the page and try again."
     },
     "portalName": "AOMI Backend Portal",
     "name": "Your name",
@@ -311,7 +313,9 @@
     "submit": "Create my business",
     "errors": {
       "nameRequired": "Please enter your business name (up to 80 characters).",
-      "outletTooLong": "Outlet name can be up to 80 characters."
+      "outletTooLong": "Outlet name can be up to 80 characters.",
+      "tooMany": "You've created many businesses today. Please try again tomorrow, or contact AOMI support.",
+      "robot": "We couldn't confirm you're a person. Refresh the page and try again."
     },
     "styleQuestion": "How do you serve customers?",
     "styleLater": "You can change this any time in Settings → Features."
@@ -892,7 +896,8 @@
       "failed": "Order not sent. Please check your connection and try again.",
       "tooManyCalls": "You've called many times. Please wave to the staff.",
       "callFailed": "Couldn't reach the staff. Please check your internet and try again.",
-      "expired": "This QR code has expired. Please ask staff for a new one."
+      "expired": "This QR code has expired. Please ask staff for a new one.",
+      "busy": "Too many orders from this network. Please wait a few minutes or ask our staff."
     },
     "promotion": "Promotion {n}",
     "callWaiter": "🔔 Call waiter",
@@ -1186,7 +1191,7 @@
       "qty": "Please check the quantities.",
       "pinWrong": "Wrong PIN. Please try again.",
       "pinRequired": "A manager's PIN is needed for this.",
-      "pinLocked": "Too many wrong PINs. Try again in 10 minutes.",
+      "pinLocked": "Too many wrong PINs. Wait 10 minutes (or until tomorrow after many tries), or ask the owner or a manager to approve on their own login.",
       "noManagerPin": "No manager PIN is set yet. The owner sets PINs in Backend Portal → Staff.",
       "shiftOpen": "A shift is already open on this outlet.",
       "shiftClosed": "This shift is already closed.",
@@ -2355,7 +2360,9 @@
       "points": "Not enough points yet.",
       "off": "Membership is not available here.",
       "failed": "Something went wrong. Please try again.",
-      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan."
+      "plan": "This needs a plan or add-on this outlet doesn't have. See Settings → Plan.",
+      "tooMany": "Too many tries from this network. Please wait 15 minutes, or ask our staff.",
+      "robot": "We couldn't confirm you're a person. Refresh the page and try again."
     },
     "orderPickup": "Order ahead for self pickup"
   },
@@ -2487,7 +2494,9 @@
         "title": "Reports",
         "text": "A week of sample sales, best sellers and busy hours."
       }
-    }
+    },
+    "tooMany": "The demo was opened many times from this network. Please try again in an hour.",
+    "robot": "We couldn't confirm you're a person. Refresh the page and try again."
   },
   "pickup": {
     "title": "Self pickup",
@@ -2562,7 +2571,9 @@
       "failed": "Couldn't send. Check your internet and try again.",
       "tooBig": "That picture is too big. Try a screenshot instead.",
       "decided": "The cafe has already handled this order.",
-      "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG)."
+      "unreadable": "Couldn't read that picture. Please choose a screenshot (JPG or PNG).",
+      "busy": "Too many tries. Please wait a while and try again.",
+      "robot": "We couldn't confirm you're a person. Refresh the page and try again."
     }
   },
   "scannerPhone": {
@@ -3182,7 +3193,8 @@
         "locked": "Too many wrong passwords. This crew ID is blocked for 15 minutes. Ask the founder if you forgot it.",
         "disabled": "This crew login is turned off. Ask the founder.",
         "notCrew": "That login isn't on the AOMI crew.",
-        "failed": "Couldn't log in. Please try again."
+        "failed": "Couldn't log in. Please try again.",
+        "robot": "We couldn't confirm you're a person. Refresh the page and try again."
       }
     },
     "password": {
@@ -3223,7 +3235,8 @@
       "invalid": "Something was wrong with that. Please try again.",
       "off": "Feedback isn't available right now.",
       "tooMany": "Too many messages right now. Please try again in a few minutes.",
-      "failed": "Couldn't send. Check your internet and try again."
+      "failed": "Couldn't send. Check your internet and try again.",
+      "robot": "We couldn't confirm you're a person. Refresh the page and try again."
     }
   },
   "voice": {
@@ -3513,7 +3526,7 @@
     "pin": "Your PIN",
     "pinHint": "Your own staff PIN — it records who did this.",
     "pinWrong": "Wrong PIN. Try again.",
-    "pinLocked": "Too many wrong PINs. Wait 10 minutes.",
+    "pinLocked": "Too many wrong PINs. Wait 10 minutes (or until tomorrow after many tries), or ask the owner or a manager to approve on their own login.",
     "remarkNeeded": "Please write a remark.",
     "cashIn": "Cash in",
     "cashOut": "Cash out",

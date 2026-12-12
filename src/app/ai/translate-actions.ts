@@ -30,7 +30,7 @@ const textsInput = z
 type Setup = { outletId: string; userId: string; limit: number; targets: NameLocale[] };
 
 /** Who may translate, and into which languages (the ones customers can pick; all if only English is offered). */
-async function setup(outletId: string): Promise<Setup | TranslateError> {
+async function translateGuard(outletId: string): Promise<Setup | TranslateError> {
   if (!aiEnabled()) return "off";
   const ctx = await getOutletContext(outletId);
   if (!can(ctx.role, "menu.edit")) return "notAllowed";
@@ -78,7 +78,7 @@ const countNames = (items: Translated[]) => items.reduce((n, t) => n + Object.ke
 export async function translateNames(outletId: string, raw: z.input<typeof textsInput>): Promise<TranslateResult> {
   const p = textsInput.safeParse(raw);
   if (!p.success) return { ok: false, error: "invalid" };
-  const s = await setup(outletId);
+  const s = await translateGuard(outletId);
   if (typeof s === "string") return { ok: false, error: s };
   const got = await translateAll(s, p.data);
   if (typeof got === "string") return { ok: false, error: got };
@@ -89,7 +89,7 @@ type Row = { id: string; name: string } & Record<`name_${NameLocale}`, string>;
 
 /** Fill every empty name in the whole menu (items, options, categories) and save. Typed names are never changed. */
 export async function translateMenu(outletId: string): Promise<TranslateResult> {
-  const s = await setup(outletId);
+  const s = await translateGuard(outletId);
   if (typeof s === "string") return { ok: false, error: s };
   const db = (await createClient())!;
   const cols = "id, name, name_ms, name_zh, name_th, name_id, name_vi";

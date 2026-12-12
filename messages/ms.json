@@ -267,7 +267,9 @@
       "confirmLink": "Pautan pengesahan ini telah tamat atau sudah digunakan. Log masuk untuk menghantar yang baharu.",
       "mismatch": "Dua kata laluan itu berbeza.",
       "samePassword": "Pilih kata laluan berbeza daripada yang lama.",
-      "tooMany": "Terlalu banyak e-mel sebentar tadi. Sila tunggu beberapa minit dan cuba lagi."
+      "tooMany": "Terlalu banyak e-mel sebentar tadi. Sila tunggu beberapa minit dan cuba lagi.",
+      "tooManyTries": "Terlalu banyak cubaan. Sila tunggu 15 minit dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "portalName": "Portal Backend AOMI",
     "name": "Nama anda",
@@ -311,7 +313,9 @@
     "submit": "Cipta perniagaan saya",
     "errors": {
       "nameRequired": "Sila masukkan nama perniagaan anda (sehingga 80 aksara).",
-      "outletTooLong": "Nama cawangan boleh sehingga 80 aksara."
+      "outletTooLong": "Nama cawangan boleh sehingga 80 aksara.",
+      "tooMany": "Anda telah mencipta banyak perniagaan hari ini. Sila cuba lagi esok, atau hubungi sokongan AOMI.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "styleQuestion": "Bagaimana anda melayan pelanggan?",
     "styleLater": "Anda boleh ubah bila-bila masa di Tetapan → Ciri."
@@ -892,7 +896,8 @@
       "failed": "Pesanan tidak dihantar. Sila semak sambungan dan cuba lagi.",
       "tooManyCalls": "Anda sudah memanggil banyak kali. Sila lambai kepada staf.",
       "callFailed": "Tidak dapat menghubungi staf. Sila semak internet anda dan cuba lagi.",
-      "expired": "Kod QR ini telah tamat tempoh. Sila minta yang baharu daripada staf."
+      "expired": "Kod QR ini telah tamat tempoh. Sila minta yang baharu daripada staf.",
+      "busy": "Terlalu banyak pesanan dari rangkaian ini. Sila tunggu beberapa minit atau tanya staf kami."
     },
     "promotion": "Promosi {n}",
     "callWaiter": "🔔 Panggil pelayan",
@@ -1186,7 +1191,7 @@
       "qty": "Sila semak kuantiti.",
       "pinWrong": "PIN salah. Sila cuba lagi.",
       "pinRequired": "PIN pengurus diperlukan untuk ini.",
-      "pinLocked": "Terlalu banyak PIN salah. Cuba lagi dalam 10 minit.",
+      "pinLocked": "Terlalu banyak PIN salah. Tunggu 10 minit (atau sehingga esok selepas banyak cubaan), atau minta pemilik atau pengurus meluluskan dengan log masuk mereka sendiri.",
       "noManagerPin": "Belum ada PIN pengurus. Pemilik tetapkan PIN di Portal Backend → Staf.",
       "shiftOpen": "Syif sudah dibuka di cawangan ini.",
       "shiftClosed": "Syif ini sudah ditutup.",
@@ -2355,7 +2360,9 @@
       "points": "Mata belum cukup.",
       "off": "Keahlian tidak tersedia di sini.",
       "failed": "Ada masalah. Sila cuba lagi.",
-      "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan."
+      "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan.",
+      "tooMany": "Terlalu banyak cubaan dari rangkaian ini. Sila tunggu 15 minit, atau tanya staf kami.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "orderPickup": "Pesan awal untuk ambil sendiri"
   },
@@ -2487,7 +2494,9 @@
         "title": "Laporan",
         "text": "Seminggu contoh jualan, item terlaris dan waktu sibuk."
       }
-    }
+    },
+    "tooMany": "Demo telah dibuka berkali-kali dari rangkaian ini. Sila cuba lagi dalam sejam.",
+    "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
   },
   "pickup": {
     "title": "Ambil sendiri",
@@ -2562,7 +2571,9 @@
       "failed": "Gagal dihantar. Semak internet dan cuba lagi.",
       "tooBig": "Gambar terlalu besar. Cuba tangkapan skrin.",
       "decided": "Kafe sudah menguruskan pesanan ini.",
-      "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG)."
+      "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG).",
+      "busy": "Terlalu banyak cubaan. Sila tunggu sebentar dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     }
   },
   "scannerPhone": {
@@ -3182,7 +3193,8 @@
         "locked": "Terlalu banyak kata laluan salah. ID crew ini disekat 15 minit. Tanya pengasas jika anda lupa.",
         "disabled": "Log masuk crew ini dimatikan. Tanya pengasas.",
         "notCrew": "Log masuk itu bukan crew AOMI.",
-        "failed": "Gagal log masuk. Sila cuba lagi."
+        "failed": "Gagal log masuk. Sila cuba lagi.",
+        "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
       }
     },
     "password": {
@@ -3223,7 +3235,8 @@
       "invalid": "Ada masalah. Sila cuba lagi.",
       "off": "Maklum balas tidak tersedia sekarang.",
       "tooMany": "Terlalu banyak mesej sekarang. Sila cuba lagi dalam beberapa minit.",
-      "failed": "Gagal dihantar. Semak internet dan cuba lagi."
+      "failed": "Gagal dihantar. Semak internet dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     }
   },
   "voice": {
@@ -3513,7 +3526,7 @@
     "pin": "PIN anda",
     "pinHint": "PIN staf anda sendiri — ia merekod siapa yang buat.",
     "pinWrong": "PIN salah. Cuba lagi.",
-    "pinLocked": "Terlalu banyak PIN salah. Tunggu 10 minit.",
+    "pinLocked": "Terlalu banyak PIN salah. Tunggu 10 minit (atau sehingga esok selepas banyak cubaan), atau minta pemilik atau pengurus meluluskan dengan log masuk mereka sendiri.",
     "remarkNeeded": "Sila tulis catatan.",
     "cashIn": "Tunai masuk",
     "cashOut": "Tunai keluar",

@@ -110,7 +110,8 @@
     "submit": "Tạo doanh nghiệp",
     "errors": {
       "nameRequired": "Vui lòng nhập tên doanh nghiệp (tối đa 80 ký tự).",
-      "outletTooLong": "Tên chi nhánh tối đa 80 ký tự."
+      "outletTooLong": "Tên chi nhánh tối đa 80 ký tự.",
+      "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
     },
     "styleQuestion": "Bạn phục vụ khách theo cách nào?",
     "styleLater": "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Tính năng."
@@ -266,7 +267,8 @@
       "invalid": "Đã có lỗi. Vui lòng thử lại.",
       "off": "Hiện chưa nhận phản hồi.",
       "tooMany": "Quá nhiều tin nhắn lúc này. Vui lòng thử lại sau vài phút.",
-      "failed": "Không gửi được. Kiểm tra kết nối mạng và thử lại."
+      "failed": "Không gửi được. Kiểm tra kết nối mạng và thử lại.",
+      "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
     }
   },
   "demo": {
@@ -302,7 +304,8 @@
         "title": "Báo cáo",
         "text": "Doanh thu mẫu một tuần, món bán chạy và giờ cao điểm."
       }
-    }
+    },
+    "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
   },
   "setup": {
     "title": "Sẵn sàng bán trong 10 phút",
@@ -537,7 +540,8 @@
       "failed": "Không gửi được. Kiểm tra mạng và thử lại.",
       "tooBig": "Ảnh quá lớn. Hãy thử ảnh chụp màn hình.",
       "decided": "Quán đã xử lý đơn này.",
-      "unreadable": "Không đọc được ảnh. Vui lòng chọn ảnh chụp màn hình (JPG hoặc PNG)."
+      "unreadable": "Không đọc được ảnh. Vui lòng chọn ảnh chụp màn hình (JPG hoặc PNG).",
+      "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
     }
   },
   "member": {
@@ -589,7 +593,8 @@
       "points": "Chưa đủ điểm.",
       "off": "Quán chưa có chương trình thành viên.",
       "failed": "Đã có lỗi. Vui lòng thử lại.",
-      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói."
+      "plan": "Cần gói hoặc tiện ích mà cửa hàng này chưa có. Xem Cài đặt → Gói.",
+      "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
     },
     "orderPickup": "Đặt trước để tự đến lấy"
   },
@@ -621,7 +626,8 @@
       "confirmLink": "Liên kết xác nhận đã hết hạn hoặc đã được dùng. Đăng nhập để gửi lại.",
       "mismatch": "Hai mật khẩu không khớp.",
       "samePassword": "Chọn mật khẩu khác mật khẩu cũ.",
-      "tooMany": "Gửi quá nhiều email. Vui lòng đợi vài phút rồi thử lại."
+      "tooMany": "Gửi quá nhiều email. Vui lòng đợi vài phút rồi thử lại.",
+      "robot": "Chúng tôi không thể xác nhận bạn là người thật. Vui lòng tải lại trang và thử lại."
     },
     "portalName": "AOMI Backend Portal",
     "name": "Tên của bạn",

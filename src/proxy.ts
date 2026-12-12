@@ -1,14 +1,29 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { buildCsp, makeNonce } from "@/modules/security/headers";
 import { LOCALE_COOKIE } from "@/modules/i18n/config";
 import { LOCALE_HEADER, parseLocalizedPath } from "@/modules/i18n/site-urls";
 
 // /crew pages send signed-out visitors to the crew login themselves.
 const SIGNED_IN_ONLY = ["/app", "/portal", "/onboarding"];
 
-/** Refreshes the Supabase session cookie and keeps signed-out users off owner pages. */
+/**
+ * Sets a per-request Content-Security-Policy (Next.js reads the nonce from the
+ * request header and puts it on its own scripts), refreshes the Supabase
+ * session cookie and keeps signed-out users off owner pages.
+ */
 export async function proxy(request: NextRequest) {
+  const csp = buildCsp({
+    nonce: makeNonce(),
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    dev: process.env.NODE_ENV === "development",
+  });
+  request.headers.set("content-security-policy", csp);
+  const withCsp = (res: NextResponse) => {
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  };
   // /ms, /zh, /ms/privacy …: show the normal public page in that language
   // (its own address, so search engines index every language) and remember
   // the choice for the rest of the site. These pages need no session.
@@ -20,11 +35,11 @@ export async function proxy(request: NextRequest) {
     headers.set(LOCALE_HEADER, localized.locale);
     const res = NextResponse.rewrite(url, { request: { headers } });
     res.cookies.set(LOCALE_COOKIE, localized.locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
-    return res;
+    return withCsp(res);
   }
 
   const env = supabaseEnv();
-  if (!env) return NextResponse.next({ request });
+  if (!env) return withCsp(NextResponse.next({ request }));
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(env.url, env.key, {
@@ -54,9 +69,9 @@ export async function proxy(request: NextRequest) {
     }
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(path)}`;
-    return NextResponse.redirect(url);
+    return withCsp(NextResponse.redirect(url));
   }
-  return response;
+  return withCsp(response);
 }
 
 export const config = {

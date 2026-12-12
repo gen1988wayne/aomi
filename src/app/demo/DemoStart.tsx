@@ -14,7 +14,7 @@ export function DemoStart({ signedInElsewhere }: { signedInElsewhere: boolean })
       </button>
       {state.error ? (
         <p role="alert" className="m-0 font-semibold text-bad">
-          {t("failed")}
+          {t(state.error === "tooMany" ? "tooMany" : state.error === "robot" ? "robot" : "failed")}
         </p>
       ) : null}
     </form>

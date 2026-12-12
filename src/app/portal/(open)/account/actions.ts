@@ -1,6 +1,7 @@
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import { readPortalSession } from "@/modules/accounts/portal";
+import { allowRate } from "@/modules/security/rate-limit";
 import { getCurrentUser } from "@/modules/tenancy/data";
 
 export type AccountResult = { ok: true } | { ok: false; error: "notAllowed" | "wrongPassword" | "weakPassword" | "failed" };
@@ -12,6 +13,7 @@ export async function changePassword(current: string, next: string): Promise<Acc
   if (!user?.email || !supabase) return { ok: false, error: "notAllowed" };
   if ((await readPortalSession(user.id))?.role !== "owner") return { ok: false, error: "notAllowed" };
   if (next.length < 8 || next.length > 200) return { ok: false, error: "weakPassword" };
+  if (!(await allowRate("ownerLoginEmail", user.email))) return { ok: false, error: "notAllowed" };
   const { error: bad } = await supabase.auth.signInWithPassword({ email: user.email, password: current });
   if (bad) return { ok: false, error: "wrongPassword" };
   const { error } = await supabase.auth.updateUser({ password: next });

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/safe-next";
 import { endPortalSession, startPortalSession } from "@/modules/accounts/portal";
 import { LOCK_MINUTES, MAX_WRONG, pinMatches } from "@/modules/cafe/pin";
+import { allowRate } from "@/modules/security/rate-limit";
 import { getCurrentUser, listMyBusinesses } from "@/modules/tenancy/data";
 
 export type UnlockState = { error?: string; code?: string; left?: number };
@@ -26,6 +27,8 @@ export async function unlockPortal(_prev: UnlockState, fd: FormData): Promise<Un
   const code = String(fd.get("code") ?? "").trim().toLowerCase();
   const pin = String(fd.get("pin") ?? "");
   if (!code || !/^[0-9]{4,6}$/.test(pin)) return { error: "wrong", code };
+  // Counted atomically before the PIN is checked, so many tries sent at once can't get past the lockout below.
+  if (!(await allowRate("portalPinLogin", user.id))) return { error: "locked", code };
   const mine = await listMyBusinesses(user.id);
   const myRole = new Map(mine.map((b) => [b.id, b.role]));
   const { data: rows } = await admin
@@ -39,6 +42,7 @@ export async function unlockPortal(_prev: UnlockState, fd: FormData): Promise<Un
   const since = new Date(Date.now() - LOCK_MINUTES * 60_000).toISOString();
   const { count } = await admin.from("pin_attempts").select("id", { count: "exact", head: true }).eq("business_id", m.business_id).eq("user_id", m.user_id).eq("ok", false).gte("at", since);
   if ((count ?? 0) >= MAX_WRONG) return { error: "locked", code };
+  if (!(await allowRate("portalPinPerson", `${m.business_id}:${m.user_id}`))) return { error: "locked", code };
   const good = pinMatches(m.pin_salt, m.pin_hash, pin);
   await admin.from("pin_attempts").insert({ business_id: m.business_id, user_id: m.user_id, ok: good });
   if (!good) {

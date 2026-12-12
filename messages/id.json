@@ -110,7 +110,8 @@
     "submit": "Buat bisnis saya",
     "errors": {
       "nameRequired": "Silakan masukkan nama bisnis Anda (maksimal 80 karakter).",
-      "outletTooLong": "Nama outlet maksimal 80 karakter."
+      "outletTooLong": "Nama outlet maksimal 80 karakter.",
+      "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
     },
     "styleQuestion": "Bagaimana Anda melayani pelanggan?",
     "styleLater": "Anda bisa mengubahnya kapan saja di Pengaturan → Fitur."
@@ -266,7 +267,8 @@
       "invalid": "Ada yang salah. Silakan coba lagi.",
       "off": "Masukan belum tersedia saat ini.",
       "tooMany": "Terlalu banyak pesan saat ini. Silakan coba lagi beberapa menit lagi.",
-      "failed": "Gagal mengirim. Periksa internet Anda dan coba lagi."
+      "failed": "Gagal mengirim. Periksa internet Anda dan coba lagi.",
+      "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
     }
   },
   "demo": {
@@ -302,7 +304,8 @@
         "title": "Laporan",
         "text": "Contoh penjualan seminggu, menu terlaris, dan jam sibuk."
       }
-    }
+    },
+    "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
   },
   "setup": {
     "title": "Siap buka dalam 10 menit",
@@ -537,7 +540,8 @@
       "failed": "Gagal mengirim. Periksa internet dan coba lagi.",
       "tooBig": "Gambar terlalu besar. Coba pakai tangkapan layar.",
       "decided": "Kafe sudah memproses pesanan ini.",
-      "unreadable": "Gambar tidak terbaca. Pilih tangkapan layar (JPG atau PNG)."
+      "unreadable": "Gambar tidak terbaca. Pilih tangkapan layar (JPG atau PNG).",
+      "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
     }
   },
   "member": {
@@ -589,7 +593,8 @@
       "points": "Poin belum cukup.",
       "off": "Keanggotaan tidak tersedia di sini.",
       "failed": "Terjadi kesalahan. Silakan coba lagi.",
-      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket."
+      "plan": "Ini memerlukan paket atau add-on yang belum dimiliki outlet ini. Lihat Pengaturan → Paket.",
+      "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
     },
     "orderPickup": "Pesan duluan untuk ambil sendiri"
   },
@@ -621,7 +626,8 @@
       "confirmLink": "Tautan konfirmasi ini sudah kedaluwarsa atau sudah dipakai. Masuk untuk mengirim yang baru.",
       "mismatch": "Kedua kata sandi berbeda.",
       "samePassword": "Pilih kata sandi yang berbeda dari yang lama.",
-      "tooMany": "Terlalu banyak email barusan. Tunggu beberapa menit lalu coba lagi."
+      "tooMany": "Terlalu banyak email barusan. Tunggu beberapa menit lalu coba lagi.",
+      "robot": "Kami tidak dapat memastikan Anda manusia. Muat ulang halaman dan coba lagi."
     },
     "portalName": "AOMI Backend Portal",
     "name": "Nama Anda",

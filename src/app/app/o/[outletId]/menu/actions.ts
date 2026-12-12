@@ -70,16 +70,19 @@ export async function saveItem(outletId: string, itemId: string | null, input: M
 export async function deleteItem(outletId: string, itemId: string): Promise<ActionResult> {
   const g = await guard(outletId, "menu.edit");
   if (!g) return { ok: false, error: "notAllowed" };
-  const { data: cur } = await g.supabase.from("menu_items").select("photo_path").eq("id", itemId).maybeSingle();
-  const { error } = await g.supabase.from("menu_items").delete().eq("id", itemId).eq("outlet_id", outletId);
+  if (!z.uuid().safeParse(itemId).success) return { ok: false, error: "saveFailed" };
+  const { data: gone, error } = await g.supabase.from("menu_items").delete().eq("id", itemId).eq("outlet_id", outletId).select("photo_path");
   if (error) return { ok: false, error: "saveFailed" };
-  if (cur?.photo_path) await g.supabase.storage.from(MEDIA_BUCKET).remove([cur.photo_path]); // best effort
+  // Only remove the photo of an item that was really deleted here.
+  const photo = gone?.[0]?.photo_path;
+  if (photo) await g.supabase.storage.from(MEDIA_BUCKET).remove([photo]); // best effort
   return done(outletId);
 }
 
 export async function setSoldOut(outletId: string, itemId: string, soldOut: boolean): Promise<ActionResult> {
   const g = await guard(outletId, "orders.take");
   if (!g) return { ok: false, error: "notAllowed" };
+  if (!z.uuid().safeParse(itemId).success || typeof soldOut !== "boolean") return { ok: false, error: "saveFailed" };
   const { error } = await g.supabase.rpc("set_sold_out", { p_item: itemId, p_sold_out: soldOut });
   return error ? { ok: false, error: "saveFailed" } : done(outletId);
 }

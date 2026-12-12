@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, randomBytes } from "node:crypto";
 import { pinDigest } from "@/modules/cafe/pin";
+import { signingKey } from "@/modules/security/secrets";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
 import { DEMO_PAY_QR, DEMO_POPUP_IMAGE, demoMenuPayload } from "./menu";
@@ -15,9 +16,7 @@ export const DEMO_PORTAL_ID = "demo";
 export const isDemoEmail = (email: string | null | undefined) => (email ?? "").toLowerCase() === DEMO_EMAIL;
 
 export function demoPassword(): string {
-  const s = process.env.MEMBER_SESSION_SECRET || process.env.SUPABASE_SECRET_KEY;
-  if (!s) throw new Error("No secret for the demo account");
-  return createHmac("sha256", s).update("aomi-demo-login-v1").digest("base64url").slice(0, 32);
+  return createHmac("sha256", signingKey("demo-login-v1")).update("aomi-demo-login").digest("base64url").slice(0, 32);
 }
 
 /** Make sure the demo login exists; returns its user id. */
@@ -40,6 +39,15 @@ async function ensureDemoUser(): Promise<string> {
     if (data.users.length < 200) break;
   }
   throw new Error("Could not create the demo account");
+}
+
+/** After the app secret changes, set the demo login's password to the new one. */
+export async function resetDemoPassword(): Promise<void> {
+  const admin = createAdminClient();
+  if (!admin) throw new Error("Server not configured");
+  const owner = await ensureDemoUser();
+  const { error } = await admin.auth.admin.updateUserById(owner, { password: demoPassword() });
+  if (error) throw new Error(`Demo password not updated: ${error.message}`);
 }
 
 /** Today's demo cafe (built fresh the first time it's opened each day). Returns the outlet id. */

@@ -412,7 +412,8 @@
         "s2": "Taip nama dalam bahasa Inggeris (Melayu dan Cina pilihan), harga dan kategori. Tambah foto jika mahu.",
         "s3": "Pilihan: tambah kumpulan seperti Saiz atau Tahap gula, dengan harga tambahan. Tandakan kumpulan Wajib dan tetapkan berapa pilihan boleh dipilih.",
         "s4": "Tekan Simpan. Item terus muncul pada menu QR dan juruwang.",
-        "s5": "Habis dijual? Matikan item itu. Ia terus hilang dari menu QR. Hidupkan semula apabila ada."
+        "s5": "Habis dijual? Matikan item itu. Ia terus hilang dari menu QR. Hidupkan semula apabila ada.",
+        "s6": "Bahasa lain: tekan ✨ Terjemah menu untuk mengisi semua nama kosong (item, pilihan, kategori) dengan AOMI AI, atau ✨ Terjemah nama kosong di dalam item. Nama yang anda taip kekal; semak nama baharu dan ubah jika perlu."
       },
       "bulk-upload": {
         "title": "Muat naik menu dari Excel",
@@ -783,6 +784,26 @@
       "saved": "Disimpan.",
       "deleted": "Dipadam.",
       "failed": "Gagal disimpan. Sila cuba lagi."
+    },
+    "nameIn": "Nama dalam {lang}",
+    "moreLanguages": "Lagi bahasa",
+    "translate": {
+      "button": "✨ Terjemah nama kosong",
+      "working": "Sedang menterjemah…",
+      "done": "{count, plural, =0 {Tiada yang baharu untuk diisi.} other {# nama diisi oleh AOMI AI — semak, kemudian tekan Simpan.}}",
+      "menuButton": "✨ Terjemah menu",
+      "menuConfirm": "Isi semua nama kosong dalam menu anda (item, pilihan dan kategori) dalam bahasa pelanggan anda dengan AOMI AI? Nama yang anda taip kekal, dan anda boleh ubah mana-mana nama selepas itu.",
+      "menuYes": "Ya, terjemah",
+      "notNow": "Bukan sekarang",
+      "menuDone": "{count, plural, =0 {Semua nama sudah diisi.} other {# nama diisi. Buka item untuk semak atau ubah.}}",
+      "errors": {
+        "off": "AOMI AI belum dihidupkan.",
+        "limit": "Had harian AOMI AI sudah habis. Cuba lagi esok.",
+        "notAllowed": "Anda tidak boleh mengubah menu.",
+        "invalid": "Ada masalah dengan nama-nama ini.",
+        "nothing": "Semua nama sudah diisi.",
+        "failed": "Tidak dapat menterjemah sekarang. Sila cuba lagi."
+      }
     }
   },
   "tables": {
@@ -1848,7 +1869,7 @@
       "isDefault": "Dibuka dalam bahasa ini",
       "makeDefault": "Buka dalam ini",
       "oneOnly": "Hanya satu bahasa dihidupkan, jadi butang bahasa disembunyikan pada halaman pelanggan.",
-      "customersChoose": "Pelanggan boleh tukar antara bahasa yang dihidupkan. Item menu menunjukkan nama dalam bahasa itu jika anda sudah menambahnya."
+      "customersChoose": "Pelanggan melihat halaman dalam bahasa telefon mereka jika bahasa itu dihidupkan di sini; jika tidak, ia dibuka dalam bahasa yang ditanda di atas. Mereka boleh tukar bila-bila masa. Item menu menunjukkan nama dalam bahasa itu jika anda telah menambahnya."
     },
     "loyalty": {
       "title": "Mata dan kad setem",

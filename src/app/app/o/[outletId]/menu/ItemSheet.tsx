@@ -9,11 +9,29 @@ import { MEDIA_BUCKET, mediaUrl, newMediaPath } from "@/modules/media/media";
 import { resizeImage } from "@/modules/media/resize";
 import { createClient } from "@/lib/supabase/client";
 import { deleteItem, saveItem } from "./actions";
+import { EMPTY_NAMES, NameFields, type NameDraft } from "@/components/NameFields";
+import { TranslateButton } from "@/components/TranslateButton";
+import { applyToItem, itemTexts } from "@/modules/ai/translate";
 
-type ChoiceDraft = { name: string; name_ms: string; name_zh: string; price: string };
-type GroupDraft = { name: string; name_ms: string; name_zh: string; required: boolean; maxPicks: number; choices: ChoiceDraft[] };
+type ChoiceDraft = { name: string; price: string } & NameDraft;
+type GroupDraft = { name: string; required: boolean; maxPicks: number; choices: ChoiceDraft[] } & NameDraft;
 
-const emptyChoice = (): ChoiceDraft => ({ name: "", name_ms: "", name_zh: "", price: "" });
+const emptyChoice = (): ChoiceDraft => ({ name: "", ...EMPTY_NAMES, price: "" });
+/** Saved names → draft (older items have no Thai / Indonesian / Vietnamese yet). */
+const namesOf = (x: Partial<NameDraft> | undefined): NameDraft => ({
+  name_ms: x?.name_ms ?? "",
+  name_zh: x?.name_zh ?? "",
+  name_th: x?.name_th ?? "",
+  name_id: x?.name_id ?? "",
+  name_vi: x?.name_vi ?? "",
+});
+const trimNames = (x: NameDraft): NameDraft => ({
+  name_ms: x.name_ms.trim(),
+  name_zh: x.name_zh.trim(),
+  name_th: x.name_th.trim(),
+  name_id: x.name_id.trim(),
+  name_vi: x.name_vi.trim(),
+});
 
 export function ItemSheet({
   outletId,
@@ -21,6 +39,7 @@ export function ItemSheet({
   currency,
   categories,
   item,
+  aiOn = false,
   onClose,
   onSaved,
 }: {
@@ -29,6 +48,8 @@ export function ItemSheet({
   currency: CurrencyCode;
   categories: Category[];
   item: MenuItem | null;
+  /** AOMI AI is on: show ✨ Translate. */
+  aiOn?: boolean;
   onClose: () => void;
   onSaved: (message: string) => void;
 }) {
@@ -41,8 +62,7 @@ export function ItemSheet({
   const [showTr, setShowTr] = useState(false);
   const [f, setF] = useState({
     name: item?.name ?? "",
-    name_ms: item?.name_ms ?? "",
-    name_zh: item?.name_zh ?? "",
+    ...namesOf(item ?? undefined),
     description: item?.description ?? "",
     price: item ? toDecimalString(item.price) : "",
     categoryId: item ? item.categoryId : (categories[0]?.id ?? null),
@@ -102,12 +122,11 @@ export function ItemSheet({
         } catch {
           return setError(t("errors.priceInvalid"));
         }
-        parsedChoices.push({ name: c.name.trim(), name_ms: c.name_ms.trim(), name_zh: c.name_zh.trim(), price: p });
+        parsedChoices.push({ name: c.name.trim(), ...trimNames(c), price: p });
       }
       optionGroups.push({
         name: g.name.trim(),
-        name_ms: g.name_ms.trim(),
-        name_zh: g.name_zh.trim(),
+        ...trimNames(g),
         required: g.required,
         maxPicks: Math.min(Math.max(1, Math.floor(g.maxPicks) || 1), parsedChoices.length, MAX_PICKS),
         choices: parsedChoices,
@@ -125,13 +144,8 @@ export function ItemSheet({
     });
   }
 
-  const tr = (base: string, ms: string, zh: string, onMs: (v: string) => void, onZh: (v: string) => void) =>
-    showTr ? (
-      <div className="grid gap-2 sm:grid-cols-2">
-        <input className="inp" placeholder={`${t("inMalay")}: ${base}`} aria-label={t("inMalay")} value={ms} maxLength={80} onChange={(e) => onMs(e.target.value)} />
-        <input className="inp" placeholder={`${t("inChinese")}: ${base}`} aria-label={t("inChinese")} value={zh} maxLength={80} onChange={(e) => onZh(e.target.value)} />
-      </div>
-    ) : null;
+  const tr = (base: string, values: NameDraft, set: (k: keyof NameDraft, v: string) => void) =>
+    showTr ? <NameFields values={values} onChange={set} maxLength={80} base={base} labels={false} /> : null;
 
   return (
     <Sheet
@@ -189,16 +203,19 @@ export function ItemSheet({
           <input className="inp" value={f.name} maxLength={80} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus />
         </label>
       </div>
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        <label className="field">
-          {t("nameMs")}
-          <input className="inp" value={f.name_ms} maxLength={80} onChange={(e) => setF({ ...f, name_ms: e.target.value })} />
-        </label>
-        <label className="field">
-          {t("nameZh")}
-          <input className="inp" value={f.name_zh} maxLength={80} onChange={(e) => setF({ ...f, name_zh: e.target.value })} />
-        </label>
-      </div>
+      <NameFields values={f} onChange={(k, v) => setF({ ...f, [k]: v })} maxLength={80} />
+      {aiOn ? (
+        <TranslateButton
+          outletId={outletId}
+          texts={() => itemTexts("x", { ...f, optionGroups: groups })}
+          onResult={(got) => {
+            const { optionGroups, ...rest } = applyToItem("x", { ...f, optionGroups: groups }, got);
+            setF(rest);
+            setGroups(optionGroups);
+            if (got.some((g) => g.key !== "x")) setShowTr(true);
+          }}
+        />
+      ) : null}
       <div className="grid gap-2.5 sm:grid-cols-2">
         <label className="field">
           {t("price", { symbol })}
@@ -236,7 +253,7 @@ export function ItemSheet({
             type="button"
             className="btn btn-sec min-h-9 px-3 py-1.5 text-sm"
             disabled={groups.length >= MAX_GROUPS}
-            onClick={() => setGroups((g) => [...g, { name: "", name_ms: "", name_zh: "", required: false, maxPicks: 1, choices: [emptyChoice()] }])}
+            onClick={() => setGroups((g) => [...g, { name: "", ...EMPTY_NAMES, required: false, maxPicks: 1, choices: [emptyChoice()] }])}
           >
             + {t("addGroup")}
           </button>
@@ -273,7 +290,7 @@ export function ItemSheet({
               {t("deleteGroup")}
             </button>
           </div>
-          {tr(g.name || t("groupName"), g.name_ms, g.name_zh, (v) => setG(gi, { name_ms: v }), (v) => setG(gi, { name_zh: v }))}
+          {tr(g.name || t("groupName"), g, (k, v) => setG(gi, { [k]: v }))}
           {g.choices.map((c, ci) => (
             <div key={ci} className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
@@ -302,7 +319,7 @@ export function ItemSheet({
                   ×
                 </button>
               </div>
-              {tr(c.name || t("choiceName"), c.name_ms, c.name_zh, (v) => setC(gi, ci, { name_ms: v }), (v) => setC(gi, ci, { name_zh: v }))}
+              {tr(c.name || t("choiceName"), c, (k, v) => setC(gi, ci, { [k]: v }))}
             </div>
           ))}
           <button

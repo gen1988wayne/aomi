@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { createBusiness } from "./actions";
 import { SERVICE_STYLES } from "@/modules/features/presets";
 import { CURRENCY_CODES } from "@/modules/money";
-import { LOCALES, LOCALE_LABELS } from "@/modules/i18n/config";
+import { LOCALES, LOCALE_NAMES } from "@/modules/i18n/config";
 
 export function OnboardingForm() {
   const t = useTranslations("onboarding");
@@ -42,7 +42,7 @@ export function OnboardingForm() {
           <select className="inp" name="locale" defaultValue={locale}>
             {LOCALES.map((l) => (
               <option key={l} value={l}>
-                {LOCALE_LABELS[l]}
+                {LOCALE_NAMES[l]}
               </option>
             ))}
           </select>

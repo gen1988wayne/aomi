@@ -35,6 +35,8 @@ import { PopupsSection, type PopupItem, type TemplateTexts } from "./PopupsSecti
 import { loadPopups } from "@/modules/popups/data";
 import { localDate, POPUP_PLACES, POPUP_TEMPLATES, runningPopups } from "@/modules/popups/popups";
 import { localClock } from "@/modules/menu/schedule";
+import { withFallback } from "@/modules/i18n/messages";
+import { LOCALES } from "@/modules/i18n/config";
 
 type Section = PortalSection | CafeSection;
 
@@ -177,12 +179,12 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     };
   }
   // Pop-ups: the list, the menu (for "open this item" buttons) and template texts in all three languages.
-  let popupData: { popups: Awaited<ReturnType<typeof loadPopups>>; running: string[]; today: string; items: PopupItem[]; categories: { id: string; name: string; name_ms: string; name_zh: string }[]; limit: number | null; templates: TemplateTexts } | null = null;
+  let popupData: { popups: Awaited<ReturnType<typeof loadPopups>>; running: string[]; today: string; items: PopupItem[]; categories: { id: string; name: string; name_ms: string; name_zh: string; name_th?: string; name_id?: string; name_vi?: string }[]; limit: number | null; templates: TemplateTexts } | null = null;
   if (section === "popups") {
     const [popups, its, cats, tz, lim] = await Promise.all([
       loadPopups(db, outletId),
-      db.from("menu_items").select("id, name, name_ms, name_zh, category_id").eq("outlet_id", outletId).order("sort"),
-      db.from("menu_categories").select("id, name, name_ms, name_zh").eq("outlet_id", outletId).order("sort"),
+      db.from("menu_items").select("id, name, name_ms, name_zh, name_th, name_id, name_vi, category_id").eq("outlet_id", outletId).order("sort"),
+      db.from("menu_categories").select("id, name, name_ms, name_zh, name_th, name_id, name_vi").eq("outlet_id", outletId).order("sort"),
       db.from("outlets").select("timezone").eq("id", outletId).maybeSingle(),
       db.rpc("popup_limit", { p_outlet: outletId }),
     ]);
@@ -192,18 +194,15 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     const running = new Set(POPUP_PLACES.flatMap((pl) => runningPopups(popups, pl, today, clock).map((p) => p.id)));
     // Each language's own file (the request's translations are only in the screen's language).
     type Tpl = Record<string, { title: string; body: string }>;
-    const [en, ms, zh] = await Promise.all(
-      (["en", "ms", "zh"] as const).map(async (l) => ((await import(`../../../../../../messages/${l}.json`)).default.popups.templates as Tpl)),
-    );
-    const templates = Object.fromEntries(
-      POPUP_TEMPLATES.map(({ id }) => [id, { title: { en: en[id].title, ms: ms[id].title, zh: zh[id].title }, body: { en: en[id].body, ms: ms[id].body, zh: zh[id].body } }]),
-    ) as TemplateTexts;
+    const all = await Promise.all(LOCALES.map(async (l) => [l, (await withFallback(l)).popups.templates as Tpl] as const));
+    const per = (id: (typeof POPUP_TEMPLATES)[number]["id"], k: "title" | "body") => Object.fromEntries(all.map(([l, tp]) => [l, l !== "en" && tp[id][k] === all[0][1][id][k] ? "" : tp[id][k]]));
+    const templates = Object.fromEntries(POPUP_TEMPLATES.map(({ id }) => [id, { title: per(id, "title"), body: per(id, "body") }])) as TemplateTexts;
     const limit = typeof lim.data === "number" && lim.data < 1000 ? lim.data : null;
     popupData = {
       popups,
       running: [...running],
       today,
-      items: (its.data ?? []).map((i) => ({ id: i.id, name: i.name, name_ms: i.name_ms, name_zh: i.name_zh, categoryId: i.category_id })),
+      items: (its.data ?? []).map((i) => ({ id: i.id, name: i.name, name_ms: i.name_ms, name_zh: i.name_zh, name_th: i.name_th, name_id: i.name_id, name_vi: i.name_vi, categoryId: i.category_id })),
       categories: cats.data ?? [],
       limit,
       templates,

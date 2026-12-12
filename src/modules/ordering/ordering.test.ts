@@ -9,7 +9,7 @@ const menu: PricingItem[] = [
     price: 990,
     soldOut: false,
     optionGroups: [
-      { name: "Size", name_ms: "", name_zh: "", required: true, maxPicks: 1, choices: [{ name: "Regular", name_ms: "", name_zh: "", price: 0 }, { name: "Large", name_ms: "", name_zh: "", price: 200 }] },
+      { name: "Size", name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", required: true, maxPicks: 1, choices: [{ name: "Regular", name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", price: 0 }, { name: "Large", name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", price: 200 }] },
     ],
   },
   { id: KOPI, price: 350, soldOut: true, optionGroups: [] },

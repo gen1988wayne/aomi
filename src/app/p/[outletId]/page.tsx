@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { customerLocale } from "@/modules/features/features";
 import { LOCALE_COOKIE } from "@/modules/i18n/config";
+import { withFallback } from "@/modules/i18n/messages";
+import { guessLocale } from "@/modules/i18n/request";
 import { loadMemberAccount, loadMemberOutlet } from "@/modules/members/data";
 import { loadPublicMenu } from "@/modules/ordering/public";
 import { loadMemberPickups } from "@/modules/pickup/data";
@@ -18,8 +20,8 @@ export default async function PickupPage({ params }: { params: Promise<{ outletI
   if (!menu) notFound();
   const outlet = ctx?.outlet ?? (await loadMemberOutlet(outletId));
   if (!outlet) notFound();
-  const locale = customerLocale(outlet.languages, (await cookies()).get(LOCALE_COOKIE)?.value);
-  const messages = (await import(`../../../../messages/${locale}.json`)).default;
+  const locale = customerLocale(outlet.languages, (await cookies()).get(LOCALE_COOKIE)?.value, await guessLocale(outlet.languages.locales));
+  const messages = await withFallback(locale);
   const account = ctx?.memberId ? await loadMemberAccount(ctx.memberId, outlet.businessId) : null;
   const pickups = account && ctx ? await loadMemberPickups(account.id, outlet.outletId) : [];
   return (

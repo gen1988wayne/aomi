@@ -5,6 +5,7 @@
  * one customer sees it is remembered on their phone.
  */
 import { inWindow, type Clock } from "@/modules/menu/schedule";
+import { LOCALES, type Locale } from "@/modules/i18n/config";
 
 export const POPUP_PLACES = ["table", "pickup", "kiosk"] as const;
 export type PopupPlace = (typeof POPUP_PLACES)[number];
@@ -13,7 +14,8 @@ export type PopupAction = (typeof POPUP_ACTIONS)[number];
 export const POPUP_FREQUENCIES = ["visit", "day", "once"] as const;
 export type PopupFrequency = (typeof POPUP_FREQUENCIES)[number];
 
-export type Texts = { en: string; ms: string; zh: string };
+export type Texts = Record<Locale, string>;
+export const emptyTexts = (): Texts => Object.fromEntries(LOCALES.map((l) => [l, ""])) as Texts;
 
 /** What the owner edits. */
 export type PopupDraft = {
@@ -42,9 +44,9 @@ export type PublicPopup = Pick<Popup, "id" | "title" | "body" | "button" | "imag
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 export const EMPTY_DRAFT: PopupDraft = {
-  title: { en: "", ms: "", zh: "" },
-  body: { en: "", ms: "", zh: "" },
-  button: { en: "", ms: "", zh: "" },
+  title: emptyTexts(),
+  body: emptyTexts(),
+  button: emptyTexts(),
   imagePath: null,
   action: "close",
   itemId: null,
@@ -92,8 +94,9 @@ export function shouldShow(p: Pick<PublicPopup, "id" | "updatedAt" | "frequency"
 
 /** Text in the customer's language, falling back to English. */
 export function pick(t: Texts, locale: string): string {
-  const v = locale === "ms" ? t.ms : locale === "zh" ? t.zh : t.en;
-  return v.trim() || t.en;
+  // Indonesian readers get the Malay text when there's no Indonesian one.
+  const order = locale === "id" ? [t.id, t.ms] : [(t as Record<string, string | undefined>)[locale]];
+  return order.map((v) => (v ?? "").trim()).find(Boolean) || t.en;
 }
 
 /** Ready-made starts for the owner (texts come from translation files). */

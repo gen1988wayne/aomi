@@ -412,7 +412,8 @@
         "s2": "Type the name in English (Malay and Chinese are optional), the price and the category. Add a photo if you like.",
         "s3": "Options: add groups like Size or Sugar level, with extra prices. Mark a group Required and set how many choices a customer can pick.",
         "s4": "Tap Save. The item appears on the QR menu and the cashier straight away.",
-        "s5": "Sold out? Switch the item off. It disappears from the QR menu at once. Switch it on again when it's back."
+        "s5": "Sold out? Switch the item off. It disappears from the QR menu at once. Switch it on again when it's back.",
+        "s6": "Other languages: tap ✨ Translate menu to fill every empty name (items, options, categories) with AOMI AI, or ✨ Translate empty names inside an item. Names you typed stay; check the new ones and change any you like."
       },
       "bulk-upload": {
         "title": "Upload your menu from Excel",
@@ -783,6 +784,26 @@
       "saved": "Saved.",
       "deleted": "Deleted.",
       "failed": "Couldn't save. Please try again."
+    },
+    "nameIn": "Name in {lang}",
+    "moreLanguages": "More languages",
+    "translate": {
+      "button": "✨ Translate empty names",
+      "working": "Translating…",
+      "done": "{count, plural, =0 {Nothing new to fill.} one {Filled # name with AOMI AI — check it, then tap Save.} other {Filled # names with AOMI AI — check them, then tap Save.}}",
+      "menuButton": "✨ Translate menu",
+      "menuConfirm": "Fill every empty name in your menu (items, options and categories) in your customers' languages with AOMI AI? Names you typed stay as they are, and you can change any name afterwards.",
+      "menuYes": "Yes, translate",
+      "notNow": "Not now",
+      "menuDone": "{count, plural, =0 {All names are already filled.} one {Filled # name. Open an item to check or change it.} other {Filled # names. Open an item to check or change them.}}",
+      "errors": {
+        "off": "AOMI AI is not switched on yet.",
+        "limit": "AOMI AI's daily limit is used up. Try again tomorrow.",
+        "notAllowed": "You can't change the menu.",
+        "invalid": "Something is wrong with these names.",
+        "nothing": "All names are already filled.",
+        "failed": "Couldn't translate right now. Please try again."
+      }
     }
   },
   "tables": {
@@ -1848,7 +1869,7 @@
       "isDefault": "Opens in this language",
       "makeDefault": "Open in this",
       "oneOnly": "Only one language is on, so the language buttons are hidden on the customer page.",
-      "customersChoose": "Customers can switch between the languages that are on. Menu items show their name in that language when you've added it."
+      "customersChoose": "Customers see the page in their phone's language when it's switched on here; otherwise it opens in the language marked above. They can switch any time. Menu items show their name in that language when you've added it."
     },
     "loyalty": {
       "title": "Points and stamp card",

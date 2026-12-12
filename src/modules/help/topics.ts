@@ -20,7 +20,7 @@ export type HelpTopic = {
 
 export const HELP_TOPICS: HelpTopic[] = [
   { id: "getting-started", group: "start", steps: 5, screen: "menu", related: ["menu", "tables", "printer"] },
-  { id: "menu", group: "start", steps: 5, screen: "menu", related: ["bulk-upload", "customer-qr"] },
+  { id: "menu", group: "start", steps: 6, screen: "menu", related: ["bulk-upload", "customer-qr"] },
   { id: "menu-times", group: "setup", steps: 4, screen: "menu", related: ["menu", "customer-qr"] },
   { id: "bulk-upload", group: "start", steps: 4, screen: "menu", related: ["menu"] },
   { id: "tables", group: "start", steps: 4, screen: "tables", related: ["customer-qr", "cashier"] },

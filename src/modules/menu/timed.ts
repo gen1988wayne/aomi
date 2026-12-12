@@ -8,7 +8,7 @@ export type Timing = { categories: ({ id: string } & Hours)[]; promotions: Promo
 export async function loadTiming(db: SupabaseClient, outletId: string): Promise<Timing> {
   const [cats, promos, outlet] = await Promise.all([
     db.from("menu_categories").select("id, available_days, available_from, available_to").eq("outlet_id", outletId),
-    db.from("promotions").select("id, name, name_ms, name_zh, percent_off_bp, category_ids, days, start_time, end_time, active").eq("outlet_id", outletId).eq("active", true),
+    db.from("promotions").select("id, name, name_ms, name_zh, name_th, name_id, name_vi, percent_off_bp, category_ids, days, start_time, end_time, active").eq("outlet_id", outletId).eq("active", true),
     db.from("outlets").select("timezone").eq("id", outletId).maybeSingle(),
   ]);
   return {
@@ -19,6 +19,9 @@ export async function loadTiming(db: SupabaseClient, outletId: string): Promise<
       name: p.name,
       name_ms: p.name_ms,
       name_zh: p.name_zh,
+      name_th: p.name_th,
+      name_id: p.name_id,
+      name_vi: p.name_vi,
       percentBp: p.percent_off_bp,
       categoryIds: p.category_ids,
       days: p.days,

@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { portalFor } from "@/modules/accounts/portal-access";
 import { isMediaPathFor, MEDIA_BUCKET } from "@/modules/media/media";
 import { DEMO_POPUP_IMAGE } from "@/modules/demo/menu";
-import { POPUP_ACTIONS, POPUP_FREQUENCIES, POPUP_PLACES, type PopupDraft } from "@/modules/popups/popups";
+import { LOCALES, type Locale } from "@/modules/i18n/config";
+import { textColumns } from "@/modules/popups/data";
+import { POPUP_ACTIONS, POPUP_FREQUENCIES, POPUP_PLACES, type PopupDraft, type Texts } from "@/modules/popups/popups";
 import { getOutletContext } from "@/modules/tenancy/outlet";
 import { can } from "@/modules/tenancy/roles";
 
@@ -24,7 +26,8 @@ function done(outletId: string, id?: string): PopupResult {
   return { ok: true, id };
 }
 
-const text = (max: number) => z.object({ en: z.string().trim().max(max), ms: z.string().trim().max(max), zh: z.string().trim().max(max) });
+const text = (max: number) =>
+  z.object(Object.fromEntries(LOCALES.map((l) => [l, l === "en" ? z.string().trim().max(max) : z.string().trim().max(max).default("")])) as Record<Locale, z.ZodDefault<z.ZodString>>);
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable();
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
 
@@ -85,15 +88,9 @@ export async function savePopup(outletId: string, id: string | null, input: Popu
     if (!data) return { ok: false, error: "invalid" };
   }
   const row = {
-    title: d.title.en,
-    title_ms: d.title.ms,
-    title_zh: d.title.zh,
-    body: d.body.en,
-    body_ms: d.body.ms,
-    body_zh: d.body.zh,
-    button_text: d.button.en,
-    button_text_ms: d.button.ms,
-    button_text_zh: d.button.zh,
+    ...textColumns("title", d.title as Texts),
+    ...textColumns("body", d.body as Texts),
+    ...textColumns("button_text", d.button as Texts),
     image_path: d.imagePath,
     action: d.action,
     item_id: d.action === "item" ? d.itemId : null,

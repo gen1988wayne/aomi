@@ -17,6 +17,9 @@ export const optionChoiceSchema = z.object({
   name,
   name_ms: optName,
   name_zh: optName,
+  name_th: optName,
+  name_id: optName,
+  name_vi: optName,
   price: minor,
 });
 export const optionGroupSchema = z
@@ -24,6 +27,9 @@ export const optionGroupSchema = z
     name,
     name_ms: optName,
     name_zh: optName,
+    name_th: optName,
+    name_id: optName,
+    name_vi: optName,
     required: z.boolean(),
     maxPicks: z.number().int().min(1).max(MAX_PICKS),
     choices: z.array(optionChoiceSchema).min(1).max(MAX_CHOICES),
@@ -40,6 +46,9 @@ export const menuItemInputSchema = z.object({
   name,
   name_ms: optName,
   name_zh: optName,
+  name_th: optName,
+  name_id: optName,
+  name_vi: optName,
   description: z.string().trim().max(300).optional().default(""),
   price: minor,
   categoryId: z.uuid().nullable(),
@@ -135,9 +144,9 @@ export function parseOptionsSpec(spec: string): { groups: OptionGroup[]; errors:
         }
         if (price < 0) errors.push({ code: "optionPrice", values: { group: m[1].trim(), value: p.trim() } });
       }
-      choices.push({ name: n.trim(), name_ms: "", name_zh: "", price });
+      choices.push({ name: n.trim(), name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", price });
     }
-    const group = { name: m[1].trim(), name_ms: "", name_zh: "", required: !!m[2], maxPicks: Number(m[3] ?? 1), choices };
+    const group = { name: m[1].trim(), name_ms: "", name_zh: "", name_th: "", name_id: "", name_vi: "", required: !!m[2], maxPicks: Number(m[3] ?? 1), choices };
     const check = optionGroupSchema.safeParse(group);
     if (!check.success) {
       const msg = check.error.issues[0];

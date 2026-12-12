@@ -36,8 +36,11 @@ product brief and [reference/](reference/README.md) for the prototype.
 - Staff: owners add staff logins (manager / cashier / kitchen / waiter, per outlet), change roles, reset passwords,
   remove (login switched off, history kept). Manager PIN (hashed, lockout) for cashier/waiter removals, cancels, voids.
 
-Not yet: LAN/network printers, subscriptions, equal split,
-manager PIN, push realtime (screens poll every 3–5 s).
+- Manual discount at the till (% or amount off, reason, manager PIN), taken off before service charge and SST.
+- Optional "Staff confirm new QR orders" (Features, off by default): a phone's first order waits on the cashier
+  screen until staff accept it, stopping prank orders from outside the café.
+
+Not yet: LAN/network printers, push realtime (screens poll every 3–5 s).
 
 ## Layout
 

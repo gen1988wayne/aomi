@@ -212,6 +212,20 @@ export function discountFor(subtotal: Minor, v: VoucherRule): Minor | null {
   return Math.min(subtotal, raw);
 }
 
+/** A manual discount at the till: percent in basis points (1–10000) or an amount in minor units. */
+export type ManualDiscount = { kind: "percent" | "amount"; value: number };
+
+/** Is this a discount the till may send? (Mirrored by the checks in SQL pay_bill_member.) */
+export function isValidManualDiscount(d: ManualDiscount): boolean {
+  return (d.kind === "percent" || d.kind === "amount") && Number.isSafeInteger(d.value) && d.value > 0 && (d.kind === "amount" || d.value <= 10000);
+}
+
+/** The manual discount on a subtotal: like a voucher with no minimum spend, never more than the subtotal. */
+export function manualDiscountFor(subtotal: Minor, d: ManualDiscount): Minor {
+  if (!isValidManualDiscount(d)) throw new RangeError(`Bad manual discount ${JSON.stringify(d)}`);
+  return discountFor(subtotal, { kind: d.kind, value: d.value, minSpend: 0 }) ?? 0;
+}
+
 /** Points for a payment: whole points per currency unit paid. */
 export function pointsFor(total: Minor, perUnit: number, currency: CurrencyCode = "MYR"): number {
   return Math.max(0, Math.floor((total * perUnit) / CURRENCIES[currency].pointsUnit));

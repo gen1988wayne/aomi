@@ -5,7 +5,9 @@ import { cartSchema, type CartLine } from "@/modules/ordering/ordering";
 import { loadPublicTable, priceCustomerCart } from "@/modules/ordering/public";
 
 export type PlaceOrderResult =
-  | { ok: true; orderNo: string }
+  | { ok: true; orderNo: string; held?: false }
+  /** Staff confirm new QR orders: this phone's first order waits for staff to accept it. */
+  | { ok: true; orderNo: null; held: true }
   | { ok: false; error: "invalid" | "notFound" | "soldOut" | "changed" | "tooMany" | "failed" | "expired"; itemId?: string };
 
 /** Customer places an order from the table's QR page. Prices come from the server menu. */
@@ -21,6 +23,16 @@ export async function placeQrOrder(token: string, session: string, cart: CartLin
 
   const priced = await priceCustomerCart(pub, parsedCart.data);
   if (!priced.ok) return { ok: false, error: priced.error, itemId: priced.itemId };
+  if (pub.outlet.features.confirmQr) {
+    const args = { p_outlet: pub.outlet.id, p_table: pub.table.id, p_session: parsedSession.data };
+    const { data: wait, error: checkError } = await db.rpc("qr_order_needs_ok", args);
+    if (checkError) return { ok: false, error: "failed" };
+    if (wait) {
+      const { error: holdError } = await db.rpc("hold_qr_order", { ...args, p_lines: priced.lines });
+      if (holdError) return { ok: false, error: holdError.hint === "rate" ? "tooMany" : "failed" };
+      return { ok: true, orderNo: null, held: true };
+    }
+  }
   const { data, error } = await db.rpc("create_order", {
     p_outlet: pub.outlet.id,
     p_table: pub.table.id,

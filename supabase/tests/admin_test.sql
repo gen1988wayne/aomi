@@ -46,3 +46,24 @@ begin
   assert (select outlets from public.admin_business_stats(array[(select id from public.businesses)])) = 1, 'stats';
   assert public.has_addon((select id from public.outlets), 'unlimited_tables'), 'pro unlocks add-ons';
 end $$;
+
+-- Login lookup by email: server only, case-insensitive
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'lookup@test.my');
+set role authenticated;
+do $$ begin
+  perform public.auth_user_id_by_email('lookup@test.my');
+  raise exception 'authenticated must not call auth_user_id_by_email';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+set role anon;
+do $$ begin
+  perform public.auth_user_id_by_email('lookup@test.my');
+  raise exception 'anon must not call auth_user_id_by_email';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+do $$ begin
+  assert public.auth_user_id_by_email(' Lookup@Test.MY ') = '00000000-0000-0000-0000-0000000000f1', 'found by email, any case';
+  assert public.auth_user_id_by_email('nobody@test.my') is null, 'unknown email gives null';
+end $$;

@@ -12,3 +12,11 @@ export function createAdminClient() {
   if (!env || !secret) return null;
   return createSupabaseClient(env.url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
 }
+
+type AdminClient = NonNullable<ReturnType<typeof createAdminClient>>;
+
+/** A login's id by email, in one indexed database lookup (or null). */
+export async function userIdByEmail(admin: AdminClient, email: string): Promise<string | null> {
+  const { data, error } = await admin.rpc("auth_user_id_by_email", { p_email: email });
+  return error || !data ? null : (data as string);
+}

@@ -450,7 +450,8 @@
         "s2": "Check the items and total, then choose the payment method (Cash, Card, TNG, GrabPay, DuitNow…).",
         "s3": "Cash: type what the customer gave, or tap a quick amount (RM 20, 50…). AOMI shows the change.",
         "s4": "Tap Paid · print receipt (or Paid without printing) and confirm. For cash, the drawer opens.",
-        "s5": "Need the receipt again? Use Reprint in Paid today, under the tables."
+        "s5": "Need the receipt again? Use Reprint in Paid today, under the tables.",
+        "s6": "Discount: in Pay, tap Add discount, choose % or amount off and a reason; a manager or the owner types their PIN. It comes off before service charge and SST, and the reason prints on the receipt."
       },
       "split-bill": {
         "title": "Split the bill",
@@ -490,7 +491,8 @@
         "s1": "Customers scan the table's QR code with their phone camera. No app needed.",
         "s2": "They can switch language (EN / BM / 中文: choose which ones in Settings → Display), browse, choose options and place the order.",
         "s3": "They see their order status live: Received → Preparing → Ready → Served.",
-        "s4": "Call waiter and Request bill alert the cashier with a chime. Turn them off in Settings → Features if you don't need them."
+        "s4": "Call waiter and Request bill alert the cashier with a chime. Turn them off in Settings → Features if you don't need them.",
+        "s5": "Worried about prank orders from outside? Switch on Staff confirm new QR orders in Features: a phone's first order waits on the cashier screen until staff tap Accept."
       },
       "kitchen": {
         "title": "Kitchen screens",
@@ -904,7 +906,10 @@
     "expiredBody": "Please ask our staff for a new QR code for {table}. Thank you! · {business}",
     "permanentOffBody": "{business} uses QR codes printed for each visit. Please ask our staff for a new QR code for {table}.",
     "qrUntil": "QR works until {time}",
-    "qrUntilPaid": "QR works until paid (latest {time})"
+    "qrUntilPaid": "QR works until paid (latest {time})",
+    "held": "Order sent. A staff member will confirm it in a moment.",
+    "heldWaiting": "Waiting for staff",
+    "heldRejected": "Not accepted, please ask our staff"
   },
   "kitchen": {
     "title": "Kitchen",
@@ -1161,7 +1166,8 @@
       "billSubtotal": "Bill subtotal",
       "shareOf": "Share {no} of {count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Points earned"
+      "pointsEarned": "Points earned",
+      "discount": "Discount: {reason}"
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -1193,7 +1199,8 @@
       "memberUnknown": "No member with this phone number. They can join from the QR menu.",
       "minSpend": "The bill doesn't reach the voucher's minimum spend.",
       "pickupSoldOut": "An item in this order is sold out. Reject it with the reason \"item sold out\", or switch the item back on.",
-      "pickupDecided": "Someone already handled this pickup."
+      "pickupDecided": "Someone already handled this pickup.",
+      "oneDiscount": "Use either a voucher or a discount on one bill, not both."
     },
     "printedUsb": "Sent to the receipt printer.",
     "printerUnreachable": "The USB printer didn't answer. Check the cable and power. Opened the print dialog instead.",
@@ -1345,6 +1352,36 @@
         "min": "{min} min",
         "hours": "{h} h {m} min"
       }
+    },
+    "discount": {
+      "title": "Discount",
+      "add": "Add discount",
+      "applied": "Discount: {reason}",
+      "remove": "Remove discount",
+      "apply": "Apply",
+      "kind": "Discount type",
+      "percentOff": "% off",
+      "amountOff": "{symbol} off",
+      "percentLabel": "Percent off",
+      "amountLabel": "Amount off ({symbol})",
+      "reason": "Reason",
+      "reasonPlaceholder": "Or type a reason",
+      "pinHint": "A manager or the owner types their PIN to allow this discount.",
+      "preview": "Takes {amount} off the subtotal, before service charge and SST.",
+      "reasons": {
+        "staff": "Staff",
+        "family": "Friends & family",
+        "regular": "Regular customer",
+        "complaint": "Complaint",
+        "promo": "Promotion"
+      }
+    },
+    "qrConfirm": {
+      "title": "New QR orders waiting for you",
+      "accept": "Accept",
+      "reject": "Reject",
+      "accepted": "Order {no} sent to the kitchen.",
+      "rejected": "Order rejected."
     }
   },
   "settings": {
@@ -1868,6 +1905,10 @@
       "feedback": {
         "name": "Feedback after payment",
         "hint": "Customers rate their visit; happy ones are invited to Google."
+      },
+      "confirmQr": {
+        "name": "Staff confirm new QR orders",
+        "hint": "Stops prank orders from people who aren't in the cafe: a phone's first order waits on the cashier screen until staff accept it. After that, the same phone orders straight to the kitchen until the bill is paid."
       }
     },
     "languages": {
@@ -2064,6 +2105,10 @@
         "requestBill": {
           "name": "Request bill button",
           "hint": "Customers ask for the bill from their phone."
+        },
+        "confirmQr": {
+          "name": "Staff confirm new QR orders",
+          "hint": "Stops prank orders from people who aren't in the cafe: a phone's first order waits on the cashier screen until staff accept it. After that, the same phone orders straight to the kitchen until the bill is paid."
         },
         "pickup": {
           "name": "Self pickup for members",
@@ -2701,7 +2746,8 @@
         "moveTable": "Move table",
         "shifts": "Shift close",
         "phoneScanner": "Phone scanner",
-        "feedback": "Feedback"
+        "feedback": "Feedback",
+        "confirmQr": "Staff confirm new QR orders"
       },
       "account": "Account",
       "activeHint": "Active. The owner and staff can use AOMI normally.",

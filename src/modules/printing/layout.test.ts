@@ -5,7 +5,7 @@ const L: ReceiptLabels = {
   receipt: "RECEIPT", receiptSplit: "RECEIPT (SPLIT)", prebill: "BILL (NOT PAID)", voided: "VOIDED", offline: "OFFLINE", offlineNote: "Number given when online", receiptNo: "Receipt no.", table: "Table", date: "Date",
   orders: "Orders", subtotal: "Subtotal", service: (p) => `Service ${p}`, sst: (p) => `SST ${p}`, rounding: "Rounding", total: (s) => `TOTAL (${s})`,
   paidBy: "Paid by", cashReceived: "Cash", change: "Change", thanks: "Thank you!", poweredBy: "Powered by AOMI", sstNo: (n) => `SST ${n}`, tel: (p) => `Tel ${p}`,
-  billSubtotal: "Bill subtotal", shareOf: (n, c) => `Share ${n} of ${c}`, voucher: (n) => `Voucher: ${n}`, pointsEarned: "Points earned",
+  billSubtotal: "Bill subtotal", shareOf: (n, c) => `Share ${n} of ${c}`, voucher: (n) => `Voucher: ${n}`, discount: (r) => `Discount: ${r}`, pointsEarned: "Points earned",
 };
 const info = { businessName: "Leafy", logoPath: "x/y/z.png", companyRegNo: "2026 (1-A)", sstRegNo: null, address: "12 Jalan Telawi\n\nBangsar", phone: "03-1", footer: null, showPoweredBy: true };
 const doc = {
@@ -28,6 +28,11 @@ describe("member receipts", () => {
     const texts = lines.map((l) => (l.kind === "pair" ? `${l.left}=${l.right}` : l.kind));
     expect(texts.indexOf("Voucher: 10% off=-10.00")).toBe(texts.indexOf("Subtotal=100.00") + 1);
     expect(texts).toContain("Points earned=+104");
+  });
+  it("show a manual discount with its reason", () => {
+    const lines = receiptLines({ ...doc, subtotal: 5000, discount: 500, voucherName: null, discountReason: "Staff meal" }, info, "MYR", L, "d");
+    const texts = lines.map((l) => (l.kind === "pair" ? `${l.left}=${l.right}` : l.kind));
+    expect(texts.indexOf("Discount: Staff meal=-5.00")).toBe(texts.indexOf("Subtotal=50.00") + 1);
   });
 });
 

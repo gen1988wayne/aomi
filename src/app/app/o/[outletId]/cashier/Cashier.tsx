@@ -22,7 +22,7 @@ import { printerName, usePrinter } from "@/modules/printing/usePrinter";
 import { PrinterLinkBanner } from "@/components/PrinterLinkBanner";
 import { PrintTableQr } from "@/components/PrintTableQr";
 import type { Line } from "@/modules/printing/layout";
-import { finishCall, pay, sendToKitchen } from "./actions";
+import { acceptQrOrder, finishCall, pay, rejectQrOrder, sendToKitchen } from "./actions";
 import { BillPanel } from "./BillPanel";
 import { CounterSheet, MoveSheet, ReasonSheet, ReceiptSheet, SplitSheet, type ReasonTarget } from "./CashierSheets";
 import type { ReceiptDoc } from "./Receipt";
@@ -85,6 +85,7 @@ export function billToDoc(b: BillRow, tableName: string, methodName: string): Re
     share: b.shareNo && b.shareCount ? { no: b.shareNo, count: b.shareCount } : null,
     discount: b.discount,
     voucherName: b.voucherName,
+    discountReason: b.discountReason,
     pointsEarned: b.pointsEarned,
     voided: !!b.voidedAt,
   };
@@ -219,6 +220,59 @@ export function Cashier({
         ))}
       </div>
     ) : null;
+
+  // QR orders waiting for staff (Staff confirm new QR orders): ring once for each new one.
+  const qrWaiting = useMemo(() => data.qrWaiting ?? [], [data.qrWaiting]);
+  const [doneQr, setDoneQr] = useState<string[]>([]);
+  const [qrBusy, setQrBusy] = useState<string | null>(null);
+  const waitingQr = qrWaiting.filter((q) => !doneQr.includes(q.id));
+  const heardQr = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (heardQr.current === null) {
+      heardQr.current = new Set(qrWaiting.map((q) => q.id));
+      return;
+    }
+    const fresh = qrWaiting.filter((q) => !heardQr.current!.has(q.id));
+    fresh.forEach((q) => heardQr.current!.add(q.id));
+    if (fresh.length) {
+      try {
+        playSound("chime");
+      } catch {}
+    }
+  }, [qrWaiting]);
+  async function decideQr(id: string, accept: boolean) {
+    setQrBusy(id);
+    const r = accept ? await acceptQrOrder(outletId, id) : await rejectQrOrder(outletId, id);
+    setQrBusy(null);
+    if (r.ok || r.error === "state") setDoneQr((d) => [...d, id]);
+    if (r.ok) setMsg({ text: accept ? t("qrConfirm.accepted", { no: (r.data as { orderNo: string } | undefined)?.orderNo ?? "" }) : t("qrConfirm.rejected") });
+    else setMsg({ text: t(`errors.${r.error}` as "errors.failed"), bad: true });
+    router.refresh();
+  }
+  const qrList = waitingQr.length ? (
+    <div role="alert" className="flex flex-col gap-2 rounded-xl border-2 border-brand bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] p-3" data-testid="qr-waiting">
+      <b className="text-sm">📱 {t("qrConfirm.title")}</b>
+      {waitingQr.map((q) => (
+        <div key={q.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 first-of-type:border-t-0">
+          <span className="min-w-0 flex-1">
+            <b>{text.tableName(q.tableLabel)}</b> · <span className="tabular-nums">{formatMoney(q.subtotal, cur)}</span>
+            <span className="ml-1.5 text-[13px] text-muted">{f.relativeTime(new Date(q.createdAt), new Date(data.loadedAt))}</span>
+            <span className="block text-[13px]">
+              {q.lines.map((l) => `${l.qty}× ${l.name}${l.options.length ? ` (${l.options.join(", ")})` : ""}`).join(" · ")}
+            </span>
+          </span>
+          <span className="flex gap-2">
+            <button className="btn btn-sec min-h-10 px-3 py-1.5 text-sm text-bad" disabled={!online || qrBusy === q.id} onClick={() => decideQr(q.id, false)}>
+              {t("qrConfirm.reject")}
+            </button>
+            <button className="btn min-h-10 px-3 py-1.5 text-sm" disabled={!online || qrBusy === q.id} onClick={() => decideQr(q.id, true)}>
+              {t("qrConfirm.accept")}
+            </button>
+          </span>
+        </div>
+      ))}
+    </div>
+  ) : null;
 
   // Self-pickup orders: ring when a customer uploads a payment screenshot.
   const pickups = useMemo(() => data.pickups ?? [], [data.pickups]);
@@ -572,6 +626,7 @@ export function Cashier({
           </div>
         </div>
         {banner}
+        {qrList}
         {feedbackList}
         {pickupList}
         {callList(waitingCalls)}
@@ -840,6 +895,7 @@ export function Cashier({
               outletId={outletId}
               top={cartBlock}
               unsent={cart.length > 0}
+              needsPin={needsPin}
               key={sel.label}
               data={data}
               bill={bill}

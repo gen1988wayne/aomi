@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, randomBytes } from "node:crypto";
 import { pinDigest } from "@/modules/cafe/pin";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient, userIdByEmail } from "@/lib/supabase/admin";
 import { hashPin } from "@/modules/members/auth";
 import { DEMO_PAY_QR, DEMO_POPUP_IMAGE, demoMenuPayload } from "./menu";
 
@@ -29,15 +29,11 @@ async function ensureDemoUser(): Promise<string> {
   if (biz?.created_by) return biz.created_by;
   const created = await admin.auth.admin.createUser({ email: DEMO_EMAIL, password: demoPassword(), email_confirm: true, user_metadata: { display_name: "Demo" } });
   if (created.data.user) return created.data.user.id;
-  for (let page = 1; page <= 20; page++) {
-    const { data } = await admin.auth.admin.listUsers({ page, perPage: 200 });
-    const u = data.users.find((x) => isDemoEmail(x.email));
-    if (u) {
-      // Keep the password in step with the server secret.
-      await admin.auth.admin.updateUserById(u.id, { password: demoPassword() });
-      return u.id;
-    }
-    if (data.users.length < 200) break;
+  const existing = await userIdByEmail(admin, DEMO_EMAIL);
+  if (existing) {
+    // Keep the password in step with the server secret.
+    await admin.auth.admin.updateUserById(existing, { password: demoPassword() });
+    return existing;
   }
   throw new Error("Could not create the demo account");
 }

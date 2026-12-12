@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ReportBill } from "@/modules/reports/reports";
 import {
   buyerFields,
+  padBranch,
   canRequest,
   cleanBuyer,
   cleanSeller,
@@ -159,5 +160,18 @@ describe("exports", () => {
     expect(rows[1]).toEqual(["2026-12-06", "261205-002", "2026-12-05", "individual", "Ali", "EI00000000010", "NRIC", "900101145678", "NA", "a@b.my", "0123456789", "1 Jalan, Ampang", "50450", "KL", "14", "W.P. Kuala Lumpur", "MYS", "2 x Latte", "10.00", "0.00", "0.00", "10.00", "new", ""]);
     const th = requestRows("TH", [{ id: "x", createdAt: "2026-12-06T04:00:00Z", status: "issued", issuedRef: "INV-1", buyer: { ...buyer, type: "company", tin: "0105536000313", branch: "00000" }, bill: bill("1", 10000) }], "Asia/Bangkok", "THB");
     expect(th[1]).toContain("00000 (Head office)");
+  });
+});
+
+describe("Thai branch numbers", () => {
+  it("pads short branch numbers to 5 digits", () => {
+    expect(padBranch("0")).toBe("00000");
+    expect(padBranch("12")).toBe("00012");
+    expect(padBranch("00003")).toBe("00003");
+    expect(padBranch("abc")).toBe("abc");
+    const r = cleanBuyer("TH", { type: "company", name: "Siam Foods", tin: "0105536000313", branch: "1", address: "Bangkok", postcode: "10110" });
+    expect(r.ok && r.buyer.branch).toBe("00001");
+    const sel = cleanSeller("TH", { tin: "0105536000313", branch: "2" });
+    expect(sel.ok && sel.seller.branch).toBe("00002");
   });
 });

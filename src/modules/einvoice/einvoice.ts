@@ -187,6 +187,7 @@ export function cleanBuyer(country: InvoiceCountry, raw: Record<string, unknown>
   for (const f of fields) b[f.key] = tidy(f.key, raw[f.key]);
   if (country === "MY" && type === "company") b.idType = "BRN";
   if (country === "VN" && b.tin) b.tin = b.tin.replace(/\s/g, "");
+  if (b.branch) b.branch = padBranch(b.branch);
   const errors: Partial<Record<BuyerKey, FieldError>> = {};
   for (const f of fields) {
     if (f.required && !b[f.key]) errors[f.key] = "required";
@@ -215,6 +216,11 @@ export function readSeller(raw: unknown): Seller {
 
 export type SellerResult = { ok: true; seller: Seller } | { ok: false; errors: Partial<Record<keyof Seller, FieldError>> };
 
+/** Thai branch numbers are 5 digits: "0" → 00000 (head office), "12" → 00012. */
+export function padBranch(v: string): string {
+  return /^\d{1,5}$/.test(v) ? v.padStart(5, "0") : v;
+}
+
 /** The café's own tax details, needed before requests can be switched on. */
 export function cleanSeller(country: InvoiceCountry, raw: Record<string, unknown>): SellerResult {
   const s = readSeller({
@@ -236,8 +242,8 @@ export function cleanSeller(country: InvoiceCountry, raw: Record<string, unknown
   if (country === "TH") {
     if (!s.tin) errors.tin = "required";
     else if (!validThaiTaxId(s.tin)) errors.tin = "format";
-    if (!s.branch) s.branch = "00000";
-    else if (!/^\d{5}$/.test(s.branch)) errors.branch = "format";
+    s.branch = s.branch ? padBranch(s.branch) : "00000";
+    if (!/^\d{5}$/.test(s.branch)) errors.branch = "format";
     s.msic = "";
     s.activity = "";
   }

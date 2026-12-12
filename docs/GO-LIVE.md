@@ -11,7 +11,9 @@
 | 5 | **Privacy Policy** now names Stripe (subscription payments) and Anthropic (AOMI AI and menu translation). It also covers e-invoice details, which go live with feature 1. | ✅ Live (e-invoice part comes with feature 1) |
 | 6 | Checks: no errors in production in the last 7 days. Every protected server action checks who is calling. The customer menu opens in about 1.3 s on slow 4G. Owners' photos are already shrunk before upload. | ✅ |
 
-Tests: 306 app tests and 36 database test files pass.
+Also tested the Thai and Vietnamese request forms end to end. Fixed: Thai branch numbers like "0" are now padded to 00000.
+
+Tests: 307 app tests and 36 database test files pass.
 
 ## What you need to do (5 minutes)
 
@@ -34,6 +36,10 @@ Tests: 306 app tests and 36 database test files pass.
    - B. **Ingredient stock** (deduct per sale, low-stock alert)
    - C. **Digital / email receipt** (needs the Resend email setup first)
    - D. **Pilot fixes first**: use it in Leafy Lane / Heiya / NUAN NUAN and send Claude what feels wrong **(recommended)**
+
+5. **Button colour**: white text on AOMI's orange (#e2582b) is a bit light for small text (contrast 3.7, the accessibility rule asks for 4.5). Cafés' own pages use their own brand colour, so this only affects AOMI's own screens.
+   - **A. Darken AOMI orange slightly to #c94a1f (recommended; it looks almost the same)**
+   - B. Keep it as it is
 
 ## Go-live checklist
 

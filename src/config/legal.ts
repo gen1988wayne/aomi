@@ -13,5 +13,5 @@ export const LEGAL = {
   /** Registered business address. */
   address: "",
   /** Date the current versions took effect (YYYY-MM-DD). */
-  updated: "2026-12-01",
+  updated: "2026-12-13",
 } as const;

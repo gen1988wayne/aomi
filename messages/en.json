@@ -2950,6 +2950,8 @@
           "p": [
             "The cafe you order from or join as a member, and its staff.",
             "Companies that run AOMI's systems for us: Supabase (database, logins and file storage) and Vercel (website hosting). They handle data only on our instructions. Their servers may be outside Malaysia, for example in Singapore.",
+            "Stripe processes AOMI subscription payments. The owner's name, email and card details go directly to Stripe; AOMI never sees full card numbers.",
+            "Anthropic runs AOMI AI (the owner help chat) and menu translation. The questions owners type, menu names and cafe settings are sent to it only to produce an answer. Customer and member personal data is not sent.",
             "Government authorities, when the law requires it.",
             "If AOMI is merged or sold, the new owner, who must keep following this policy."
           ]

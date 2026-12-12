@@ -2950,6 +2950,8 @@
           "p": [
             "Kafe tempat anda memesan atau menjadi ahli, dan stafnya.",
             "Syarikat yang menjalankan sistem AOMI untuk kami: Supabase (pangkalan data, log masuk dan storan fail) dan Vercel (hos laman web). Mereka mengendalikan data hanya mengikut arahan kami. Pelayan mereka mungkin berada di luar Malaysia, contohnya di Singapura.",
+            "Stripe memproses bayaran langganan AOMI. Nama, e-mel dan butiran kad pemilik dihantar terus kepada Stripe; AOMI tidak pernah melihat nombor kad penuh.",
+            "Anthropic menjalankan AOMI AI (sembang bantuan pemilik) dan terjemahan menu. Soalan yang ditaip pemilik, nama menu dan tetapan kafe dihantar kepadanya hanya untuk menghasilkan jawapan. Data peribadi pelanggan dan ahli tidak dihantar.",
             "Pihak berkuasa kerajaan, apabila dikehendaki oleh undang-undang.",
             "Jika AOMI digabungkan atau dijual, pemilik baharu, yang mesti terus mematuhi dasar ini."
           ]

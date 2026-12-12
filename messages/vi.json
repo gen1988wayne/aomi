@@ -2154,7 +2154,13 @@
       "q6": "Khách của tôi có thấy quảng cáo không?",
       "a6": "Không. Thực đơn QR, trang tự đến lấy và biên lai không bao giờ có quảng cáo. Khách chỉ thấy thực đơn, thương hiệu và khuyến mãi của bạn, và AOMI không bao giờ bán dữ liệu của họ.",
       "q7": "AOMI AI là gì?",
-      "a7": "Trợ lý trò chuyện trong AOMI cho chủ quán và quản lý. Hỏi bằng ngôn ngữ của bạn; AOMI AI chỉ chỗ cần vào và có thể thực hiện thay đổi đơn giản sau khi bạn xác nhận. Miễn phí ở mọi gói, tối đa {n} câu hỏi mỗi ngày."
+      "a7": "Trợ lý trò chuyện trong AOMI cho chủ quán và quản lý. Hỏi bằng ngôn ngữ của bạn; AOMI AI chỉ chỗ cần vào và có thể thực hiện thay đổi đơn giản sau khi bạn xác nhận. Miễn phí ở mọi gói, tối đa {n} câu hỏi mỗi ngày.",
+      "q8": "AOMI có tính thuế (VAT), phí phục vụ và làm tròn không?",
+      "a8": "Có. Chỉ cần cài thuế và phí phục vụ một lần. Mỗi hóa đơn cộng phí phục vụ vào tạm tính, tính thuế trên tạm tính cộng phí phục vụ, và làm tròn hóa đơn tiền mặt theo đơn vị tiền mặt địa phương.",
+      "q9": "Khách có thể đặt mang đi hoặc tự đến lấy không?",
+      "a9": "Có. Thu ngân nhận đơn tại quầy và mang đi, kiosk tự gọi món trên máy tính bảng nhận đơn tại quầy, và thành viên có thể đặt trước trên điện thoại để tự đến lấy.",
+      "q10": "AOMI khác GrabFood hay ShopeeFood thế nào?",
+      "a10": "Ứng dụng giao đồ ăn thu hoa hồng trên mỗi đơn và nắm giữ khách hàng. AOMI là hệ thống gọi món và POS của riêng bạn cho khách ăn tại chỗ, tại quầy và tự đến lấy: 0% hoa hồng, thương hiệu của bạn, và khách hàng vẫn là của bạn."
     },
     "final": {
       "title": "Sẵn sàng nhận đơn QR đầu tiên?",

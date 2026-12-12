@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   title: "AOMI Eats",
   description: "Free POS and QR table ordering for cafes and restaurants. 0% commission.",
   openGraph: { siteName: "AOMI Eats", type: "website" },
+  // Search Console / Bing Webmaster Tools: paste each tool's verification code
+  // into these Vercel environment variables (or verify by DNS instead).
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   twitter: { card: "summary_large_image" },
 };
 

@@ -3416,7 +3416,9 @@
         "failed": "保存失败，请再试一次。"
       }
     },
-    "lock": "锁定"
+    "lock": "锁定",
+    "einvoicePending": "{count, plural, other {# 个电子发票申请}}等待开具。",
+    "einvoiceDue": "请在 {date, date, ::dMMM} 前提交 {month, date, ::yyyyMMMM} 的合并电子发票。"
   },
   "printerLink": {
     "title": "打印机未连接",

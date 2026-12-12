@@ -729,7 +729,9 @@
         "failed": "Gagal menyimpan. Silakan coba lagi."
       }
     },
-    "lock": "Kunci"
+    "lock": "Kunci",
+    "einvoicePending": "{count, plural, other {# permintaan faktur}} menunggu diterbitkan.",
+    "einvoiceDue": "Kirim e-Invoice gabungan untuk {month, date, ::yyyyMMMM} paling lambat {date, date, ::dMMM}."
   },
   "unlock": {
     "portal": "Backend Portal",

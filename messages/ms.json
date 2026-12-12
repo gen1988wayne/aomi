@@ -3416,7 +3416,9 @@
         "failed": "Gagal disimpan. Sila cuba lagi."
       }
     },
-    "lock": "Kunci"
+    "lock": "Kunci",
+    "einvoicePending": "{count, plural, other {# permintaan e-Invois}} menunggu untuk dikeluarkan.",
+    "einvoiceDue": "Hantar e-Invois disatukan untuk {month, date, ::yyyyMMMM} sebelum {date, date, ::dMMM}."
   },
   "printerLink": {
     "title": "Pencetak tidak bersambung",

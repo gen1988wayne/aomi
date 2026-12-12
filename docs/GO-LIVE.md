@@ -4,7 +4,7 @@
 
 | # | Done | Live? |
 |---|---|---|
-| 1 | **Tax invoice requests per country** (Backend Portal → e-Invoice). Malaysia: LHDN e-Invoice. Thailand: full tax invoice. Vietnam: e-invoice. Indonesia and USD: nothing to do (PB1 restaurants issue no Faktur Pajak). Receipts get a QR code: "Need an e-Invoice? Scan this month". The customer fills in their details on their phone. The owner sees the requests, taps **Issued**, and downloads a CSV. For Malaysia there is also the **monthly consolidated e-Invoice** CSV (General Public, due by the 7th). | ⏳ Waiting for you to run 1 SQL file |
+| 1 | **Tax invoice requests per country** (Backend Portal → e-Invoice). Malaysia: LHDN e-Invoice. Thailand: full tax invoice. Vietnam: e-invoice. Indonesia and USD: nothing to do (PB1 restaurants issue no Faktur Pajak). Receipts get a QR code: "Need an e-Invoice? Scan this month". The customer fills in their details on their phone. The owner sees the requests, taps **Issued**, and downloads a CSV. For Malaysia there is also the **monthly consolidated e-Invoice** CSV (General Public, due by the 7th). The Backend Portal home shows a reminder from the 1st to the 7th, and how many requests are still waiting. | ⏳ Waiting for you to run 1 SQL file |
 | 2 | **Friendly error pages** in 6 languages. A wrong or old table QR link now says "ask staff for a new QR" instead of a blank error. | ✅ Live |
 | 3 | **Security headers**: other websites can't embed AOMI screens (blocks click-tricks on the portal), plus other safe defaults. The camera still works for the QR scanner. | ✅ Live |
 | 4 | **Health check** at `https://aomipos.com/api/health`, so an uptime monitor can warn you if the site or database goes down. | ✅ Live |
@@ -13,7 +13,7 @@
 
 Also tested the Thai and Vietnamese request forms end to end. Fixed: Thai branch numbers like "0" are now padded to 00000.
 
-Tests: 307 app tests and 36 database test files pass.
+Tests: 308 app tests and 36 database test files pass.
 
 ## What you need to do (5 minutes)
 

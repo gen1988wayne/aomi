@@ -309,3 +309,13 @@ export function recentMonths(timeZone: string, n = 3, now = new Date()): string[
     return d.toISOString().slice(0, 7);
   });
 }
+
+/**
+ * MY consolidated e-Invoice reminder: from the 1st to the 7th (local time) this
+ * returns last month ("2026-11"), whose consolidated e-Invoice is due on the 7th.
+ * Any other day: null.
+ */
+export function consolidatedReminder(timeZone: string, now = new Date()): string | null {
+  const day = Number(new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric" }).format(now));
+  return day <= 7 ? recentMonths(timeZone, 2, now)[1] : null;
+}

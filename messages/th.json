@@ -729,7 +729,9 @@
         "failed": "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง"
       }
     },
-    "lock": "ล็อก"
+    "lock": "ล็อก",
+    "einvoicePending": "{count, plural, other {คำขอใบกำกับภาษี # รายการ}} รอออก",
+    "einvoiceDue": "ส่ง e-Invoice รวมของ {month, date, ::yyyyMMMM} ภายใน {date, date, ::dMMM}"
   },
   "unlock": {
     "portal": "Backend Portal",

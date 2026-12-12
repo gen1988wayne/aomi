@@ -3,6 +3,7 @@ import type { ReportBill } from "@/modules/reports/reports";
 import {
   buyerFields,
   padBranch,
+  consolidatedReminder,
   canRequest,
   cleanBuyer,
   cleanSeller,
@@ -173,5 +174,14 @@ describe("Thai branch numbers", () => {
     expect(r.ok && r.buyer.branch).toBe("00001");
     const sel = cleanSeller("TH", { tin: "0105536000313", branch: "2" });
     expect(sel.ok && sel.seller.branch).toBe("00002");
+  });
+});
+
+describe("consolidated reminder", () => {
+  it("shows last month during the first 7 local days only", () => {
+    expect(consolidatedReminder("Asia/Kuala_Lumpur", new Date("2027-01-06T20:00:00Z"))).toBe("2026-12"); // 7 Jan 04:00 MYT
+    expect(consolidatedReminder("Asia/Kuala_Lumpur", new Date("2027-01-07T16:30:00Z"))).toBeNull(); // 8 Jan 00:30 MYT
+    expect(consolidatedReminder("Asia/Kuala_Lumpur", new Date("2026-12-31T17:00:00Z"))).toBe("2026-12"); // 1 Jan 01:00 MYT
+    expect(consolidatedReminder("Asia/Kuala_Lumpur", new Date("2026-12-15T04:00:00Z"))).toBeNull();
   });
 });

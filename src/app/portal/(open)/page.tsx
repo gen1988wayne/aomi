@@ -10,6 +10,7 @@ import { mediaUrl } from "@/modules/media/media";
 import { CURRENCIES, currencyOr, formatMoney } from "@/modules/money";
 import { loadSetupFacts } from "@/modules/setup/data";
 import { loadToday, type TodayOutlet } from "@/modules/today/data";
+import { consolidatedDueDay, consolidatedReminder, invoiceCountry } from "@/modules/einvoice";
 
 const PORTAL_TILES: { key: string; icon: string; section?: PortalSection }[] = [
   { key: "menu", icon: "📋" },
@@ -33,15 +34,26 @@ export default async function PortalHome() {
   const db = (await createClient())!;
   const outletIds = businesses.flatMap((b) => b.outlets.map((o) => o.id));
   const first = businesses[0]?.outlets[0];
-  const [t, tp, tc, profile, brands, today, facts] = await Promise.all([
+  const [t, tp, tc, profile, brands, today, facts, pendingInv] = await Promise.all([
     getTranslations("dashboard"),
     getTranslations("portal"),
     getTranslations("common"),
     db.from("profiles").select("display_name").eq("id", user.id).maybeSingle(),
-    outletIds.length ? db.from("outlets").select("id, brand_color, logo_path").in("id", outletIds) : Promise.resolve({ data: [] }),
+    outletIds.length ? db.from("outlets").select("id, name, brand_color, logo_path, currency, timezone, einvoice_on").in("id", outletIds) : Promise.resolve({ data: [] }),
     loadToday(user.id),
     first ? loadSetupFacts(first.id) : Promise.resolve(null),
+    outletIds.length ? db.from("invoice_requests").select("outlet_id").eq("status", "new").in("outlet_id", outletIds).limit(500) : Promise.resolve({ data: [] }),
   ]);
+  // e-Invoice to-dos: requests waiting to be issued, and (Malaysia, 1st–7th) last month's consolidated e-Invoice.
+  const pendingBy = new Map<string, number>();
+  for (const r of (pendingInv.data ?? []) as { outlet_id: string }[]) pendingBy.set(r.outlet_id, (pendingBy.get(r.outlet_id) ?? 0) + 1);
+  const invoiceTodos = ((brands.data ?? []) as { id: string; name: string; currency: string; timezone: string; einvoice_on: boolean }[])
+    .filter((o) => o.einvoice_on && invoiceCountry(o.currency))
+    .map((o) => {
+      const due = invoiceCountry(o.currency) === "MY" ? consolidatedReminder(o.timezone) : null;
+      return { id: o.id, name: o.name, pending: pendingBy.get(o.id) ?? 0, due };
+    })
+    .filter((o) => o.pending > 0 || o.due);
   const brand = new Map((brands.data ?? []).map((o) => [o.id, o as { id: string; brand_color: string; logo_path: string | null }]));
   const todayBy = new Map<string, TodayOutlet>(today.flatMap((b) => b.outlets.map((o) => [o.id, o] as const)));
   const name = portal.name || (profile.data?.display_name as string | undefined)?.trim() || (user.email ?? "").split("@")[0];
@@ -68,6 +80,19 @@ export default async function PortalHome() {
               </Link>
             </div>
           </div>
+
+          {invoiceTodos.map((o) => (
+            <Link
+              key={o.id}
+              href={`/portal/o/${o.id}/settings?s=einvoice`}
+              className="flex flex-col gap-0.5 rounded-[14px] border border-[color-mix(in_srgb,var(--warn)_45%,transparent)] bg-[color-mix(in_srgb,var(--warn)_12%,transparent)] px-4 py-3 text-sm"
+              data-testid="einvoice-todo"
+            >
+              <b>🧾 {o.name}</b>
+              {o.pending > 0 && <span>{tp("einvoicePending", { count: o.pending })}</span>}
+              {o.due && <span>{tp("einvoiceDue", { month: new Date(`${o.due}-01T00:00:00Z`), date: new Date(`${consolidatedDueDay(o.due)}T00:00:00Z`) })}</span>}
+            </Link>
+          ))}
 
           {businesses.map((b) => (
             <article key={b.id} className="flex flex-col gap-3" data-testid="business-card">

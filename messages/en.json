@@ -3416,7 +3416,9 @@
         "failed": "Couldn't save. Please try again."
       }
     },
-    "lock": "Lock"
+    "lock": "Lock",
+    "einvoicePending": "{count, plural, =1 {1 e-Invoice request} other {# e-Invoice requests}} waiting to be issued.",
+    "einvoiceDue": "Submit the consolidated e-Invoice for {month, date, ::yyyyMMMM} by {date, date, ::dMMM}."
   },
   "printerLink": {
     "title": "Printer not connected",

@@ -729,7 +729,9 @@
         "failed": "Không lưu được. Vui lòng thử lại."
       }
     },
-    "lock": "Khóa"
+    "lock": "Khóa",
+    "einvoicePending": "{count, plural, other {# yêu cầu hóa đơn}} đang chờ xuất.",
+    "einvoiceDue": "Nộp hóa đơn điện tử tổng hợp cho {month, date, ::yyyyMMMM} trước {date, date, ::dMMM}."
   },
   "unlock": {
     "portal": "Backend Portal",

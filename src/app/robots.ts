@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       // the group naming it, so separate groups would drop the disallow list).
       userAgent: ["*", ...WELCOME_CRAWLERS],
       allow: "/",
-      disallow: ["/app", "/portal", "/cafe", "/crew", "/admin", "/onboarding", "/auth", "/demo", "/suspended", "/t/", "/k/", "/kiosk/", "/s/", "/p/", "/member/"],
+      disallow: ["/app", "/portal", "/cafe", "/crew", "/admin", "/onboarding", "/auth", "/demo", "/suspended", "/t/", "/k/", "/kiosk/", "/s/", "/p/", "/member/", "/e/", "/api/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

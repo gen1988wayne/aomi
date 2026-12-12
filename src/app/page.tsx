@@ -23,6 +23,7 @@ import {
   TimerScene,
 } from "@/components/landing/Illustrations";
 import { Pricing } from "@/components/landing/Pricing";
+import { Savings } from "@/components/landing/Savings";
 import { formatMoney, type CurrencyCode, type Minor } from "@/modules/money";
 
 /** Marketing price: "RM 59" rather than "RM 59.00"; keeps sen when there are any. */
@@ -45,7 +46,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const FEATURES = ["qr", "pos", "kitchen", "menu", "print", "reports", "offline", "brand", "staff"] as const;
+/** Feature cards, grouped: take orders, run the counter and kitchen, bring customers back. */
+const FEATURE_GROUPS = [
+  ["order", ["qr", "kiosk", "pickup"]],
+  ["run", ["pos", "kitchen", "queue", "print", "staff", "offline"]],
+  ["grow", ["members", "popups", "menu", "reports", "brand", "langs"]],
+] as const;
+type FeatureKey = (typeof FEATURE_GROUPS)[number][1][number];
 const STEPS = [
   ["s1", SignupScene],
   ["s2", MenuScene],
@@ -66,7 +73,7 @@ const FLOW = [
 const FAQ = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 /** Simple line icons (24px, stroke = currentColor). */
-const ICONS: Record<(typeof FEATURES)[number], ReactNode> = {
+const ICONS: Record<FeatureKey, ReactNode> = {
   qr: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -122,6 +129,41 @@ const ICONS: Record<(typeof FEATURES)[number], ReactNode> = {
     <>
       <circle cx="9" cy="7" r="4" />
       <path d="M2 21v-1a7 7 0 0 1 14 0v1M16 3.13a4 4 0 0 1 0 7.75M22 21v-1a7 7 0 0 0-4-6.3" />
+    </>
+  ),
+  kiosk: (
+    <>
+      <rect x="5" y="2" width="14" height="14" rx="2" />
+      <path d="M12 16v4M8 22h8M9 7h6M9 11h4" />
+    </>
+  ),
+  queue: (
+    <>
+      <rect x="2" y="4" width="20" height="13" rx="2" />
+      <path d="M8 21h8M12 17v4M7 10.5h3M14 9v3" />
+    </>
+  ),
+  pickup: (
+    <>
+      <path d="M6 7h12l-1 14H7z" />
+      <path d="M9 7a3 3 0 0 1 6 0" />
+    </>
+  ),
+  members: (
+    <>
+      <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+    </>
+  ),
+  popups: (
+    <>
+      <path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z" />
+      <path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" />
+    </>
+  ),
+  langs: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
     </>
   ),
 };
@@ -385,8 +427,14 @@ export default async function Home() {
           </ol>
         </Section>
 
+        {/* Savings calculator */}
+        <Section id="savings" className="bg-soft">
+          <SectionHead title={t("calc.title")} lead={t("calc.lead")} />
+          <Savings />
+        </Section>
+
         {/* AOMI AI */}
-        <Section id="ai" className="bg-soft">
+        <Section id="ai">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
             <div>
               <span className="inline-block rounded-full bg-brand px-3 py-1 text-sm font-bold text-brand-ink">{t("ai.badge")}</span>
@@ -409,15 +457,22 @@ export default async function Home() {
         {/* Features */}
         <Section id="features" className="bg-soft">
           <SectionHead title={t("features.title")} lead={t("features.lead")} />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((k) => (
-              <article key={k} className="card">
-                <span className="mb-3 grid size-11 place-items-center rounded-xl bg-soft text-brand">
-                  <Icon>{ICONS[k]}</Icon>
-                </span>
-                <h3 className="text-lg font-bold">{t(`features.${k}.title`)}</h3>
-                <p className="mt-1.5 text-pretty text-muted">{t(`features.${k}.body`)}</p>
-              </article>
+          <div className="grid gap-10">
+            {FEATURE_GROUPS.map(([group, keys]) => (
+              <div key={group}>
+                <h3 className="mb-4 text-xl font-extrabold">{t(`features.groups.${group}`)}</h3>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {keys.map((k) => (
+                    <article key={k} className="card">
+                      <span className="mb-3 grid size-11 place-items-center rounded-xl bg-soft text-brand">
+                        <Icon>{ICONS[k]}</Icon>
+                      </span>
+                      <h4 className="text-lg font-bold">{t(`features.${k}.title`)}</h4>
+                      <p className="mt-1.5 text-pretty text-muted">{t(`features.${k}.body`)}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </Section>

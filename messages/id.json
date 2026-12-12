@@ -1974,7 +1974,7 @@
     "trust": {
       "free": "Paket gratis selamanya",
       "noCard": "Tanpa kartu kredit",
-      "langs": "Indonesia, English, Melayu, 中文, ไทย, Tiếng Việt",
+      "langs": "6 bahasa, termasuk Indonesia",
       "noAds": "Tanpa iklan, selamanya"
     },
     "mock": {
@@ -2081,6 +2081,35 @@
       "staff": {
         "title": "Staf dan PIN manajer",
         "body": "Login untuk kasir, dapur, dan pelayan. Pembatalan perlu PIN manajer, dengan alasan tercatat."
+      },
+      "groups": {
+        "order": "Terima pesanan",
+        "run": "Kelola kasir dan dapur",
+        "grow": "Buat pelanggan kembali"
+      },
+      "kiosk": {
+        "title": "Kios pesan mandiri",
+        "body": "Taruh tablet di konter. Pelanggan memesan sendiri, memilih makan di tempat atau bawa pulang, lalu mendapat nomor untuk bayar di konter."
+      },
+      "queue": {
+        "title": "TV nomor antrean",
+        "body": "Tampilkan nomor pesanan Sedang disiapkan dan Siap di TV atau tablet apa pun, dengan bunyi saat pesanan siap."
+      },
+      "pickup": {
+        "title": "Pesan dulu, ambil sendiri",
+        "body": "Member memesan dari ponsel dan membayar dengan QR e-wallet Anda. Anda cek pembayarannya lalu terima, dan dapur menerima pesanan."
+      },
+      "members": {
+        "title": "Member dan poin",
+        "body": "Pelanggan bergabung dengan nomor ponsel dan mengumpulkan poin atau stempel. Poin dan keanggotaan gratis; voucher dan hadiah ulang tahun ada di All-in Pro."
+      },
+      "popups": {
+        "title": "Promo pop-up",
+        "body": "Tampilkan promo bergambar saat pelanggan membuka menu: menu baru, happy hour, atau promo hari raya, pada waktu yang Anda pilih."
+      },
+      "langs": {
+        "title": "6 bahasa, mata uang lokal",
+        "body": "Layar pemilik, menu QR, dan struk dalam bahasa Inggris, Melayu, Mandarin, Thailand, Indonesia, dan Vietnam. AOMI AI bisa menerjemahkan nama menu Anda. RM, USD, baht, rupiah, atau dong."
       }
     },
     "steps": {
@@ -2132,6 +2161,21 @@
       "proOnly": "Khusus Pro",
       "proTrial": "Gratis {days} hari",
       "proOnlyNote": "{names} hanya tersedia di All-in Pro."
+    },
+    "calc": {
+      "title": "Berapa biaya komisi aplikasi untuk Anda?",
+      "lead": "Aplikasi pesan antar dan pemesanan memotong setiap pesanan. Masukkan angka Anda untuk melihat berapa yang Anda simpan saat pelanggan memesan lewat menu QR, kios, dan halaman ambil sendiri AOMI milik Anda.",
+      "currency": "Mata uang",
+      "sales": "Penjualan bulanan lewat aplikasi yang memotong komisi",
+      "rate": "Komisi mereka (%)",
+      "youPay": "Anda membayar mereka sekitar",
+      "perMonth": "per bulan",
+      "perYear": "Atau {amount} per tahun.",
+      "keep": "Dengan AOMI, uang itu tetap milik Anda",
+      "keepBody": "AOMI memotong komisi 0% untuk setiap pesanan.",
+      "invalid": "Masukkan penjualan bulanan dan komisi antara 0 dan 100%.",
+      "note": "Perkiraan untuk pesanan yang bisa dibuat pelanggan langsung kepada Anda. Penyedia kartu dan e-wallet tetap mengenakan biaya mereka sendiri.",
+      "cta": "Mulai gratis"
     },
     "faq": {
       "title": "Pertanyaan",

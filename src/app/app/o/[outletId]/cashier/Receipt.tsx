@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
 import { useFormatter, useTranslations } from "next-intl";
 import { mediaUrl } from "@/modules/media/media";
 import type { CurrencyCode } from "@/modules/money";
@@ -38,6 +40,7 @@ export function useReceiptLabels(): ReceiptLabels {
     shareOf: (no, count) => t("shareOf", { no, count }),
     voucher: (name) => t("voucher", { name }),
     pointsEarned: t("pointsEarned"),
+    invoiceHint: (country) => t(`invoiceHint.${country}`),
   };
 }
 
@@ -76,7 +79,7 @@ export function Paper({ lines, logoUrl }: { lines: Line[]; logoUrl?: string | nu
           case "rule":
             return <hr key={i} className="my-2 border-0 border-t border-dashed border-[#999]" />;
           case "qr":
-            return null;
+            return <QrImage key={i} text={l.text} size={l.size} />;
           case "center":
             return (
               <div key={i} className={`text-center whitespace-pre-line ${l.bold ? "font-bold" : ""} ${l.big ? "text-[15px]" : ""} ${l.muted ? "text-[#777]" : ""}`}>
@@ -100,4 +103,17 @@ export function Paper({ lines, logoUrl }: { lines: Line[]; logoUrl?: string | nu
       })}
     </div>
   );
+}
+
+/** A QR code on the on-screen paper (same content the printer draws). */
+function QrImage({ text, size }: { text: string; size?: number }) {
+  const [svg, setSvg] = useState("");
+  useEffect(() => {
+    let live = true;
+    QRCode.toString(text, { type: "svg", margin: 1, errorCorrectionLevel: "M" }).then((s) => live && setSvg(s));
+    return () => {
+      live = false;
+    };
+  }, [text]);
+  return <div className="mx-auto my-1.5" style={{ width: `${Math.round((size ?? 0.6) * 100)}%` }} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

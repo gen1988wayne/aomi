@@ -638,6 +638,15 @@
         "s3": "Choose the button: just close, open a menu item (customers can order it at once), open a category, or open a web link.",
         "s4": "Choose where it shows (table QR, self pickup, kiosk), how often (every visit, once a day, only once) and when (dates, days and hours).",
         "s5": "Save and switch on. Use the switch to turn it off any time. Free plan: 1 pop-up on at a time; All-in Pro: unlimited."
+      },
+      "einvoice": {
+        "title": "e-Invoice and tax invoices",
+        "summary": "Customers ask for a tax invoice by scanning the QR on their receipt. You issue it and keep track in one list.",
+        "s1": "Backend Portal → e-Invoice: fill in your tax details (Malaysia: TIN, MSIC code and business activity; Thailand: tax ID and branch; Vietnam: tax code), switch on \"Customers can request\" and save.",
+        "s2": "Every paid receipt now prints a QR: \"Need an invoice? Scan this month\". The customer fills in their name, tax number and contact on their phone.",
+        "s3": "Requests appear under e-Invoice → Requests. Issue each one (Malaysia: MyInvois portal, SQL or Bukku; Thailand / Vietnam: your invoice software), type the reference if you like and tap Issued.",
+        "s4": "Malaysia: by the 7th of each month, download \"Consolidated e-Invoice\" and submit it for all of last month's other receipts (buyer \"General Public\"). Receipts of RM10,000 or more are listed apart: they need their own e-Invoice.",
+        "s5": "Requests close at the end of the receipt's month. Indonesia doesn't get a QR: restaurants charge PB1 and don't issue Faktur Pajak."
       }
     }
   },
@@ -1167,7 +1176,12 @@
       "billSubtotal": "Bill subtotal",
       "shareOf": "Share {no} of {count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Points earned"
+      "pointsEarned": "Points earned",
+      "invoiceHint": {
+        "MY": "Need an e-Invoice? Scan this month",
+        "TH": "Need a full tax invoice? Scan this month",
+        "VN": "Need an e-invoice? Scan this month"
+      }
     },
     "errors": {
       "notAllowed": "You don't have permission to do this.",
@@ -1372,7 +1386,8 @@
       "pickup": "Self pickup",
       "scanner": "Phone scanner",
       "feedback": "Feedback",
-      "popups": "Pop-ups"
+      "popups": "Pop-ups",
+      "einvoice": "e-Invoice"
     },
     "errors": {
       "notAllowed": "You don't have permission to change this.",
@@ -2130,6 +2145,91 @@
       "owner": "Taxes, payment methods, staff, features, branding and your plan are set up in the Backend Portal (log in with your phone number).",
       "staff": "Taxes, payments, staff and features are set up by the owner in the AOMI Backend Portal.",
       "open": "Open Backend Portal"
+    },
+    "einvoice": {
+      "title_MY": "e-Invoice (LHDN MyInvois)",
+      "title_TH": "Full tax invoices",
+      "title_VN": "E-invoices (hóa đơn điện tử)",
+      "hint_MY": "Customers who need an e-Invoice scan the QR on their receipt and fill in their details. Everything else goes into one consolidated e-Invoice each month.",
+      "hint_TH": "Customers who need a full tax invoice (ใบกำกับภาษีเต็มรูป) scan the QR on their receipt and fill in their company details.",
+      "hint_VN": "Customers who need a VAT invoice scan the QR on their receipt and fill in their company tax code.",
+      "on": "Customers can request on their receipt",
+      "how1": "Receipts get a QR code: \"Need an invoice? Scan this month\".",
+      "how2": "The customer fills in their details on their phone. Requests close at the end of the receipt's month.",
+      "how3_MY": "You issue it in MyInvois (or SQL / Bukku) and tap Issued. By the 7th, submit the consolidated e-Invoice for the rest of last month.",
+      "how3_TH": "You issue the full tax invoice in your accounting software and tap Issued.",
+      "how3_VN": "You issue the e-invoice with your e-invoice provider and tap Issued.",
+      "sellerTitle": "Your tax details",
+      "sellerHint_MY": "Company registration no. and SST no. come from Business details.",
+      "sellerHint_TH": "Printed on the tax invoice. Company name and address come from Business details.",
+      "sellerHint_VN": "Your company's tax code (mã số thuế).",
+      "seller": {
+        "tin_MY": "Tax number (TIN)",
+        "msic_MY": "MSIC code",
+        "activity_MY": "Business activity",
+        "tin_TH": "Tax ID (13 digits)",
+        "branch_TH": "Branch no. (00000 = head office)",
+        "tin_VN": "Tax code (MST)"
+      },
+      "sellerPh": {
+        "tin_MY": "e.g. C12345678090",
+        "msic_MY": "e.g. 56101 (restaurants)",
+        "activity_MY": "e.g. Café serving food and drinks",
+        "tin_TH": "0105500000000",
+        "branch_TH": "00000",
+        "tin_VN": "0101234567"
+      },
+      "fieldErrors": {
+        "required": "Needed to switch on",
+        "format": "Please check this"
+      },
+      "saved": "Saved.",
+      "errors": {
+        "notAllowed": "Open the Backend Portal as owner or manager to change this.",
+        "notOffered": "Not available for this currency.",
+        "invalid": "Please fill in your tax details first.",
+        "failed": "Could not save. Please try again."
+      },
+      "noneTitle": "No invoice requests for this currency",
+      "noneIDR": "Restaurants in Indonesia charge PB1 (a local tax) and don't issue tax invoices (Faktur Pajak), so receipts don't get a request QR.",
+      "noneOther": "Invoice requests are available for cafés in Malaysia (RM), Thailand (baht) and Vietnam (dong).",
+      "requestsTitle": "Requests",
+      "month": "Month",
+      "noRequests": "No requests this month.",
+      "buyerType": {
+        "individual": "Individual",
+        "company": "Company"
+      },
+      "status": {
+        "new": "To issue",
+        "issued": "Issued"
+      },
+      "receiptLine": "Receipt {no}",
+      "details": "Details",
+      "buyer": {
+        "idType": "ID type",
+        "idNo": "ID no.",
+        "sstNo": "SST no.",
+        "branch": "Branch",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address",
+        "postcode": "Postcode",
+        "city": "City",
+        "state": "State"
+      },
+      "ref": "Ref: {ref}",
+      "undo": "Undo",
+      "refPh_MY": "MyInvois UUID (optional)",
+      "refPh_TH": "Invoice no. (optional)",
+      "refPh_VN": "Invoice no. (optional)",
+      "markIssued": "Issued",
+      "downloadRequests": "Requests (CSV)",
+      "downloadConsolidated": "Consolidated e-Invoice (CSV)",
+      "consTitle": "Consolidated e-Invoice",
+      "consSummary": "{n} receipts · {total} (tax {tax}) · buyer \"General Public\"",
+      "consDue": "Submit in MyInvois (or SQL / Bukku) by {day}.",
+      "tooLarge": "Receipts of RM10,000 or more need their own e-Invoice: {list}"
     }
   },
   "reports": {
@@ -3272,7 +3372,8 @@
       "plan": "Plan & add-ons",
       "reports": "Sales reports",
       "menu": "Menu & photos",
-      "popups": "Pop-ups"
+      "popups": "Pop-ups",
+      "einvoice": "e-Invoice"
     },
     "tile": {
       "features": "Switch features on or off",
@@ -3765,6 +3866,69 @@
         "body": "See our new drinks and promotions first."
       }
     }
+  },
+  "einvoice": {
+    "title_MY": "Get an e-Invoice (LHDN)",
+    "title_TH": "Request a full tax invoice",
+    "title_VN": "Request an e-invoice",
+    "receiptNo": "Receipt {no}",
+    "lead": "Fill in your details by {day}. The café issues the invoice in your name.",
+    "typeLabel": "Invoice for",
+    "type": {
+      "individual": "Individual",
+      "company": "Company"
+    },
+    "f": {
+      "nameIndividual": "Full name (as on IC / passport)",
+      "nameCompany": "Company name",
+      "tin_MY": "Tax number (TIN)",
+      "tin_TH": "Tax ID (13 digits)",
+      "tin_VN": "Tax code (MST)",
+      "idNo_MY": "ID number",
+      "idNo_VN": "Citizen ID (CCCD)",
+      "idType": "ID type",
+      "sstNo": "SST registration no.",
+      "email": "Email (the invoice is sent here)",
+      "phone": "Phone",
+      "address": "Address",
+      "postcode": "Postcode",
+      "city": "City",
+      "state": "State",
+      "branch": "Branch no."
+    },
+    "idTypes": {
+      "NRIC": "MyKad (NRIC)",
+      "PASSPORT": "Passport",
+      "ARMY": "Army / police ID",
+      "BRN": "SSM registration no."
+    },
+    "hint": {
+      "tinMY": "No tax number? Leave it empty: your ID number is used.",
+      "tinTH": "Your 13-digit tax ID (for a person: the ID card number).",
+      "branch": "00000 = head office"
+    },
+    "optional": "(optional)",
+    "pick": "Choose…",
+    "errors": {
+      "required": "Please fill this in",
+      "format": "Please check this"
+    },
+    "send": "Send request",
+    "sending": "Sending…",
+    "privacy": "Your details go only to {business}, to issue your invoice.",
+    "state": {
+      "sent": "Request sent ✓",
+      "exists": "This receipt already has a request. {business} will issue the invoice.",
+      "issued": "Your invoice has been issued ✓",
+      "closed": "Requests for this receipt closed on {day}. Please ask {business}.",
+      "voided": "This receipt was cancelled.",
+      "off": "{business} doesn't take invoice requests here. Please ask the staff.",
+      "tooMany": "Too many requests right now. Please try again in a few minutes.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "sentBody_MY": "{business} will issue your e-Invoice through LHDN MyInvois. It is sent to your email.",
+    "sentBody_TH": "{business} will prepare your full tax invoice. Keep this receipt.",
+    "sentBody_VN": "{business} will issue your e-invoice and send it to your email."
   },
   "errorPage": {
     "notFoundTitle": "Page not found",

@@ -638,6 +638,15 @@
         "s3": "选择按钮：仅关闭、打开某个菜品（顾客可直接下单）、打开某个分类，或打开网页链接。",
         "s4": "选择在哪里显示（餐桌二维码、自取、自助点餐机）、多久一次（每次打开、每天一次、只显示一次）以及时间（日期、星期和时段）。",
         "s5": "保存并开启。随时用开关关闭。免费方案：同时开启 1 个弹窗；All-in Pro：不限。"
+      },
+      "einvoice": {
+        "title": "电子发票与税务发票",
+        "summary": "顾客扫描收据上的 QR 申请税务发票，你在同一个列表里开具和跟进。",
+        "s1": "后台管理 → 电子发票：填写你的税务资料（马来西亚：TIN、MSIC 代码和业务活动；泰国：税号和分行；越南：税号），开启「顾客可申请」并保存。",
+        "s2": "每张已付款收据都会印上 QR：「需要发票？请在本月内扫描」。顾客用手机填写姓名、税号和联络方式。",
+        "s3": "申请会出现在 电子发票 → 申请。逐一开具（马来西亚：MyInvois 网站、SQL 或 Bukku；泰国 / 越南：你的发票软件），可填写参考号，然后点「已开具」。",
+        "s4": "马来西亚：每月 7 日前下载「综合电子发票」，为上个月其他所有收据提交（买方「General Public」）。RM10,000 或以上的收据会另外列出，需要单独开具电子发票。",
+        "s5": "申请在收据当月月底截止。印尼不会有 QR：餐馆收取 PB1，不开具 Faktur Pajak。"
       }
     }
   },
@@ -1167,7 +1176,12 @@
       "billSubtotal": "账单小计",
       "shareOf": "第 {no} 份，共 {count} 份",
       "voucher": "优惠券：{name}",
-      "pointsEarned": "获得积分"
+      "pointsEarned": "获得积分",
+      "invoiceHint": {
+        "MY": "需要电子发票？请在本月内扫描",
+        "TH": "需要完整税务发票？请在本月内扫描",
+        "VN": "需要电子发票？请在本月内扫描"
+      }
     },
     "errors": {
       "notAllowed": "您没有权限进行此操作。",
@@ -1372,7 +1386,8 @@
       "pickup": "自取",
       "scanner": "手机扫描器",
       "feedback": "反馈",
-      "popups": "弹窗"
+      "popups": "弹窗",
+      "einvoice": "电子发票"
     },
     "errors": {
       "notAllowed": "您没有权限修改此项。",
@@ -2130,6 +2145,91 @@
       "owner": "税、付款方式、员工、功能、品牌和配套都在后台设置（用手机号码登录）。",
       "staff": "税、付款、员工和功能由店主在 AOMI 后台设置。",
       "open": "打开后台"
+    },
+    "einvoice": {
+      "title_MY": "电子发票（LHDN MyInvois）",
+      "title_TH": "完整税务发票",
+      "title_VN": "电子发票（hóa đơn điện tử）",
+      "hint_MY": "需要电子发票的顾客扫描收据上的 QR 并填写资料。其他销售每月合并成一张综合电子发票。",
+      "hint_TH": "需要完整税务发票（ใบกำกับภาษีเต็มรูป）的顾客扫描收据上的 QR 并填写公司资料。",
+      "hint_VN": "需要增值税发票的顾客扫描收据上的 QR 并填写公司税号。",
+      "on": "顾客可通过收据申请",
+      "how1": "收据会印上 QR 码：「需要发票？请在本月内扫描」。",
+      "how2": "顾客用手机填写资料。申请在收据当月月底截止。",
+      "how3_MY": "你在 MyInvois（或 SQL / Bukku）开具后点「已开具」。每月 7 日前，为上个月其他收据提交综合电子发票。",
+      "how3_TH": "你在会计软件开具完整税务发票后点「已开具」。",
+      "how3_VN": "你通过电子发票服务商开具后点「已开具」。",
+      "sellerTitle": "你的税务资料",
+      "sellerHint_MY": "公司注册号和 SST 号码取自「商家资料」。",
+      "sellerHint_TH": "会印在税务发票上。公司名称和地址取自「商家资料」。",
+      "sellerHint_VN": "你公司的税号（mã số thuế）。",
+      "seller": {
+        "tin_MY": "税号（TIN）",
+        "msic_MY": "MSIC 代码",
+        "activity_MY": "业务活动",
+        "tin_TH": "税号（13 位数）",
+        "branch_TH": "分行编号（00000 = 总公司）",
+        "tin_VN": "税号（MST）"
+      },
+      "sellerPh": {
+        "tin_MY": "例：C12345678090",
+        "msic_MY": "例：56101（餐馆）",
+        "activity_MY": "例：餐饮咖啡馆",
+        "tin_TH": "0105500000000",
+        "branch_TH": "00000",
+        "tin_VN": "0101234567"
+      },
+      "fieldErrors": {
+        "required": "开启前必须填写",
+        "format": "请检查此项"
+      },
+      "saved": "已保存。",
+      "errors": {
+        "notAllowed": "请以老板或经理身份打开后台管理再修改。",
+        "notOffered": "此货币不提供此功能。",
+        "invalid": "请先填写你的税务资料。",
+        "failed": "无法保存，请再试一次。"
+      },
+      "noneTitle": "此货币没有发票申请",
+      "noneIDR": "印尼餐馆收取 PB1（地方税），不开具税务发票（Faktur Pajak），所以收据上不会有申请 QR。",
+      "noneOther": "发票申请适用于马来西亚（RM）、泰国（泰铢）和越南（越南盾）的咖啡馆。",
+      "requestsTitle": "申请",
+      "month": "月份",
+      "noRequests": "本月没有申请。",
+      "buyerType": {
+        "individual": "个人",
+        "company": "公司"
+      },
+      "status": {
+        "new": "待开具",
+        "issued": "已开具"
+      },
+      "receiptLine": "收据 {no}",
+      "details": "详情",
+      "buyer": {
+        "idType": "证件类型",
+        "idNo": "证件号码",
+        "sstNo": "SST 号码",
+        "branch": "分行",
+        "email": "电邮",
+        "phone": "电话",
+        "address": "地址",
+        "postcode": "邮区编号",
+        "city": "城市",
+        "state": "州属"
+      },
+      "ref": "参考号：{ref}",
+      "undo": "撤销",
+      "refPh_MY": "MyInvois UUID（选填）",
+      "refPh_TH": "发票号码（选填）",
+      "refPh_VN": "发票号码（选填）",
+      "markIssued": "已开具",
+      "downloadRequests": "申请（CSV）",
+      "downloadConsolidated": "综合电子发票（CSV）",
+      "consTitle": "综合电子发票",
+      "consSummary": "{n} 张收据 · {total}（税 {tax}）· 买方「General Public」",
+      "consDue": "请在 {day} 前于 MyInvois（或 SQL / Bukku）提交。",
+      "tooLarge": "RM10,000 或以上的收据需单独开具电子发票：{list}"
     }
   },
   "reports": {
@@ -3272,7 +3372,8 @@
       "plan": "配套与附加功能",
       "reports": "销售报表",
       "menu": "菜单与照片",
-      "popups": "弹窗"
+      "popups": "弹窗",
+      "einvoice": "电子发票"
     },
     "tile": {
       "features": "开启或关闭功能",
@@ -3765,6 +3866,69 @@
         "body": "第一时间看到我们的新饮品和促销。"
       }
     }
+  },
+  "einvoice": {
+    "title_MY": "申请电子发票（LHDN）",
+    "title_TH": "申请完整税务发票",
+    "title_VN": "申请电子发票",
+    "receiptNo": "收据 {no}",
+    "lead": "请在 {day} 前填写资料，咖啡馆会以你的名义开具发票。",
+    "typeLabel": "发票抬头",
+    "type": {
+      "individual": "个人",
+      "company": "公司"
+    },
+    "f": {
+      "nameIndividual": "全名（与身份证 / 护照相同）",
+      "nameCompany": "公司名称",
+      "tin_MY": "税号（TIN）",
+      "tin_TH": "税号（13 位数）",
+      "tin_VN": "税号（MST）",
+      "idNo_MY": "证件号码",
+      "idNo_VN": "公民身份证（CCCD）",
+      "idType": "证件类型",
+      "sstNo": "SST 注册号",
+      "email": "电邮（发票会寄到这里）",
+      "phone": "电话",
+      "address": "地址",
+      "postcode": "邮区编号",
+      "city": "城市",
+      "state": "州属",
+      "branch": "分行编号"
+    },
+    "idTypes": {
+      "NRIC": "身份证（MyKad）",
+      "PASSPORT": "护照",
+      "ARMY": "军警证件",
+      "BRN": "SSM 注册号"
+    },
+    "hint": {
+      "tinMY": "没有税号？留空即可，系统会使用你的证件号码。",
+      "tinTH": "13 位数税号（个人：身份证号码）。",
+      "branch": "00000 = 总公司"
+    },
+    "optional": "（选填）",
+    "pick": "请选择…",
+    "errors": {
+      "required": "请填写此项",
+      "format": "请检查此项"
+    },
+    "send": "提交申请",
+    "sending": "提交中…",
+    "privacy": "你的资料只会交给 {business}，用于开具发票。",
+    "state": {
+      "sent": "申请已提交 ✓",
+      "exists": "这张收据已提交过申请，{business} 会为你开具发票。",
+      "issued": "你的发票已开具 ✓",
+      "closed": "这张收据的申请已于 {day} 截止，请联系 {business}。",
+      "voided": "这张收据已作废。",
+      "off": "{business} 不在此接受发票申请，请询问店员。",
+      "tooMany": "申请太多，请几分钟后再试。",
+      "failed": "出了点问题，请再试一次。"
+    },
+    "sentBody_MY": "{business} 会通过 LHDN MyInvois 为你开具电子发票，并寄到你的电邮。",
+    "sentBody_TH": "{business} 会为你准备完整税务发票，请保留这张收据。",
+    "sentBody_VN": "{business} 会为你开具电子发票并寄到你的电邮。"
   },
   "errorPage": {
     "notFoundTitle": "找不到页面",

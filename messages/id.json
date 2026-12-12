@@ -686,7 +686,8 @@
       "plan": "Paket & add-on",
       "reports": "Laporan penjualan",
       "menu": "Menu & foto",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "e-Invoice"
     },
     "tile": {
       "features": "Nyalakan atau matikan fitur",
@@ -1231,7 +1232,12 @@
       "billSubtotal": "Subtotal tagihan",
       "shareOf": "Bagian {no} dari {count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Poin didapat"
+      "pointsEarned": "Poin didapat",
+      "invoiceHint": {
+        "MY": "Butuh e-Invoice? Pindai bulan ini",
+        "TH": "Butuh faktur pajak lengkap? Pindai bulan ini",
+        "VN": "Butuh e-invoice? Pindai bulan ini"
+      }
     },
     "errors": {
       "notAllowed": "Anda tidak punya izin melakukan ini.",
@@ -2189,7 +2195,8 @@
       "pickup": "Ambil sendiri",
       "scanner": "Pemindai ponsel",
       "feedback": "Masukan",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "e-Invoice"
     },
     "errors": {
       "notAllowed": "Anda tidak punya izin mengubah ini.",
@@ -2947,6 +2954,91 @@
           "airprint": "Anda tetap bisa mencetak struk lewat dialog cetak iPad (printer AirPrint), tetapi laci kas tidak akan terbuka sendiri. Untuk printer USB, gunakan tablet Android di kasir."
         }
       }
+    },
+    "einvoice": {
+      "title_MY": "e-Invoice (LHDN MyInvois)",
+      "title_TH": "Faktur pajak lengkap",
+      "title_VN": "E-invoice (hóa đơn điện tử)",
+      "hint_MY": "Pelanggan yang butuh e-Invoice memindai QR di struk dan mengisi data mereka. Penjualan lainnya digabung menjadi satu e-Invoice konsolidasi setiap bulan.",
+      "hint_TH": "Pelanggan yang butuh faktur pajak lengkap (ใบกำกับภาษีเต็มรูป) memindai QR di struk dan mengisi data perusahaan.",
+      "hint_VN": "Pelanggan yang butuh faktur PPN memindai QR di struk dan mengisi kode pajak perusahaan.",
+      "on": "Pelanggan bisa meminta lewat struk",
+      "how1": "Struk akan memiliki kode QR: \"Butuh faktur? Pindai bulan ini\".",
+      "how2": "Pelanggan mengisi data di ponsel. Permintaan ditutup di akhir bulan struk.",
+      "how3_MY": "Terbitkan di MyInvois (atau SQL / Bukku) lalu ketuk Diterbitkan. Sebelum tanggal 7, kirim e-Invoice konsolidasi untuk sisa penjualan bulan lalu.",
+      "how3_TH": "Terbitkan faktur pajak lengkap di software akuntansi Anda lalu ketuk Diterbitkan.",
+      "how3_VN": "Terbitkan e-invoice lewat penyedia e-invoice Anda lalu ketuk Diterbitkan.",
+      "sellerTitle": "Data pajak Anda",
+      "sellerHint_MY": "No. registrasi perusahaan dan no. SST diambil dari Data usaha.",
+      "sellerHint_TH": "Dicetak di faktur pajak. Nama dan alamat perusahaan diambil dari Data usaha.",
+      "sellerHint_VN": "Kode pajak perusahaan Anda (mã số thuế).",
+      "seller": {
+        "tin_MY": "Nomor pajak (TIN)",
+        "msic_MY": "Kode MSIC",
+        "activity_MY": "Kegiatan usaha",
+        "tin_TH": "Nomor pajak (13 digit)",
+        "branch_TH": "No. cabang (00000 = kantor pusat)",
+        "tin_VN": "Kode pajak (MST)"
+      },
+      "sellerPh": {
+        "tin_MY": "mis. C12345678090",
+        "msic_MY": "mis. 56101 (restoran)",
+        "activity_MY": "mis. Kafe makanan dan minuman",
+        "tin_TH": "0105500000000",
+        "branch_TH": "00000",
+        "tin_VN": "0101234567"
+      },
+      "fieldErrors": {
+        "required": "Wajib diisi untuk mengaktifkan",
+        "format": "Mohon periksa kembali"
+      },
+      "saved": "Tersimpan.",
+      "errors": {
+        "notAllowed": "Buka Backend Portal sebagai pemilik atau manajer untuk mengubah ini.",
+        "notOffered": "Tidak tersedia untuk mata uang ini.",
+        "invalid": "Isi data pajak Anda terlebih dahulu.",
+        "failed": "Gagal menyimpan. Silakan coba lagi."
+      },
+      "noneTitle": "Tidak ada permintaan faktur untuk mata uang ini",
+      "noneIDR": "Restoran di Indonesia memungut PB1 (pajak daerah) dan tidak menerbitkan Faktur Pajak, jadi struk tidak memiliki QR permintaan.",
+      "noneOther": "Permintaan faktur tersedia untuk kafe di Malaysia (RM), Thailand (baht) dan Vietnam (dong).",
+      "requestsTitle": "Permintaan",
+      "month": "Bulan",
+      "noRequests": "Tidak ada permintaan bulan ini.",
+      "buyerType": {
+        "individual": "Perorangan",
+        "company": "Perusahaan"
+      },
+      "status": {
+        "new": "Perlu diterbitkan",
+        "issued": "Diterbitkan"
+      },
+      "receiptLine": "Struk {no}",
+      "details": "Detail",
+      "buyer": {
+        "idType": "Jenis ID",
+        "idNo": "No. ID",
+        "sstNo": "No. SST",
+        "branch": "Cabang",
+        "email": "Email",
+        "phone": "Telepon",
+        "address": "Alamat",
+        "postcode": "Kode pos",
+        "city": "Kota",
+        "state": "Negara bagian"
+      },
+      "ref": "Ref: {ref}",
+      "undo": "Batalkan",
+      "refPh_MY": "UUID MyInvois (opsional)",
+      "refPh_TH": "No. faktur (opsional)",
+      "refPh_VN": "No. faktur (opsional)",
+      "markIssued": "Diterbitkan",
+      "downloadRequests": "Permintaan (CSV)",
+      "downloadConsolidated": "e-Invoice konsolidasi (CSV)",
+      "consTitle": "e-Invoice konsolidasi",
+      "consSummary": "{n} struk · {total} (pajak {tax}) · pembeli \"General Public\"",
+      "consDue": "Kirim di MyInvois (atau SQL / Bukku) sebelum {day}.",
+      "tooLarge": "Struk RM10.000 atau lebih perlu e-Invoice sendiri: {list}"
     }
   },
   "help": {
@@ -3202,8 +3294,80 @@
         "s3": "Pilih tombol: tutup saja, buka item menu (pelanggan bisa langsung memesannya), buka kategori, atau buka tautan web.",
         "s4": "Pilih tempat tampil (QR meja, ambil sendiri, kios), seberapa sering (setiap kunjungan, sekali sehari, hanya sekali), dan kapan (tanggal, hari, dan jam).",
         "s5": "Simpan dan aktifkan. Gunakan sakelar untuk mematikannya kapan saja. Paket gratis: 1 pop-up aktif sekaligus; All-in Pro: tanpa batas."
+      },
+      "einvoice": {
+        "title": "e-Invoice dan faktur pajak",
+        "summary": "Pelanggan meminta faktur pajak dengan memindai QR di struk. Anda menerbitkan dan memantaunya di satu daftar.",
+        "s1": "Backend Portal → e-Invoice: isi data pajak Anda (Malaysia: TIN, kode MSIC dan kegiatan usaha; Thailand: nomor pajak dan cabang; Vietnam: kode pajak), aktifkan \"Pelanggan bisa meminta\" lalu simpan.",
+        "s2": "Setiap struk yang sudah dibayar kini memiliki QR: \"Butuh faktur? Pindai bulan ini\". Pelanggan mengisi nama, nomor pajak dan kontak di ponsel.",
+        "s3": "Permintaan muncul di e-Invoice → Permintaan. Terbitkan satu per satu (Malaysia: portal MyInvois, SQL atau Bukku; Thailand / Vietnam: software faktur Anda), ketik referensi jika perlu lalu ketuk Diterbitkan.",
+        "s4": "Malaysia: sebelum tanggal 7 setiap bulan, unduh \"e-Invoice konsolidasi\" dan kirim untuk semua struk lain bulan lalu (pembeli \"General Public\"). Struk RM10.000 atau lebih dicantumkan terpisah: perlu e-Invoice sendiri.",
+        "s5": "Permintaan ditutup di akhir bulan struk. Indonesia tidak mendapat QR: restoran memungut PB1 dan tidak menerbitkan Faktur Pajak."
       }
     }
+  },
+  "einvoice": {
+    "title_MY": "Minta e-Invoice (LHDN)",
+    "title_TH": "Minta faktur pajak lengkap",
+    "title_VN": "Minta e-invoice",
+    "receiptNo": "Struk {no}",
+    "lead": "Isi data Anda sebelum {day}. Kafe akan menerbitkan faktur atas nama Anda.",
+    "typeLabel": "Faktur untuk",
+    "type": {
+      "individual": "Perorangan",
+      "company": "Perusahaan"
+    },
+    "f": {
+      "nameIndividual": "Nama lengkap (sesuai KTP / paspor)",
+      "nameCompany": "Nama perusahaan",
+      "tin_MY": "Nomor pajak (TIN)",
+      "tin_TH": "Nomor pajak (13 digit)",
+      "tin_VN": "Kode pajak (MST)",
+      "idNo_MY": "Nomor identitas",
+      "idNo_VN": "Nomor identitas (CCCD)",
+      "idType": "Jenis identitas",
+      "sstNo": "No. registrasi SST",
+      "email": "Email (faktur dikirim ke sini)",
+      "phone": "Telepon",
+      "address": "Alamat",
+      "postcode": "Kode pos",
+      "city": "Kota",
+      "state": "Negara bagian",
+      "branch": "No. cabang"
+    },
+    "idTypes": {
+      "NRIC": "MyKad (NRIC)",
+      "PASSPORT": "Paspor",
+      "ARMY": "ID tentara / polisi",
+      "BRN": "No. registrasi SSM"
+    },
+    "hint": {
+      "tinMY": "Tidak punya nomor pajak? Kosongkan saja: nomor identitas Anda yang dipakai.",
+      "tinTH": "Nomor pajak 13 digit Anda (perorangan: nomor kartu identitas).",
+      "branch": "00000 = kantor pusat"
+    },
+    "optional": "(opsional)",
+    "pick": "Pilih…",
+    "errors": {
+      "required": "Mohon isi bagian ini",
+      "format": "Mohon periksa kembali"
+    },
+    "send": "Kirim permintaan",
+    "sending": "Mengirim…",
+    "privacy": "Data Anda hanya dikirim ke {business} untuk menerbitkan faktur.",
+    "state": {
+      "sent": "Permintaan terkirim ✓",
+      "exists": "Struk ini sudah memiliki permintaan. {business} akan menerbitkan fakturnya.",
+      "issued": "Faktur Anda sudah diterbitkan ✓",
+      "closed": "Permintaan untuk struk ini ditutup pada {day}. Silakan hubungi {business}.",
+      "voided": "Struk ini telah dibatalkan.",
+      "off": "{business} tidak menerima permintaan faktur di sini. Silakan tanya staf.",
+      "tooMany": "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.",
+      "failed": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "sentBody_MY": "{business} akan menerbitkan e-Invoice Anda melalui LHDN MyInvois dan mengirimnya ke email Anda.",
+    "sentBody_TH": "{business} akan menyiapkan faktur pajak lengkap Anda. Simpan struk ini.",
+    "sentBody_VN": "{business} akan menerbitkan e-invoice dan mengirimnya ke email Anda."
   },
   "errorPage": {
     "notFoundTitle": "Halaman tidak ditemukan",

@@ -42,6 +42,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   { id: "pickup", group: "setup", steps: 5, screen: "settings?s=pickup", related: ["members", "payment"] },
   { id: "printer", group: "setup", steps: 6, screen: "settings?s=printer", related: ["payment", "offline"] },
   { id: "payments-taxes", group: "setup", steps: 5, screen: "settings?s=payments", related: ["payment"] },
+  { id: "einvoice", group: "setup", steps: 5, screen: "settings?s=einvoice", related: ["payments-taxes", "reports"] },
   { id: "staff", group: "setup", steps: 4, screen: "settings?s=staff", related: ["cancel-void"] },
   { id: "features", group: "setup", steps: 3, screen: "settings?s=features", related: ["split-bill", "customer-qr"] },
   { id: "branding", group: "setup", steps: 4, screen: "settings?s=branding", related: ["customer-qr", "popups"] },
@@ -55,6 +56,7 @@ export const findTopic = (id: string) => HELP_TOPICS.find((t) => t.id === id) ??
 export const SETTINGS_HELP: Record<string, string> = {
   taxes: "payments-taxes",
   payments: "payments-taxes",
+  einvoice: "einvoice",
   features: "features",
   loyalty: "members",
   pickup: "pickup",

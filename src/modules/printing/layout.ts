@@ -6,6 +6,8 @@ import { CURRENCIES, formatAmount, type CurrencyCode } from "@/modules/money";
 
 export type ReceiptDocLike = {
   kind: "receipt" | "prebill";
+  /** The bill's id (for the tax invoice QR). */
+  id?: string;
   receiptNo?: string;
   tableName: string;
   at: string;
@@ -44,6 +46,9 @@ export type ReceiptInfoLike = {
   phone: string | null;
   footer: string | null;
   showPoweredBy: boolean;
+  /** Tax invoice requests on: the link start (".../e/") and the outlet's country. */
+  invoiceUrl?: string | null;
+  invoiceCountry?: "MY" | "TH" | "VN" | null;
 };
 
 export type ReceiptLabels = {
@@ -73,6 +78,8 @@ export type ReceiptLabels = {
   shareOf: (no: number, count: number) => string;
   voucher: (name: string) => string;
   pointsEarned: string;
+  /** "Need an e-Invoice? Scan by …" for the outlet's country. */
+  invoiceHint?: (country: "MY" | "TH" | "VN") => string;
 };
 
 export type Line =
@@ -126,6 +133,11 @@ export function receiptLines(doc: ReceiptDocLike, info: ReceiptInfoLike, currenc
   if (doc.kind === "receipt" && doc.pointsEarned) out.push({ kind: "pair", left: L.pointsEarned, right: `+${doc.pointsEarned}` });
   out.push({ kind: "rule" });
   if (doc.offline) out.push({ kind: "note", text: L.offlineNote });
+  if (doc.kind === "receipt" && doc.id && !doc.voided && !doc.offline && info.invoiceUrl && info.invoiceCountry && L.invoiceHint) {
+    out.push({ kind: "center", text: L.invoiceHint(info.invoiceCountry) });
+    out.push({ kind: "qr", text: info.invoiceUrl + doc.id, size: 0.45 });
+    out.push({ kind: "rule" });
+  }
   out.push({ kind: "center", text: info.footer || L.thanks });
   if (info.showPoweredBy) out.push({ kind: "center", text: L.poweredBy, muted: true });
   return out;

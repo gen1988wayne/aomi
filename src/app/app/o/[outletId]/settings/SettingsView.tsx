@@ -37,6 +37,8 @@ import { localDate, POPUP_PLACES, POPUP_TEMPLATES, runningPopups } from "@/modul
 import { localClock } from "@/modules/menu/schedule";
 import { withFallback } from "@/modules/i18n/messages";
 import { LOCALES } from "@/modules/i18n/config";
+import { EinvoiceSection } from "./EinvoiceSection";
+import { invoiceCountry, readSeller, recentMonths } from "@/modules/einvoice";
 
 type Section = PortalSection | CafeSection;
 
@@ -56,7 +58,7 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
   const [{ data: o, error }, { data: addons }] = await Promise.all([
     db
       .from("outlets")
-      .select("name, currency, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url")
+      .select("name, currency, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, brand_color, theme, logo_path, cover_path, voucher_paths, features, google_review_url, timezone, einvoice_on, einvoice_seller")
       .eq("id", outletId)
       .single(),
     db.from("outlet_addons").select("addon, status, current_period_end, cancel_at_period_end, source").eq("outlet_id", outletId),
@@ -240,6 +242,8 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
     phone: o.phone,
     footer: o.receipt_footer,
     showPoweredBy: !active.has("remove_branding") && !active.has("all_in_pro"),
+    invoiceUrl: o.einvoice_on && invoiceCountry(o.currency) ? `${await siteOrigin()}/e/` : null,
+    invoiceCountry: o.einvoice_on ? invoiceCountry(o.currency) : null,
   };
 
   return (
@@ -278,6 +282,16 @@ export async function SettingsView({ outletId, s, area, flash }: { outletId: str
             initial={{ sst: bpToPercent(o.sst_bp), service: bpToPercent(o.service_charge_bp), cashRounding: o.cash_rounding, taxName: o.tax_name || "SST" }}
             currency={o.currency}
             hasSales={((await db.from("bills").select("id", { count: "exact", head: true }).eq("outlet_id", outletId)).count ?? 0) > 0}
+          />
+        ) : null}
+        {section === "einvoice" ? (
+          <EinvoiceSection
+            outletId={outletId}
+            country={invoiceCountry(o.currency)}
+            currency={currencyOr(o.currency)}
+            timezone={o.timezone}
+            initial={{ on: !!o.einvoice_on, seller: readSeller(o.einvoice_seller) }}
+            months={recentMonths(o.timezone, 3)}
           />
         ) : null}
         {section === "payments" ? <PaymentsForm outletId={outletId} initial={o.payment_methods as PaymentMethod[]} /> : null}

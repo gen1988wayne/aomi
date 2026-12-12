@@ -686,7 +686,8 @@
       "plan": "Gói & tiện ích",
       "reports": "Báo cáo doanh thu",
       "menu": "Thực đơn & ảnh",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "Hóa đơn"
     },
     "tile": {
       "features": "Bật hoặc tắt tính năng",
@@ -1231,7 +1232,12 @@
       "billSubtotal": "Tạm tính hóa đơn",
       "shareOf": "Phần {no}/{count}",
       "voucher": "Voucher: {name}",
-      "pointsEarned": "Điểm nhận được"
+      "pointsEarned": "Điểm nhận được",
+      "invoiceHint": {
+        "MY": "Cần e-Invoice? Quét trong tháng này",
+        "TH": "Cần hóa đơn thuế đầy đủ? Quét trong tháng này",
+        "VN": "Cần hóa đơn điện tử? Quét trong tháng này"
+      }
     },
     "errors": {
       "notAllowed": "Bạn không có quyền làm việc này.",
@@ -2189,7 +2195,8 @@
       "pickup": "Tự đến lấy",
       "scanner": "Máy quét điện thoại",
       "feedback": "Phản hồi",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "Hóa đơn"
     },
     "errors": {
       "notAllowed": "Bạn không có quyền thay đổi mục này.",
@@ -2947,6 +2954,91 @@
           "airprint": "Bạn vẫn in biên lai qua hộp thoại in của iPad (máy in AirPrint), nhưng ngăn kéo tiền sẽ không tự mở. Với máy in USB, hãy dùng máy tính bảng Android ở quầy."
         }
       }
+    },
+    "einvoice": {
+      "title_MY": "e-Invoice (LHDN MyInvois)",
+      "title_TH": "Hóa đơn thuế đầy đủ",
+      "title_VN": "Hóa đơn điện tử",
+      "hint_MY": "Khách cần e-Invoice quét QR trên biên lai và điền thông tin. Các khoản bán khác được gộp thành một e-Invoice tổng hợp mỗi tháng.",
+      "hint_TH": "Khách cần hóa đơn thuế đầy đủ (ใบกำกับภาษีเต็มรูป) quét QR trên biên lai và điền thông tin công ty.",
+      "hint_VN": "Khách cần hóa đơn VAT quét QR trên biên lai và điền mã số thuế công ty.",
+      "on": "Khách có thể yêu cầu qua biên lai",
+      "how1": "Biên lai sẽ có mã QR: \"Cần hóa đơn? Quét trong tháng này\".",
+      "how2": "Khách điền thông tin trên điện thoại. Yêu cầu đóng vào cuối tháng của biên lai.",
+      "how3_MY": "Bạn xuất trong MyInvois (hoặc SQL / Bukku) rồi nhấn Đã xuất. Trước ngày 7, nộp e-Invoice tổng hợp cho các biên lai còn lại của tháng trước.",
+      "how3_TH": "Bạn xuất hóa đơn thuế đầy đủ trong phần mềm kế toán rồi nhấn Đã xuất.",
+      "how3_VN": "Bạn xuất hóa đơn điện tử qua nhà cung cấp hóa đơn điện tử rồi nhấn Đã xuất.",
+      "sellerTitle": "Thông tin thuế của quán",
+      "sellerHint_MY": "Số đăng ký công ty và số SST lấy từ Thông tin doanh nghiệp.",
+      "sellerHint_TH": "In trên hóa đơn thuế. Tên và địa chỉ công ty lấy từ Thông tin doanh nghiệp.",
+      "sellerHint_VN": "Mã số thuế của công ty bạn.",
+      "seller": {
+        "tin_MY": "Mã số thuế (TIN)",
+        "msic_MY": "Mã MSIC",
+        "activity_MY": "Hoạt động kinh doanh",
+        "tin_TH": "Mã số thuế (13 số)",
+        "branch_TH": "Số chi nhánh (00000 = trụ sở chính)",
+        "tin_VN": "Mã số thuế (MST)"
+      },
+      "sellerPh": {
+        "tin_MY": "vd. C12345678090",
+        "msic_MY": "vd. 56101 (nhà hàng)",
+        "activity_MY": "vd. Quán cà phê, đồ ăn và đồ uống",
+        "tin_TH": "0105500000000",
+        "branch_TH": "00000",
+        "tin_VN": "0101234567"
+      },
+      "fieldErrors": {
+        "required": "Cần điền để bật",
+        "format": "Vui lòng kiểm tra lại"
+      },
+      "saved": "Đã lưu.",
+      "errors": {
+        "notAllowed": "Mở Backend Portal với tư cách chủ hoặc quản lý để thay đổi.",
+        "notOffered": "Không có cho loại tiền này.",
+        "invalid": "Vui lòng điền thông tin thuế trước.",
+        "failed": "Không lưu được. Vui lòng thử lại."
+      },
+      "noneTitle": "Không có yêu cầu hóa đơn cho loại tiền này",
+      "noneIDR": "Nhà hàng ở Indonesia thu PB1 (thuế địa phương) và không xuất hóa đơn thuế (Faktur Pajak), nên biên lai không có QR yêu cầu.",
+      "noneOther": "Yêu cầu hóa đơn có cho quán ở Malaysia (RM), Thái Lan (baht) và Việt Nam (đồng).",
+      "requestsTitle": "Yêu cầu",
+      "month": "Tháng",
+      "noRequests": "Không có yêu cầu trong tháng này.",
+      "buyerType": {
+        "individual": "Cá nhân",
+        "company": "Công ty"
+      },
+      "status": {
+        "new": "Cần xuất",
+        "issued": "Đã xuất"
+      },
+      "receiptLine": "Biên lai {no}",
+      "details": "Chi tiết",
+      "buyer": {
+        "idType": "Loại giấy tờ",
+        "idNo": "Số giấy tờ",
+        "sstNo": "Số SST",
+        "branch": "Chi nhánh",
+        "email": "Email",
+        "phone": "Điện thoại",
+        "address": "Địa chỉ",
+        "postcode": "Mã bưu chính",
+        "city": "Thành phố",
+        "state": "Bang"
+      },
+      "ref": "Mã tham chiếu: {ref}",
+      "undo": "Hoàn tác",
+      "refPh_MY": "UUID MyInvois (không bắt buộc)",
+      "refPh_TH": "Số hóa đơn (không bắt buộc)",
+      "refPh_VN": "Số hóa đơn (không bắt buộc)",
+      "markIssued": "Đã xuất",
+      "downloadRequests": "Yêu cầu (CSV)",
+      "downloadConsolidated": "e-Invoice tổng hợp (CSV)",
+      "consTitle": "e-Invoice tổng hợp",
+      "consSummary": "{n} biên lai · {total} (thuế {tax}) · người mua \"General Public\"",
+      "consDue": "Nộp trong MyInvois (hoặc SQL / Bukku) trước {day}.",
+      "tooLarge": "Biên lai từ RM10.000 trở lên cần e-Invoice riêng: {list}"
     }
   },
   "help": {
@@ -3202,8 +3294,80 @@
         "s3": "Chọn nút: chỉ đóng, mở một món (khách có thể gọi ngay), mở danh mục, hoặc mở liên kết web.",
         "s4": "Chọn nơi hiện (QR bàn, tự đến lấy, kiosk), tần suất (mỗi lượt, mỗi ngày một lần, chỉ một lần) và thời gian (ngày, thứ và giờ).",
         "s5": "Lưu và bật. Dùng công tắc để tắt bất cứ lúc nào. Gói miễn phí: bật 1 pop-up cùng lúc; All-in Pro: không giới hạn."
+      },
+      "einvoice": {
+        "title": "e-Invoice và hóa đơn thuế",
+        "summary": "Khách yêu cầu hóa đơn bằng cách quét QR trên biên lai. Bạn xuất và theo dõi trong một danh sách.",
+        "s1": "Backend Portal → Hóa đơn: điền thông tin thuế của quán (Malaysia: TIN, mã MSIC và hoạt động kinh doanh; Thái Lan: mã số thuế và chi nhánh; Việt Nam: mã số thuế), bật \"Khách có thể yêu cầu\" rồi lưu.",
+        "s2": "Mỗi biên lai đã thanh toán giờ có QR: \"Cần hóa đơn? Quét trong tháng này\". Khách điền tên, mã số thuế và liên hệ trên điện thoại.",
+        "s3": "Yêu cầu hiện ở Hóa đơn → Yêu cầu. Xuất từng cái (Malaysia: cổng MyInvois, SQL hoặc Bukku; Thái Lan / Việt Nam: phần mềm hóa đơn của bạn), nhập mã tham chiếu nếu muốn rồi nhấn Đã xuất.",
+        "s4": "Malaysia: trước ngày 7 mỗi tháng, tải \"e-Invoice tổng hợp\" và nộp cho tất cả biên lai còn lại của tháng trước (người mua \"General Public\"). Biên lai từ RM10.000 trở lên được liệt kê riêng: cần e-Invoice riêng.",
+        "s5": "Yêu cầu đóng vào cuối tháng của biên lai. Indonesia không có QR: nhà hàng thu PB1 và không xuất Faktur Pajak."
       }
     }
+  },
+  "einvoice": {
+    "title_MY": "Yêu cầu e-Invoice (LHDN)",
+    "title_TH": "Yêu cầu hóa đơn thuế đầy đủ",
+    "title_VN": "Yêu cầu hóa đơn điện tử",
+    "receiptNo": "Biên lai {no}",
+    "lead": "Vui lòng điền thông tin trước {day}. Quán sẽ xuất hóa đơn theo tên của bạn.",
+    "typeLabel": "Xuất hóa đơn cho",
+    "type": {
+      "individual": "Cá nhân",
+      "company": "Công ty"
+    },
+    "f": {
+      "nameIndividual": "Họ và tên (theo CCCD / hộ chiếu)",
+      "nameCompany": "Tên công ty",
+      "tin_MY": "Mã số thuế (TIN)",
+      "tin_TH": "Mã số thuế (13 số)",
+      "tin_VN": "Mã số thuế (MST)",
+      "idNo_MY": "Số giấy tờ",
+      "idNo_VN": "Số CCCD",
+      "idType": "Loại giấy tờ",
+      "sstNo": "Số đăng ký SST",
+      "email": "Email (hóa đơn được gửi đến đây)",
+      "phone": "Điện thoại",
+      "address": "Địa chỉ",
+      "postcode": "Mã bưu chính",
+      "city": "Thành phố",
+      "state": "Bang",
+      "branch": "Số chi nhánh"
+    },
+    "idTypes": {
+      "NRIC": "MyKad (NRIC)",
+      "PASSPORT": "Hộ chiếu",
+      "ARMY": "Thẻ quân đội / công an",
+      "BRN": "Số đăng ký SSM"
+    },
+    "hint": {
+      "tinMY": "Không có mã số thuế? Để trống: số giấy tờ của bạn sẽ được dùng.",
+      "tinTH": "Mã số thuế 13 số (cá nhân: số thẻ căn cước).",
+      "branch": "00000 = trụ sở chính"
+    },
+    "optional": "(không bắt buộc)",
+    "pick": "Chọn…",
+    "errors": {
+      "required": "Vui lòng điền mục này",
+      "format": "Vui lòng kiểm tra lại"
+    },
+    "send": "Gửi yêu cầu",
+    "sending": "Đang gửi…",
+    "privacy": "Thông tin của bạn chỉ được gửi đến {business} để xuất hóa đơn.",
+    "state": {
+      "sent": "Đã gửi yêu cầu ✓",
+      "exists": "Biên lai này đã có yêu cầu. {business} sẽ xuất hóa đơn cho bạn.",
+      "issued": "Hóa đơn của bạn đã được xuất ✓",
+      "closed": "Đã hết hạn yêu cầu cho biên lai này vào {day}. Vui lòng liên hệ {business}.",
+      "voided": "Biên lai này đã bị hủy.",
+      "off": "{business} không nhận yêu cầu hóa đơn tại đây. Vui lòng hỏi nhân viên.",
+      "tooMany": "Có quá nhiều yêu cầu. Vui lòng thử lại sau vài phút.",
+      "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+    },
+    "sentBody_MY": "{business} sẽ xuất e-Invoice qua LHDN MyInvois và gửi đến email của bạn.",
+    "sentBody_TH": "{business} sẽ chuẩn bị hóa đơn thuế đầy đủ cho bạn. Hãy giữ biên lai này.",
+    "sentBody_VN": "{business} sẽ xuất hóa đơn điện tử và gửi đến email của bạn."
   },
   "errorPage": {
     "notFoundTitle": "Không tìm thấy trang",

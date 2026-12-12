@@ -7,6 +7,8 @@ import type { OpenOrder } from "./view";
 import type { ShiftSummary } from "./shift";
 import { loadStaffNames } from "./staff-names";
 import { readFeatures, type Features } from "@/modules/features/features";
+import { invoiceCountry, type InvoiceCountry } from "@/modules/einvoice";
+import { siteOrigin } from "@/lib/site";
 
 export type PaymentMethod = { id: string; on: boolean; cash?: boolean; custom?: boolean; name?: string };
 
@@ -22,6 +24,9 @@ export type ReceiptInfo = {
   phone: string | null;
   footer: string | null;
   showPoweredBy: boolean;
+  /** Tax invoice requests on: the request link start (".../e/") and the country. */
+  invoiceUrl: string | null;
+  invoiceCountry: InvoiceCountry | null;
 };
 
 export type BillRow = {
@@ -136,9 +141,11 @@ export async function loadCashier(outletId: string, businessName: string): Promi
   const db = (await createClient())!;
   const { data: o, error } = await db
     .from("outlets")
-    .select("name, currency, timezone, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path, features")
+    .select("name, currency, timezone, tax_name, sst_bp, service_charge_bp, cash_rounding, payment_methods, company_reg_no, sst_reg_no, address, phone, receipt_footer, logo_path, features, einvoice_on")
     .eq("id", outletId)
     .single();
+  const invCountry = o?.einvoice_on ? invoiceCountry(o.currency) : null;
+  const invUrl = invCountry ? `${await siteOrigin()}/e/` : null;
   if (error) throw error;
   const today = startOfToday(o.timezone);
   const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
@@ -212,6 +219,8 @@ export async function loadCashier(outletId: string, businessName: string): Promi
       phone: o.phone,
       footer: o.receipt_footer,
       showPoweredBy: brand.data !== true,
+      invoiceUrl: invUrl,
+      invoiceCountry: invCountry,
     },
     shift,
     shiftStaff,

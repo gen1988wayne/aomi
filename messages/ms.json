@@ -638,6 +638,15 @@
         "s3": "Pilih butang: tutup sahaja, buka item menu (pelanggan boleh terus pesan), buka kategori, atau buka pautan web.",
         "s4": "Pilih di mana ia muncul (QR meja, ambil sendiri, kiosk), berapa kerap (setiap lawatan, sekali sehari, sekali sahaja) dan bila (tarikh, hari dan jam).",
         "s5": "Simpan dan hidupkan. Guna suis untuk matikan bila-bila masa. Pelan percuma: 1 pop-up hidup pada satu masa; All-in Pro: tanpa had."
+      },
+      "einvoice": {
+        "title": "e-Invois dan invois cukai",
+        "summary": "Pelanggan minta invois cukai dengan mengimbas QR pada resit. Anda keluarkan dan semak dalam satu senarai.",
+        "s1": "Backend Portal → e-Invois: isi butiran cukai anda (Malaysia: TIN, kod MSIC dan aktiviti perniagaan; Thailand: ID cukai dan cawangan; Vietnam: kod cukai), hidupkan \"Pelanggan boleh minta\" dan simpan.",
+        "s2": "Setiap resit berbayar kini ada QR: \"Perlukan invois? Imbas bulan ini\". Pelanggan mengisi nama, nombor cukai dan maklumat hubungan di telefon.",
+        "s3": "Permintaan muncul di e-Invois → Permintaan. Keluarkan setiap satu (Malaysia: portal MyInvois, SQL atau Bukku; Thailand / Vietnam: perisian invois anda), taip rujukan jika mahu dan tekan Dikeluarkan.",
+        "s4": "Malaysia: sebelum 7 haribulan setiap bulan, muat turun \"e-Invois disatukan\" dan hantar untuk semua resit lain bulan lepas (pembeli \"General Public\"). Resit RM10,000 ke atas disenaraikan berasingan: ia perlukan e-Invois sendiri.",
+        "s5": "Permintaan ditutup pada akhir bulan resit. Indonesia tiada QR: restoran mengenakan PB1 dan tidak mengeluarkan Faktur Pajak."
       }
     }
   },
@@ -1167,7 +1176,12 @@
       "billSubtotal": "Subjumlah bil",
       "shareOf": "Bahagian {no} daripada {count}",
       "voucher": "Baucar: {name}",
-      "pointsEarned": "Mata diperoleh"
+      "pointsEarned": "Mata diperoleh",
+      "invoiceHint": {
+        "MY": "Perlukan e-Invois? Imbas bulan ini",
+        "TH": "Perlukan invois cukai penuh? Imbas bulan ini",
+        "VN": "Perlukan e-invois? Imbas bulan ini"
+      }
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk melakukan ini.",
@@ -1372,7 +1386,8 @@
       "pickup": "Ambil sendiri",
       "scanner": "Pengimbas telefon",
       "feedback": "Maklum balas",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "e-Invois"
     },
     "errors": {
       "notAllowed": "Anda tiada kebenaran untuk mengubah ini.",
@@ -2130,6 +2145,91 @@
       "owner": "Cukai, kaedah bayaran, staf, ciri, jenama dan pelan anda ditetapkan di Portal Backend (log masuk dengan nombor telefon).",
       "staff": "Cukai, bayaran, staf dan ciri ditetapkan oleh pemilik di Portal Backend AOMI.",
       "open": "Buka Portal Backend"
+    },
+    "einvoice": {
+      "title_MY": "e-Invois (LHDN MyInvois)",
+      "title_TH": "Invois cukai penuh",
+      "title_VN": "E-invois (hóa đơn điện tử)",
+      "hint_MY": "Pelanggan yang perlukan e-Invois mengimbas QR pada resit dan mengisi butiran mereka. Jualan lain dimasukkan ke dalam satu e-Invois disatukan setiap bulan.",
+      "hint_TH": "Pelanggan yang perlukan invois cukai penuh (ใบกำกับภาษีเต็มรูป) mengimbas QR pada resit dan mengisi butiran syarikat.",
+      "hint_VN": "Pelanggan yang perlukan invois VAT mengimbas QR pada resit dan mengisi kod cukai syarikat.",
+      "on": "Pelanggan boleh minta melalui resit",
+      "how1": "Resit akan ada kod QR: \"Perlukan invois? Imbas bulan ini\".",
+      "how2": "Pelanggan mengisi butiran di telefon. Permintaan ditutup pada akhir bulan resit.",
+      "how3_MY": "Anda keluarkan di MyInvois (atau SQL / Bukku) dan tekan Dikeluarkan. Sebelum 7 haribulan, hantar e-Invois disatukan untuk baki jualan bulan lepas.",
+      "how3_TH": "Anda keluarkan invois cukai penuh dalam perisian perakaunan dan tekan Dikeluarkan.",
+      "how3_VN": "Anda keluarkan e-invois melalui penyedia e-invois dan tekan Dikeluarkan.",
+      "sellerTitle": "Butiran cukai anda",
+      "sellerHint_MY": "No. pendaftaran syarikat dan no. SST diambil daripada Butiran perniagaan.",
+      "sellerHint_TH": "Dicetak pada invois cukai. Nama dan alamat syarikat diambil daripada Butiran perniagaan.",
+      "sellerHint_VN": "Kod cukai syarikat anda (mã số thuế).",
+      "seller": {
+        "tin_MY": "Nombor cukai (TIN)",
+        "msic_MY": "Kod MSIC",
+        "activity_MY": "Aktiviti perniagaan",
+        "tin_TH": "ID cukai (13 digit)",
+        "branch_TH": "No. cawangan (00000 = ibu pejabat)",
+        "tin_VN": "Kod cukai (MST)"
+      },
+      "sellerPh": {
+        "tin_MY": "cth. C12345678090",
+        "msic_MY": "cth. 56101 (restoran)",
+        "activity_MY": "cth. Kafe makanan dan minuman",
+        "tin_TH": "0105500000000",
+        "branch_TH": "00000",
+        "tin_VN": "0101234567"
+      },
+      "fieldErrors": {
+        "required": "Diperlukan untuk dihidupkan",
+        "format": "Sila semak semula"
+      },
+      "saved": "Disimpan.",
+      "errors": {
+        "notAllowed": "Buka Backend Portal sebagai pemilik atau pengurus untuk menukar ini.",
+        "notOffered": "Tidak tersedia untuk mata wang ini.",
+        "invalid": "Sila isi butiran cukai anda dahulu.",
+        "failed": "Tidak dapat disimpan. Sila cuba lagi."
+      },
+      "noneTitle": "Tiada permintaan invois untuk mata wang ini",
+      "noneIDR": "Restoran di Indonesia mengenakan PB1 (cukai tempatan) dan tidak mengeluarkan invois cukai (Faktur Pajak), jadi resit tidak ada QR permintaan.",
+      "noneOther": "Permintaan invois tersedia untuk kafe di Malaysia (RM), Thailand (baht) dan Vietnam (dong).",
+      "requestsTitle": "Permintaan",
+      "month": "Bulan",
+      "noRequests": "Tiada permintaan bulan ini.",
+      "buyerType": {
+        "individual": "Individu",
+        "company": "Syarikat"
+      },
+      "status": {
+        "new": "Perlu dikeluarkan",
+        "issued": "Dikeluarkan"
+      },
+      "receiptLine": "Resit {no}",
+      "details": "Butiran",
+      "buyer": {
+        "idType": "Jenis ID",
+        "idNo": "No. ID",
+        "sstNo": "No. SST",
+        "branch": "Cawangan",
+        "email": "E-mel",
+        "phone": "Telefon",
+        "address": "Alamat",
+        "postcode": "Poskod",
+        "city": "Bandar",
+        "state": "Negeri"
+      },
+      "ref": "Rujukan: {ref}",
+      "undo": "Batal",
+      "refPh_MY": "UUID MyInvois (pilihan)",
+      "refPh_TH": "No. invois (pilihan)",
+      "refPh_VN": "No. invois (pilihan)",
+      "markIssued": "Dikeluarkan",
+      "downloadRequests": "Permintaan (CSV)",
+      "downloadConsolidated": "e-Invois disatukan (CSV)",
+      "consTitle": "e-Invois disatukan",
+      "consSummary": "{n} resit · {total} (cukai {tax}) · pembeli \"General Public\"",
+      "consDue": "Hantar di MyInvois (atau SQL / Bukku) sebelum {day}.",
+      "tooLarge": "Resit RM10,000 ke atas perlukan e-Invois sendiri: {list}"
     }
   },
   "reports": {
@@ -3272,7 +3372,8 @@
       "plan": "Pelan & tambahan",
       "reports": "Laporan jualan",
       "menu": "Menu & foto",
-      "popups": "Pop-up"
+      "popups": "Pop-up",
+      "einvoice": "e-Invois"
     },
     "tile": {
       "features": "Hidupkan atau matikan ciri",
@@ -3765,6 +3866,69 @@
         "body": "Lihat minuman baharu dan promosi kami dahulu."
       }
     }
+  },
+  "einvoice": {
+    "title_MY": "Dapatkan e-Invois (LHDN)",
+    "title_TH": "Minta invois cukai penuh",
+    "title_VN": "Minta e-invois",
+    "receiptNo": "Resit {no}",
+    "lead": "Isi butiran anda sebelum {day}. Kafe akan mengeluarkan invois atas nama anda.",
+    "typeLabel": "Invois untuk",
+    "type": {
+      "individual": "Individu",
+      "company": "Syarikat"
+    },
+    "f": {
+      "nameIndividual": "Nama penuh (seperti dalam IC / pasport)",
+      "nameCompany": "Nama syarikat",
+      "tin_MY": "Nombor cukai (TIN)",
+      "tin_TH": "ID cukai (13 digit)",
+      "tin_VN": "Kod cukai (MST)",
+      "idNo_MY": "Nombor pengenalan",
+      "idNo_VN": "ID warganegara (CCCD)",
+      "idType": "Jenis pengenalan",
+      "sstNo": "No. pendaftaran SST",
+      "email": "E-mel (invois dihantar ke sini)",
+      "phone": "Telefon",
+      "address": "Alamat",
+      "postcode": "Poskod",
+      "city": "Bandar",
+      "state": "Negeri",
+      "branch": "No. cawangan"
+    },
+    "idTypes": {
+      "NRIC": "MyKad (NRIC)",
+      "PASSPORT": "Pasport",
+      "ARMY": "ID tentera / polis",
+      "BRN": "No. pendaftaran SSM"
+    },
+    "hint": {
+      "tinMY": "Tiada nombor cukai? Biarkan kosong: nombor pengenalan anda digunakan.",
+      "tinTH": "ID cukai 13 digit anda (individu: nombor kad pengenalan).",
+      "branch": "00000 = ibu pejabat"
+    },
+    "optional": "(pilihan)",
+    "pick": "Pilih…",
+    "errors": {
+      "required": "Sila isi ruangan ini",
+      "format": "Sila semak semula"
+    },
+    "send": "Hantar permintaan",
+    "sending": "Menghantar…",
+    "privacy": "Butiran anda hanya dihantar kepada {business} untuk mengeluarkan invois anda.",
+    "state": {
+      "sent": "Permintaan dihantar ✓",
+      "exists": "Resit ini sudah ada permintaan. {business} akan mengeluarkan invois.",
+      "issued": "Invois anda telah dikeluarkan ✓",
+      "closed": "Permintaan untuk resit ini ditutup pada {day}. Sila tanya {business}.",
+      "voided": "Resit ini telah dibatalkan.",
+      "off": "{business} tidak menerima permintaan invois di sini. Sila tanya kakitangan.",
+      "tooMany": "Terlalu banyak permintaan sekarang. Sila cuba lagi sebentar lagi.",
+      "failed": "Ada masalah. Sila cuba lagi."
+    },
+    "sentBody_MY": "{business} akan mengeluarkan e-Invois anda melalui LHDN MyInvois. Ia dihantar ke e-mel anda.",
+    "sentBody_TH": "{business} akan menyediakan invois cukai penuh anda. Simpan resit ini.",
+    "sentBody_VN": "{business} akan mengeluarkan e-invois anda dan menghantarnya ke e-mel anda."
   },
   "errorPage": {
     "notFoundTitle": "Halaman tidak dijumpai",

@@ -67,6 +67,7 @@ export function useCashierText(methods: PaymentMethod[]) {
 export function billToDoc(b: BillRow, tableName: string, methodName: string): ReceiptDoc {
   return {
     kind: "receipt",
+    id: b.id,
     receiptNo: b.receiptNo,
     tableName,
     at: b.paidAt,

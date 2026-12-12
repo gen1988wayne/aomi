@@ -23,7 +23,7 @@ export default async function PortalOutletLayout({ children, params }: LayoutPro
   const f = readFeatures(fo?.features);
   const st = (k: string) => `/portal/o/${outletId}/settings?s=${k}`;
   const groups: NavGroup[] = [
-    { group: "business", items: [{ key: "business", icon: "🏪", href: st("business") }, { key: "taxes", icon: "🧮", href: st("taxes") }, { key: "payments", icon: "💳", href: st("payments") }] },
+    { group: "business", items: [{ key: "business", icon: "🏪", href: st("business") }, { key: "taxes", icon: "🧮", href: st("taxes") }, { key: "payments", icon: "💳", href: st("payments") }, { key: "einvoice", icon: "🧾", href: st("einvoice") }] },
     {
       group: "features",
       items: [

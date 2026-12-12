@@ -3,7 +3,7 @@
  * counter tablet; the owner's Backend Portal (/portal/o/…) holds the settings
  * that change how the business runs.
  */
-export const PORTAL_SECTIONS = ["business", "taxes", "payments", "features", "staff", "loyalty", "feedback", "pickup", "scanner", "branding", "popups", "plan"] as const;
+export const PORTAL_SECTIONS = ["business", "taxes", "payments", "einvoice", "features", "staff", "loyalty", "feedback", "pickup", "scanner", "branding", "popups", "plan"] as const;
 export const CAFE_SECTIONS = ["printer", "display"] as const;
 export type PortalSection = (typeof PORTAL_SECTIONS)[number];
 export type CafeSection = (typeof CAFE_SECTIONS)[number];

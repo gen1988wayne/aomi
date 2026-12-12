@@ -4115,7 +4115,7 @@ create policy popups_write on public.popups for all to authenticated
 revoke all on public.popups from anon;
 grant select, insert, update, delete on public.popups to authenticated;
 
--- ===== 20261226000037_more_languages.sql =====
+-- ===== 20261229000040_more_languages.sql =====
 -- Thai, Indonesian and Vietnamese names next to English / Malay / Chinese.
 -- Empty = fall back (Indonesian → Malay → English; Thai / Vietnamese → English).
 -- Option groups (JSON on the item) simply carry name_th / name_id / name_vi keys.

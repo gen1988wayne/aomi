@@ -8,10 +8,11 @@ import { RECEIPT_BUCKET } from "@/modules/pickup/data";
 import { PICKUP_TIMES } from "@/modules/pickup/pickup";
 import { pickupContext } from "@/modules/pickup/session";
 import { allowRate, allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
 export type PlacePickupResult =
   | { ok: true; pickupId: string; pickupNo: string; total: number }
-  | { ok: false; error: "invalid" | "off" | "login" | "soldOut" | "changed" | "tooMany" | "busy" | "failed"; itemId?: string };
+  | { ok: false; error: "invalid" | "off" | "login" | "soldOut" | "changed" | "tooMany" | "busy" | "robot" | "failed"; itemId?: string };
 
 /** Member places a pickup order; it waits for payment and the cashier's check. */
 export async function placePickup(outletId: string, cart: CartLine[], pickupAt: string, note: string): Promise<PlacePickupResult> {
@@ -20,6 +21,7 @@ export async function placePickup(outletId: string, cart: CartLine[], pickupAt: 
   const ctx = await pickupContext(outletId);
   if (!ctx) return { ok: false, error: "off" };
   if (!ctx.memberId) return { ok: false, error: "login" };
+  if (await isLikelyBot()) return { ok: false, error: "robot" };
   if (!(await allowRateForIp("pickupIp"))) return { ok: false, error: "busy" };
   const menu = await loadPublicMenu(ctx.outlet.outletId);
   const db = createAdminClient();

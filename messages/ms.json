@@ -262,7 +262,8 @@
       "mismatch": "Dua kata laluan itu berbeza.",
       "samePassword": "Pilih kata laluan berbeza daripada yang lama.",
       "tooMany": "Terlalu banyak e-mel sebentar tadi. Sila tunggu beberapa minit dan cuba lagi.",
-      "tooManyTries": "Terlalu banyak cubaan. Sila tunggu 15 minit dan cuba lagi."
+      "tooManyTries": "Terlalu banyak cubaan. Sila tunggu 15 minit dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "portalName": "Portal Backend AOMI",
     "name": "Nama anda",
@@ -307,7 +308,8 @@
     "errors": {
       "nameRequired": "Sila masukkan nama perniagaan anda (sehingga 80 aksara).",
       "outletTooLong": "Nama cawangan boleh sehingga 80 aksara.",
-      "tooMany": "Anda telah mencipta banyak perniagaan hari ini. Sila cuba lagi esok, atau hubungi sokongan AOMI."
+      "tooMany": "Anda telah mencipta banyak perniagaan hari ini. Sila cuba lagi esok, atau hubungi sokongan AOMI.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "styleQuestion": "Bagaimana anda melayan pelanggan?",
     "styleLater": "Anda boleh ubah bila-bila masa di Tetapan → Ciri."
@@ -2320,7 +2322,8 @@
       "off": "Keahlian tidak tersedia di sini.",
       "failed": "Ada masalah. Sila cuba lagi.",
       "plan": "Ini perlukan pelan atau tambahan yang cawangan ini tiada. Lihat Tetapan → Pelan.",
-      "tooMany": "Terlalu banyak cubaan dari rangkaian ini. Sila tunggu 15 minit, atau tanya staf kami."
+      "tooMany": "Terlalu banyak cubaan dari rangkaian ini. Sila tunggu 15 minit, atau tanya staf kami.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     },
     "orderPickup": "Pesan awal untuk ambil sendiri"
   },
@@ -2453,7 +2456,8 @@
         "text": "Seminggu contoh jualan, item terlaris dan waktu sibuk."
       }
     },
-    "tooMany": "Demo telah dibuka berkali-kali dari rangkaian ini. Sila cuba lagi dalam sejam."
+    "tooMany": "Demo telah dibuka berkali-kali dari rangkaian ini. Sila cuba lagi dalam sejam.",
+    "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
   },
   "pickup": {
     "title": "Ambil sendiri",
@@ -2529,7 +2533,8 @@
       "tooBig": "Gambar terlalu besar. Cuba tangkapan skrin.",
       "decided": "Kafe sudah menguruskan pesanan ini.",
       "unreadable": "Gambar tidak dapat dibaca. Sila pilih tangkapan skrin (JPG atau PNG).",
-      "busy": "Terlalu banyak cubaan. Sila tunggu sebentar dan cuba lagi."
+      "busy": "Terlalu banyak cubaan. Sila tunggu sebentar dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     }
   },
   "scannerPhone": {
@@ -3149,7 +3154,8 @@
         "locked": "Terlalu banyak kata laluan salah. ID crew ini disekat 15 minit. Tanya pengasas jika anda lupa.",
         "disabled": "Log masuk crew ini dimatikan. Tanya pengasas.",
         "notCrew": "Log masuk itu bukan crew AOMI.",
-        "failed": "Gagal log masuk. Sila cuba lagi."
+        "failed": "Gagal log masuk. Sila cuba lagi.",
+        "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
       }
     },
     "password": {
@@ -3190,7 +3196,8 @@
       "invalid": "Ada masalah. Sila cuba lagi.",
       "off": "Maklum balas tidak tersedia sekarang.",
       "tooMany": "Terlalu banyak mesej sekarang. Sila cuba lagi dalam beberapa minit.",
-      "failed": "Gagal dihantar. Semak internet dan cuba lagi."
+      "failed": "Gagal dihantar. Semak internet dan cuba lagi.",
+      "robot": "Kami tidak dapat mengesahkan anda manusia. Muat semula halaman dan cuba lagi."
     }
   },
   "voice": {

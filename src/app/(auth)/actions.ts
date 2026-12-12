@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { endPortalSession } from "@/modules/accounts/portal";
 import { safeNextPath } from "@/lib/safe-next";
 import { allowRate, allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
 export type AuthState = { error?: string; info?: string; email?: string; name?: string };
 
@@ -20,6 +21,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   const pw = password.safeParse(formData.get("password"));
   if (!pw.success) return { error: "invalid", email: rawEmail };
   // Supabase sees our server's address, not the visitor's, so limit guessing here.
+  if (await isLikelyBot()) return { error: "robot", email: rawEmail };
   if (!(await allowRateForIp("ownerLoginIp")) || !(await allowRate("ownerLoginEmail", e.data))) return { error: "tooManyTries", email: rawEmail };
   const supabase = await createClient();
   if (!supabase) return { error: "notConfigured", email: rawEmail };
@@ -39,6 +41,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (!e.success) return { ...back, error: "emailInvalid" };
   const pw = password.safeParse(formData.get("password"));
   if (!pw.success) return { ...back, error: "weakPassword" };
+  if (await isLikelyBot()) return { ...back, error: "robot" };
   if (!(await allowRateForIp("ownerSignupIp"))) return { ...back, error: "tooManyTries" };
   const supabase = await createClient();
   if (!supabase) return { ...back, error: "notConfigured" };
@@ -70,6 +73,7 @@ export async function requestPasswordReset(_prev: AuthState, formData: FormData)
   const rawEmail = String(formData.get("email") ?? "").trim();
   const e = email.safeParse(rawEmail);
   if (!e.success) return { error: "emailInvalid", email: rawEmail };
+  if (await isLikelyBot()) return { error: "robot", email: rawEmail };
   // Each email costs from the project's email quota: stop one visitor from using it all up.
   if (!(await allowRateForIp("authEmailIp")) || !(await allowRate("authEmailAddress", e.data))) return { error: "tooMany", email: rawEmail };
   const supabase = await createClient();
@@ -101,6 +105,7 @@ export async function resendConfirmation(_prev: AuthState, formData: FormData): 
   const rawEmail = String(formData.get("email") ?? "").trim();
   const e = email.safeParse(rawEmail);
   if (!e.success) return { error: "emailInvalid", email: rawEmail };
+  if (await isLikelyBot()) return { error: "robot", email: rawEmail };
   // Each email costs from the project's email quota: stop one visitor from using it all up.
   if (!(await allowRateForIp("authEmailIp")) || !(await allowRate("authEmailAddress", e.data))) return { error: "tooMany", email: rawEmail };
   const supabase = await createClient();

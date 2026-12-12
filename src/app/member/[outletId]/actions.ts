@@ -6,8 +6,9 @@ import { loadMemberOutlet } from "@/modules/members/data";
 import { businessHas } from "@/modules/plans/server";
 import { normalizePhone, PIN_RE } from "@/modules/members/phone";
 import { allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
-export type MemberResult = { ok: true } | { ok: false; error: "invalid" | "phone" | "pin" | "name" | "phoneTaken" | "wrong" | "locked" | "points" | "off" | "plan" | "tooMany" | "failed" };
+export type MemberResult = { ok: true } | { ok: false; error: "invalid" | "phone" | "pin" | "name" | "phoneTaken" | "wrong" | "locked" | "points" | "off" | "plan" | "tooMany" | "robot" | "failed" };
 
 async function setSession(memberId: string, businessId: string) {
   const s = signMemberSession(memberId, businessId);
@@ -33,6 +34,7 @@ export async function joinMember(
   if (!name || name.length > 60) return { ok: false, error: "name" };
   if (!phone) return { ok: false, error: "phone" };
   if (!PIN_RE.test(pin)) return { ok: false, error: "pin" };
+  if (await isLikelyBot()) return { ok: false, error: "robot" };
   if (!(await allowRateForIp("memberJoinIp"))) return { ok: false, error: "tooMany" };
   const { data, error } = await db.rpc("member_join", {
     p_business: o.businessId,
@@ -55,6 +57,7 @@ export async function loginMember(outletId: string, phoneInput: string, pin: str
   const phone = normalizePhone(String(phoneInput ?? ""));
   if (!phone || !PIN_RE.test(String(pin ?? ""))) return { ok: false, error: "wrong" };
   // Each phone locks after 5 wrong PINs; this stops one person trying a common PIN on many phones.
+  if (await isLikelyBot()) return { ok: false, error: "robot" };
   if (!(await allowRateForIp("memberLoginIp"))) return { ok: false, error: "tooMany" };
   const { data: m } = await db.from("members").select("id, pin_hash, pin_fails, pin_locked_until").eq("business_id", o.businessId).eq("phone", phone).maybeSingle();
   if (!m) return { ok: false, error: "wrong" };

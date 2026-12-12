@@ -4,11 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { endPortalSession } from "@/modules/accounts/portal";
 import { DEMO_EMAIL, demoPassword, prepareDemo, resetDemoPassword } from "@/modules/demo/account";
 import { allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
 export type DemoState = { error?: string };
 
 /** Sign this browser in to the shared demo cafe and open the cashier. */
 export async function startDemo(): Promise<DemoState> {
+  if (await isLikelyBot()) return { error: "robot" };
   if (!(await allowRateForIp("demoIp"))) return { error: "tooMany" };
   let outletId: string;
   try {

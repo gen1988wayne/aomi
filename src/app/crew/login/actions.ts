@@ -7,8 +7,9 @@ import { audit, getAdmin } from "@/modules/admin/access";
 import { findUserByEmail } from "@/modules/admin/data";
 import { CREW_LOCK_MINUTES, CREW_MAX_FAILS, loginEmail } from "@/modules/admin/roles";
 import { allowRate, allowRateForIp } from "@/modules/security/rate-limit";
+import { isLikelyBot } from "@/modules/security/bot-check";
 
-export type CrewLoginState = { error?: "invalid" | "wrong" | "locked" | "disabled" | "notCrew" | "failed" };
+export type CrewLoginState = { error?: "invalid" | "wrong" | "locked" | "disabled" | "notCrew" | "robot" | "failed" };
 
 /** AOMI Crew login: crew ID (or the founder's email) + password. Wrong passwords lock the crew ID for a while. */
 export async function crewLogin(_prev: CrewLoginState, form: FormData): Promise<CrewLoginState> {
@@ -17,6 +18,7 @@ export async function crewLogin(_prev: CrewLoginState, form: FormData): Promise<
   const email = loginEmail(id);
   if (!email || !password) return { error: "invalid" };
   // This form signs in any AOMI login (café ones are signed out again), so it gets the café login's guessing limits too.
+  if (await isLikelyBot()) return { error: "robot" };
   if (!(await allowRateForIp("ownerLoginIp")) || !(await allowRate("ownerLoginEmail", email))) return { error: "locked" };
   const db = createAdminClient();
   const supabase = await createClient();
